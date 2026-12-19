@@ -205,84 +205,84 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 @media(prefers-reduced-motion:reduce){.igt-hero-slide,.quick a{transition:none!important}}
 </style>
 
-<style id="igt-requested-square-cards-and-hero">
-/* Accès rapides : grille carrée 2 x 2, seule la bordure reprend les couleurs nationales */
+
+
+<style id="igt-hero-reference-and-quick-actions">
+/* Hero : reprendre strictement le gabarit du commit d04a00f17beeedfeeaa083db71e2912854f57c29 */
+.igt-hero{
+ position:relative;min-height:clamp(420px,66vh,680px);overflow:hidden;
+ background:radial-gradient(circle at 78% 28%,#1d6092 0,#123f70 35%,#061d3d 100%);
+ color:#fff;
+}
+.igt-hero-track{position:absolute;inset:0}
+.igt-hero-slide{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:36px 22px;opacity:0;transform:scale(1.025);
+ transition:opacity .9s ease,transform 7s ease;pointer-events:none;
+ background-position:center;background-size:cover;background-repeat:no-repeat;
+}
+.igt-hero-slide:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#041a36a8,#0b4d7b55)}
+.igt-hero-slide.active{opacity:1;transform:scale(1);pointer-events:auto}
+.igt-hero-copy{position:relative;z-index:1;max-width:900px;margin:auto;padding:0;background:transparent;border:0;border-radius:0;backdrop-filter:none}
+.igt-hero-copy h1{
+ font:700 clamp(24px,3.4vw,38px)/1.18 'Playfair Display',serif;
+ max-width:820px;margin:0 auto 16px;color:#fff!important;text-align:center;
+ text-shadow:0 2px 12px rgba(0,0,0,.48);
+}
+.igt-hero-copy h2{
+ font:600 clamp(16px,2.1vw,23px)/1.35 'DM Sans',Arial,sans-serif;
+ color:#fff!important;margin:0 auto 30px;text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.igt-hero-kicker{color:#f3cd27}
+.igt-more{border:1px solid #f3cd27;border-radius:12px;background:transparent;color:#fff}
+.igt-more:hover{background:#f3cd27;color:#102c5c}
+.igt-hero-arrow{
+ position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;
+ border:1px solid rgba(243,205,39,.9);border-radius:50%;background:rgba(4,26,54,.22);
+ color:#fff;font-size:32px;line-height:1;cursor:pointer;display:grid;place-items:center;
+ transition:background .2s,color .2s;
+}
+.igt-hero-arrow:hover{background:#f3cd27;color:#102c5c}
+.igt-hero-prev{left:22px}.igt-hero-next{right:22px}
+.igt-hero-indicators{position:absolute;z-index:2;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.igt-hero-indicators button{width:11px;height:11px;padding:0;border:1px solid #fff;border-radius:50%;background:#ffffff55;cursor:pointer}
+.igt-hero-indicators button.active{background:#f3cd27;border-color:#f3cd27;transform:scale(1.2)}
+@media(max-width:520px){
+ .igt-hero{min-height:470px}
+ .igt-hero-arrow{width:36px;height:36px;font-size:26px}
+ .igt-hero-prev{left:9px}.igt-hero-next{right:9px}
+ .igt-hero-copy h1{font-size:34px}.igt-hero-copy h2{font-size:19px}
+}
+/* Quatre accès rapides plus compacts, carrés et animés */
 .quick{
- display:grid!important;
- grid-template-columns:repeat(4,minmax(0,1fr))!important;
- gap:14px!important;
- margin-top:-35px!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:12px!important;max-width:900px;margin: -30px auto 0!important;
+ position:relative;z-index:4;
 }
 .quick a{
- aspect-ratio:1/1!important;
- min-height:0!important;
- height:auto!important;
- box-sizing:border-box!important;
- display:flex!important;
- flex-direction:column!important;
- align-items:center!important;
- justify-content:center!important;
- text-align:center!important;
- padding:18px!important;
- border:2px solid #d8dee8!important;
- border-radius:16px!important;
- background:#fff!important;
- color:#101f38!important;
- box-shadow:0 7px 20px rgba(10,35,70,.08)!important;
- font-size:clamp(13px,1.3vw,16px)!important;
- line-height:1.4!important;
+ aspect-ratio:1/1!important;min-height:0!important;box-sizing:border-box;
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;padding:14px!important;border:2px solid #d7dee8!important;
+ border-radius:13px!important;background:#fff!important;color:#101f38!important;
+ box-shadow:0 5px 16px rgba(10,35,70,.08)!important;
+ font-size:clamp(14px,1.35vw,17px)!important;font-weight:850!important;line-height:1.35;
+ transform:translateY(0);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
 }
 .quick a:before{content:none!important}
 .quick a:nth-child(1){border-color:#007a3d!important}
-.quick a:nth-child(2){border-color:#f3cd27!important}
+.quick a:nth-child(2){border-color:#e2b91e!important}
 .quick a:nth-child(3){border-color:#ce2028!important}
 .quick a:nth-child(4){border-color:#174b8b!important}
-.quick a span{color:#26364c!important;font-size:12px!important;line-height:1.5!important}
-.quick a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(10,35,70,.14)!important}
+.quick a span{display:block;margin-top:9px;color:#26364c!important;font-size:13px!important;font-weight:600!important;line-height:1.45}
+.quick a:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 13px 25px rgba(10,35,70,.16)!important}
+.quick a:active{transform:translateY(-1px) scale(.985)}
+.quick a:focus-visible{outline:3px solid #174b8b;outline-offset:3px}
 @media(max-width:760px){
- .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:-22px!important;gap:10px!important}
- .quick a{padding:12px!important;border-radius:13px!important;font-size:13px!important}
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:520px;margin-top:-20px!important}
+ .quick a{font-size:15px!important}
+ .quick a span{font-size:13px!important}
 }
-@media(max-width:360px){.quick a span{font-size:11px!important}}
-/* Hero : présentation en grand bandeau arrondi, titres blancs et lisibles */
-.igt-hero{
- position:relative!important;
- width:calc(100% - 32px)!important;
- max-width:1500px!important;
- margin:22px auto 0!important;
- min-height:clamp(430px,66vh,660px)!important;
- overflow:hidden!important;
- border-radius:24px!important;
- background:#071b3c!important;
- box-shadow:0 14px 38px rgba(7,27,60,.18)!important;
-}
-.igt-hero-slide{background-size:cover!important;background-position:center!important}
-.igt-hero-slide:before{
- background:linear-gradient(90deg,rgba(3,18,43,.82),rgba(5,31,66,.42) 62%,rgba(5,31,66,.18))!important;
-}
-.igt-hero-copy{
- max-width:900px!important;
- padding:clamp(24px,4vw,48px)!important;
- background:rgba(4,22,49,.28)!important;
- border:1px solid rgba(255,255,255,.22)!important;
- border-radius:20px!important;
- backdrop-filter:blur(3px);
-}
-.igt-hero-copy h1,.igt-hero-copy h2{
- color:#fff!important;
- text-shadow:0 2px 12px rgba(0,0,0,.55)!important;
-}
-.igt-hero-kicker{color:#f3cd27!important}
-.igt-more{color:#fff!important;border-color:#f3cd27!important;background:rgba(5,25,55,.35)!important}
-.igt-more:hover{background:#f3cd27!important;color:#102c5c!important}
-.igt-hero-arrow{background:rgba(4,20,45,.72)!important;color:#fff!important;border-color:#fff!important}
-.igt-hero-indicators button.active{background:#f3cd27!important;border-color:#f3cd27!important}
-@media(max-width:520px){
- .igt-hero{width:calc(100% - 20px)!important;min-height:460px!important;margin-top:14px!important;border-radius:18px!important}
- .igt-hero-copy{margin:0 12px!important;padding:22px 16px!important}
- .igt-hero-copy h1{font-size:clamp(23px,7vw,32px)!important}
- .igt-hero-copy h2{font-size:17px!important}
-}
+@media(prefers-reduced-motion:reduce){.quick a{transition:none!important}}
 </style>
 </head><body>
 <div class="flag"></div>
