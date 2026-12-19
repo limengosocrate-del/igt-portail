@@ -726,4 +726,91 @@ document.addEventListener('click',e=>{const closeBtn=e.target.closest('.igt-menu
 overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
 document.querySelectorAll('.igt-main-nav [data-igt-panel]').forEach(link=>link.removeAttribute('data-igt-panel'));
 })();
-</script></body></html>
+</script>
+<style id="igt-gov-portal-enhancements">
+/* Améliorations fonctionnelles inspirées des portails publics numériques */
+.igt-portal-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 0 4px;width:min(1320px,calc(100% - 32px));margin:0 auto}
+.igt-tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:7px 12px;border:1px solid #d7e0eb;border-radius:7px;background:#fff;color:#17345f;font:700 12px/1.2 'DM Sans',Arial,sans-serif;cursor:pointer}
+.igt-tool-btn:hover,.igt-tool-btn:focus-visible{border-color:#1d56a5;background:#f2f6fc;outline:2px solid #1d56a533;outline-offset:2px}
+.igt-tool-btn.igt-tool-primary{background:#173b70;color:#fff;border-color:#173b70}
+.igt-search-overlay{position:fixed;inset:0;z-index:100001;display:flex;align-items:flex-start;justify-content:center;padding:9vh 16px 20px;background:rgba(7,20,42,.72);backdrop-filter:blur(6px)}
+.igt-search-overlay[hidden]{display:none}
+.igt-search-panel{width:min(760px,100%);max-height:82vh;overflow:auto;border:1px solid #dce4ee;border-radius:16px;background:#fff;box-shadow:0 25px 80px #061a3880;padding:22px}
+.igt-search-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.igt-search-top h2{margin:0;color:#17345f;font-size:22px}
+.igt-search-close{width:38px;height:38px;border:0;border-radius:50%;background:#edf2f8;color:#17345f;font-size:24px;cursor:pointer}
+.igt-search-field{width:100%;min-height:52px;padding:12px 15px;border:1px solid #cbd6e4!important;border-radius:9px;background:#fff!important;color:#17243a!important;font:500 16px 'DM Sans',Arial,sans-serif}
+.igt-search-hint{margin:9px 0 14px;color:#64748b;font-size:12px}
+.igt-search-results{display:grid;gap:9px}
+.igt-search-result{display:block;width:100%;padding:13px 15px;border:1px solid #e1e8f1;border-radius:10px;background:#f8fafd;text-align:left;cursor:pointer}
+.igt-search-result:hover{border-color:#9db8dc;background:#f0f5fc}
+.igt-search-result strong{display:block;color:#173b70;font-size:14px}
+.igt-search-result span{display:block;margin-top:4px;color:#53647a;font-size:12px;line-height:1.5}
+.igt-search-empty{padding:20px;text-align:center;color:#64748b;background:#f8fafd;border-radius:10px}
+.igt-catalogue-link{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0 4px;padding:18px 20px;border:1px solid #d8e3f0;border-left:4px solid #f0c928;border-radius:10px;background:linear-gradient(105deg,#f1f6fc,#fff);color:#17345f}
+.igt-catalogue-link strong{display:block;font-size:15px;color:#17345f}
+.igt-catalogue-link span{display:block;margin-top:4px;color:#53647a;font-size:13px;line-height:1.5}
+.igt-catalogue-link a{flex:0 0 auto;padding:10px 14px;border-radius:7px;background:#173b70;color:#fff!important;font-size:12px;font-weight:800}
+body.igt-high-contrast{background:#fff!important;color:#080f1b!important}
+body.igt-high-contrast p,body.igt-high-contrast li,body.igt-high-contrast small{color:#111!important}
+body.igt-high-contrast .section.soft{background:#fff!important}
+body.igt-high-contrast .tile,body.igt-high-contrast .post,body.igt-high-contrast .igt-province-detail{border:2px solid #26364d!important}
+@media(max-width:700px){.igt-portal-tools{width:calc(100% - 20px);justify-content:center;flex-wrap:wrap;padding:8px 0}.igt-tool-btn{min-height:34px;padding:7px 10px}.igt-catalogue-link{align-items:flex-start;flex-direction:column}.igt-catalogue-link a{width:100%;text-align:center}.igt-search-panel{padding:17px;border-radius:13px}.igt-search-top h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.igt-search-overlay *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script id="igt-gov-portal-enhancements">
+(()=> {
+ const header=document.querySelector('.igt-site-header');
+ const nav=document.querySelector('.igt-main-nav');
+ if(!header||!nav)return;
+ const tools=document.createElement('div');
+ tools.className='igt-portal-tools';
+ tools.setAttribute('aria-label','Outils du portail');
+ tools.innerHTML='<button type="button" class="igt-tool-btn igt-tool-primary" id="igt-open-search" aria-haspopup="dialog">⌕ Rechercher sur le portail</button><button type="button" class="igt-tool-btn" id="igt-text-smaller" aria-label="Réduire la taille du texte">A−</button><button type="button" class="igt-tool-btn" id="igt-text-larger" aria-label="Augmenter la taille du texte">A+</button><button type="button" class="igt-tool-btn" id="igt-contrast-toggle" aria-pressed="false">◐ Contraste</button>';
+ nav.parentNode.insertBefore(tools,nav);
+ const overlay=document.createElement('div');
+ overlay.className='igt-search-overlay';
+ overlay.id='igt-search-overlay';
+ overlay.hidden=true;
+ overlay.setAttribute('role','dialog');
+ overlay.setAttribute('aria-modal','true');
+ overlay.setAttribute('aria-labelledby','igt-search-heading');
+ overlay.innerHTML='<section class="igt-search-panel"><div class="igt-search-top"><h2 id="igt-search-heading">Recherche dans le portail IGT</h2><button type="button" class="igt-search-close" aria-label="Fermer la recherche">×</button></div><input class="igt-search-field" id="igt-search-input" type="search" placeholder="Rechercher un service, un document, une information…" autocomplete="off"><p class="igt-search-hint">Recherchez dans les rubriques et informations déjà publiées sur le portail.</p><div class="igt-search-results" id="igt-search-results" aria-live="polite"><div class="igt-search-empty">Saisissez un mot ou une expression pour commencer.</div></div></section>';
+ document.body.append(overlay);
+ const index=[
+  ['actualites','Actualités et publications'],['institution','Institution'],['apropos','À propos de l’IGT'],['historique','Historique'],['missions','Missions et attributions'],['attributions','Attributions'],['igt-acces-rapide','Services numériques'],['services','Services au public'],['requestPanel','Déposer une plainte ou une demande'],['documents','Documents et références'],['couverture-territoriale','Couverture territoriale'],['igt-coverage-map','Carte interactive des provinces'],['contact','Contact institutionnel']
+ ].map(([id,title])=>{const el=document.getElementById(id);return el?{id,title,text:(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim()}:null}).filter(Boolean);
+ const input=overlay.querySelector('#igt-search-input'),results=overlay.querySelector('#igt-search-results');
+ const close=()=>{overlay.hidden=true;document.body.style.overflow='';document.getElementById('igt-open-search').focus()};
+ const open=()=>{overlay.hidden=false;document.body.style.overflow='hidden';input.focus()};
+ document.getElementById('igt-open-search').addEventListener('click',open);
+ overlay.querySelector('.igt-search-close').addEventListener('click',close);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(e.key==='Escape'&&!overlay.hidden)close()});
+ input.addEventListener('input',()=>{
+  const q=input.value.trim().toLocaleLowerCase('fr');
+  results.replaceChildren();
+  if(!q){const empty=document.createElement('div');empty.className='igt-search-empty';empty.textContent='Saisissez un mot ou une expression pour commencer.';results.append(empty);return}
+  const matches=index.map(item=>{const hay=(item.title+' '+item.text).toLocaleLowerCase('fr');const pos=hay.indexOf(q);return pos<0?null:{...item,pos}}).filter(Boolean).slice(0,8);
+  if(!matches.length){const empty=document.createElement('div');empty.className='igt-search-empty';empty.textContent='Aucun résultat trouvé. Essayez un autre terme.';results.append(empty);return}
+  matches.forEach(item=>{
+   const btn=document.createElement('button');btn.type='button';btn.className='igt-search-result';
+   const strong=document.createElement('strong');strong.textContent=item.title;
+   const snippet=document.createElement('span');const start=Math.max(0,item.pos-55);snippet.textContent=(start?'…':'')+item.text.slice(start,start+175)+(item.text.length>start+175?'…':'');
+   btn.append(strong,snippet);btn.addEventListener('click',()=>{close();if(window.igtShowMenu)window.igtShowMenu(item.id);else document.getElementById(item.id)?.scrollIntoView({behavior:'smooth',block:'start'})});results.append(btn);
+  });
+ });
+ let fontLevel=0;
+ const applyFont=()=>{document.documentElement.style.fontSize=(16+fontLevel)+'px'};
+ document.getElementById('igt-text-larger').addEventListener('click',()=>{fontLevel=Math.min(3,fontLevel+1);applyFont()});
+ document.getElementById('igt-text-smaller').addEventListener('click',()=>{fontLevel=Math.max(-2,fontLevel-1);applyFont()});
+ const contrast=document.getElementById('igt-contrast-toggle');
+ contrast.addEventListener('click',()=>{const active=document.body.classList.toggle('igt-high-contrast');contrast.setAttribute('aria-pressed',String(active))});
+ const services=document.querySelector('#services');
+ if(services&&!services.querySelector('.igt-catalogue-link')){
+  const intro=services.querySelector('.intro');
+  if(intro){const banner=document.createElement('div');banner.className='igt-catalogue-link';banner.innerHTML='<div><strong>L’IGT dans le Catalogue national des services publics</strong><span>Consultez également la fiche de l’Inspection générale du Travail sur le portail national des services publics de la RDC.</span></div><a href="https://servicepublic.gouv.cd/service/2683" target="_blank" rel="noopener noreferrer">Consulter la fiche officielle ↗</a>';intro.insertAdjacentElement('afterend',banner)}
+ }
+})();
+</script>
+</body></html>
