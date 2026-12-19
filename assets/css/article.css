@@ -1,0 +1,226 @@
+/*=================================================
+PARTIE 6
+CONSULTATION DES ARTICLES
+==================================================*/
+
+.article-section {
+    margin-top: 35px;
+}
+
+.article-card {
+    background: var(--bg-gradient);
+    border: 1px solid var(--border-gold);
+    border-radius: 28px;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-left: 10px solid var(--color-gold);
+    box-shadow: var(--shadow-main);
+    transition: all 0.35s ease;
+    position: relative;
+}
+
+.article-card:hover {
+    box-shadow: var(--shadow-gold);
+}
+
+.article-header-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.article-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-gold);
+    color: #041c5c;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 16px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+.article-category {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-light-blue);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.article-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--color-gold);
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+
+.article-content {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--color-white);
+    text-align: justify;
+    margin-bottom: 25px;
+    white-space: pre-line;
+}
+
+/* Sanction légale */
+.article-sanction {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-left: 6px solid #ef4444;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 25px;
+    display: none; /* Affiché par JS si sanction non nulle */
+}
+
+.article-sanction.visible {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+.article-sanction h4 {
+    color: #f87171;
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.article-sanction p {
+    color: #fee2e2;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Questions IA intégrées à l'article */
+.article-questions {
+    margin-bottom: 30px;
+}
+
+.article-questions h4 {
+    color: #60a5fa;
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.questions-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.question-tag-btn {
+    background: rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    color: #93c5fd;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.question-tag-btn:hover {
+    background: #3b82f6;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+}
+
+/* Actions Article */
+.article-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 25px;
+}
+
+.article-actions button {
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-gold);
+    background: rgba(13, 61, 153, 0.6);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.article-actions button:hover {
+    transform: translateY(-3px);
+    background: var(--color-gold);
+    color: #041c5c;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+/* Section Infos */
+.info-section {
+    margin-bottom: 35px;
+}
+
+.info-card {
+    background: var(--bg-gradient);
+    border: 1px solid var(--border-gold);
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: var(--shadow-main);
+}
+
+.info-card h2 {
+    color: var(--color-gold);
+    font-size: 22px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.info-box {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.info-box h4 {
+    color: var(--color-light-blue);
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.info-box p {
+    color: var(--color-gold);
+    font-size: 18px;
+    font-weight: 700;
+}
