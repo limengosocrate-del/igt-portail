@@ -1,0 +1,169 @@
+/*=================================================
+PARTIE 2
+HEADER PROFESSIONNEL & FUTURISTE
+==================================================*/
+
+.top-header {
+    background: var(--bg-gradient);
+    border: 1px solid var(--border-gold);
+    border-radius: 28px;
+    box-shadow: var(--shadow-main);
+    padding: 35px 25px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.top-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    animation: rotateBackground 20s linear infinite;
+}
+
+.logo-box {
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-box img.logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+    transition: transform 0.5s ease;
+}
+
+.logo-box img.logo:hover {
+    transform: scale(1.08) rotate(3deg);
+}
+
+.title-box {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.title-box h1 {
+    color: var(--color-gold);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.title-box h2 {
+    color: var(--color-white);
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.title-box h3 {
+    color: var(--color-light-blue);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.title-box p {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.15);
+    color: var(--color-gold);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid var(--border-gold);
+}
+
+/* Informations temps & lieu */
+.datetime-box {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 15px 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 2;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: var(--color-white);
+    font-weight: 500;
+}
+
+.info-item i {
+    color: var(--color-gold);
+    font-size: 18px;
+}
+
+#clock {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-gold);
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+#temperature {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+/* Actions Header */
+.header-actions {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    z-index: 10;
+}
+
+.theme-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border-gold);
+    background: rgba(10, 43, 115, 0.8);
+    color: var(--color-gold);
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1) rotate(15deg);
+    background: var(--color-gold);
+    color: #041c5c;
+    box-shadow: var(--shadow-gold);
+}
+
+@keyframes rotateBackground {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
