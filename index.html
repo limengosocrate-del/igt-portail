@@ -286,22 +286,22 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 </style>
 
 <style id="igt-quick-actions-button-style">
-/* Reprise fidèle du design menu-index d'InspecteurBot-2.0, en format compact */
+/* Boutons inspirés du menu principal d'InspecteurBot-2.0 : bleu éclairci et format agrandi */
 .quick{
  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
- gap:10px!important;max-width:980px;margin:-25px auto 0!important;
+ gap:11px!important;max-width:1000px;margin:-25px auto 0!important;
  padding:0!important;position:relative;z-index:4;background:transparent!important;
 }
 .quick a{
  position:relative;isolation:isolate;overflow:hidden;
  display:flex!important;flex-direction:column;justify-content:center;align-items:center;
- min-width:0;min-height:70px;height:70px;aspect-ratio:auto!important;
- padding:7px 8px!important;gap:2px;
- border:1.5px solid rgba(255,255,255,.30)!important;border-radius:16px!important;
- background:linear-gradient(180deg,#07285d,#03183c)!important;
+ min-width:0;min-height:82px;height:82px;aspect-ratio:auto!important;
+ padding:8px 9px!important;gap:3px;
+ border:1.5px solid rgba(255,255,255,.38)!important;border-radius:17px!important;
+ background:linear-gradient(180deg,#174783,#0b3265)!important;
  color:#fff!important;text-align:center;text-decoration:none;
- box-shadow:0 0 8px rgba(255,215,0,.18),inset 0 0 12px rgba(0,0,0,.12)!important;
- font-size:12px!important;font-weight:600!important;line-height:1.2;
+ box-shadow:0 0 8px rgba(255,215,0,.18),inset 0 0 12px rgba(0,0,0,.08)!important;
+ font-size:13px!important;font-weight:600!important;line-height:1.25;
  transition:border-color .35s ease,box-shadow .35s ease,filter .35s ease;
  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
 }
@@ -311,7 +311,7 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 }
 .quick a:hover::before,.quick a:focus-visible::before,.quick a:active::before{left:140%}
 .quick a:hover,.quick a:focus-visible{
- border-color:rgba(255,255,255,.75)!important;
+ border-color:rgba(255,255,255,.8)!important;
  box-shadow:0 0 14px rgba(255,215,0,.40),0 0 26px rgba(255,215,0,.18)!important;
  outline:none;filter:brightness(1.08)
 }
@@ -321,30 +321,32 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 }
 .quick .quick-icon{
  position:relative;z-index:1;display:grid;place-items:center;
- width:22px;height:22px;min-height:22px;margin:0 0 3px!important;
+ width:24px;height:24px;min-height:24px;margin:0 0 3px!important;
  border:0;border-radius:0;background:transparent!important;
- color:#FFD700!important;font-size:20px;line-height:1;
+ color:#FFD700!important;font-size:22px;line-height:1;
  text-shadow:0 0 6px rgba(255,215,0,.45);box-shadow:none!important;
 }
 .quick .quick-title{
  position:relative;z-index:1;display:block;margin:0!important;
- color:#fff!important;font-size:11px!important;line-height:1.2;font-weight:700!important;
+ color:#fff!important;font-size:13px!important;line-height:1.2;font-weight:700!important;
  text-shadow:0 0 2px rgba(255,255,255,.45);
 }
 .quick .quick-desc{
  position:relative;z-index:1;display:block;margin:2px 0 0!important;
- color:#dbeeff!important;font-size:9px!important;line-height:1.2;font-weight:500!important;
+ color:#e3efff!important;font-size:10px!important;line-height:1.25;font-weight:500!important;
 }
 @media(max-width:760px){
- .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;max-width:520px;margin:12px auto 0!important}
- .quick a{min-height:66px;height:66px;padding:6px!important;border-radius:15px!important}
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;max-width:540px;margin:12px auto 0!important}
+ .quick a{min-height:76px;height:76px;padding:7px!important;border-radius:16px!important}
+ .quick .quick-title{font-size:12px!important}
+ .quick .quick-desc{font-size:9px!important}
 }
 @media(max-width:420px){
- .quick{gap:7px!important}
- .quick a{min-height:62px;height:62px;padding:5px!important;border-radius:14px!important}
- .quick .quick-icon{width:20px;height:20px;min-height:20px;font-size:18px}
- .quick .quick-title{font-size:10px!important}
- .quick .quick-desc{font-size:8px!important}
+ .quick{gap:8px!important}
+ .quick a{min-height:72px;height:72px;padding:6px!important;border-radius:15px!important}
+ .quick .quick-icon{width:22px;height:22px;min-height:22px;font-size:20px}
+ .quick .quick-title{font-size:11px!important}
+ .quick .quick-desc{font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){.quick a,.quick a::before{transition:none!important}}
 </style>
