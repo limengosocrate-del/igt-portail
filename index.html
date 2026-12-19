@@ -92,12 +92,13 @@ async function sendComment(e,id){e.preventDefault();const form=e.currentTarget;c
   }
   const group=(title,items,emptyText)=>'<section class="igt-leader-group"><h5>'+esc(title)+'</h5>'+(items.length?'<div class="igt-leaders-list">'+items.map(a=>'<article class="igt-leader-card">'+photoMarkup(a)+'<div class="igt-leader-info"><small>'+esc(a.role)+'</small><strong>'+esc(a.name)+'</strong>'+(a.matricule?'<span><b>Matricule :</b> '+esc(a.matricule)+'</span>':'')+(a.grade?'<span><b>Grade :</b> '+esc(a.grade)+'</span>':'')+(a.function?'<span><b>Fonction :</b> '+esc(a.function)+'</span>':'')+(a.place?'<span><b>Lieu d’affectation :</b> '+esc(a.place)+'</span>':'')+(a.direction?'<span><b>Direction / Antenne :</b> '+esc(a.direction)+'</span>':'')+'</div></article>').join('')+'</div>':'<p class="igt-detail-note">'+esc(emptyText||'Aucun responsable nominatif n’est renseigné dans les données sources disponibles.')+'</p>')+'</section>';
   if(name==='Kinshasa'){
-    const admin=leaders.filter(a=>['Inspecteur Général du Travail','Inspecteur Général du Travail-Adjoint'].includes(a.role));
+    const admin=leaders.filter(a=>['Inspecteur Général du Travail','Inspecteur Général du Travail-Adjoint'].includes(a.role)&&String(a.grade||'').startsWith('110'));
     const cells=leaders.filter(a=>a.role==='Responsable des cellules et contentieux');
+    const adminOther=leaders.filter(a=>['Inspecteur Général du Travail','Inspecteur Général du Travail-Adjoint'].includes(a.role)&&!String(a.grade||'').startsWith('110'));
     const director=leaders.filter(a=>a.role==='Directeur Provincial');
     const antenna=leaders.filter(a=>a.role==='Chef d’Antenne');
     const services=leaders.filter(a=>a.role==='Chef de Service');
-    return '<section class="igt-leaders"><h4>Responsables de la province</h4>'+group('Administration Centrale',admin)+group('Responsables des cellules et contentieux',cells)+group('Direction Provinciale',director)+group('Chefs d’Antenne',antenna)+group('Chefs de Service',services)+'</section>';
+    return '<section class="igt-leaders"><h4>Responsables de la province</h4>'+group('Administration Centrale — Grade 110',admin)+group('Responsables des cellules et contentieux',cells)+group('Secrétariat de l’Inspection Générale',adminOther)+group('Direction Provinciale',director)+group('Chefs d’Antenne',antenna)+group('Chefs de Service',services)+'</section>';
   }
   const head=leaders.filter(a=>a.role==='Responsable de la province');
   const antenna=leaders.filter(a=>a.role==='Chef d’Antenne');
