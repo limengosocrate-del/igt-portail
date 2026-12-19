@@ -1,0 +1,1 @@
+Ajoutez ici la vidéo de présentation sous le nom `presentation-igt.mp4` (MP4/H.264, format 16:9).
