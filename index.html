@@ -179,6 +179,10 @@ header{background:#073b9a!important}
 .igt-official-logo{width:62px!important;height:62px!important;max-width:62px!important;flex-basis:62px}
 .igt-identity-copy{padding-left:10px}
 .igt-country-title{font-size:9px!important;letter-spacing:.05em!important}
+/* République démocratique du Congo sur sa propre ligne, alignée avec le titre IGT */
+.igt-identity-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important}
+.igt-country-title{display:block!important;position:static!important;text-align:left!important;margin:0!important;line-height:1.2!important}
+
 .igt-identity-copy h1{font-size:clamp(15px,4.2vw,20px)!important;line-height:1.12!important}
 .igt-header-inner{padding:0 12px 9px!important}
 .igt-main-nav{justify-content:center!important;gap:7px 14px!important}
@@ -262,42 +266,5 @@ async function sendComment(e,id){e.preventDefault();const form=e.currentTarget;c
 })();
 </script>
 
-<script id="igt-provincial-stats">
-(()=>{
- const stats={"Kinshasa":{"count":787,"percent":34},"Bas-Uele":{"count":19,"percent":0.8},"Équateur":{"count":36,"percent":1.6},"Lualaba":{"count":40,"percent":1.7},"Haut-Katanga":{"count":160,"percent":6.9},"Tshopo":{"count":66,"percent":2.9},"Haut-Lomami":{"count":18,"percent":0.8},"Haut-Uele":{"count":17,"percent":0.7},"Ituri":{"count":58,"percent":2.5},"Kasaï":{"count":39,"percent":1.7},"Kasaï-Central":{"count":65,"percent":2.8},"Kasaï-Oriental":{"count":63,"percent":2.7},"Kongo-Central":{"count":108,"percent":4.7},"Kwango":{"count":37,"percent":1.6},"Lomami":{"count":65,"percent":2.8},"Mai-Ndombe":{"count":32,"percent":1.4},"Maniema":{"count":42,"percent":1.8},"Mongala":{"count":59,"percent":2.5},"Nord-Kivu":{"count":170,"percent":7.3},"Sankuru":{"count":21,"percent":0.9},"Sud-Ubangi":{"count":63,"percent":2.7},"Sud-Kivu":{"count":178,"percent":7.7},"Tanganyika":{"count":41,"percent":1.8},"Tshuapa":{"count":53,"percent":2.3},"Nord-Ubangi":{"count":40,"percent":1.7},"Kwilu":{"count":38,"percent":1.6}};
- const total=2315;
- const format=n=>Number(n).toLocaleString('fr-FR');
- const host=document.getElementById('igt-coverage-map');
- const detail=document.getElementById('igt-province-detail');
- const grid=document.querySelector('.igt-province-bars-grid');
- if(grid){
-  grid.innerHTML=Object.entries(stats).sort((a,b)=>b[1].percent-a[1].percent).map(([name,v])=>'<div class="igt-province-bar"><span>'+name+' <b>'+v.percent.toLocaleString('fr-FR')+' %</b></span><div class="igt-blue-track"><i style="width:'+v.percent+'%"></i></div><small>'+format(v.count)+' agents recensés</small></div>').join('');
- }
- if(host){
-  host.querySelectorAll('.igt-province-pin').forEach(pin=>{
-   const name=pin.dataset.province, v=stats[name];
-   if(v){
-    const label=pin.querySelector('.igt-pin-label');
-    if(label)label.innerHTML=name+'<br><b>'+v.percent.toLocaleString('fr-FR')+' %</b>';
-    pin.setAttribute('aria-label','Province '+name+' : '+v.percent+' pour cent, '+v.count+' agents recensés');
-   }
-  });
- }
- if(detail){
-  const observer=new MutationObserver(()=>{
-   const title=detail.querySelector('.igt-detail-head h3');
-   if(!title||detail.querySelector('.igt-staff-share'))return;
-   const name=title.textContent.replace(/^Province de /,'');
-   const v=stats[name];if(!v)return;
-   const box=document.createElement('div');box.className='igt-staff-share';
-   box.innerHTML='<strong>'+v.percent.toLocaleString('fr-FR')+' %</strong><span>de l’effectif recensé de l’IGT</span><small>'+format(v.count)+' agents sur '+format(total)+' recensés dans la base InspecteurBot.</small>';
-   title.closest('.igt-detail-head').insertAdjacentElement('afterend',box);
-  });
-  observer.observe(detail,{childList:true,subtree:true});
- }
- const style=document.createElement('style');
- style.textContent='.igt-province-bar small{font-size:11px;color:#64748b}.igt-staff-share{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 16px;padding:14px 16px;border-radius:12px;background:#eef5ff;border:1px solid #d7e6fb}.igt-staff-share strong{font-size:28px;color:#1456a0}.igt-staff-share span{font-weight:800;color:#183b6d}.igt-staff-share small{width:100%;color:#64748b}.igt-pin-label b{font-size:11px;color:#ffe15b}';
- document.head.appendChild(style);
-})();
-</script>
+
 </body></html>
