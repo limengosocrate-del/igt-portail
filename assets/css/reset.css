@@ -1,0 +1,88 @@
+/*=================================================
+PARTIE 1
+RESET + BODY + CONTAINER + THÈMES
+==================================================*/
+
+:root {
+    --bg-primary: #041c5c;
+    --bg-gradient: linear-gradient(145deg, #0a2b73, #123f97);
+    --bg-glass: rgba(10, 43, 115, 0.85);
+    --border-gold: rgba(255, 215, 0, 0.35);
+    --color-gold: #FFD700;
+    --color-white: #ffffff;
+    --color-light-blue: #dbe8ff;
+    --color-dark-text: #041c5c;
+    --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --shadow-gold: 0 0 20px rgba(255, 215, 0, 0.35);
+    --transition-fast: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body.light-theme {
+    --bg-primary: #f0f4ff;
+    --bg-gradient: linear-gradient(145deg, #ffffff, #e4edff);
+    --bg-glass: rgba(255, 255, 255, 0.9);
+    --border-gold: rgba(10, 43, 115, 0.25);
+    --color-gold: #0a2b73;
+    --color-white: #041c5c;
+    --color-light-blue: #335599;
+    --color-dark-text: #ffffff;
+    --shadow-main: 0 10px 25px rgba(10, 43, 115, 0.15);
+    --shadow-gold: 0 0 15px rgba(10, 43, 115, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--color-white);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Base Headings & Links */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Scrollbar futuriste */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #02123c;
+}
+::-webkit-scrollbar-thumb {
+    background: #FFD700;
+    border-radius: 5px;
+    border: 2px solid #02123c;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #e6c200;
+}
