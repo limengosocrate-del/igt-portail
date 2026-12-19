@@ -1,9 +1,465 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#092b55"><title>Code du travail RDC | Portail IGT</title>
-<style>
-:root{--navy:#092b55;--blue:#175ca5;--gold:#d4a83e;--bg:#f2f5f9;--paper:#fff;--ink:#18283b;--muted:#64748b;--line:#dce4ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,Arial,sans-serif}.top{background:var(--navy);color:#fff;padding:20px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.top h1{font-size:clamp(21px,4vw,30px);margin:0}.top p{margin:4px 0 0;color:#d7e4f4;font-size:13px}.top a{color:white;text-decoration:none;border:1px solid #ffffff55;padding:8px 13px;border-radius:9px}.wrap{max-width:1120px;margin:24px auto;padding:0 16px}.notice{background:#fff8e6;border:1px solid #ead9a9;color:#66501c;border-radius:12px;padding:13px 15px;font-size:13px;margin-bottom:18px}.tools{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;display:grid;grid-template-columns:1fr 260px;gap:10px}.tools input,.tools select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}.count{font-size:12px;color:var(--muted);margin:10px 2px}.layout{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:16px}.categories,.article{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px}.categories h2,.article h2{font-size:17px;color:var(--navy);margin:0 0 12px}.catlist{display:grid;gap:6px;max-height:650px;overflow:auto}.catlist button,.result button{background:#f4f7fb;border:1px solid var(--line);padding:9px 10px;border-radius:8px;text-align:left;color:var(--ink);cursor:pointer;font:inherit;font-size:13px}.catlist button.active,.result button.active{background:#e5effb;border-color:#8db4df;color:var(--navy);font-weight:750}.result{display:grid;gap:7px;margin-top:16px}.result button small{display:block;color:var(--muted)}.article-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}.pill{display:inline-block;background:#eaf1fa;color:#194f87;border-radius:30px;padding:4px 10px;font-size:11px;font-weight:800}.article-body{white-space:pre-wrap;margin:16px 0;line-height:1.85}.article-actions{display:flex;gap:8px;flex-wrap:wrap}.article-actions button{border:0;border-radius:8px;padding:9px 12px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}.article-actions button:disabled{opacity:.4}.empty{color:var(--muted);padding:24px;text-align:center}@media(max-width:760px){.tools,.layout{grid-template-columns:1fr}.catlist{max-height:230px;grid-template-columns:1fr 1fr}.wrap{margin:15px auto}}
-.reader-tools,.book-shell{max-width:900px;margin:18px auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #092b5510}.search-line{display:flex;gap:9px}.search-line input,.reader-meta select,.voice-row input,.voice-row select{min-width:0;flex:1;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--paper);color:var(--ink)}.search-line button,.control{border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer}.search-line button,.control.primary{background:var(--navy);color:white}.reader-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;color:var(--muted);font-size:12px}.reader-meta select{max-width:260px;padding:8px}.book-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}.book-heading h2{margin:3px 0;color:var(--navy);font-size:24px}.book-heading p{margin:0;color:var(--muted);font-size:13px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:var(--gold)}.book-mark{font-size:42px;color:var(--gold);border:1px solid var(--line);border-radius:14px;padding:5px 16px}.book-stage{perspective:1600px}.book-page{position:relative;min-height:390px;padding:clamp(20px,5vw,48px);border:1px solid #d8cfbd;border-radius:5px 16px 16px 5px;background:linear-gradient(90deg,#e8dfcf 0,#fffdf7 4%,#fffdf7 100%);color:#263342;box-shadow:inset 8px 0 14px #57452b14,0 12px 28px #172b401c;transform-origin:left center;backface-visibility:hidden;transition:transform .62s cubic-bezier(.2,.7,.2,1),opacity .3s}.book-page.turn-next{transform:rotateY(-82deg);opacity:.25}.book-page.turn-prev{transform:rotateY(82deg);opacity:.25}.page-kicker{font-size:11px;color:#826b43;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.page-title{font-size:clamp(23px,4vw,31px);margin:14px 0 22px;color:#142d48}.page-content{white-space:pre-wrap;line-height:1.95;font-size:16px;color:#263342}.page-number{text-align:right;margin-top:25px;padding-top:12px;border-top:1px solid #e3dccf;color:#8b806d;font-size:11px}.book-pagination{text-align:center;color:var(--muted);font-size:12px;margin:13px}.progress-track{height:5px;border-radius:10px;background:var(--line);overflow:hidden}.progress-track span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}.book-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}.control.secondary{background:var(--paper2);color:var(--navy);border:1px solid var(--line)}.control.audio{background:#e9f3ed;color:#17623f}.control:disabled{opacity:.4;cursor:not-allowed}.voice-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}.voice-row input{max-width:100px;flex:0 0 100px}.voice-row select{max-width:150px}.search-results{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;max-height:260px;overflow:auto}.search-results button{display:block;width:100%;text-align:left;padding:9px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}body.dark-theme .book-page{background:linear-gradient(90deg,#293746 0,#172635 5%,#172635 100%);border-color:#435363;color:#eef3f7}body.dark-theme .page-title,body.dark-theme .page-content{color:#eef3f7}@media(max-width:650px){.reader-meta{align-items:stretch;flex-direction:column}.reader-meta select{max-width:none}.book-page{min-height:430px;padding:22px 18px}.page-content{font-size:15px;line-height:1.85}.book-controls .control{flex:1 1 42%}.voice-row>*{flex:1 1 100%;max-width:none!important}}</style></head><body>
-<header class="top"><div><h1>⚖️ Code du travail de la RDC</h1><p>Bibliothèque juridique consultable — Portail de l’Inspection Générale du Travail</p></div><a href="./index.html">← Retour au portail</a></header>
-<main class="wrap">
-<section class="reader-tools"><div class="search-line"><input id="search" type="search" placeholder="Rechercher un numéro ou un mot dans le Code…"><button id="searchBtn" type="button">Rechercher</button></div><div class="reader-meta"><span id="count">Chargement du Code du travail…</span><select id="category"><option value="">Toutes les catégories</option></select></div></section><section class="book-shell"><div class="book-heading"><div><span class="eyebrow">ÉDITION NUMÉRIQUE</span><h2>Le Code du travail</h2><p>Tournez les pages, consultez les articles et écoutez leur lecture.</p></div><div class="book-mark">⚖</div></div><div class="book-stage"><article id="bookPage" class="book-page" tabindex="0" aria-live="polite"><div class="empty">Préparation du livre…</div></article></div><div class="book-pagination" id="pagination">—</div><div class="progress-track"><span id="progress"></span></div><div class="book-controls"><button id="prev" type="button" class="control secondary">← Précédent</button><button id="next" type="button" class="control primary">Suivant →</button><button id="listen" type="button" class="control audio">🔊 Écouter</button><button id="stop" type="button" class="control secondary">■ Arrêter</button></div><div class="voice-row"><label for="voice">Voix de lecture</label><select id="voice"><option value="female">Féminine</option><option value="male">Masculine</option></select><label for="goto">Aller à l’article</label><input id="goto" type="number" min="1" placeholder="N°"><button id="gotoBtn" class="control secondary" type="button">Ouvrir</button></div><div id="searchResults" class="search-results" hidden></div></section></main>
-<script>const DATA_URL="./data/code-travail-articles.json";let articles=[],filtered=[],index=0,voiceGender="female";const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));function render(){if(!filtered.length){$("bookPage").innerHTML="<div class=empty>Aucun article correspondant.</div>";return;}index=Math.max(0,Math.min(index,filtered.length-1));const a=filtered[index];$("bookPage").innerHTML="<div class=page-kicker>"+esc(a.titreSection||a.categorie||"Code du travail")+"</div><h2 class=page-title>Article "+esc(a.numero)+"</h2><div class=page-content>"+esc(a.contenu||a.texte||"Contenu non disponible.")+"</div>"+(a.sanction?"<p><b>Sanction :</b> "+esc(a.sanction)+"</p>":"")+"<div class=page-number>CODE DU TRAVAIL · "+(index+1)+" / "+filtered.length+"</div>";$("pagination").textContent="— Article "+a.numero+" · Page "+(index+1)+" sur "+filtered.length+" —";$("progress").style.width=((index+1)/filtered.length*100)+"%";$("prev").disabled=index===0;$("next").disabled=index===filtered.length-1;$("goto").value=a.numero;}function turn(d){if(index+d<0||index+d>=filtered.length)return;const p=$("bookPage");p.classList.add(d>0?"turn-next":"turn-prev");setTimeout(()=>{index+=d;render();p.classList.remove("turn-next","turn-prev");},310);}function filter(){const q=$("search").value.trim().toLocaleLowerCase("fr"),cat=$("category").value;filtered=articles.filter(a=>(!cat||(a.categorie||"Autres")===cat)&&(!q||[a.numero,a.titre,a.contenu,a.texte,a.categorie,a.titreSection].join(" ").toLocaleLowerCase("fr").includes(q)));$("count").textContent=filtered.length+" article(s) dans le livre · "+articles.length+" au total";$("searchResults").hidden=!q;$("searchResults").innerHTML=q?filtered.slice(0,80).map((a,i)=>"<button data-index="+i+"><b>Article "+esc(a.numero)+"</b> — "+esc(a.titreSection||a.categorie||"")+"</button>").join(""):"";$("searchResults").querySelectorAll("button").forEach(b=>b.onclick=()=>{index=Number(b.dataset.index);render();$("bookPage").scrollIntoView({behavior:"smooth",block:"center"});});index=0;render();}function goArticle(n){let i=filtered.findIndex(a=>Number(a.numero)===Number(n));if(i<0){$("search").value="";$("category").value="";filter();i=filtered.findIndex(a=>Number(a.numero)===Number(n));}if(i>=0){index=i;render();}else alert("Article introuvable.");}function speak(){const a=filtered[index];if(!a)return;if(!("speechSynthesis"in window)){alert("La lecture audio n’est pas prise en charge par ce navigateur.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Article "+a.numero+". "+(a.titre||"")+". "+(a.contenu||a.texte||""));u.lang="fr-FR";u.rate=.95;const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("fr"));if(vs.length){const h=voiceGender==="male"?["male","homme","thomas","paul","daniel"]:["female","femme","amelie","marie","julie","celine"];u.voice=vs.find(v=>h.some(x=>(v.name+" "+v.voiceURI).toLowerCase().includes(x)))||vs[voiceGender==="male"?vs.length-1:0];}u.onstart=()=>$("listen").textContent="⏸ Lecture en cours";u.onend=u.onerror=()=>$("listen").textContent="🔊 Écouter";speechSynthesis.speak(u);}async function init(){try{const r=await fetch(DATA_URL);if(!r.ok)throw Error("HTTP "+r.status);articles=await r.json();filtered=articles;const cats=[...new Set(articles.map(a=>a.categorie||"Autres"))];$("category").innerHTML="<option value=\"\">Toutes les catégories</option>"+cats.map(c=>"<option>"+esc(c)+"</option>").join("");$("count").textContent=articles.length+" articles disponibles";render();}catch(e){$("count").textContent="Impossible de charger le livre.";$("bookPage").textContent="Erreur : "+e.message;}}$("prev").onclick=()=>turn(-1);$("next").onclick=()=>turn(1);$("listen").onclick=speak;$("stop").onclick=()=>{if("speechSynthesis"in window)speechSynthesis.cancel();$("listen").textContent="🔊 Écouter";};$("voice").onchange=e=>voiceGender=e.target.value;$("search").oninput=filter;$("category").onchange=filter;$("searchBtn").onclick=filter;$("gotoBtn").onclick=()=>goArticle(Number($("goto").value));$("goto").onkeydown=e=>{if(e.key==="Enter")goArticle(Number(e.target.value));};$("bookPage").addEventListener("touchstart",e=>{window._bookTouchX=e.changedTouches[0].screenX;},{passive:true});$("bookPage").addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-window._bookTouchX;if(Math.abs(dx)>65)turn(dx<0?1:-1);},{passive:true});document.addEventListener("keydown",e=>{if(/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1);});init();</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ==========================================
+         MÉTADONNÉES FUTURISTES & PROFESSIONNELLES
+    =========================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Code du travail RDC — mêmes rubriques et fonctionnalités que le lecteur de référence.">
+    <meta name="keywords" content="Code du Travail RDC, Inspection Générale du Travail, InspecteurBot, Droit du Travail, IA, Articles, Loi 16/010, SMIG, Congo, Kinshasa">
+    <meta name="author" content="Inspecteur Limengo (Pmiller) & IGT RDC">
+    <meta name="theme-color" content="#18334b">
+    <meta name="color-scheme" content="dark">
+    <meta name="apple-mobile-web-app-title" content="InspecteurBot RDC">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- ==========================================
+         TITRE
+    =========================================== -->
+    <title>Code du Travail RDC | Bibliothèque juridique — InspecteurBot</title>
+
+    <!-- ==========================================
+         ICÔNES
+    =========================================== -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23041c5c' stroke='%23FFD700' stroke-width='4'/><text x='50%' y='62%' font-size='45' text-anchor='middle' fill='%23FFD700' font-family='Arial, sans-serif' font-weight='bold'>⚖️</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23041c5c' stroke='%23FFD700' stroke-width='4'/><text x='50%' y='62%' font-size='45' text-anchor='middle' fill='%23FFD700'>⚖️</text></svg>">
+
+    <!-- ==========================================
+         GOOGLE FONTS
+    =========================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- ==========================================
+         FONT AWESOME 6
+    =========================================== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ==========================================
+         FEUILLES DE STYLE FUTURISTES
+    =========================================== -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/toolbar.css">
+    <link rel="stylesheet" href="assets/css/search.css">
+    <link rel="stylesheet" href="assets/css/categories.css">
+    <link rel="stylesheet" href="assets/css/article.css">
+    <link rel="stylesheet" href="assets/css/livre.css?v=20261118-recto-verso-follow-finger-v11">
+        <link rel="stylesheet" href="assets/css/outils.css">
+    <link rel="stylesheet" href="assets/css/footer.css?v=20261109-footer-fix1">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    
+    <link rel="stylesheet" href="assets/css/igt-professional.css?v=20261109-footer-fix1">
+<style id="igt-fixed-dark-theme">
+:root{color-scheme:dark;--ct-bg:#0b0f14;--ct-surface:#111820;--ct-text:#f5f7fa;--ct-muted:#b9c5d1;--ct-input:#18212b}
+body.dark-theme{background:var(--ct-bg)!important;color:var(--ct-text)!important;color-scheme:dark!important}
+body.dark-theme .container,body.dark-theme main,body.dark-theme section,body.dark-theme .card,body.dark-theme .search-section,body.dark-theme .article-card,body.dark-theme .livre,body.dark-theme .livre-page{background-color:var(--ct-surface)!important;color:var(--ct-text)!important}
+body.dark-theme h1,body.dark-theme h2,body.dark-theme h3,body.dark-theme h4,body.dark-theme p,body.dark-theme li,body.dark-theme label,body.dark-theme span,body.dark-theme strong,body.dark-theme .livre-contenu{color:var(--ct-text)!important}
+body.dark-theme input,body.dark-theme textarea,body.dark-theme select{background:var(--ct-input)!important;color:#fff!important;border-color:#344354!important}
+body.dark-theme input::placeholder,body.dark-theme textarea::placeholder{color:#aab7c4!important}
+body.light-theme{background:#f5f3ee!important;color:#263342!important;color-scheme:light!important}
+body.light-theme .container,body.light-theme main,body.light-theme section,body.light-theme .card,body.light-theme .search-section,body.light-theme .article-card,body.light-theme .livre,body.light-theme .livre-page{background-color:#fffefa!important;color:#263342!important}
+body.light-theme h1,body.light-theme h2,body.light-theme h3,body.light-theme h4,body.light-theme p,body.light-theme li,body.light-theme label,body.light-theme span,body.light-theme strong,body.light-theme .livre-contenu{color:#263342!important}
+body.light-theme input,body.light-theme textarea,body.light-theme select{background:#fff!important;color:#263342!important;border-color:#d8d4ca!important}
+body.light-theme input::placeholder,body.light-theme textarea::placeholder{color:#777b80!important}
+html,body{width:100%;max-width:100%;height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y}
+body{position:static!important;-webkit-overflow-scrolling:touch}
+img,video,canvas{max-width:100%;height:auto}
+</style>
+
+    <!-- PWA (fonctionnement hors-ligne) -->
+
+    <!-- ==========================================
+         OPEN GRAPH & TWITTER
+    =========================================== -->
+    <meta property="og:title" content="InspecteurBot RDC | Code du Travail Intelligent">
+    <meta property="og:description" content="Bibliothèque juridique intelligente de l’Inspection Générale du Travail de la RDC">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="InspecteurBot RDC">
+    <meta name="twitter:description" content="Code du Travail de la République Démocratique du Congo">
+
+<!-- InspecteurBot : authentification obligatoire Supabase -->
+<style id="inspecteurbot-auth-lock">html:not(.inspecteur-auth-ready) body>*:not(#ib-auth-gate):not(#ib-startup-splash){visibility:hidden!important}html:not(.inspecteur-auth-ready) body::before{content:"InspecteurBot";position:fixed;inset:0;z-index:2147482998;display:grid;place-items:center;padding:0 20px 74px;background:radial-gradient(circle at 50% 35%,#123f70 0%,#071b34 58%,#031126 100%);color:#fff;font:800 clamp(30px,7vw,44px) Arial,sans-serif;letter-spacing:.2px;visibility:visible!important}html:not(.inspecteur-auth-ready) body::after{content:"";position:fixed;left:calc(50% - 16px);top:calc(50% + 16px);z-index:2147482998;width:28px;height:28px;border:3px solid #ffffff40;border-top-color:#ffd700;border-radius:50%;animation:ib-first-paint-spin .8s linear infinite;visibility:visible!important}@keyframes ib-first-paint-spin{to{transform:rotate(360deg)}}html.inspecteur-auth-ready body::before,html.inspecteur-auth-ready body::after{display:none!important}</style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin>
+<script src="auth-gate.js?v=20261112-passkey-v2" defer></script>
+<style id="theme-fixes-v37">
+/* En-tête institutionnel et pied de page restent blanc cassé dans les deux thèmes */
+body.light-theme .top-header,body.dark-theme .top-header{background:#fffefa!important;color:#243244!important;border:1px solid #e5e0d6!important;box-shadow:0 8px 24px rgba(15,35,55,.10)!important}
+body.light-theme .top-header h1,body.dark-theme .top-header h1{color:#14263b!important;text-shadow:none!important}
+body.light-theme .top-header h2,body.dark-theme .top-header h2{color:#8b6a18!important;text-shadow:none!important}
+body.light-theme .top-header h3,body.dark-theme .top-header h3,body.light-theme .top-header p,body.dark-theme .top-header p{color:#35465a!important;text-shadow:none!important}
+body.light-theme .top-header .info-item,body.dark-theme .top-header .info-item,body.light-theme .top-header .info-item span,body.dark-theme .top-header .info-item span{color:#243244!important}
+body.light-theme .footer,body.dark-theme .footer{background:#fffefa!important;color:#293542!important;border-top:1px solid #e5e0d6!important}
+body.light-theme .footer h2,body.dark-theme .footer h2,body.light-theme .footer h3,body.dark-theme .footer h3,body.light-theme .footer p,body.dark-theme .footer p,body.light-theme .footer a,body.dark-theme .footer a{color:#293542!important;text-shadow:none!important}
+body.dark-theme .livre-page,body.dark-theme .livre-page *{color:#f7f8fa!important}
+body.light-theme .livre-page,body.light-theme .livre-page *{color:#202b38!important}
+body.dark-theme .livre-page{background:#172331!important;border-color:#344456!important}
+body.light-theme .livre-page{background:#fffefa!important;border-color:#ded8cc!important}
+body.dark-theme .livre-pagination,body.dark-theme .livre-titre-section{color:#f7f8fa!important}
+body.light-theme .livre-pagination,body.light-theme .livre-titre-section{color:#202b38!important}
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
+body{position:static!important}
+</style>
+<style id="inspecteurbot-touch-scroll">html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:auto!important;scroll-behavior:auto!important}body{position:relative!important;min-height:100vh!important}@media(max-width:760px){body{min-height:100dvh!important}}</style>
+
+<style id="code-travail-clean-professional-v2">
+:root{--ct-navy:#102d49;--ct-blue:#1d527d;--ct-gold:#b88a32;--ct-paper:#fff;--ct-bg:#f2f5f8;--ct-ink:#1b2d40;--ct-muted:#64758a;--ct-border:#dce4ec;--ct-shadow:0 12px 32px rgba(16,45,73,.08)}
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;position:static!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:auto!important;scroll-behavior:auto!important}
+body{background:var(--ct-bg)!important;color:var(--ct-ink)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.container{width:min(1120px,calc(100% - 28px))!important;max-width:1120px!important;margin:20px auto!important;padding:0!important;overflow:visible!important}
+.top-header{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:18px!important;text-align:left!important;padding:24px 26px!important;margin:0 0 16px!important;border:0!important;border-radius:20px!important;background:linear-gradient(120deg,#0b2036,#17476c 72%,#24648a)!important;box-shadow:0 14px 35px #102d4924!important}
+.top-header:before{display:none!important}.logo-box{margin:0!important;flex:0 0 64px!important}.logo-box>div{width:60px;height:60px;display:grid;place-items:center;font-size:34px!important;border:1px solid #e8c879;border-radius:17px;background:#ffffff12;filter:none!important}
+.title-box{width:auto!important;flex:1}.title-box h1{font-size:clamp(22px,4vw,32px)!important;color:#fff!important;letter-spacing:.3px!important;margin:0 0 3px!important;text-shadow:none!important}.title-box h2{font-size:15px!important;color:#f4d58e!important;margin:0 0 2px!important}.title-box h3{font-size:12px!important;color:#e4edf5!important;margin:0 0 7px!important}.title-box p{margin:0!important;padding:0!important;border:0!important;background:none!important;color:#e7edf4!important;font-size:12px!important}
+.header-actions{position:static!important;flex:0 0 auto}.theme-btn{width:auto!important;height:42px!important;padding:0 13px!important;border-radius:11px!important;font-size:14px!important;background:#ffffff16!important;color:#fff!important;border:1px solid #ffffff40!important;box-shadow:none!important}
+.search-section,.categories-section,.article-section{margin:14px 0 18px!important;padding:20px!important;border:1px solid var(--ct-border)!important;border-radius:18px!important;background:var(--ct-paper)!important;box-shadow:var(--ct-shadow)!important}
+.search-header{text-align:left!important;margin:0 0 15px!important}.search-header h2,.section-title h2{justify-content:flex-start!important;text-align:left!important;color:var(--ct-navy)!important;font-size:20px!important;margin:0 0 5px!important}.search-header p,.section-title p{margin:0!important;text-align:left!important;color:var(--ct-muted)!important;font-size:13px!important}
+.search-box{max-width:none!important;gap:8px!important}.search-box input{min-height:50px!important;padding:12px 15px!important;border:1px solid var(--ct-border)!important;border-radius:11px!important;background:#f8fafc!important;color:#182d42!important;box-shadow:none!important}.search-box button{width:50px!important;height:50px!important;flex:0 0 50px!important;border-radius:11px!important;background:var(--ct-navy)!important;color:#fff!important}
+.suggestions{justify-content:flex-start!important;margin-top:13px!important;gap:7px!important}.suggestions button{padding:8px 11px!important;border-radius:9px!important;border:1px solid #dce5ed!important;background:#f3f6f9!important;color:#29445f!important;font-size:12px!important}
+.search-results{gap:8px!important}.result-item{background:#f8fafc!important;border:1px solid var(--ct-border)!important;border-left:4px solid var(--ct-gold)!important;border-radius:10px!important;padding:12px!important}.result-item h4{color:var(--ct-navy)!important}.result-item p{color:#46596c!important}
+.section-title{margin:0 0 15px!important;text-align:left!important}.categories-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;gap:10px!important}
+.category-card{min-height:150px!important;padding:16px!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;border:1px solid var(--ct-border)!important;border-radius:13px!important;background:#fbfcfd!important;box-shadow:none!important;transition:border-color .15s,background .15s!important}
+.category-card:before{display:none!important}.category-card:hover{transform:none!important;box-shadow:none!important;border-color:var(--ct-gold)!important}.category-card i{font-size:23px!important;color:var(--ct-gold)!important;margin:0 0 8px!important;filter:none!important}.category-card h3{font-size:14px!important;color:var(--ct-navy)!important;margin:0 0 5px!important}.category-card p{font-size:12px!important;line-height:1.45!important;color:var(--ct-muted)!important;margin:0 0 9px!important}.category-badge{margin-top:auto;padding:4px 8px!important;background:#f6f0e4!important;color:#795719!important;border:0!important;border-radius:6px!important;font-size:11px!important}.category-card.active{background:#edf4fa!important;border-color:var(--ct-blue)!important;box-shadow:inset 3px 0 var(--ct-blue)!important}
+.article-card{padding:22px!important;border:1px solid var(--ct-border)!important;border-left:4px solid var(--ct-gold)!important;border-radius:16px!important;background:#fff!important;box-shadow:var(--ct-shadow)!important}
+.article-number{background:#f4e8ca!important;color:#604714!important;box-shadow:none!important;font-size:12px!important}.article-category{background:#edf3f8!important;color:#31516e!important;border:0!important}.article-title{font-size:22px!important;color:var(--ct-navy)!important;border-color:var(--ct-border)!important}.article-content{font-size:16px!important;line-height:1.8!important;color:#26384b!important;text-align:left!important;overflow-wrap:anywhere}.article-sanction{background:#fff6f4!important;border-color:#f0d0ca!important}.article-sanction h4,.article-sanction p{color:#8c3028!important}
+.article-navigation{border-color:var(--ct-border)!important}.article-nav-btn{min-height:44px!important;border:0!important;border-radius:10px!important;background:var(--ct-navy)!important;color:#fff!important}
+.footer{margin-top:22px!important;padding:20px!important;border-radius:14px!important;background:transparent!important;color:var(--ct-muted)!important;border:0!important}
+.btn-top{z-index:100!important}.loading-screen{display:none!important}
+body.dark-theme{background:#0d1926!important;color:#e7edf4!important}
+body.dark-theme .search-section,body.dark-theme .categories-section,body.dark-theme .article-section,body.dark-theme .article-card{background:#142438!important;border-color:#2a4057!important}
+body.dark-theme .search-header h2,body.dark-theme .section-title h2,body.dark-theme .category-card h3,body.dark-theme .article-title{color:#e7edf4!important}
+body.dark-theme .search-header p,body.dark-theme .section-title p,body.dark-theme .category-card p{color:#aebdcb!important}
+body.dark-theme .category-card{background:#192c41!important;border-color:#2a4057!important}
+body.dark-theme .category-card.active{background:#203c56!important}
+body.dark-theme .search-box input{background:#0f1e2e!important;color:#fff!important;border-color:#354a60!important}
+body.dark-theme .suggestions button{background:#20364d!important;color:#e6edf5!important;border-color:#354a60!important}
+body.dark-theme .result-item{background:#192c41!important;border-color:#354a60!important}
+body.dark-theme .result-item h4,body.dark-theme .result-item p,body.dark-theme .article-content{color:#e2eaf2!important}
+body.dark-theme .article-category{background:#263d55!important;color:#d7e5f2!important}
+body.dark-theme .article-nav-hint{color:#aebdcb!important}
+html,body,.container,.search-section,.categories-section,.article-section{touch-action:pan-y!important}
+button,a,input,select,textarea{touch-action:manipulation}
+@media(max-width:650px){.container{width:calc(100% - 18px)!important;margin:9px auto!important}.top-header{padding:16px!important;gap:10px!important;flex-wrap:wrap!important;border-radius:15px!important}.logo-box{flex-basis:48px!important}.logo-box>div{width:46px;height:46px;font-size:27px!important}.title-box{min-width:calc(100% - 64px)}.title-box h1{font-size:21px!important}.header-actions{margin-left:auto}.search-section,.categories-section,.article-section{padding:14px!important;border-radius:14px!important}.search-box{display:grid!important;grid-template-columns:minmax(0,1fr) 44px 44px!important}.search-box input{grid-column:1/-1!important}.search-box button{width:44px!important;height:44px!important;grid-row:2!important}.categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.category-card{min-height:148px!important;padding:12px!important}.article-card{padding:15px!important}.article-navigation{grid-template-columns:1fr 1fr!important}.article-nav-btn{padding:10px 8px!important;font-size:12px!important}}
+@media(max-width:360px){.categories-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="article-navigation-style">
+.article-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 4px;padding-top:16px;border-top:1px solid rgba(128,145,160,.25)}
+.article-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 16px;border:1px solid #bd963b;border-radius:11px;background:linear-gradient(135deg,#173b61,#0b2948);color:#fff;font-weight:750;cursor:pointer}
+.article-nav-btn:disabled{opacity:.45;cursor:not-allowed}
+.article-nav-hint{color:var(--ct-muted,#718096);font-size:12px;text-align:center;flex:1}
+@media(max-width:600px){.article-navigation{display:grid;grid-template-columns:1fr 1fr}.article-nav-hint{grid-column:1/-1;grid-row:1}.article-nav-btn{width:100%;font-size:12px}}
+</style>
+<style id="code-travail-accessibility-v3">
+:root{--ct-bg:#eaf1f7;--ct-paper:#fdfefe;--ct-ink:#172f45;--ct-muted:#435d73;--ct-navy:#123b5c;--ct-blue:#23658f;--ct-border:#c5d5e2;--ct-shadow:0 10px 28px rgba(15,54,82,.12)}
+body{font-size:17px!important;line-height:1.65!important;font-weight:500!important}
+.search-header h2,.section-title h2{font-size:clamp(21px,3vw,25px)!important;font-weight:800!important}
+.search-header p,.section-title p{font-size:15px!important;font-weight:600!important}
+.search-box input{font-size:17px!important;font-weight:600!important;min-height:54px!important}
+.suggestions button{font-size:14px!important;font-weight:700!important}
+.category-card h3{font-size:16px!important;font-weight:800!important;line-height:1.4!important}
+.category-card p{font-size:14px!important;font-weight:600!important;line-height:1.6!important}
+.domain-count,.domain-open-label{font-size:13px!important;font-weight:800!important}
+.article-title{font-size:clamp(23px,3.5vw,29px)!important;font-weight:850!important;line-height:1.35!important}
+.article-content{font-size:18px!important;font-weight:600!important;line-height:1.95!important;letter-spacing:.05px}
+.article-number,.article-category{font-size:13px!important;font-weight:850!important}
+.legal-detail-view{background:#edf4f9!important;border-color:#c3d7e6!important}
+.legal-detail-heading h2{font-size:clamp(23px,3.5vw,30px)!important;font-weight:850!important}
+.legal-detail-heading p{font-size:15px!important;font-weight:650!important}
+.legal-back-btn{font-size:15px!important;font-weight:850!important;padding:13px 17px!important;background:#dcebf5!important;color:#123b5c!important;border:1px solid #a8c6dc!important}
+.legal-result-card{padding:18px!important;background:#f8fbfd!important;border-color:#c7d9e6!important}
+.legal-result-card strong{font-size:17px!important;font-weight:800!important;line-height:1.5!important}
+.legal-result-card small{font-size:13px!important;font-weight:650!important}
+.legal-result-number,.legal-article-category{font-size:12px!important;font-weight:900!important}
+.legal-group h3{font-size:18px!important;font-weight:850!important}
+.legal-article-view h3{font-size:clamp(23px,3.5vw,30px)!important;font-weight:850!important}
+.legal-article-text{font-size:18px!important;font-weight:600!important;line-height:1.95!important}
+.legal-primary-btn,.legal-secondary-btn{font-size:15px!important;font-weight:850!important;min-height:48px!important}
+body.dark-theme{background:#18334b!important;color:#f2f7fb!important}
+body.dark-theme .search-section,body.dark-theme .categories-section,body.dark-theme .article-section,body.dark-theme .article-card{background:#244963!important;border-color:#426b86!important}
+body.dark-theme .search-header h2,body.dark-theme .section-title h2,body.dark-theme .category-card h3,body.dark-theme .article-title{color:#f4f8fc!important}
+body.dark-theme .search-header p,body.dark-theme .section-title p,body.dark-theme .category-card p{color:#d2e2ee!important}
+body.dark-theme .category-card{background:#2a536e!important;border-color:#4c7189!important}
+body.dark-theme .category-card.active{background:#356681!important;border-color:#8fc5e6!important}
+body.dark-theme .search-box input{background:#193b55!important;color:#fff!important;border-color:#5a8098!important}
+body.dark-theme .suggestions button{background:#315b76!important;color:#f1f7fb!important;border-color:#60839a!important}
+body.dark-theme .result-item{background:#2a536e!important;border-color:#52778f!important}
+body.dark-theme .result-item h4,body.dark-theme .result-item p,body.dark-theme .article-content{color:#f0f6fa!important}
+body.dark-theme .article-category{background:#3b6681!important;color:#e6f2fa!important}
+body.dark-theme .article-nav-hint{color:#d0e2ee!important}
+body.dark-theme .legal-detail-view{background:#244963!important;border-color:#527991!important}
+body.dark-theme .legal-detail-heading h2,body.dark-theme .legal-group h3,body.dark-theme .legal-article-view h3{color:#f4f8fc!important}
+body.dark-theme .legal-detail-heading p{color:#d1e2ed!important}
+body.dark-theme .legal-back-btn,body.dark-theme .legal-secondary-btn{background:#3b6681!important;color:#fff!important;border-color:#7097b0!important}
+body.dark-theme .legal-result-card{background:#2d5874!important;border-color:#527991!important;color:#f2f7fb!important}
+body.dark-theme .legal-result-card strong,body.dark-theme .legal-result-card small{color:#f2f7fb!important}
+body.dark-theme .legal-article-view{background:#2b536e!important;border-color:#527991!important}
+body.dark-theme .legal-article-text{color:#f2f7fb!important}
+body.dark-theme .legal-sanction{background:#573b3c!important;color:#fff0ed!important;border-color:#d78b82!important}
+body.dark-theme .legal-primary-btn{background:#0e2f4b!important;border:1px solid #79aaca!important;color:#fff!important}
+@media(max-width:650px){body{font-size:16px!important}.article-content,.legal-article-text{font-size:17px!important;line-height:1.9!important}.category-card h3{font-size:15px!important}.category-card p{font-size:13px!important}.legal-result-card strong{font-size:16px!important}}
+</style>
+
+<style id="code-travail-lagoon-theme-v1">
+/* Thème Lagoon de l’Académie IGT — adapté au Code du Travail */
+:root{--ct-bg:#b9d0d8;--ct-paper:rgba(220,232,235,.97);--ct-ink:#172b35;--ct-muted:#526a72;--ct-border:rgba(21,48,58,.18);--ct-navy:#063b4c;--ct-blue:#087f8c;--ct-gold:#c88700;--ct-shadow:0 12px 30px rgba(45,72,80,.16)}
+body.light-theme{background-color:#b9d0d8!important;background-image:radial-gradient(circle at 8% 10%,rgba(34,197,201,.16),transparent 42%),radial-gradient(circle at 90% 15%,rgba(242,183,5,.10),transparent 38%),radial-gradient(circle at 80% 90%,rgba(21,155,120,.08),transparent 42%)!important;color:#172b35!important;color-scheme:light!important}
+body.light-theme .search-section,body.light-theme .categories-section,body.light-theme .article-section,body.light-theme .article-card,body.light-theme .legal-detail-view{background:rgba(220,232,235,.97)!important;border-color:rgba(21,48,58,.18)!important;color:#172b35!important}
+body.light-theme .category-card,body.light-theme .result-item,body.light-theme .legal-result-card,body.light-theme .legal-article-view{background:rgba(232,238,238,.98)!important;border-color:rgba(21,48,58,.18)!important;color:#172b35!important}
+body.light-theme .livre-page,body.light-theme .livre-page .livre-contenu,body.light-theme .livre-page .livre-pagination{background:#dce8eb!important;color:#172b35!important;border-color:#a8c0c5!important}body.dark-theme .livre-page{background:#14262e!important;color:#f1f5f3!important;border-color:#31535b!important}body.dark-theme .livre-page *{color:#e7f0ef!important}
+body.light-theme .top-header{background:linear-gradient(125deg,#063b4c,#07566a 58%,#087f8c)!important;border:1px solid rgba(255,255,255,.16)!important}
+body.light-theme .top-header h1,body.light-theme .top-header h2,body.light-theme .top-header h3,body.light-theme .top-header p{color:#f1f8f7!important}
+body.light-theme .search-header h2,body.light-theme .section-title h2,body.light-theme .category-card h3,body.light-theme .article-title,body.light-theme .legal-detail-heading h2{color:#063b4c!important}
+body.light-theme .search-header p,body.light-theme .section-title p,body.light-theme .category-card p,body.light-theme .legal-detail-heading p{color:#526a72!important}
+body.light-theme .search-box input{background:#e8eeee!important;color:#172b35!important;border-color:#91aeb5!important}
+body.light-theme .suggestions button{background:#d3e1e4!important;color:#173b48!important;border-color:#a8c0c5!important}
+body.dark-theme{--ct-bg:#0b141a;--ct-paper:rgba(20,30,37,.97);--ct-ink:#f1f5f3;--ct-muted:#9aaeb1;--ct-border:rgba(255,255,255,.12);background-color:#0b141a!important;background-image:radial-gradient(circle at 8% 10%,rgba(34,197,201,.13),transparent 42%),radial-gradient(circle at 90% 15%,rgba(242,183,5,.08),transparent 38%)!important;color:#f1f5f3!important}
+body.dark-theme .search-section,body.dark-theme .categories-section,body.dark-theme .article-section,body.dark-theme .article-card,body.dark-theme .legal-detail-view{background:rgba(20,30,37,.97)!important;border-color:rgba(255,255,255,.12)!important;color:#f1f5f3!important}
+body.dark-theme .category-card,body.dark-theme .result-item,body.dark-theme .legal-result-card,body.dark-theme .legal-article-view{background:rgba(27,39,47,.96)!important;border-color:rgba(255,255,255,.14)!important;color:#f1f5f3!important}
+body.dark-theme .top-header{background:linear-gradient(125deg,#063b4c,#07566a 58%,#087f8c)!important}
+body.dark-theme .search-header h2,body.dark-theme .section-title h2,body.dark-theme .category-card h3,body.dark-theme .article-title,body.dark-theme .legal-detail-heading h2{color:#f1f5f3!important}
+body.dark-theme .search-header p,body.dark-theme .section-title p,body.dark-theme .category-card p,body.dark-theme .legal-detail-heading p{color:#b8cbca!important}
+body.dark-theme .search-box input{background:#10252d!important;color:#f1f5f3!important;border-color:#31535b!important}
+body.dark-theme .suggestions button{background:#203640!important;color:#e8f3f1!important;border-color:#3a5960!important}
+.legal-detail-view{background:var(--ct-paper)!important;color:var(--ct-ink)!important;border:1px solid var(--ct-border)!important;border-radius:18px!important;padding:clamp(14px,3vw,24px)!important;box-shadow:var(--ct-shadow)!important}
+.legal-guide-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(8,127,140,.14);color:var(--ct-blue);font-weight:800;margin:0 0 14px}
+.legal-guide-section{padding:15px 16px;margin:10px 0;border:1px solid var(--ct-border);border-left:4px solid var(--ct-blue);border-radius:13px;background:rgba(8,127,140,.045)}
+.legal-guide-section h3{color:var(--ct-navy)!important;font-size:17px;margin:0 0 7px}
+.legal-guide-section p{color:var(--ct-ink)!important;font-size:15px;line-height:1.75;margin:0;white-space:pre-line}
+body.dark-theme .legal-guide-section h3{color:#5de2df!important}body.dark-theme .legal-guide-section p{color:#e1eceb!important}
+.legal-guide-note{padding:12px 14px;border-radius:11px;background:rgba(242,183,5,.12);border:1px solid rgba(200,135,0,.3);color:var(--ct-ink)!important;font-size:12px;line-height:1.6;margin-top:14px}
+</style>
+
+<style id="code-travail-library-option-v1">
+.ct-library-launcher{width:100%;display:flex;align-items:center;gap:15px;padding:18px 20px;margin:0 0 16px;border:1px solid #a9c3ce;border-radius:16px;background:linear-gradient(120deg,#e9f3f5,#f8fbfc);color:#123b4a;text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(12,56,72,.09)}
+.ct-library-launcher:hover{border-color:#087f8c;transform:translateY(-1px)}
+.ct-library-icon{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border-radius:13px;background:#0b5968;color:#fff;font-size:25px}
+.ct-library-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.ct-library-copy strong{font-size:16px;font-weight:850;color:#063b4c}.ct-library-copy small{font-size:13px;line-height:1.45;color:#526a72}.ct-library-arrow{font-size:25px;font-weight:800;color:#087f8c}
+#codeLibrarySection[hidden]{display:none!important}
+body.dark-theme .ct-library-launcher{background:linear-gradient(120deg,#142c36,#1b3b46);border-color:#31535b;color:#f1f5f3}.dark-theme .ct-library-copy strong,.dark-theme .ct-library-copy small{color:#e1eceb}
+@media(max-width:600px){.ct-library-launcher{padding:14px;gap:11px}.ct-library-icon{width:42px;height:42px;flex-basis:42px}.ct-library-copy strong{font-size:14px}.ct-library-copy small{font-size:12px}}
+</style>
+
+<style id="code-travail-library-menu-v2">
+.header-actions{display:flex!important;align-items:center;gap:8px!important}.ct-library-menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 12px;border:1px solid #d2e0e3;border-radius:10px;background:#f2f8f8;color:#075365;font-weight:800;font-size:12px;cursor:pointer}.ct-library-menu-btn i{font-size:15px}.ct-library-menu-btn:hover{background:#dcebed;border-color:#087f8c}body.dark-theme .ct-library-menu-btn{background:#203640;color:#e8f3f1;border-color:#3a5960}.legal-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}.legal-library-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:135px;padding:16px;border:1px solid var(--ct-border);border-radius:13px;background:var(--ct-paper);color:var(--ct-ink);text-align:left;cursor:pointer}.legal-library-card:hover{border-color:var(--ct-blue);transform:translateY(-1px)}.legal-library-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(8,127,140,.13);color:var(--ct-blue);font-size:18px}.legal-library-card strong{font-size:14px;color:var(--ct-navy)}.legal-library-card small{font-size:12px;line-height:1.5;color:var(--ct-muted)}body.dark-theme .legal-library-card strong{color:#e8f3f1}.legal-law-link{display:inline-flex;align-items:center;margin:6px 7px 0 0;padding:9px 12px;border:1px solid var(--ct-border);border-radius:9px;background:rgba(8,127,140,.08);color:var(--ct-blue);font-weight:800;cursor:pointer}.legal-law-link:hover{border-color:var(--ct-blue);background:rgba(8,127,140,.16)}body.dark-theme .legal-law-link{color:#8be4df}.legal-guide-section p{white-space:pre-line}
+@media(max-width:560px){.ct-library-menu-btn{padding:0 9px;min-height:40px}.ct-library-menu-btn span{display:none}.header-actions{gap:6px!important}.legal-library-grid{grid-template-columns:1fr}}
+</style>
+
+<style id="code-library-header-polish-v2">
+.ct-library-menu-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:76px!important;min-height:58px!important;padding:7px 10px!important;border:1px solid #d8c18a!important;border-radius:12px!important;background:#f7f2e6!important;color:#18334b!important;box-shadow:0 3px 10px rgba(16,45,73,.10)!important;font-weight:800!important;line-height:1.15!important}
+.ct-library-menu-btn i{font-size:25px!important;line-height:1!important;color:#9a7428!important}
+.ct-library-menu-btn span{display:block!important;font-size:11px!important;white-space:nowrap!important;color:#18334b!important}
+.ct-library-menu-btn:active{transform:scale(.97)}
+.legal-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.legal-library-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:132px;padding:16px;border:1px solid var(--ct-border);border-radius:14px;background:#fbfcfd;color:var(--ct-ink);text-align:left;cursor:pointer}
+.legal-library-card:active{transform:scale(.99);border-color:var(--ct-gold)}
+.legal-library-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#f5ecd9;color:#8b671d;font-size:19px}
+.legal-library-card strong{font-size:15px;color:var(--ct-navy)}.legal-library-card small{font-size:12px;line-height:1.45;color:var(--ct-muted)}
+body.dark-theme .legal-library-card{background:#192c41;border-color:#354a60;color:#e2eaf2}body.dark-theme .legal-library-card strong{color:#e7edf4}body.dark-theme .legal-library-card small{color:#b7c6d4}body.dark-theme .ct-library-menu-btn{background:#f7f2e6!important;color:#18334b!important}
+@media(max-width:650px){.ct-library-menu-btn{min-width:70px!important;min-height:54px!important}.ct-library-menu-btn i{font-size:23px!important}.ct-library-menu-btn span{font-size:10px!important}}
+</style>
+
+
+<style id="ct-sanctions-65-style-v1">
+.ct65-wrap{display:grid;gap:13px}.ct65-intro{padding:15px;border:1px solid var(--ct-border);border-radius:14px;background:rgba(120,140,160,.08);color:var(--ct-muted);font-size:13px;line-height:1.55}.ct65-tools{display:grid;gap:10px}.ct65-search,.ct65-filter{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--ct-border);border-radius:12px;background:var(--ct-paper);color:var(--ct-ink);font:inherit}.ct65-count{font-size:13px;color:var(--ct-muted);font-weight:700}.ct65-list{display:grid;gap:10px}.ct65-item{width:100%;padding:15px;border:1px solid var(--ct-border);border-radius:15px;background:var(--ct-paper);color:var(--ct-ink);text-align:left;display:grid;grid-template-columns:42px 1fr;gap:12px;cursor:pointer}.ct65-num{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(59,130,246,.12);color:#60a5fa;font-weight:900;font-size:17px}.ct65-title{font-weight:800;font-size:15px;line-height:1.45}.ct65-meta{display:block;margin-top:7px;color:var(--ct-muted);font-size:12px;line-height:1.5}.ct65-detail{grid-column:2;border-top:1px solid var(--ct-border);padding-top:10px;margin-top:2px;font-size:13px;line-height:1.6}.ct65-detail b{color:var(--ct-ink)}.ct65-empty{padding:20px;text-align:center;color:var(--ct-muted)}
+</style>
+
+
+<style id="ct-library-centralized-heading-v1">
+.title-box{text-align:center!important}
+.title-box .ct-library-subtitle{margin:5px 0 0!important;color:#f4d58e!important;font-size:clamp(12px,2vw,15px)!important;font-weight:800!important;line-height:1.4!important;letter-spacing:.15px!important}
+@media(max-width:650px){.title-box{ text-align:center!important}.title-box .ct-library-subtitle{font-size:11px!important}}
+</style>
+
+</head>
+
+<body class="light-theme">
+
+<div class="container">
+
+    <!--=================================================
+    PARTIE 2 : HEADER PROFESSIONNEL & CYBERNÉTIQUE
+    ==================================================-->
+    <header class="top-header fade-in">
+        <div class="logo-box">
+            <div style="font-size: 70px; filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));">⚖️</div>
+        </div>
+
+        <div class="title-box" style="text-align:center">
+            <h1>CODE DU TRAVAIL RDC</h1>
+            <p class="ct-library-subtitle">⚡ Bibliothèque Juridique Intelligente — Loi n° 16/010 ⚡</p>
+        </div>
+
+        <!-- Compatibilité des scripts historiques : données temporelles masquées. --><div hidden aria-hidden="true"><span id="clock"></span><span id="day"></span><span id="date"></span><span id="temperature"></span><span id="city"></span></div>
+
+        <div class="header-actions">
+            <button id="openCodeLibrary" class="ct-library-menu-btn" type="button" aria-label="Ouvrir la Bibliothèque Code du travail"><i class="fa-solid fa-book-open"></i><span>Bibliothèque Code du travail</span></button>
+            <button id="themeToggle" class="theme-btn" title="Changer le thème Jour / Nuit" aria-label="Changer le thème">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+
+
+
+    <!--=================================================
+    PARTIE 3 : BARRE D'OUTILS DE L'INSPECTEUR
+    ==================================================-->
+    
+
+    <!--=================================================
+    PARTIE 4 : RECHERCHE INTELLIGENTE & SÉMANTIQUE (IA)
+    ==================================================-->
+    <section class="search-section fade-in">
+        <div class="search-header">
+            <h2>
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                Recherche Intelligente & Sémantique
+            </h2>
+            <p>
+                Tapez un numéro d'article (ex: <strong>15</strong>), un mot-clé (ex: <strong>licenciement, préavis, salaire, congé</strong>) ou posez votre question en langage naturel.
+            </p>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="search"
+                id="rechercheArticle"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Exemple : Article 15, licenciement sans préavis, calcul du pécule, femme enceinte, SMIG...">
+            
+            <button id="btnRecherche" title="Rechercher" aria-label="Rechercher">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+<button id="btnEffacerRecherche" title="Effacer la recherche" aria-label="Effacer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="suggestionsRapides" class="suggestions">
+            <button data-guide="contrat">📄 Contrat CDI / CDD</button>
+            <button data-guide="salaire">💰 SMIG & Salaire</button>
+            <button data-guide="conges">🏖️ Congés annuels payés</button>
+            <button data-guide="licenciement">⚖️ Licenciement & Préavis</button>
+            <button data-guide="duree">⏰ Durée du travail — 45 h</button>
+            <button data-guide="inspection">👷 Pouvoirs de l’Inspection</button>
+            <button data-guide="epi">🦺 EPI & Sécurité</button>
+            <button data-guide="sanctions">🚨 Sanctions & Amendes</button>
+        </div>
+
+        <div id="resultatsRecherche" class="search-results"></div>
+    </section>
+
+    <!--=================================================
+    PARTIE 5 : CATÉGORIES DU CODE DU TRAVAIL
+    ==================================================-->
+    <!-- Ancienne section de bibliothèque supprimée : l’écran dédié est généré par LegalDetailView. -->
+
+    <!-- La consultation détaillée est assurée par le lecteur unique « Lecture du Code — Mode Livre ». -->
+
+    <!--=================================================
+    INFORMATIONS DE CONSULTATION EN TEMPS RÉEL
+    ==================================================-->
+
+    <!--=================================================
+    PARTIE 7 : CONSULTATION JURIDIQUE
+    ==================================================-->
+    <!--=================================================
+    PARTIE 8 : OUTILS DE L'INSPECTEUR DU TRAVAIL & STATS
+    ==================================================-->
+
+
+    <!-- STATISTIQUES EN TEMPS RÉEL -->
+
+
+    <!-- Lecteur de livre audio restauré en bas de la page -->
+    <section id="livreHost" class="livre-section" aria-label="Lecteur audio du Code du Travail"></section>
+
+    <!--=================================================
+    PARTIE 9 : PIED DE PAGE (FOOTER)
+    ==================================================-->
+    <footer class="footer fade-in"><p>Recherchez rapidement les dispositions du Code du Travail congolais.</p><p>Développé par <strong>Inspecteur Limengo (Pmiller) © 2026</strong></p></footer>
+
+    <!--=================================================
+    BOUTON RETOUR EN HAUT
+    ==================================================-->
+    <button id="btnTop" class="btn-top" title="Retour en haut" aria-label="Retour en haut">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+<p>⚡ Chargement du Code du Travail RDC (Loi n° 16/010)... ⚡</p>
+    </div>
+
+    <!--=================================================
+    NOTIFICATION TOAST
+    ==================================================-->
+
+
+</div>
+
+<!--=================================================
+PARTIE 10 : MODULES JAVASCRIPT PROFESSIONNELS
+==================================================-->
+
+<!-- Utilitaires fondamentaux -->
+<script src="assets/js/code-travail/utils.js"></script>
+
+<!-- BASE DE DONNÉES COMPLÈTE 334 ARTICLES (HORS-LIGNE) -->
+<script src="assets/js/code-travail/database.js?v=20261111-db-v3"></script>
+
+<!-- MOTEUR IA HORS-LIGNE (NeuroJuris) -->
+<script src="assets/js/ai-offline.js"></script>
+
+<!-- Paramètres généraux et interface -->
+<script src="assets/js/app.js"></script>
+
+<!-- Raccourcis recherche -->
+<script src="assets/js/search.js"></script>
+
+<!-- Recherche vectorielle sémantique -->
+<script src="assets/js/vectorSearch.js"></script>
+
+
+<!-- Reconnaissance et synthèse vocale (2 voix : Masculine & Féminine) -->
+<script src="assets/js/speech.js"></script>
+
+<!-- Traduction hors-ligne 6 langues (FR, EN, Lingala, Kikongo, Tshiluba, Swahili) -->
+<script src="assets/js/traduction.js"></script>
+
+<!-- Favoris et stockage local -->
+<script src="assets/js/favoris.js"></script>
+
+<!-- Partage WhatsApp et Web Share -->
+<script src="assets/js/share.js"></script>
+
+<!-- Impression officielle avec en-tête IGT -->
+<script src="assets/js/print.js"></script>
+
+<!-- Suivi et statistiques de consultation -->
+<script src="assets/js/statistiques.js"></script>
+
+<!-- Modules spécifiques au Code du Travail -->
+<script src="assets/js/code-travail/index.js?v=20261111-loader-v3"></script>
+<script src="assets/js/code-travail/navigation.js"></script>
+<script src="assets/js/code-travail/recherche.js?v=20261111-menu-results-v4"></script>
+<script src="assets/js/code-travail/infractions65.js?v=20261111-65fc-v1"></script>
+    <script src="assets/js/code-travail/categories.js?v=20261118-slow-finger-follow-v12"></script>
+<script src="assets/js/code-travail/consultation.js"></script>
+
+<!-- MODE LIVRE AUDIO — lecteur restauré en bas de page -->
+<script src="assets/js/code-travail/livre.js?v=20261118-slow-finger-follow-v12"></script>
+
+<!-- Ancien MODE LIVRE (tourner les pages article par article) -->
+
+
+
+
+</body>
+</html>
