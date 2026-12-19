@@ -286,20 +286,67 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 </style>
 
 <style id="igt-quick-actions-button-style">
-/* Boutons futuristes individuels : bleu nuit intérieur et typographie or */
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:-25px;padding:0;position:relative;z-index:2;background:transparent;box-shadow:none}
-.quick a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-width:0;min-height:40px;padding:5px 8px;border:1px solid rgba(255,190,35,.9);border-radius:9px;background:linear-gradient(145deg,#020d25 0%,#071d43 52%,#0b2d60 100%);color:#ffd34f;font-size:11px;line-height:1.2;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 4px 13px rgba(0,15,45,.32),inset 0 0 0 1px rgba(255,220,100,.12),inset 0 0 18px rgba(25,103,190,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease,filter .25s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.quick a::before{content:"";position:absolute;z-index:-1;inset:-1px;background:linear-gradient(112deg,transparent 12%,rgba(255,205,65,.24) 46%,rgba(255,235,150,.08) 54%,transparent 78%);transform:translateX(-140%);transition:transform .65s ease}
-.quick a::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,203,65,.25);border-radius:6px;pointer-events:none;box-shadow:inset 0 0 9px rgba(255,190,35,.07)}
-.quick a:hover::before,.quick a:focus-visible::before{transform:translateX(140%)}
-.quick a:hover,.quick a:focus-visible{transform:translateY(-4px) scale(1.025);border-color:#ffe28a;box-shadow:0 0 0 1px rgba(255,205,65,.3),0 8px 22px rgba(255,183,25,.25),inset 0 0 20px rgba(255,204,65,.12);outline:none}
-.quick a:active{transform:translateY(2px) scale(.96);filter:brightness(1.22);border-color:#fff0a5;box-shadow:0 0 0 3px rgba(255,203,65,.2),0 0 22px rgba(255,190,35,.55),inset 0 0 18px rgba(255,215,80,.2)}
-.quick .quick-icon{display:grid;place-items:center;width:18px;height:18px;min-height:18px;margin:0 0 1px;border:1px solid #ffe08a;border-radius:5px;background:linear-gradient(145deg,#fff4bd 0%,#f3c443 48%,#b77b08 100%);color:#061a3a;font-size:12px;line-height:1;box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 0 10px rgba(255,195,45,.22)}
-.quick .quick-title{display:block;margin:0;color:#ffd34f;font-size:11px;line-height:1.2;font-weight:900;text-shadow:0 0 8px rgba(255,190,35,.24)}
-.quick .quick-desc{display:block;margin:1px 0 0;color:#f4c85a;font-size:9px;line-height:1.2;font-weight:600}
-@media(max-width:800px){.quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding:0;background:transparent}.quick a{min-height:40px;padding:5px 7px}}
-@media(max-width:420px){.quick{gap:7px}.quick a{min-height:39px;padding:4px 6px;border-radius:8px}.quick .quick-icon{width:18px;height:18px;min-height:18px;font-size:12px}.quick .quick-title{font-size:10px}.quick .quick-desc{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.quick a,.quick a::before{transition:none}}
+/* Reprise fidèle du design menu-index d'InspecteurBot-2.0, en format compact */
+.quick{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:10px!important;max-width:980px;margin:-25px auto 0!important;
+ padding:0!important;position:relative;z-index:4;background:transparent!important;
+}
+.quick a{
+ position:relative;isolation:isolate;overflow:hidden;
+ display:flex!important;flex-direction:column;justify-content:center;align-items:center;
+ min-width:0;min-height:70px;height:70px;aspect-ratio:auto!important;
+ padding:7px 8px!important;gap:2px;
+ border:1.5px solid rgba(255,255,255,.30)!important;border-radius:16px!important;
+ background:linear-gradient(180deg,#07285d,#03183c)!important;
+ color:#fff!important;text-align:center;text-decoration:none;
+ box-shadow:0 0 8px rgba(255,215,0,.18),inset 0 0 12px rgba(0,0,0,.12)!important;
+ font-size:12px!important;font-weight:600!important;line-height:1.2;
+ transition:border-color .35s ease,box-shadow .35s ease,filter .35s ease;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.quick a::before{
+ content:"";position:absolute;z-index:0;top:0;left:-120%;width:60%;height:100%;
+ background:rgba(255,255,255,.15);transform:skewX(-25deg);transition:left .8s ease;
+}
+.quick a:hover::before,.quick a:focus-visible::before,.quick a:active::before{left:140%}
+.quick a:hover,.quick a:focus-visible{
+ border-color:rgba(255,255,255,.75)!important;
+ box-shadow:0 0 14px rgba(255,215,0,.40),0 0 26px rgba(255,215,0,.18)!important;
+ outline:none;filter:brightness(1.08)
+}
+.quick a:active{
+ box-shadow:0 0 18px rgba(255,215,0,.5),inset 0 0 14px rgba(255,215,0,.12)!important;
+ filter:brightness(1.15)
+}
+.quick .quick-icon{
+ position:relative;z-index:1;display:grid;place-items:center;
+ width:22px;height:22px;min-height:22px;margin:0 0 3px!important;
+ border:0;border-radius:0;background:transparent!important;
+ color:#FFD700!important;font-size:20px;line-height:1;
+ text-shadow:0 0 6px rgba(255,215,0,.45);box-shadow:none!important;
+}
+.quick .quick-title{
+ position:relative;z-index:1;display:block;margin:0!important;
+ color:#fff!important;font-size:11px!important;line-height:1.2;font-weight:700!important;
+ text-shadow:0 0 2px rgba(255,255,255,.45);
+}
+.quick .quick-desc{
+ position:relative;z-index:1;display:block;margin:2px 0 0!important;
+ color:#dbeeff!important;font-size:9px!important;line-height:1.2;font-weight:500!important;
+}
+@media(max-width:760px){
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;max-width:520px;margin:12px auto 0!important}
+ .quick a{min-height:66px;height:66px;padding:6px!important;border-radius:15px!important}
+}
+@media(max-width:420px){
+ .quick{gap:7px!important}
+ .quick a{min-height:62px;height:62px;padding:5px!important;border-radius:14px!important}
+ .quick .quick-icon{width:20px;height:20px;min-height:20px;font-size:18px}
+ .quick .quick-title{font-size:10px!important}
+ .quick .quick-desc{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.quick a,.quick a::before{transition:none!important}}
 </style>
 
 </head><body>
