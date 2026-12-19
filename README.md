@@ -27,3 +27,13 @@ Les visiteurs peuvent envoyer un commentaire sans compte. Les commentaires reste
 
 ## Limites actuelles
 Les démarches publiques (plainte, inspection, formation, dénonciation, authentification) sont raccordées à la fonction `igt-service-request`. Les pièces jointes PDF/JPG/PNG/WebP sont limitées à 5 Mo et conservées dans le bucket privé `igt-service-attachments`. Les demandes apparaissent dans le tableau de bord administrateur, avec statut et ouverture sécurisée des pièces jointes. Le portail propose également des rubriques de rapports annuels, statistiques, notes circulaires, arrêtés et formulaires ; les fichiers officiels correspondants restent à téléverser après validation. Le Code du travail et le SMIG renvoient actuellement aux modules existants d'InspecteurBot-2.0, qui conservent leur contrôle d'accès. Les publications internes existantes ne sont pas automatiquement reprises dans le fil public.
+
+
+## Bibliothèque Code du travail et simulateur SMIG intégrés
+
+Le portail dispose maintenant de deux pages autonomes, sans redirection vers l'application InspecteurBot :
+
+- `code-du-travail.html` : bibliothèque de consultation et recherche dans les 334 articles de la base reprise depuis `InspecteurBot-2.0`, avec filtres par domaine, lecture article par article et impression.
+- `smig.html` : barème des classes professionnelles, recherche par fonction/classe et calculateur SMIG. Les données et le moteur de calcul ont été copiés dans les ressources locales du portail (`assets/js/smig-data.js` et `assets/js/smig-calc.js`).
+
+La base d'articles est conservée dans `data/code-travail-articles.json`. Ces deux outils sont servis directement par le portail IGT et ne demandent pas l'ouverture ni la connexion à InspecteurBot. La base juridique source comporte un avertissement de vérification et de consolidation : les articles doivent être contrôlés sur les textes officiels authentifiés avant tout usage décisionnel.
