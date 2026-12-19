@@ -1,0 +1,1 @@
+Ajoutez ici l'image d'attente du bandeau sous le nom `hero-poster.jpg` (facultatif).
