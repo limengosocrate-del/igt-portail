@@ -159,6 +159,51 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 .igt-footer .igt-footer-copy{color:#aebbd0!important}
 .igt-footer .igt-footer-brand span{color:#d5deec!important}
 </style>
+
+<style id="igt-hero-and-institutional-shortcuts">
+/* Diaporama institutionnel : cinq visuels du portail */
+.igt-hero{min-height:clamp(430px,68vh,690px);background:#071b3c!important}
+.igt-hero-slide{background-position:center;background-size:cover;background-repeat:no-repeat}
+.igt-hero-slide:nth-child(1){background-image:url('assets/images/hero-1-digitalisation.jpg')}
+.igt-hero-slide:nth-child(2){background-image:url('assets/images/hero-2-ministre.jpg')}
+.igt-hero-slide:nth-child(3){background-image:url('assets/images/hero-3-inspecteur-general.jpg')}
+.igt-hero-slide:nth-child(4){background-image:url('assets/images/hero-4-inspection-travail-rdc.jpg')}
+.igt-hero-slide:nth-child(5){background-image:url('assets/images/hero-5-inspecteurs-controleurs.jpg')}
+.igt-hero-slide:before{
+ background:linear-gradient(90deg,rgba(4,20,45,.86),rgba(8,39,77,.55) 55%,rgba(8,39,77,.22)),
+ linear-gradient(0deg,rgba(4,20,45,.28),transparent 55%)!important;
+}
+.igt-hero-copy{padding:clamp(22px,4vw,48px);background:rgba(5,25,55,.22);border:1px solid rgba(255,255,255,.18);border-radius:18px;backdrop-filter:blur(2px)}
+.igt-hero-copy h1{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.igt-hero-arrow{background:rgba(5,25,55,.72)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important}
+.igt-hero-indicators button{background:rgba(255,255,255,.55)!important}
+.igt-hero-indicators button.active{background:#f3cd27!important}
+.quick{gap:16px;margin-top:-38px}
+.quick a{
+ position:relative;isolation:isolate;overflow:hidden;min-height:112px;
+ display:flex;flex-direction:column;justify-content:center;gap:5px;
+ padding:22px 20px 20px 25px!important;
+ border:1px solid #d5dce6!important;border-radius:13px!important;
+ background:#fff!important;color:#102c5c!important;
+ box-shadow:0 8px 24px rgba(8,35,75,.10)!important;
+ font-size:15px;line-height:1.35;
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.quick a:before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:6px;background:#007a3d}
+.quick a:nth-child(2):before{background:#f3cd27}
+.quick a:nth-child(3):before{background:#ce2028}
+.quick a:nth-child(4):before{background:linear-gradient(180deg,#007a3d 0 33%,#f3cd27 33% 66%,#ce2028 66%)}
+.quick a span{color:#35445a!important;font-size:12px;line-height:1.5}
+.quick a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(8,35,75,.16)!important}
+@media(max-width:760px){
+ .igt-hero{min-height:440px}
+ .igt-hero-copy{padding:24px 18px;margin:0 12px}
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-24px;gap:10px}
+ .quick a{min-height:104px;padding:16px 12px 16px 18px!important;font-size:13px}
+}
+@media(max-width:420px){.quick{grid-template-columns:1fr}.quick a{min-height:82px}}
+@media(prefers-reduced-motion:reduce){.igt-hero-slide,.quick a{transition:none!important}}
+</style>
 </head><body>
 <div class="flag"></div>
 
