@@ -204,6 +204,86 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 @media(max-width:420px){.quick{grid-template-columns:1fr}.quick a{min-height:82px}}
 @media(prefers-reduced-motion:reduce){.igt-hero-slide,.quick a{transition:none!important}}
 </style>
+
+<style id="igt-requested-square-cards-and-hero">
+/* Accès rapides : grille carrée 2 x 2, seule la bordure reprend les couleurs nationales */
+.quick{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:14px!important;
+ margin-top:-35px!important;
+}
+.quick a{
+ aspect-ratio:1/1!important;
+ min-height:0!important;
+ height:auto!important;
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ text-align:center!important;
+ padding:18px!important;
+ border:2px solid #d8dee8!important;
+ border-radius:16px!important;
+ background:#fff!important;
+ color:#101f38!important;
+ box-shadow:0 7px 20px rgba(10,35,70,.08)!important;
+ font-size:clamp(13px,1.3vw,16px)!important;
+ line-height:1.4!important;
+}
+.quick a:before{content:none!important}
+.quick a:nth-child(1){border-color:#007a3d!important}
+.quick a:nth-child(2){border-color:#f3cd27!important}
+.quick a:nth-child(3){border-color:#ce2028!important}
+.quick a:nth-child(4){border-color:#174b8b!important}
+.quick a span{color:#26364c!important;font-size:12px!important;line-height:1.5!important}
+.quick a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(10,35,70,.14)!important}
+@media(max-width:760px){
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:-22px!important;gap:10px!important}
+ .quick a{padding:12px!important;border-radius:13px!important;font-size:13px!important}
+}
+@media(max-width:360px){.quick a span{font-size:11px!important}}
+/* Hero : présentation en grand bandeau arrondi, titres blancs et lisibles */
+.igt-hero{
+ position:relative!important;
+ width:calc(100% - 32px)!important;
+ max-width:1500px!important;
+ margin:22px auto 0!important;
+ min-height:clamp(430px,66vh,660px)!important;
+ overflow:hidden!important;
+ border-radius:24px!important;
+ background:#071b3c!important;
+ box-shadow:0 14px 38px rgba(7,27,60,.18)!important;
+}
+.igt-hero-slide{background-size:cover!important;background-position:center!important}
+.igt-hero-slide:before{
+ background:linear-gradient(90deg,rgba(3,18,43,.82),rgba(5,31,66,.42) 62%,rgba(5,31,66,.18))!important;
+}
+.igt-hero-copy{
+ max-width:900px!important;
+ padding:clamp(24px,4vw,48px)!important;
+ background:rgba(4,22,49,.28)!important;
+ border:1px solid rgba(255,255,255,.22)!important;
+ border-radius:20px!important;
+ backdrop-filter:blur(3px);
+}
+.igt-hero-copy h1,.igt-hero-copy h2{
+ color:#fff!important;
+ text-shadow:0 2px 12px rgba(0,0,0,.55)!important;
+}
+.igt-hero-kicker{color:#f3cd27!important}
+.igt-more{color:#fff!important;border-color:#f3cd27!important;background:rgba(5,25,55,.35)!important}
+.igt-more:hover{background:#f3cd27!important;color:#102c5c!important}
+.igt-hero-arrow{background:rgba(4,20,45,.72)!important;color:#fff!important;border-color:#fff!important}
+.igt-hero-indicators button.active{background:#f3cd27!important;border-color:#f3cd27!important}
+@media(max-width:520px){
+ .igt-hero{width:calc(100% - 20px)!important;min-height:460px!important;margin-top:14px!important;border-radius:18px!important}
+ .igt-hero-copy{margin:0 12px!important;padding:22px 16px!important}
+ .igt-hero-copy h1{font-size:clamp(23px,7vw,32px)!important}
+ .igt-hero-copy h2{font-size:17px!important}
+}
+</style>
 </head><body>
 <div class="flag"></div>
 
