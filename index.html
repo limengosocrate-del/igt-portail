@@ -286,6 +286,45 @@ header{background:#073b9a!important}
 </div>
 <div class="tile" style="margin-top:24px"><div class="ico">📍</div><h3>Répartition des inspections provinciales du travail</h3>
 <p>La République démocratique du Congo compte vingt-six inspections provinciales du travail, placées sous l’autorité de l’administration centrale de l’Inspection Générale du Travail. Le tableau ci-dessous présente, pour chaque province, le siège de l’inspection provinciale et les structures urbaines ou locales prévues par l’arrêté ministériel n°030 du 24 mars 2018.</p>
+<style id="igt-provincial-table-responsive">
+/* Tableau territorial : lecture claire sur ordinateur et téléphone */
+.igt-reference-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#fff;color:#24344d;font-size:14px;line-height:1.6;border:1px solid #cbd7e6;border-radius:12px;overflow:hidden}
+.igt-reference-table caption{caption-side:top;text-align:left;padding:0 0 13px;color:#183b6d;font-size:14px;font-weight:800}
+.igt-reference-table th,.igt-reference-table td{padding:13px 14px;border-right:1px solid #d7e0eb;border-bottom:1px solid #d7e0eb;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.igt-reference-table th{background:#153b70;color:#fff;font-size:12px;line-height:1.45;font-weight:800;letter-spacing:.035em}
+.igt-reference-table th:last-child,.igt-reference-table td:last-child{border-right:0}
+.igt-reference-table tbody tr:last-child td{border-bottom:0}
+.igt-reference-table tbody tr:nth-child(even){background:#f2f6fb}
+.igt-reference-table tbody tr:hover{background:#eaf2ff}
+.igt-reference-table th:first-child,.igt-reference-table td:first-child{width:58px;text-align:center;font-weight:800}
+.igt-reference-table th:nth-child(2){width:19%}
+.igt-reference-table th:nth-child(3){width:17%}
+.igt-reference-table td:nth-child(2){font-weight:800;color:#173f78}
+.igt-reference-table td:nth-child(3){font-weight:700;color:#43536b}
+.table-wrap{width:100%;overflow-x:auto;border-radius:12px;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){
+ .igt-reference-table{font-size:13px;border:0;border-radius:0;table-layout:auto;background:transparent}
+ .igt-reference-table caption{padding:0 0 12px;font-size:13px}
+ .igt-reference-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .igt-reference-table,.igt-reference-table tbody{display:block;width:100%}
+ .igt-reference-table tbody{display:grid;grid-template-columns:1fr;gap:12px}
+ .igt-reference-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff!important;border:1px solid #cfdae8;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(16,44,92,.055)}
+ .igt-reference-table tbody tr:hover{background:#fff}
+ .igt-reference-table td{display:block;min-width:0;padding:10px 12px;border:0;border-right:1px solid #e0e7f0;border-bottom:1px solid #e0e7f0;text-align:left!important}
+ .igt-reference-table td:before{display:block;margin-bottom:4px;color:#687991;font-size:10px;line-height:1.3;font-weight:800;letter-spacing:.055em;text-transform:uppercase}
+ .igt-reference-table td:nth-child(1):before{content:"N°"}
+ .igt-reference-table td:nth-child(2):before{content:"Province"}
+ .igt-reference-table td:nth-child(3):before{content:"Siège provincial"}
+ .igt-reference-table td:nth-child(4):before{content:"Inspections urbaines et locales rattachées"}
+ .igt-reference-table td:nth-child(1){color:#174b91;font-size:15px;font-weight:900;background:#f3f7fc}
+ .igt-reference-table td:nth-child(2){color:#173f78;font-size:15px;background:#f3f7fc}
+ .igt-reference-table td:nth-child(3){font-weight:800}
+ .igt-reference-table td:nth-child(4){grid-column:1/-1;border-right:0;border-bottom:0;background:#fff;line-height:1.65}
+ .igt-reference-table td:nth-child(2){border-right:0}
+ .igt-reference-table td:nth-child(1),.igt-reference-table td:nth-child(2){border-bottom:1px solid #e0e7f0}
+ .table-wrap{overflow:visible}
+}
+</style>
 <div class="table-wrap"><table class="igt-reference-table"><caption>Tableau récapitulatif des sièges et des structures territoriales</caption><thead><tr><th>N°</th><th>Province</th><th>Siège provincial</th><th>Inspections urbaines et locales rattachées</th></tr></thead><tbody>
 <tr><td>01</td><td>Kinshasa</td><td>Limete</td><td>Quatre inspections urbaines subordonnées : Lukunga (Gombe), Funa (Kalamu), Mont-Amba (Limete) et Tshangu (N’djili). Leurs ressorts sont détaillés ci-dessous.</td></tr>
 <tr><td>02</td><td>Kongo Central</td><td>Matadi</td><td>Inspections de Matadi, Boma, Tshela, Mbanza-Ngungu et Madimba.</td></tr>
