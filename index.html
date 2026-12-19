@@ -189,7 +189,30 @@ header{background:#073b9a!important}
 .igt-main-nav a{font-size:11px!important}
 .igt-province-bars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
-</style><header class="igt-site-header"><div class="igt-identity"><img class="igt-official-logo" src="https://raw.githubusercontent.com/limengosocrate-del/inspecteurbot-rdc-igt/main/logo-igt.jpg" alt="Logo officiel de l’Inspection Générale du Travail"/><div class="igt-identity-copy"><div class="igt-country-title">RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</div><h1>INSPECTION GÉNÉRALE DU TRAVAIL</h1></div></div><div class="igt-header-inner"><nav class="igt-main-nav" aria-label="Navigation principale"><a href="#services">Services</a><a href="#documents">Documents</a><a href="#actualites">Actualités</a><a href="#contact">Contact</a><a href="#administration">Administration</a></nav></div></header><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>DIGITALISATION DE L’INSPECTION GÉNÉRALE DU TRAVAIL</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>Inspecteurs et Contrôleurs du Travail</h1><h2>Pouvoirs, missions et responsabilités</h2><button class="igt-more" type="button" onclick="openPortalArticle(6)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button><button type="button" aria-label="Diapositive 5"></button></div></section>
+
+/* En-tête : intitulé national aligné à côté du nom de l’institution sur tous les écrans */
+.igt-identity{display:flex!important;align-items:center!important;gap:clamp(10px,1.6vw,22px)!important;flex-wrap:nowrap!important}
+.igt-identity-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;min-width:0}
+.igt-country-title{white-space:nowrap!important;font-size:clamp(8px,1vw,12px)!important;letter-spacing:.045em!important;line-height:1.15!important}
+.igt-identity-copy h1{white-space:nowrap!important;font-size:clamp(15px,2.1vw,27px)!important;line-height:1.12!important}
+@media(max-width:520px){.igt-identity{gap:8px!important}.igt-official-logo{width:52px!important;height:52px!important;max-width:52px!important;flex-basis:52px!important}.igt-country-title{font-size:7.5px!important;letter-spacing:0!important}.igt-identity-copy h1{font-size:clamp(12px,3.25vw,16px)!important}}
+/* Menu en panneaux intégrés : aucun saut ni défilement vers le bas */
+.igt-menu-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,20,42,.72);backdrop-filter:blur(7px)}
+.igt-menu-overlay[hidden]{display:none}
+.igt-menu-panel{position:relative;width:min(1040px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:16px;padding:clamp(22px,4vw,38px);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.igt-menu-panel h2{color:#153866;margin:0 48px 18px 0;font-size:clamp(22px,3vw,32px)}
+.igt-menu-close{position:sticky;float:right;top:0;margin:-8px -8px 10px 10px;width:40px;height:40px;border:0;border-radius:50%;background:#edf2f8;color:#17345f;font-size:26px;cursor:pointer}
+.igt-menu-content .section{padding:0!important;display:block!important}
+.igt-menu-content .wrap{width:100%!important;max-width:none!important;padding:0!important}
+.igt-menu-content .heading{margin-top:0}
+.igt-hero-slide:nth-child(1){background-image:url('assets/images/hero-1-digitalisation.jpg')}
+.igt-hero-slide:nth-child(2){background-image:url('assets/images/hero-2-ministre.jpg')}
+.igt-hero-slide:nth-child(3){background-image:url('assets/images/hero-3-inspecteur-general.jpg')}
+.igt-hero-slide:nth-child(4){background-image:url('assets/images/hero-4-inspection-travail-rdc.jpg')}
+.igt-hero-slide:nth-child(5){background-image:url('assets/images/hero-5-inspecteurs-controleurs.jpg')}
+.igt-hero-slide{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.igt-hero-slide:before{background:linear-gradient(105deg,rgba(4,20,43,.76),rgba(4,32,65,.38) 60%,rgba(4,20,43,.55))!important}
+</style><header class="igt-site-header"><div class="igt-identity"><img class="igt-official-logo" src="https://raw.githubusercontent.com/limengosocrate-del/inspecteurbot-rdc-igt/main/logo-igt.jpg" alt="Logo officiel de l’Inspection Générale du Travail"/><div class="igt-identity-copy"><div class="igt-country-title">RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</div><h1>INSPECTION GÉNÉRALE DU TRAVAIL</h1></div></div><div class="igt-header-inner"><nav class="igt-main-nav" aria-label="Navigation principale"><a href="#services" data-igt-panel="services">Services</a><a href="#documents" data-igt-panel="documents">Documents</a><a href="#actualites" data-igt-panel="actualites">Actualités</a><a href="#contact" data-igt-panel="contact">Contact</a><a href="#administration" data-igt-panel="administration">Administration</a></nav></div></header><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>DIGITALISATION DE L’INSPECTION GÉNÉRALE DU TRAVAIL</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><div class="igt-hero-copy"><h1>Inspecteurs et Contrôleurs du Travail</h1><h2>Pouvoirs, missions et responsabilités</h2><button class="igt-more" type="button" onclick="openPortalArticle(6)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button><button type="button" aria-label="Diapositive 5"></button></div></section>
 <div class="igt-article-overlay" id="igt-article-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="igt-article-title"><article class="igt-article-panel"><button class="igt-article-close" type="button" aria-label="Fermer" onclick="closePortalArticle()">×</button><div id="igt-article-content"></div><button class="igt-article-back" type="button" onclick="closePortalArticle()">← Retour au portail</button></article></div><main><div class="wrap"><div class="quick"><a href="#services">📝 Déposer une plainte<span>Transmettre une demande en ligne</span></a><a href="./code-du-travail.html" target="_blank" rel="noopener">⚖️ Droits & obligations<span>Consulter le Code du travail</span></a><a href="#documents">📚 Documents utiles<span>Consulter les ressources</span></a><a href="./smig.html" target="_blank" rel="noopener">💰 Application SMIG<span>Barème et calcul salarial</span></a></div></div>
 <section class="section" id="institution"><div class="wrap"><div class="kicker">Institution</div><h2 class="heading">Une administration publique spécialisée au service du monde du travail</h2><p class="intro">L’Inspection Générale du Travail veille à l’application de la législation du travail et à la protection des travailleurs, en accompagnant également les employeurs dans la compréhension de leurs obligations.</p><div class="cols">
 <article class="tile" id="apropos"><div class="ico">🏛️</div><h3>À propos de l’IGT</h3><p>Le Code du travail confie à l’Inspection une mission de contrôle, d’information et de conseil. Le Décret n°12/002 du 19 janvier 2012 la consacre comme service public technique doté d’une autonomie administrative et financière, placé sous l’autorité du ministre chargé du Travail.</p><p class="notice">Références : Code du travail, articles 185 à 190 ; Décret n°12/002, articles 1 à 5.</p></article>
@@ -267,4 +290,26 @@ async function sendComment(e,id){e.preventDefault();const form=e.currentTarget;c
 </script>
 
 
-</body></html>
+
+<div class="igt-menu-overlay" id="igt-menu-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="igt-menu-title">
+ <section class="igt-menu-panel"><button class="igt-menu-close" type="button" aria-label="Fermer">×</button><h2 id="igt-menu-title"></h2><div class="igt-menu-content" id="igt-menu-content"></div></section>
+</div>
+<script id="igt-menu-panels">
+(()=>{
+ const overlay=document.getElementById('igt-menu-overlay'), title=document.getElementById('igt-menu-title'), content=document.getElementById('igt-menu-content');
+ if(!overlay||!content)return;
+ const close=()=>{overlay.hidden=true;content.replaceChildren();document.body.style.overflow=''};
+ overlay.querySelector('.igt-menu-close').addEventListener('click',close);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
+ document.querySelectorAll('.igt-main-nav [data-igt-panel]').forEach(link=>{
+  link.addEventListener('click',e=>{
+   e.preventDefault();
+   const id=link.dataset.igtPanel, source=document.getElementById(id);
+   if(!source){title.textContent=link.textContent;content.innerHTML='<p>Cette rubrique sera bientôt disponible.</p>'}
+   else{title.textContent=link.textContent;const clone=source.cloneNode(true);clone.removeAttribute('id');content.replaceChildren(clone)}
+   overlay.hidden=false;document.body.style.overflow='hidden';overlay.querySelector('.igt-menu-close').focus();
+  });
+ });
+})();
+</script></body></html>
