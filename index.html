@@ -2226,7 +2226,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 <div class="igt-user-modal" id="igt-user-auth-modal" hidden><div class="igt-user-card"><button class="igt-user-close" type="button" data-user-close>×</button><h2 id="igt-user-auth-title">Connexion au portail IGT</h2><p>Restez informé en temps réel par l’Inspection Générale du Travail, envoyez vos demandes et recevez automatiquement les réponses de l’Inspection.</p>
 <form class="igt-user-form" id="igt-user-login-form"><label class="full">Adresse e-mail<input name="email" id="igt-user-login-email" type="email" autocomplete="username" required></label><label class="full">Mot de passe<input name="password" id="igt-user-login-password" type="password" autocomplete="current-password" required></label><button class="full" type="submit">Se connecter</button><button class="full" type="button" id="igt-user-passkey-login">🫆 Se connecter avec son empreinte digitale</button></form>
 <form class="igt-user-form" id="igt-user-register-form" hidden>
-<label>Nom<input name="nom" maxlength="80" required></label><label>Post-nom<input name="post_nom" maxlength="80" required></label><label>Prénom<input name="prenom" maxlength="80" required></label><label>Adresse physique<input name="adresse" maxlength="220" placeholder="Commune, quartier, avenue…" required></label><label>Numéro de téléphone<input name="telephone" type="tel" maxlength="30" placeholder="+243…" required></label><label>Secteur d’activité<input name="secteur" list="igt-sectors-list" maxlength="100" placeholder="Rechercher ou sélectionner…" required><datalist id="igt-sectors-list"><option>Fonctionnaire</option><option>Agriculture, élevage et pêche</option><option>Foresterie, sylviculture et bois</option><option>Défense nationale et sécurité publique</option><option>Diplomatie et relations internationales</option><option>Action humanitaire et coopération</option><option>Organisations religieuses et communautaires</option><option>Économie sociale et solidaire</option><option>Services funéraires et cérémonies</option><option>Industrie pharmaceutique et biotechnologies</option><option>Industrie cosmétique et soins personnels</option><option>Énergies renouvelables</option><option>Services portuaires et manutention</option><option>Aviation civile et services aéroportuaires</option><option>Commerce électronique et plateformes numériques</option><option>Maintenance industrielle et réparation</option><option>Nettoyage professionnel et entretien</option><option>Gestion des déchets et recyclage</option><option>Services à domicile et aide familiale</option><option>Mode, textile et habillement</option><option>Beauté, coiffure et bien-être</option><option>Architecture, ingénierie et urbanisme</option><option>Services vétérinaires et santé animale</option><option>Agroalimentaire</option><option>Industries extractives et mines</option><option>Pétrole, gaz et énergie</option><option>Industrie manufacturière</option><option>Construction et travaux publics</option><option>Commerce de gros et de détail</option><option>Transport routier et logistique</option><option>Transport aérien et aéroportuaire</option><option>Transport ferroviaire</option><option>Transport maritime et fluvial</option><option>Postes et télécommunications</option><option>Technologies de l’information et numérique</option><option>Banques et finances</option><option>Assurances</option><option>Administration publique</option><option>Éducation et enseignement</option><option>Santé et services sociaux</option><option>Hôtellerie, tourisme et restauration</option><option>Arts, culture et médias</option><option>Sport et loisirs</option><option>Sécurité et gardiennage</option><option>Services professionnels et conseils</option><option>Justice et professions juridiques</option><option>Environnement et assainissement</option><option>Eau et électricité</option><option>Immobilier et gestion foncière</option><option>ONG et organisations internationales</option><option>Associations et organisations communautaires</option><option>Travail domestique et services à la personne</option><option>Artisanat et métiers</option><option>Économie informelle et entrepreneuriat</option><option>Recherche scientifique et innovation</option><option>Autre secteur</option></datalist></label><label class="full">Adresse e-mail<input name="email" id="igt-user-register-email" type="email" autocomplete="email" required></label><label class="full">Mot de passe (8 caractères minimum)<input name="password" id="igt-user-register-password" type="password" minlength="8" autocomplete="new-password" required></label><label class="full igt-user-captcha" id="igt-captcha-label">Vérification anti-robot : <span id="igt-captcha-question"></span><input name="captcha" id="igt-user-captcha-answer" inputmode="numeric" placeholder="Votre réponse" required></label><label style="position:absolute;left:-9999px" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label><button class="full" type="submit">Créer mon compte</button></form>
+<label>Nom<input name="nom" maxlength="80" required></label><label>Post-nom<input name="post_nom" maxlength="80" required></label><label>Prénom<input name="prenom" maxlength="80" required></label><label>Adresse physique<input name="adresse" maxlength="220" placeholder="Commune, quartier, avenue…" required></label><label>Numéro de téléphone<input name="telephone" type="tel" maxlength="30" placeholder="+243…" required></label><label>Secteur d’activité<input name="secteur" list="igt-sectors-list" maxlength="100" placeholder="Rechercher ou sélectionner…" required><datalist id="igt-sectors-list"><option>Fonctionnaire</option><option>Agriculture, élevage et pêche</option><option>Foresterie, sylviculture et bois</option><option>Défense nationale et sécurité publique</option><option>Diplomatie et relations internationales</option><option>Action humanitaire et coopération</option><option>Organisations religieuses et communautaires</option><option>Économie sociale et solidaire</option><option>Services funéraires et cérémonies</option><option>Industrie pharmaceutique et biotechnologies</option><option>Industrie cosmétique et soins personnels</option><option>Énergies renouvelables</option><option>Services portuaires et manutention</option><option>Aviation civile et services aéroportuaires</option><option>Commerce électronique et plateformes numériques</option><option>Maintenance industrielle et réparation</option><option>Nettoyage professionnel et entretien</option><option>Gestion des déchets et recyclage</option><option>Services à domicile et aide familiale</option><option>Mode, textile et habillement</option><option>Beauté, coiffure et bien-être</option><option>Architecture, ingénierie et urbanisme</option><option>Services vétérinaires et santé animale</option><option>Agroalimentaire</option><option>Industries extractives et mines</option><option>Pétrole, gaz et énergie</option><option>Industrie manufacturière</option><option>Construction et travaux publics</option><option>Commerce de gros et de détail</option><option>Transport routier et logistique</option><option>Transport aérien et aéroportuaire</option><option>Transport ferroviaire</option><option>Transport maritime et fluvial</option><option>Postes et télécommunications</option><option>Technologies de l’information et numérique</option><option>Banques et finances</option><option>Assurances</option><option>Administration publique</option><option>Éducation et enseignement</option><option>Santé et services sociaux</option><option>Hôtellerie, tourisme et restauration</option><option>Arts, culture et médias</option><option>Sport et loisirs</option><option>Sécurité et gardiennage</option><option>Services professionnels et conseils</option><option>Justice et professions juridiques</option><option>Environnement et assainissement</option><option>Eau et électricité</option><option>Immobilier et gestion foncière</option><option>ONG et organisations internationales</option><option>Associations et organisations communautaires</option><option>Travail domestique et services à la personne</option><option>Artisanat et métiers</option><option>Économie informelle et entrepreneuriat</option><option>Recherche scientifique et innovation</option><option>Autre secteur</option></datalist></label><label class="full">Adresse e-mail<input name="email" id="igt-user-register-email" type="email" autocomplete="email" required></label><label class="full">Mot de passe (8 caractères minimum)<input name="password" id="igt-user-register-password" type="password" minlength="8" autocomplete="new-password" required></label><label class="full igt-user-captcha" id="igt-captcha-label">Vérification anti-robot : <span id="igt-captcha-question"></span><input name="captcha" id="igt-user-captcha-answer" inputmode="numeric" placeholder="Votre réponse" required></label><label style="position:absolute;left:-9999px" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label><button class="full igt-register-validate-btn" type="submit"><span aria-hidden="true">✓</span> Valider et créer mon compte</button></form>
 <form class="igt-user-form" id="igt-user-forgot-form" hidden><label class="full">Adresse e-mail<input id="igt-user-forgot-email" type="email" required></label><button class="full" type="submit">Recevoir le lien de réinitialisation</button></form>
 <form class="igt-user-form" id="igt-user-reset-form" hidden><label class="full">Nouveau mot de passe (8 caractères minimum)<input id="igt-user-reset-password" type="password" minlength="8" required autocomplete="new-password"></label><button class="full" type="submit">Enregistrer le nouveau mot de passe</button></form>
 <p class="igt-user-status" id="igt-user-auth-status" role="status" aria-live="polite"></p><div class="igt-user-switch" id="igt-user-switch"><span>Vous n’avez pas de compte ?</span><button type="button" class="igt-user-link" id="igt-user-show-register">Créer un compte</button><button type="button" class="igt-user-link" id="igt-user-show-forgot">Mot de passe oublié ?</button></div></div></div>
@@ -2540,7 +2540,7 @@ body{overflow-x:hidden!important}
 
 
 <style id="igt-auth-tree-photo-visibility">
-/* Ajustement demandé : photo plus visible, un seul grand arbre animé sur l’accueil. */
+/* Ajustement demandé : photo visible, sans illustration d’arbre superposée. */
 /* Le texte d'information reste directement sur la photo, sans cartouche bleu nuit. */
 #igt-user-auth-modal .igt-user-card>p{
  background:transparent!important;
@@ -2559,16 +2559,10 @@ body{overflow-x:hidden!important}
   linear-gradient(115deg,rgba(5,29,61,.40),rgba(10,61,99,.28)),
   url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg') center 42%/cover no-repeat!important;
 }
-/* Une seule silhouette d’arbre, grande et discrète, intégrée à la photo d’accueil. */
-#igt-auth-gate .igt-auth-gate-card:after{
- content:"";position:absolute;z-index:0;pointer-events:none;
- width:min(62vw,520px);height:min(72vh,560px);
- right:-5%;bottom:-13%;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 520'%3E%3Cg fill='none' stroke='%23f3cd27' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' opacity='.82'%3E%3Cpath d='M210 510V120M210 260L115 165M210 310L315 205M210 190L155 95M210 225L275 105M210 370L105 300M210 390L325 305'/%3E%3Cpath d='M115 165Q55 150 70 95Q125 80 145 135M315 205Q370 185 360 130Q305 125 285 180M155 95Q115 55 145 20Q195 40 180 90M275 105Q295 45 350 55Q355 105 295 130M105 300Q45 285 35 235Q95 215 125 275M325 305Q385 285 390 235Q335 215 305 280'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
- opacity:.34;transform-origin:bottom center;
-}
+/* Suppression complète de l’illustration arborée : la photographie reste seule. */
+#igt-auth-gate .igt-auth-gate-card:after{content:none!important;display:none!important;}
 #igt-auth-gate .igt-auth-gate-card>*{position:relative;z-index:1}
-/* Connexion et création de compte : voile allégé pour rendre l'arbre nettement visible. */
+/* Connexion et création de compte : photo de fond sans motif arboré. */
 #igt-user-auth-modal .igt-user-card{
  background:
   linear-gradient(115deg,rgba(5,29,61,.38),rgba(10,61,99,.28)),
@@ -2580,9 +2574,7 @@ body{overflow-x:hidden!important}
 #igt-user-auth-modal .igt-user-card .igt-auth-label{
  color:#fff!important;text-shadow:0 2px 6px rgba(0,0,0,.9)!important;
 }
-@media(max-width:600px){
- #igt-auth-gate .igt-auth-gate-card:after{width:88vw;height:58vh;right:-18%;bottom:-8%;opacity:.25}
-}
+@media(max-width:600px){#igt-auth-gate .igt-auth-gate-card:after{display:none!important}}
 </style>
 
 
@@ -2605,4 +2597,30 @@ body{overflow-x:hidden!important}
 .igt-settings-secondary{border:1px solid #d3b43b;background:#fff9e5;color:#123d68}
 #igt-user-settings-open[hidden],#igt-user-passkey-register[hidden]{display:none!important}
 @media(max-width:600px){.igt-user-controls{gap:5px;margin-left:4px}.igt-user-icon-btn{padding:7px 9px;font-size:11px}}
+</style>
+
+
+<style id="igt-register-validation-professional">
+/* Bouton principal de validation du formulaire d’inscription */
+#igt-user-register-form .igt-register-validate-btn{
+ display:flex!important;align-items:center;justify-content:center;gap:10px;
+ width:100%;min-height:54px;margin-top:18px;padding:14px 20px;
+ border:1px solid #0b67ad!important;border-radius:11px!important;
+ background:linear-gradient(135deg,#07549a,#123d78)!important;
+ color:#fff!important;font-size:15px!important;font-weight:900!important;
+ letter-spacing:.15px;box-shadow:0 8px 20px rgba(5,55,105,.30)!important;
+ cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;
+}
+#igt-user-register-form .igt-register-validate-btn span{
+ display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;
+ border-radius:50%;background:#fff;color:#07549a;font-size:17px;font-weight:900;
+}
+#igt-user-register-form .igt-register-validate-btn:hover:not(:disabled){
+ transform:translateY(-2px);filter:brightness(1.08);
+ box-shadow:0 12px 25px rgba(5,55,105,.38)!important;
+}
+#igt-user-register-form .igt-register-validate-btn:disabled{
+ opacity:.72;cursor:wait;transform:none;
+}
+#igt-user-register-form .igt-user-captcha{margin-bottom:4px}
 </style>
