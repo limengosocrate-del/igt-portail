@@ -2216,7 +2216,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 .igt-auth-gate-admin{display:inline-block;margin-top:15px;color:#fff;font-size:12px;text-decoration:underline}
 @media(max-width:700px){.igt-user-controls{gap:5px;margin-left:5px}.igt-user-icon-btn{min-height:38px;padding:7px 9px;font-size:11px}.igt-user-form{grid-template-columns:1fr}.igt-user-form .full{grid-column:auto}.igt-auth-gate-card{padding:22px 17px}.igt-auth-gate-card h1{font-size:22px}.igt-user-card{padding:18px 14px}.igt-main-nav{flex-wrap:wrap;justify-content:center}}
 </style>
-<div id="igt-auth-gate"><div class="igt-auth-gate-card"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="IGT"><h1>Bienvenue sur le portail numérique de l’IGT</h1><p>Accédez aux services et aux communications officielles de l’Inspection Générale du Travail.</p><div class="igt-auth-gate-options"><section class="igt-auth-gate-option"><h2>Espace de connexion</h2><p>Vous possédez déjà un compte ? Connectez-vous pour accéder à votre espace personnel.</p><button id="igt-gate-login">Se connecter</button></section><section class="igt-auth-gate-option"><h2>Créer un compte</h2><p>Vous êtes nouveau sur le portail ? Créez votre compte personnel en quelques étapes.</p><button id="igt-gate-register">Créer un compte</button></section></div><a href="#" class="igt-auth-gate-admin" id="igt-gate-admin">Accès administrateur</a></div></div>
+<div id="igt-auth-gate"><div class="igt-auth-gate-card"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="IGT"><h1>Bienvenue sur le portail numérique de l’IGT</h1><p>Accédez aux services et aux communications officielles de l’Inspection Générale du Travail.</p><div class="igt-auth-gate-actions"><button id="igt-gate-login">Se connecter</button><button id="igt-gate-register" class="secondary">Créer un compte</button></div><a href="#" class="igt-auth-gate-admin" id="igt-gate-admin">Accès administrateur</a></div></div>
 <div class="igt-user-modal" id="igt-user-auth-modal" hidden><div class="igt-user-card"><button class="igt-user-close" type="button" data-user-close>×</button><h2 id="igt-user-auth-title">Connexion au portail IGT</h2><p>Un compte personnel vous permet de transmettre vos demandes et de recevoir les réponses de l’Inspection.</p>
 <form class="igt-user-form" id="igt-user-login-form"><label class="full">Adresse e-mail<input name="email" id="igt-user-login-email" type="email" autocomplete="username" required></label><label class="full">Mot de passe<input name="password" id="igt-user-login-password" type="password" autocomplete="current-password" required></label><button class="full" type="submit">Se connecter</button><button class="full" type="button" id="igt-user-passkey-login">🫆 Se connecter avec son empreinte digitale</button></form>
 <form class="igt-user-form" id="igt-user-register-form" hidden>
@@ -2430,5 +2430,17 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  .igt-auth-gate-option p{min-height:0}
  .igt-auth-gate-card h1{font-size:22px}
 }
+</style>
+
+<style id="igt-auth-gate-original-button-layout">
+/* Accueil : connexion à gauche, inscription à droite, administration centrée en dessous */
+.igt-auth-gate-card{width:min(620px,100%);text-align:center}
+.igt-auth-gate-card>p{margin:10px auto 22px;max-width:540px}
+.igt-auth-gate-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%;margin:0 auto!important}
+.igt-auth-gate-actions button{width:100%;min-width:0;min-height:49px;font-size:14px;font-weight:900;box-shadow:0 5px 14px rgba(0,0,0,.2)}
+.igt-auth-gate-actions button:first-child{background:#f3cd27;color:#102c5c;border-color:#f3cd27}
+.igt-auth-gate-actions button.secondary{background:transparent;color:#fff;border:1px solid #fff}
+.igt-auth-gate-admin{display:block!important;width:max-content;max-width:100%;margin:19px auto 0!important;padding:9px 17px;border:1px solid rgba(255,255,255,.8);border-radius:8px;color:#fff!important;font-weight:900;text-align:center;text-shadow:0 2px 4px #0008}
+@media(max-width:420px){.igt-auth-gate-card{padding:22px 15px}.igt-auth-gate-actions{gap:8px!important}.igt-auth-gate-actions button{padding:9px 6px;font-size:13px}}
 </style>
 </body></html>
