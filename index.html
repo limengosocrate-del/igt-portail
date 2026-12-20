@@ -1320,4 +1320,84 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 })();
 </script>
 
+
+<style id="igt-shortcuts-and-navigation-polish">
+/* Six cartes de services : centrage harmonieux et textes blancs bien lisibles */
+.igt-services-shortcuts .quick{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ justify-content:center!important;
+ align-items:stretch!important;
+ width:min(100% - 36px,1180px)!important;
+ max-width:1180px!important;
+ margin:24px auto!important;
+ gap:18px!important;
+}
+.igt-services-shortcuts .quick a{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ align-items:center!important;
+ text-align:center!important;
+ min-width:0!important;
+ min-height:158px!important;
+ padding:22px 18px!important;
+ box-sizing:border-box!important;
+}
+.igt-services-shortcuts .quick .quick-icon{
+ margin:0 auto 12px!important;
+}
+.igt-services-shortcuts .quick .quick-title{
+ color:#fff!important;
+ font-weight:900!important;
+ text-align:center!important;
+ text-shadow:0 2px 4px rgba(0,0,0,.72),0 1px 1px rgba(0,0,0,.85)!important;
+}
+.igt-services-shortcuts .quick .quick-desc{
+ color:#fff!important;
+ font-weight:700!important;
+ text-align:center!important;
+ text-shadow:0 2px 4px rgba(0,0,0,.72)!important;
+}
+.igt-services-shortcuts .quick a{
+ box-shadow:0 6px 16px rgba(0,0,0,.24)!important;
+}
+@media(max-width:900px){
+ .igt-services-shortcuts .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+@media(max-width:520px){
+ .igt-services-shortcuts .quick{width:calc(100% - 24px)!important;gap:10px!important;margin:18px auto!important}
+ .igt-services-shortcuts .quick a{min-height:140px!important;padding:15px 10px!important}
+ .igt-services-shortcuts .quick .quick-title{font-size:15px!important}
+ .igt-services-shortcuts .quick .quick-desc{font-size:12px!important}
+}
+/* Navigation : libellés plus grands, gras et soulignés par un trait RDC de 3 px */
+.igt-main-nav a{
+ position:relative!important;
+ font-size:clamp(14px,1.35vw,17px)!important;
+ font-weight:900!important;
+ letter-spacing:.15px!important;
+ padding:10px 5px 13px!important;
+ border-bottom:0!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.16)!important;
+}
+.igt-main-nav a:after{
+ content:""!important;
+ position:absolute!important;
+ left:0!important;right:0!important;bottom:3px!important;
+ height:3px!important;
+ border-radius:3px!important;
+ background:linear-gradient(90deg,#0876c9 0 33.33%,#f4d21f 33.33% 66.66%,#d62828 66.66% 100%)!important;
+ opacity:1!important;
+}
+.igt-main-nav a:hover,.igt-main-nav a:focus-visible{
+ border-bottom:0!important;
+ color:#f4d21f!important;
+}
+@media(max-width:700px){
+ .igt-main-nav a{font-size:clamp(11px,3.1vw,14px)!important;padding:8px 2px 12px!important}
+ .igt-main-nav a:after{bottom:2px!important;height:3px!important}
+}
+</style>
+
 </body></html>
