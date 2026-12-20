@@ -2097,7 +2097,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  async function overview(){
   const o=await api('admin_overview');state.stats=o.stats;state.notifications=o.notifications||[];badges();
   const names={plainte:'Plaintes',denonciation:'Signalements',correspondance:'Correspondances',inspection:'Inspections',formation:'Formations',authentification:'Authentifications'};
-  main.innerHTML=head('Tableau de bord','Suivi des activités et des demandes adressées à l’Inspection Générale du Travail.')+'<div class="igt-admin-stats"><div class="igt-admin-stat"><small>Demandes reçues</small><strong>'+state.stats.requests+'</strong><span>Toutes catégories</span></div><div class="igt-admin-stat"><small>À traiter</small><strong>'+state.stats.pending+'</strong><span>Nouvelles demandes</span></div><div class="igt-admin-stat"><small>En cours</small><strong>'+state.stats.in_progress+'</strong><span>Dossiers suivis</span></div><div class="igt-admin-stat"><small>Abonnés newsletter</small><strong>'+state.stats.subscribers+'</strong><span>Adresses actives</span></div></div><div class="igt-admin-card"><h3>Répartition par catégorie</h3><div class="igt-admin-type-grid">'+Object.keys(names).map(k=>'<div class="igt-admin-type"><strong>'+Number(state.stats.by_type[k]||0)+'</strong><span>'+names[k]+'</span></div>').join('')+'</div></div><div class="igt-admin-card"><h3>Demandes récentes</h3>'+table(o.recent_requests||[])+'</div>';
+  main.innerHTML=head('Tableau de bord','Suivi des activités et des demandes adressées à l’Inspection Générale du Travail.')+'<div class="igt-admin-stats"><div class="igt-admin-stat"><small>Demandes reçues</small><strong>'+state.stats.requests+'</strong><span>Toutes catégories</span></div><div class="igt-admin-stat"><small>À traiter</small><strong>'+state.stats.pending+'</strong><span>Nouvelles demandes</span></div><div class="igt-admin-stat"><small>En cours</small><strong>'+state.stats.in_progress+'</strong><span>Dossiers suivis</span></div><div class="igt-admin-stat"><small>Abonnés newsletter</small><strong>'+state.stats.subscribers+'</strong><span>Adresses actives</span></div><div class="igt-admin-stat"><small>Comptes utilisateurs</small><strong>'+state.stats.users+'</strong><span>Comptes portail enregistrés</span></div></div><div class="igt-admin-card"><h3>Répartition par catégorie</h3><div class="igt-admin-type-grid">'+Object.keys(names).map(k=>'<div class="igt-admin-type"><strong>'+Number(state.stats.by_type[k]||0)+'</strong><span>'+names[k]+'</span></div>').join('')+'</div></div><div class="igt-admin-card"><h3>Demandes récentes</h3>'+table(o.recent_requests||[])+'</div>';
   bindRefresh();bindRows();
  }
  function table(rows){
@@ -2168,7 +2168,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  }
  document.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view,true).catch(e=>toast(e.message,true))));
  document.getElementById('igt-admin-notifications').onclick=()=>navigate('notifications',true).catch(e=>toast(e.message,true));
- document.getElementById('igt-admin-logout').onclick=async()=>{await db.auth.signOut();dash.hidden=true;document.body.style.overflow='';const modal=document.getElementById('igt-admin-modal');if(modal){modal.hidden=false;document.body.style.overflow='hidden'}toast('Vous êtes déconnecté(e).')};
+ document.getElementById('igt-admin-logout').onclick=async()=>{try{const session=await db.auth.getSession();if(session.data.session?.user?.email)try{localStorage.setItem('igt_portal_last_email',session.data.session.user.email)}catch{}await db.auth.signOut();dash.hidden=true;window.igtLockPortal?.();toast('Vous êtes déconnecté(e).')}catch(e){toast(e.message,true)}};
  detail.addEventListener('click',e=>{if(e.target===detail)detail.hidden=true});composer.addEventListener('click',e=>{if(e.target===composer)composer.hidden=true});
  async function open(){const o=await api('admin_session');state.user=o.user;state.profile=o.profile;document.getElementById('igt-admin-user').textContent=(o.profile.display_name||o.user.email)+' · '+o.profile.role;dash.hidden=false;document.body.style.overflow='hidden';await navigate('overview',true);if(!window.igtAdminPoll)window.igtAdminPoll=setInterval(()=>{if(dash.hidden)return;api('admin_overview').then(o=>{state.stats=o.stats;state.notifications=o.notifications||[];badges();if(state.view==='overview'){const v=main.querySelectorAll('.igt-admin-stat strong');if(v.length>=4){v[0].textContent=state.stats.requests;v[1].textContent=state.stats.pending;v[2].textContent=state.stats.in_progress;v[3].textContent=state.stats.subscribers;}}}).catch(()=>{})},45000)}
  window.igtAdminDashboard={open:async()=>{try{await open()}catch(e){dash.hidden=true;document.body.style.overflow='';toast(e.message,true);throw e}},close:()=>{dash.hidden=true;document.body.style.overflow=''}};
@@ -2184,7 +2184,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 .igt-user-badge[hidden],#igt-auth-gate[hidden],#igt-user-auth-modal[hidden],#igt-user-inbox[hidden],#igt-user-account-menu[hidden]{display:none!important}
 .igt-user-pop{position:absolute;right:0;top:49px;z-index:10040;width:min(280px,calc(100vw - 28px));padding:14px;background:#fff;border:1px solid #dce5f1;border-radius:12px;box-shadow:0 16px 42px #061b3b30;color:#17243a}
 .igt-user-pop strong{display:block;color:#123d68;font-size:13px;overflow-wrap:anywhere}.igt-user-pop small{display:block;color:#64748b;margin:5px 0 12px}
-.igt-user-controls{position:relative}
+ .igt-user-controls{position:relative}.igt-admin-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 .igt-user-modal{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:14px;background:rgba(3,16,37,.78);backdrop-filter:blur(8px);overflow:auto}
 .igt-user-modal[hidden]{display:none}
 .igt-user-card{position:relative;width:min(650px,100%);max-height:94vh;overflow:auto;padding:clamp(19px,4vw,30px);border:1px solid #dce5f1;border-top:5px solid #f3cd27;border-radius:17px;background:#fff;box-shadow:0 25px 90px #0005;color:#17243a}
@@ -2251,7 +2251,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   if(!controls){controls=document.createElement('div');controls.className='igt-user-controls';controls.innerHTML='<button type="button" class="igt-user-icon-btn" id="igt-user-bell" aria-label="Ma boîte de réception">✉<span class="igt-user-badge" id="igt-user-unread" hidden>0</span></button><button type="button" class="igt-user-icon-btn" id="igt-user-account">👤 <span id="igt-user-shortname">Mon compte</span></button><div class="igt-user-pop" id="igt-user-account-menu" hidden><strong id="igt-user-account-email"></strong><small>Compte utilisateur du portail IGT</small><button type="button" class="igt-admin-action ghost" id="igt-user-signout">Déconnexion</button></div>';
    nav.append(controls);
    controls.querySelector('#igt-user-bell').onclick=()=>openInbox();
-   controls.querySelector('#igt-user-account').onclick=()=>{const m=controls.querySelector('#igt-user-account-menu');m.hidden=!m.hidden};
+   controls.querySelector('#igt-user-account').onclick=()=>{if(!currentUser){openAuth('igt-user-login-form');return}const m=controls.querySelector('#igt-user-account-menu');m.hidden=!m.hidden};
    controls.querySelector('#igt-user-signout').onclick=async()=>{saveEmail(currentUser.email||'');await db.auth.signOut();};
    document.addEventListener('click',e=>{if(controls&&!controls.contains(e.target))controls.querySelector('#igt-user-account-menu').hidden=true});
   }
@@ -2274,6 +2274,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  async function openInbox(){inbox.hidden=false;document.body.style.overflow='hidden';try{await loadInbox()}catch(e){document.getElementById('igt-user-inbox-list').textContent=e.message}}
  function unlock(){gate.hidden=true;document.body.style.overflow='';updateHeader();loadInbox().catch(()=>{});if(poll)clearInterval(poll);poll=setInterval(()=>loadInbox().catch(()=>{}),30000)}
  function lock(){currentUser=null;currentAccount=null;gate.hidden=false;document.body.style.overflow='hidden';if(poll)clearInterval(poll);inbox.hidden=true;authModal.hidden=true;updateHeader();}
+ window.igtLockPortal=lock;
  document.getElementById('igt-gate-login').onclick=()=>openAuth('igt-user-login-form');
  document.getElementById('igt-gate-register').onclick=()=>openAuth('igt-user-register-form');
  document.getElementById('igt-gate-admin').onclick=e=>{e.preventDefault();gate.hidden=true;document.getElementById('igt-admin-open')?.click();};
@@ -2319,6 +2320,9 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  });
  (async()=>{const {data,error}=await db.auth.getSession();if(error||!data.session){lock();return}const user=data.session.user;try{const {data:profile}=await db.from('profiles').select('role,is_active').eq('id',user.id).maybeSingle();if(profile&&profile.is_active&&['admin','super_admin'].includes(profile.role)){currentUser=user;gate.hidden=true;return}await ensureAccount(user);if(currentAccount)unlock();else lock()}catch{lock()}})();
 })();
+
+ const originalOpenRequest=window.openRequest;
+ if(typeof originalOpenRequest==='function')window.openRequest=function(type){if(currentAccount){const form=document.getElementById('requestForm');if(form){const full=form.querySelector('[name="full_name"]'),email=form.querySelector('[name="email"]'),phone=form.querySelector('[name="phone"]');if(full)full.value=[currentAccount.prenom,currentAccount.nom,currentAccount.post_nom].filter(Boolean).join(' ');if(email)email.value=currentAccount.email||currentUser?.email||'';if(phone)phone.value=currentAccount.telephone||'';}}return originalOpenRequest(type)};
 </script>
 
 </body></html>
