@@ -1637,4 +1637,29 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 }
 </style>
 
+
+<style id="igt-article-full-scroll-v2">
+/* Chaque fiche « En savoir plus » reste entièrement consultable, du début jusqu'au dernier paragraphe. */
+.igt-article-overlay{
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ overscroll-behavior:contain;
+}
+.igt-article-panel{
+ max-height:calc(100dvh - 36px)!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
+ flex:0 0 auto!important;
+ margin-block:auto!important;
+}
+#igt-article-content{min-height:0;overflow:visible!important}
+@media(max-width:700px){
+ .igt-article-overlay{padding:8px!important}
+ .igt-article-panel{max-height:calc(100dvh - 16px)!important;margin-block:0!important;width:100%!important}
+}
+</style>
 </body></html>
