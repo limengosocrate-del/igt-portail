@@ -1509,14 +1509,10 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 </style>
 
 <style id="igt-unified-tree-background">
-/* Un seul fond photographique conservé : le paysage arboré au bord du fleuve Congo. */
-.igt-tree-background{
- position:relative!important;
- isolation:isolate!important;
-}
+/* Un fond unique, fixe pendant le défilement : les sections défilent visuellement devant le paysage. */
 #services:after,.igt-article-panel:after,.igt-menu-panel:after,#requestPanel:after,
 #igt-reference-public:after,#actualites:after,#institution:after,#igt-acces-rapide:after,
-#missions:after,#documents:after,#couverture-territoriale:after{
+#missions:after,#documents:after,#couverture-territoriale:after,#contact:after{
  content:"";
  position:absolute;
  inset:0;
@@ -1527,20 +1523,30 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  background-position:center 42%;
  background-size:cover;
  background-repeat:no-repeat;
+ background-attachment:fixed;
  opacity:.27;
 }
 #services,.igt-article-panel,.igt-menu-panel,#requestPanel,#igt-reference-public,
-#actualites,#institution,#igt-acces-rapide,#missions,#documents,#couverture-territoriale{
+#actualites,#institution,#igt-acces-rapide,#missions,#documents,#couverture-territoriale,#contact{
  position:relative!important;
  isolation:isolate!important;
 }
 #services .wrap,#igt-reference-public .wrap,#actualites .wrap,#institution .wrap,
 #igt-acces-rapide .wrap,#missions .wrap,#documents .wrap,#couverture-territoriale .wrap,
-.igt-article-panel>* ,.igt-menu-panel>* ,#requestPanel>*{
+#contact .contact-wrap,.igt-article-panel>* ,.igt-menu-panel>* ,#requestPanel>*{
  position:relative;
  z-index:1;
 }
 #services:before{z-index:0!important}
 #services .wrap{z-index:1!important}
+/* Contraste et superposition propres dans la rubrique Contact, sans masquer ses coordonnées. */
+#contact:after{opacity:.30}
+@media(max-width:700px){
+ #services:after,.igt-article-panel:after,.igt-menu-panel:after,#requestPanel:after,
+ #igt-reference-public:after,#actualites:after,#institution:after,#igt-acces-rapide:after,
+ #missions:after,#documents:after,#couverture-territoriale:after,#contact:after{
+  background-position:center center;
+ }
+}
 </style>
 </body></html>
