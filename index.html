@@ -2419,7 +2419,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
    controls.querySelector('#igt-user-mail').onclick=()=>openInbox();
    controls.querySelector('#igt-user-bell').onclick=async()=>{const menu=controls.querySelector('#igt-user-notification-menu');menu.hidden=!menu.hidden;controls.querySelector('#igt-user-bell').setAttribute('aria-expanded',String(!menu.hidden));if(!menu.hidden)await loadNewsNotifications(true).catch(()=>{});};
    controls.querySelector('#igt-user-open-inbox').onclick=()=>{controls.querySelector('#igt-user-notification-menu').hidden=true;openInbox()};
-   controls.querySelector('#igt-user-account').onclick=()=>{if(!currentUser){openAuth('igt-user-login-form');return}const m=controls.querySelector('#igt-user-account-menu');m.hidden=!m.hidden};
+   controls.querySelector('#igt-user-account').onclick=()=>{if(!currentUser){openAuth('igt-user-login-form');return}if(currentPortalRole){settingsModal.hidden=false;document.body.style.overflow='hidden';controls.querySelector('#igt-user-account-menu').hidden=true;loadAdminAccountDetails().catch(()=>{const box=document.getElementById('igt-admin-account-details');if(box)box.textContent='Les informations du compte sont momentanément indisponibles.'});return}const m=controls.querySelector('#igt-user-account-menu');m.hidden=!m.hidden};
    controls.querySelector('#igt-user-settings-open').onclick=()=>{settingsModal.hidden=false;document.body.style.overflow='hidden';controls.querySelector('#igt-user-account-menu').hidden=true;if(currentPortalRole)loadAdminAccountDetails().catch(()=>{const box=document.getElementById('igt-admin-account-details');if(box)box.textContent='Les informations du compte sont momentanément indisponibles.'})};
    controls.querySelector('#igt-user-passkey-register').onclick=()=>registerPortalPasskey();
    controls.querySelector('#igt-user-signout').onclick=async()=>{saveEmail(currentUser.email||'');await portalPresence('user_presence_offline').catch(()=>{});await db.auth.signOut();};
@@ -2546,21 +2546,37 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  document.getElementById('igt-admin-passkey')?.addEventListener('click',async()=>{
   const btn=document.getElementById('igt-admin-passkey');btn.disabled=true;
   try{
-   if(!window.SimpleWebAuthnBrowser?.startRegistration)throw new Error('La sécurité biométrique n’est pas disponible sur ce navigateur. Vous pouvez continuer avec votre adresse e-mail et votre mot de passe.');
+   const webauthn=await ensureBiometricLibrary();
    const opt=await passkeyApi('admin_passkey_register_options');
-   const response=await window.SimpleWebAuthnBrowser.startRegistration({optionsJSON:opt.options});
+   const response=await webauthn.startRegistration({optionsJSON:opt.options});
    const result=await passkeyApi('admin_passkey_register_verify',{challenge_id:opt.challenge_id,response});
    toast(result.message||'Protection biométrique activée sur cet appareil.');
   }catch(err){toast(err.message||'Impossible d’enregistrer cet appareil.',true)}finally{btn.disabled=false}
  });
 
+ async function ensureBiometricLibrary(){
+  if(window.SimpleWebAuthnBrowser?.startRegistration)return window.SimpleWebAuthnBrowser;
+  if(!window.isSecureContext)throw new Error('La protection biométrique nécessite une connexion sécurisée (HTTPS). Ouvrez le portail avec son adresse officielle.');
+  if(!window.PublicKeyCredential)throw new Error('Cet appareil ou ce navigateur ne prend pas en charge la protection biométrique. Vous pouvez utiliser votre adresse e-mail et votre mot de passe.');
+  if(!window.igtWebAuthnLibraryPromise){
+   window.igtWebAuthnLibraryPromise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://unpkg.com/@simplewebauthn/browser@13.3.2/dist/bundle/index.umd.min.js';
+    script.onload=()=>window.SimpleWebAuthnBrowser?.startRegistration?resolve(window.SimpleWebAuthnBrowser):reject(new Error('Le service de sécurité n’a pas pu être chargé. Vérifiez votre connexion Internet puis réessayez.'));
+    script.onerror=()=>reject(new Error('Le service de sécurité n’a pas pu être chargé. Vérifiez votre connexion Internet puis réessayez.'));
+    document.head.appendChild(script);
+   });
+  }
+  return window.igtWebAuthnLibraryPromise;
+ }
  async function registerPortalPasskey(){
-  const btn=controls?.querySelector('#igt-user-passkey-register');if(btn)btn.disabled=true;
+  const btn=controls?.querySelector('#igt-user-passkey-register'),isAdmin=!!currentPortalRole;if(btn)btn.disabled=true;
   try{
-   if(!window.SimpleWebAuthnBrowser?.startRegistration)throw new Error('La sécurité biométrique n’est pas disponible sur ce navigateur. Vous pouvez continuer avec votre adresse e-mail et votre mot de passe.');
-   const opt=await passkeyApi('portal_passkey_register_options');
-   const response=await window.SimpleWebAuthnBrowser.startRegistration({optionsJSON:opt.options});
-   const result=await passkeyApi('portal_passkey_register_verify',{challenge_id:opt.challenge_id,response});
+   const webauthn=await ensureBiometricLibrary();
+   const actionPrefix=isAdmin?'admin':'portal';
+   const opt=await passkeyApi(actionPrefix+'_passkey_register_options');
+   const response=await webauthn.startRegistration({optionsJSON:opt.options});
+   const result=await passkeyApi(actionPrefix+'_passkey_register_verify',{challenge_id:opt.challenge_id,response});
    toastUser(result.message||'Protection biométrique activée sur cet appareil.');
   }catch(err){toastUser(err.message||'Impossible d’enregistrer cet appareil.')}finally{if(btn)btn.disabled=false}
  }
