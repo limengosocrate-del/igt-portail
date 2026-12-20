@@ -2228,12 +2228,12 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
    <img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="Logo de l’Inspection Générale du Travail">
    <div class="igt-gate-institution-name">
     <span>RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</span>
-    <strong>INSPECTION GÉNÉRALE DU TRAVAIL</strong>
     <small>MINISTÈRE DE L’EMPLOI ET DU TRAVAIL</small>
+    <strong>INSPECTION GÉNÉRALE DU TRAVAIL</strong>
    </div>
   </div>
   <div class="igt-gate-divider" aria-hidden="true"></div>
-  <h1>Bienvenue sur le portail numérique de l’IGT</h1>
+  <h1>Portail numérique de l’Inspection Générale du Travail</h1>
   <p class="igt-gate-intro">Bienvenue sur le portail numérique de l’Inspection Générale du Travail (IGT), votre plateforme officielle d’information et de services. Consultez les communications institutionnelles, accédez aux services de l’IGT et effectuez vos démarches ou transmettez vos demandes en ligne, simplement et en toute sécurité.</p>
   <div class="igt-auth-gate-actions"><button id="igt-gate-login">Se connecter</button><button id="igt-gate-register" class="secondary">Créer un compte</button></div>
  </div>
@@ -2725,6 +2725,53 @@ body{overflow-x:hidden!important}
   width:100%;min-height:56px;margin:10px 0 2px;padding:15px 12px;
   background:linear-gradient(135deg,#07549a,#123d78)!important;
   color:#fff!important;box-shadow:0 -5px 14px rgba(5,35,75,.18),0 7px 18px rgba(5,55,105,.3)!important;
+ }
+}
+</style>
+
+<style id="igt-auth-gate-institutional-layout-v4">
+/* Identité institutionnelle alignée et contenu de bienvenue équilibré. */
+#igt-auth-gate .igt-gate-institution{
+ width:min(690px,100%);display:flex;align-items:center;justify-content:center;
+ gap:clamp(13px,2.5vw,24px);margin:0 auto 22px;text-align:left;
+}
+#igt-auth-gate .igt-gate-institution-name{
+ display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+ min-width:0;max-width:100%;
+}
+#igt-auth-gate .igt-gate-institution-name span{
+ color:#ffe477;font-weight:900;line-height:1.35;
+}
+#igt-auth-gate .igt-gate-institution-name small{
+ display:block;width:auto;max-width:100%;padding:0;margin:0;
+ border:0;border-radius:0;background:transparent!important;
+ color:#102c5c!important;font-size:clamp(10px,1.45vw,13px);
+ font-weight:900!important;letter-spacing:.55px!important;line-height:1.4;
+}
+#igt-auth-gate .igt-gate-institution-name strong{
+ color:#fff;font-size:clamp(14px,2.1vw,20px);
+ font-weight:900;line-height:1.25;letter-spacing:.25px;
+}
+#igt-auth-gate .igt-auth-gate-card h1{
+ max-width:660px;margin:0 auto 13px;text-align:center;
+ text-wrap:balance;line-height:1.22;
+}
+#igt-auth-gate .igt-auth-gate-card .igt-gate-intro{
+ width:min(620px,100%);max-width:620px;margin:0 auto;
+ padding:0 5px 2px;text-align:center;text-wrap:pretty;
+ font-size:clamp(13px,1.55vw,15px);line-height:1.75;
+}
+#igt-auth-gate .igt-auth-gate-actions{width:min(480px,100%);margin:22px auto 0}
+@media(max-width:600px){
+ #igt-auth-gate .igt-gate-institution{width:100%;gap:11px;justify-content:center}
+ #igt-auth-gate .igt-gate-institution img{width:68px;height:68px}
+ #igt-auth-gate .igt-gate-institution-name{max-width:calc(100% - 82px)}
+ #igt-auth-gate .igt-gate-institution-name span{font-size:9px;letter-spacing:.45px}
+ #igt-auth-gate .igt-gate-institution-name small{font-size:9px;letter-spacing:.15px!important}
+ #igt-auth-gate .igt-gate-institution-name strong{font-size:13px;letter-spacing:0}
+ #igt-auth-gate .igt-auth-gate-card h1{max-width:100%;font-size:22px;line-height:1.25}
+ #igt-auth-gate .igt-auth-gate-card .igt-gate-intro{
+  width:100%;max-width:100%;padding:0 2px;font-size:12.5px;line-height:1.65;
  }
 }
 </style>
