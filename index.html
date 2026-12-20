@@ -2233,8 +2233,8 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
    </div>
   </div>
   <div class="igt-gate-divider" aria-hidden="true"></div>
-  <h1>Portail numérique de l’Inspection Générale du Travail</h1>
-  <p class="igt-gate-intro">Bienvenue sur le portail numérique de l’Inspection Générale du Travail (IGT), votre plateforme officielle d’information et de services. Consultez les communications institutionnelles, accédez aux services de l’IGT et effectuez vos démarches ou transmettez vos demandes en ligne, simplement et en toute sécurité.</p>
+  <h1>Bienvenue sur le Portail numérique de l’Inspection Générale du Travail</h1>
+  <p class="igt-gate-intro">Le portail numérique de l’Inspection Générale du Travail (IGT), votre plateforme officielle d’information et de services. Consultez les communications institutionnelles, accédez aux services de l’IGT et effectuez vos démarches ou transmettez vos demandes en ligne, simplement et en toute sécurité.</p>
   <div class="igt-auth-gate-actions"><button id="igt-gate-login">Se connecter</button><button id="igt-gate-register" class="secondary">Créer un compte</button></div>
  </div>
 </div>
@@ -2773,5 +2773,54 @@ body{overflow-x:hidden!important}
  #igt-auth-gate .igt-auth-gate-card .igt-gate-intro{
   width:100%;max-width:100%;padding:0 2px;font-size:12.5px;line-height:1.65;
  }
+}
+</style>
+
+<style id="igt-portal-welcome-final-refinements">
+/* Identité institutionnelle : trois lignes de même corps et de même hiérarchie. */
+#igt-auth-gate .igt-gate-institution-name{gap:4px}
+#igt-auth-gate .igt-gate-institution-name span,
+#igt-auth-gate .igt-gate-institution-name small,
+#igt-auth-gate .igt-gate-institution-name strong{
+ display:block;width:auto;max-width:100%;margin:0;padding:0;
+ color:#fff!important;font-size:13px!important;font-weight:900!important;
+ letter-spacing:.35px!important;line-height:1.3!important;
+ text-transform:uppercase;
+}
+#igt-auth-gate .igt-gate-institution-name small{
+ background:transparent!important;border:0!important;border-radius:0!important;
+}
+/* Bienvenue : marges rapprochées et largeur commune pour un alignement net. */
+#igt-auth-gate .igt-auth-gate-card{padding-top:clamp(20px,3vw,32px);padding-bottom:clamp(20px,3vw,32px)}
+#igt-auth-gate .igt-gate-institution{margin-bottom:13px}
+#igt-auth-gate .igt-gate-divider{margin-bottom:14px}
+#igt-auth-gate .igt-auth-gate-card h1{
+ width:min(620px,100%);max-width:620px;margin:0 auto 8px;
+}
+#igt-auth-gate .igt-auth-gate-card .igt-gate-intro{
+ width:min(620px,100%);max-width:620px;margin:0 auto;
+ padding:0;text-align:center;line-height:1.55;
+}
+/* Dans les fenêtres de connexion et d’inscription, le lien alternatif apparaît dessous. */
+#igt-user-auth-modal #igt-user-switch{
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:2px!important;margin-top:14px;text-align:center;
+}
+#igt-user-auth-modal #igt-user-switch .igt-user-link{
+ display:block!important;margin:0!important;padding:5px 9px!important;
+}
+#igt-user-auth-modal #igt-user-switch .igt-user-link[hidden]{display:none!important}
+@media(max-width:600px){
+ #igt-auth-gate .igt-gate-institution{margin-bottom:10px;gap:9px}
+ #igt-auth-gate .igt-gate-institution-name{gap:3px}
+ #igt-auth-gate .igt-gate-institution-name span,
+ #igt-auth-gate .igt-gate-institution-name small,
+ #igt-auth-gate .igt-gate-institution-name strong{
+  font-size:10px!important;letter-spacing:.12px!important;line-height:1.3!important;
+ }
+ #igt-auth-gate .igt-gate-divider{margin-bottom:11px}
+ #igt-auth-gate .igt-auth-gate-card h1{margin-bottom:7px;font-size:21px}
+ #igt-auth-gate .igt-auth-gate-card .igt-gate-intro{font-size:12px;line-height:1.5}
 }
 </style>
