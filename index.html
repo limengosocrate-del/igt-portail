@@ -882,17 +882,12 @@ body.igt-high-contrast .tile,body.igt-high-contrast .post,body.igt-high-contrast
  if(!header)return;
  // Retire définitivement la barre d'outils ajoutée lors de la version précédente.
  document.querySelectorAll('.igt-portal-tools').forEach(el=>el.remove());
- // Sélecteur de langue : traduction intégrale par le service externe Google Traduction.
- if(!document.querySelector('.igt-language-wrap')){
-  const wrap=document.createElement('div');wrap.className='igt-language-wrap';
-  wrap.innerHTML='<button class="igt-language-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Choisir la langue du portail">🌐 Langue ▾</button><div class="igt-language-menu" role="menu" hidden><button type="button" role="menuitem" data-lang="fr">Français</button><button type="button" role="menuitem" data-lang="en">English</button><button type="button" role="menuitem" data-lang="ln">Lingála</button><button type="button" role="menuitem" data-lang="sw">Kiswahili</button><button type="button" role="menuitem" data-lang="kg">Kikongo ya leta</button><button type="button" role="menuitem" data-lang="lua">Tshiluba</button><div class="igt-language-note">La traduction complète s’ouvre via Google Traduction. La disponibilité peut varier selon la langue.</div></div>';
-  header.append(wrap);
-  const toggle=wrap.querySelector('.igt-language-toggle'),menu=wrap.querySelector('.igt-language-menu');
-  toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});
-  menu.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus()}}));
-  menu.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;const lang=b.dataset.lang;if(lang==='fr'){const original=new URL(location.href).searchParams.get('u');location.href=original||location.href;return}toggle.textContent='Chargement…';menu.hidden=true;toggle.setAttribute('aria-expanded','false');const url='https://translate.google.com/translate?sl=fr&tl='+encodeURIComponent(lang)+'&u='+encodeURIComponent(location.href);location.href=url;});
-  document.addEventListener('click',e=>{if(!wrap.contains(e.target)){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}});
- }
+ // Interface en français uniquement : aucune redirection ni traduction externe.
+ document.querySelectorAll('.igt-language-wrap').forEach(el=>el.remove());
+ const language=document.createElement('div');
+ language.className='igt-language-wrap';
+ language.innerHTML='<span class="igt-language-static" lang="fr">🌐 Français</span>';
+ header.append(language);
  document.addEventListener('click',e=>{const link=e.target.closest?.('[data-igt-request]');if(!link)return;e.preventDefault();e.stopPropagation();if(typeof window.openRequest==='function')window.openRequest(link.dataset.igtRequest);},true);
  const quick=document.querySelector('main .quick');
  if(!quick)return;
@@ -951,6 +946,40 @@ body.igt-high-contrast .tile,body.igt-high-contrast .post,body.igt-high-contrast
  .wrap,.igt-services-shortcuts .quick,.igt-public-section .wrap,.igt-newsletter .wrap,.igt-coverage-section .wrap{width:calc(100% - 24px)!important}
  .igt-menu-panel{width:100%!important}
  .igt-language-menu{width:230px!important;max-height:65vh}
+}
+</style>
+
+<style id="igt-full-width-night-services">
+/* Présentation pleine largeur : marges latérales supprimées, gouttières intérieures maîtrisées */
+html,body{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;overflow-x:hidden}
+.wrap,.igt-header-inner,.igt-services-shortcuts .quick,.igt-public-section .wrap,.igt-newsletter .wrap,.igt-coverage-section .wrap{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+ padding-left:clamp(18px,2.2vw,36px)!important;padding-right:clamp(18px,2.2vw,36px)!important;box-sizing:border-box!important
+}
+.igt-services-shortcuts{width:100%!important}
+.igt-services-shortcuts .quick{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.igt-services-shortcuts .quick a{
+ min-width:0;min-height:154px!important;padding:24px!important;border:1px solid #46566c!important;
+ border-radius:13px!important;
+ background:linear-gradient(135deg,#071a36 0%,#142943 62%,#344153 100%)!important;
+ color:#fff!important;box-shadow:0 9px 24px rgba(5,18,38,.19)!important;
+}
+.igt-services-shortcuts .quick a:hover,.igt-services-shortcuts .quick a:focus-visible{
+ background:linear-gradient(135deg,#10294b 0%,#263b55 65%,#46566b 100%)!important;
+ border-color:#d7b94b!important;box-shadow:0 12px 28px rgba(5,18,38,.27)!important;
+}
+.igt-services-shortcuts .quick .quick-icon{color:#f2d46b!important;text-shadow:none!important}
+.igt-services-shortcuts .quick .quick-title{color:#fff!important;text-shadow:none!important;font-size:16px!important}
+.igt-services-shortcuts .quick .quick-desc{color:#d9e1eb!important;font-size:13px!important;line-height:1.5!important}
+.igt-language-wrap{position:absolute!important;right:clamp(18px,2.2vw,36px)!important;top:12px!important;z-index:100001!important}
+.igt-language-static{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #dce5f1;border-radius:8px;background:#fff;color:#12366b;font:800 13px 'DM Sans',Arial,sans-serif}
+@media(max-width:900px){.igt-services-shortcuts .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){
+ .wrap,.igt-header-inner,.igt-services-shortcuts .quick,.igt-public-section .wrap,.igt-newsletter .wrap,.igt-coverage-section .wrap{padding-left:12px!important;padding-right:12px!important}
+ .igt-services-shortcuts .quick{gap:10px!important}
+ .igt-services-shortcuts .quick a{min-height:136px!important;padding:16px!important}
+ .igt-services-shortcuts .quick .quick-title{font-size:14px!important}
+ .igt-services-shortcuts .quick .quick-desc{font-size:11px!important}
 }
 </style>
 </body></html>
