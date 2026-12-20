@@ -2292,10 +2292,18 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   composerBox.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,fd=new FormData(form),btn=form.querySelector('button[type=submit]');btn.disabled=true;try{await api('admin_reply_user',{user_id:userId,subject:fd.get('subject'),body:fd.get('body')});composer.hidden=true;toast('Réponse envoyée dans la boîte de réception de l’utilisateur.')}catch(err){toast(err.message,true)}finally{btn.disabled=false}});
   composer.hidden=false;
  }
+ function ensureAdminReturnButton(){
+  if(main.hidden||state.view==='menu')return;
+  let bar=main.querySelector('.igt-admin-view-toolbar');
+  if(!bar){bar=document.createElement('div');bar.className='igt-admin-view-toolbar';bar.innerHTML='<button type="button" class="igt-admin-return-menu">← Retour aux services administratifs</button>';main.prepend(bar)}
+  const btn=bar.querySelector('.igt-admin-return-menu');if(btn&&!btn.dataset.bound){btn.dataset.bound='1';btn.addEventListener('click',returnToAdminMenu)}
+ }
+ const adminReturnObserver=new MutationObserver(()=>{if(state.view!=='menu')ensureAdminReturnButton()});
+ adminReturnObserver.observe(main,{childList:true});
  function returnToAdminMenu(){
   state.view='menu';try{sessionStorage.setItem('igt_admin_active_view_v1','menu')}catch{}
-  main.hidden=true;adminMenu.hidden=false;document.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.classList.remove('active'));
-  window.scrollTo({top:0,behavior:'smooth'});
+  main.hidden=false;adminMenu.hidden=false;document.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.classList.remove('active'));
+  overview().catch(e=>toast(e.message,true));window.scrollTo({top:0,behavior:'smooth'});
  }
  async function navigate(view,force){
   if(view==='menu'){returnToAdminMenu();return}
@@ -2304,8 +2312,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   adminMenu.hidden=true;main.hidden=false;
   document.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
   if(view==='users')await users();else if(view==='online')await onlineUsers();else if(view==='requests')await requests(!!force);else if(view==='newsletter')await newsletter();else if(view==='posts')await posts();else if(view==='notifications')await notifications();
-  main.insertAdjacentHTML('afterbegin','<div class="igt-admin-view-toolbar"><button type="button" class="igt-admin-return-menu" id="igt-admin-return-menu">← Retour aux services administratifs</button></div>');
-  document.getElementById('igt-admin-return-menu')?.addEventListener('click',returnToAdminMenu);
+  ensureAdminReturnButton();
   window.scrollTo({top:0,behavior:'smooth'});
  }
  document.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view,true).catch(e=>toast(e.message,true))));
@@ -2316,7 +2323,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  document.getElementById('igt-admin-open-public').onclick=()=>{dash.hidden=true;detail.hidden=true;composer.hidden=true;document.body.style.overflow='';window.scrollTo({top:0,behavior:'smooth'});};
  document.getElementById('igt-admin-logout').onclick=async()=>{try{const session=await db.auth.getSession();if(session.data.session?.user?.email)try{localStorage.setItem('igt_portal_last_email',session.data.session.user.email)}catch{}try{sessionStorage.removeItem('igt_admin_active_view_v1')}catch{}await db.auth.signOut();dash.hidden=true;window.igtLockPortal?.();toast('Vous êtes déconnecté(e).')}catch(e){toast(e.message,true)}};
  detail.addEventListener('click',e=>{if(e.target===detail)detail.hidden=true});composer.addEventListener('click',e=>{if(e.target===composer)composer.hidden=true});
- async function open(){const o=await api('admin_session');state.user=o.user;state.profile=o.profile;document.getElementById('igt-admin-user').textContent=(o.profile.display_name||o.user.email)+' · '+o.profile.role;dash.hidden=false;document.body.style.overflow='hidden';let restoredView='menu';try{const saved=sessionStorage.getItem('igt_admin_active_view_v1');if(['menu','users','online','requests','newsletter','posts','notifications'].includes(saved))restoredView=saved}catch{}await navigate(restoredView,true);if(!window.igtAdminPoll)window.igtAdminPoll=setInterval(()=>{if(dash.hidden)return;api('admin_overview').then(async o=>{state.stats=o.stats;state.notifications=o.notifications||[];badges();if(state.view==='online')await onlineUsers();}).catch(()=>{})},45000)}
+ async function open(){const o=await api('admin_session');state.user=o.user;state.profile=o.profile;document.getElementById('igt-admin-user').textContent=(o.profile.display_name||o.user.email)+' · '+o.profile.role;dash.hidden=false;document.body.style.overflow='hidden';let restoredView='menu';try{const saved=sessionStorage.getItem('igt_admin_active_view_v1');if(['menu','users','online','requests','newsletter','posts','notifications'].includes(saved))restoredView=saved}catch{}if(restoredView==='menu'){adminMenu.hidden=false;main.hidden=false;await overview()}else await navigate(restoredView,true);if(!window.igtAdminPoll)window.igtAdminPoll=setInterval(()=>{if(dash.hidden)return;api('admin_overview').then(async o=>{state.stats=o.stats;state.notifications=o.notifications||[];badges();if(state.view==='online')await onlineUsers();}).catch(()=>{})},45000)}
  window.igtAdminDashboard={open:async()=>{try{await open()}catch(e){dash.hidden=true;document.body.style.overflow='';toast(e.message,true);throw e}},close:()=>{dash.hidden=true;document.body.style.overflow=''}};
 })();
 </script>
@@ -3063,6 +3070,20 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 .igt-admin-return-menu{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:43px!important;padding:10px 16px!important;border:1px solid #c8d7e8!important;border-left:4px solid #f1c928!important;border-radius:9px!important;background:#fff!important;color:#123d68!important;font-size:14px!important;font-weight:900!important;box-shadow:0 4px 12px rgba(18,61,104,.08)!important;cursor:pointer!important}
 .igt-admin-return-menu:hover{background:#f1f6fc!important;border-color:#d8b925!important}
 @media(max-width:420px){.igt-admin-nav{padding:15px 10px!important}.igt-admin-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.igt-admin-nav .igt-admin-side-btn{min-height:132px!important;padding:11px 8px!important}.igt-admin-nav .quick-icon{width:43px!important;height:39px!important;font-size:22px!important}.igt-admin-nav .quick-title{font-size:12px!important}.igt-admin-nav .quick-desc{font-size:10px!important}}
+</style><style id="igt-admin-final-navigation-layout">
+.igt-admin-layout{display:flex!important;flex-direction:column!important}
+.igt-admin-nav{order:1!important;width:min(1320px,100%)!important;margin:10px auto 18px!important}
+.igt-admin-main{order:2!important;width:100%!important}
+.igt-admin-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+.igt-admin-nav .igt-admin-side-btn{min-height:168px!important;padding:14px 11px!important;gap:7px!important}
+.igt-admin-nav .quick-icon{width:54px!important;height:48px!important;font-size:27px!important}
+.igt-admin-nav .quick-title{font-size:14px!important}
+.igt-admin-nav .quick-desc{font-size:12px!important}
+.igt-admin-main[hidden],.igt-admin-nav[hidden]{display:none!important}
+.igt-admin-view-toolbar{display:flex!important;margin:0 0 18px!important}
+.igt-admin-return-menu{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:43px!important;padding:10px 16px!important;border:1px solid #c8d7e8!important;border-left:4px solid #f1c928!important;border-radius:9px!important;background:#fff!important;color:#123d68!important;font-size:14px!important;font-weight:900!important;cursor:pointer!important;box-shadow:0 4px 12px rgba(18,61,104,.08)!important}
+.igt-admin-recent-requests{margin:0 0 26px!important}
+@media(max-width:620px){.igt-admin-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.igt-admin-nav .igt-admin-side-btn{min-height:138px!important;padding:10px 7px!important}.igt-admin-nav .quick-icon{width:43px!important;height:39px!important;font-size:22px!important}.igt-admin-nav .quick-title{font-size:12px!important}.igt-admin-nav .quick-desc{font-size:10px!important}.igt-admin-main{padding:12px 9px!important}}
 </style></body></html>
 <style id="igt-portal-bottom-watermark-scroll">
 /* Signature institutionnelle discrète en filigrane au bas du portail */
