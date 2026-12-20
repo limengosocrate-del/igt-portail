@@ -2370,7 +2370,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
    if(data.session){const {error:sessionError}=await db.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(sessionError)throw sessionError;}
    saveEmail(email);
    if(data.session&&data.user){await ensureAccount(data.user);closeAuth();unlock();}
-   else{showForm('igt-user-login-form');document.getElementById('igt-user-login-email').value=email;setStatus('Votre inscription est enregistrée. Consultez votre e-mail pour confirmer le compte, puis connectez-vous.',true);}
+   else{showForm('igt-user-login-form');document.getElementById('igt-user-login-email').value=email;setStatus(data.message||'Votre compte est créé et activé. Connectez-vous avec votre adresse e-mail et votre mot de passe.',true);}
   }catch(err){setStatus(err.message||'Impossible de créer le compte.')}finally{if(!currentUser&&window.turnstile&&turnstileWidgetId!==null){turnstileToken='';try{window.turnstile.reset(turnstileWidgetId)}catch{}}btn.disabled=false}
  });
  forgotForm.addEventListener('submit',async e=>{e.preventDefault();const btn=forgotForm.querySelector('button[type=submit]'),email=document.getElementById('igt-user-forgot-email').value.trim();btn.disabled=true;setStatus('Envoi du lien sécurisé…');try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#type=recovery'});if(error)throw error;setStatus('Si cette adresse correspond à un compte, un lien de récupération a été envoyé.',true)}catch(err){setStatus(err.message)}finally{btn.disabled=false}});
