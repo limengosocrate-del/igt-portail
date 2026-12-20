@@ -1255,29 +1255,14 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 }
 </style>
 <script id="igt-rubriques-read-more">
+/* Aucun bouton « En savoir plus » n'est ajouté aux rubriques.
+   Les seuls boutons de cette nature restent ceux du héro/diaporama (.igt-more). */
 (()=> {
- const addReadMore=()=>{
-  document.querySelectorAll('main .tile').forEach(tile=>{
-   if(tile.querySelector('.igt-read-more'))return;
-   const section=tile.closest('section[id]');
-   if(!section||!section.id)return;
-   const button=document.createElement('button');
-   button.type='button';button.className='igt-read-more';
-   button.textContent='EN SAVOIR PLUS';
-   button.setAttribute('aria-label','En savoir plus : '+(tile.querySelector('h3,h4')?.textContent?.trim()||section.querySelector('h2')?.textContent?.trim()||'rubrique'));
-   button.dataset.igtReadMore=section.id;
-   tile.append(button);
-  });
+ const removeExtraReadMore=()=>{
+  document.querySelectorAll('main .igt-read-more').forEach(button=>button.remove());
  };
- addReadMore();
- document.addEventListener('click',event=>{
-  const button=event.target.closest('[data-igt-read-more]');
-  if(!button)return;
-  event.preventDefault();
-  const sectionId=button.dataset.igtReadMore;
-  if(window.igtShowMenu){window.igtShowMenu(sectionId)}
-  else{document.getElementById(sectionId)?.scrollIntoView({behavior:'smooth',block:'start'})}
- });
+ removeExtraReadMore();
+ document.addEventListener('DOMContentLoaded',removeExtraReadMore,{once:true});
 })();
 </script>
 
@@ -1306,6 +1291,20 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  .igt-header-inner{padding-left:7px!important;padding-right:7px!important}
  .igt-main-nav{flex-flow:row nowrap!important;justify-content:space-around!important;gap:4px!important}
  .igt-main-nav a{font-size:clamp(10px,2.8vw,12px)!important;padding:7px 2px!important;min-height:36px!important;letter-spacing:0!important}
+}
+/* Boutons à contour tricolore RDC : texte blanc, gras et lisible avec ombre */
+.igt-read-more,.igt-more,.igt-article-back,.igt-menu-back,
+.tile .btn,.igt-catalogue-link a{
+ color:#fff!important;
+ font-weight:900!important;
+ text-shadow:0 2px 4px rgba(0,0,0,.65),0 1px 1px rgba(0,0,0,.8)!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.24)!important;
+}
+.igt-read-more:hover,.igt-more:hover,.igt-article-back:hover,.igt-menu-back:hover,
+.tile .btn:hover,.igt-catalogue-link a:hover{
+ color:#fff!important;
+ text-shadow:0 2px 5px rgba(0,0,0,.72)!important;
+ box-shadow:0 6px 16px rgba(0,0,0,.3)!important;
 }
 </style>
 <script id="igt-remove-read-more-from-main-nav-sections">
