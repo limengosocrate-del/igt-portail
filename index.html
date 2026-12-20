@@ -1014,4 +1014,40 @@ p,li,label,input,textarea,select{font-size:16px}
 .igt-reference-card p,.igt-feature-card p,.contact-cards .contact-item p{font-size:15px!important}
 .igt-reference-card h3,.igt-feature-card h3{font-size:17px!important}
 </style>
+
+<style id="igt-remove-side-frames-and-google-translate">
+/* Éliminer les encadrements latéraux qui limitent artificiellement la largeur du portail */
+html,body,#app,#root,main,.igt-app,.igt-page,.igt-main,.igt-content,.igt-site-main{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+}
+.wrap,.container,.container-fluid,.igt-container,.igt-menu-panel,.igt-menu-content,
+.igt-site-header,.igt-header-inner,.igt-public-section .wrap,.igt-newsletter .wrap,
+.igt-coverage-section .wrap,.igt-services-shortcuts,.igt-services-shortcuts .quick,
+.igt-map-canvas,.feed,.contact-wrap,.contact-details{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+}
+.igt-menu-panel,.igt-menu-content{box-sizing:border-box!important}
+.wrap,.container,.container-fluid,.igt-container,.igt-menu-content .wrap,
+.igt-public-section .wrap,.igt-newsletter .wrap,.igt-coverage-section .wrap{
+ padding-left:clamp(10px,1.1vw,18px)!important;
+ padding-right:clamp(10px,1.1vw,18px)!important;
+}
+/* Retirer les éléments Google Traduction, y compris le widget flottant/latéral */
+.igt-language-wrap,.igt-language-toggle,.igt-language-menu,.igt-language-static,
+.goog-te-banner-frame,.goog-te-menu-frame,.goog-te-gadget,.goog-te-gadget-simple,
+#goog-gt-tt,.goog-tooltip,.goog-tooltip:hover,.goog-text-highlight,
+iframe.goog-te-menu-frame,iframe.goog-te-banner-frame,
+.skiptranslate,.VIpgJd-ZVi9od-ORHb-OEVmcd{
+ display:none!important;visibility:hidden!important;width:0!important;height:0!important;
+}
+/* Pas de décalage de page imposé par une barre de traduction */
+html,body{top:0!important;left:0!important;position:static!important;overflow-x:hidden!important}
+body{margin:0!important}
+@media(max-width:600px){
+ .wrap,.container,.container-fluid,.igt-container,.igt-menu-content .wrap,
+ .igt-public-section .wrap,.igt-newsletter .wrap,.igt-coverage-section .wrap{
+  padding-left:10px!important;padding-right:10px!important;
+ }
+}
+</style>
 </body></html>
