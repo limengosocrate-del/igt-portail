@@ -542,5 +542,14 @@ body.dark-theme .result-item{
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style>
 
+
+<style id="igt-tree-layer-and-scroll-v2">
+/* Le paysage reste derrière les rubriques ; toutes les pages et fiches peuvent défiler jusqu'à leur fin. */
+html{min-height:100%;overflow-y:auto!important}
+body{min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!important}
+body:before{z-index:0!important}
+body>.container{position:relative!important;z-index:1!important}
+.container{min-height:100vh}
+</style>
 </body>
 </html>
