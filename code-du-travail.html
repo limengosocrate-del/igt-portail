@@ -566,5 +566,16 @@ body.dark-theme .search-section{background:rgba(15,34,43,.88)!important}
 body.dark-theme .search-header h2,body.dark-theme .search-header p,body.dark-theme .search-header strong{color:#f1f8fa!important}
 body.dark-theme .suggestions button{background:rgba(25,54,65,.96)!important;color:#f1f8fa!important;border-color:#527783!important}
 </style>
+
+<style id="code-search-title-shadow-only-font-v3">
+/* Garder l'ombre sur le grand titre de recherche, sans ombres sur les textes ni contours. */
+.search-header h2{font-size:clamp(22px,2vw,27px)!important;font-weight:900!important;text-shadow:0 3px 7px rgba(7,35,57,.32)!important}
+.search-header p,.search-header strong,.suggestions button,.search-results,.search-results h3,.search-results h4,.search-results p,.search-box input,.search-box button{ text-shadow:none!important }
+.search-header p,.search-results p{font-size:1.04em!important;line-height:1.78!important}
+.suggestions button{font-size:1.03em!important;box-shadow:none!important}
+.search-section{box-shadow:none!important}
+.search-box input,.search-box button{box-shadow:none!important}
+@media(max-width:700px){.search-header h2{font-size:22px!important}.search-header p,.search-results p{font-size:1.02em!important}}
+</style>
 </body>
 </html>
