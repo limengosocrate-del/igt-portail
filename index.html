@@ -893,7 +893,7 @@ body.igt-high-contrast .tile,body.igt-high-contrast .post,body.igt-high-contrast
   menu.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;const lang=b.dataset.lang;if(lang==='fr'){const original=new URL(location.href).searchParams.get('u');location.href=original||location.href;return}toggle.textContent='Chargement…';menu.hidden=true;toggle.setAttribute('aria-expanded','false');const url='https://translate.google.com/translate?sl=fr&tl='+encodeURIComponent(lang)+'&u='+encodeURIComponent(location.href);location.href=url;});
   document.addEventListener('click',e=>{if(!wrap.contains(e.target)){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}});
  }
- document.querySelectorAll('[data-igt-request]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(typeof window.openRequest==='function')window.openRequest(link.dataset.igtRequest);}));
+ document.addEventListener('click',e=>{const link=e.target.closest?.('[data-igt-request]');if(!link)return;e.preventDefault();e.stopPropagation();if(typeof window.openRequest==='function')window.openRequest(link.dataset.igtRequest);},true);
  const quick=document.querySelector('main .quick');
  if(!quick)return;
  // Référentiel documentaire placé immédiatement après les quatre raccourcis existants.
