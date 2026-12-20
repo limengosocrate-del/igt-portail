@@ -1856,4 +1856,68 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  .igt-main-nav a[data-igt-panel="contact"]:hover{transform:none!important}
 }
 </style>
+
+<style id="igt-contact-visibility-arbore-v5">
+/* Contact : contraste renforcé et véritable image arborée visible dans le bouton. */
+.igt-main-nav a[data-igt-panel="contact"]{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:44px!important;padding:10px 22px!important;
+ color:#fff!important;font-weight:900!important;letter-spacing:.35px!important;
+ text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 2px #06172d!important;
+ background:#12385a!important;border:2px solid #e6c34b!important;border-radius:10px!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.24)!important;
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;
+}
+.igt-main-nav a[data-igt-panel="contact"]:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+ background:
+  linear-gradient(90deg,rgba(3,20,39,.60),rgba(3,20,39,.34)),
+  url("https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg") center 48%/cover no-repeat!important;
+ opacity:1!important;transform:scale(1.02)!important;
+}
+.igt-main-nav a[data-igt-panel="contact"]:after{content:none!important}
+.igt-main-nav a[data-igt-panel="contact"]:hover,
+.igt-main-nav a[data-igt-panel="contact"]:focus-visible{
+ color:#fff!important;border-color:#fff0a6!important;
+ transform:translateY(-2px)!important;
+ box-shadow:0 9px 22px rgba(0,0,0,.36),0 0 0 2px rgba(230,195,75,.22)!important;
+ outline:2px solid rgba(230,195,75,.45)!important;outline-offset:2px!important;
+}
+.igt-main-nav a[data-igt-panel="contact"]:hover:before,
+.igt-main-nav a[data-igt-panel="contact"]:focus-visible:before{
+ filter:brightness(1.12) saturate(1.08)!important;
+}
+/* Toutes les informations du bloc Contact sont lisibles en noir. */
+#contact.contactBand,
+#contact.contactBand .contact-wrap,
+#contact.contactBand .heading,
+#contact.contactBand .contact-intro,
+#contact.contactBand .contact-item,
+#contact.contactBand .contact-item strong,
+#contact.contactBand .contact-item p,
+#contact.contactBand .contact-item a,
+#contact.contactBand .contact-item b,
+#contact.contactBand .address-line,
+#contact.contactBand .address-reference,
+#contact.contactBand .social-heading,
+#contact.contactBand .social-caption{
+ color:#111!important;
+}
+#contact.contactBand .contact-item a{
+ text-decoration:underline!important;text-decoration-color:rgba(17,17,17,.35)!important;
+ text-underline-offset:3px!important;
+}
+#contact.contactBand .contact-item strong{font-weight:800!important}
+#contact.contactBand .contact-item p{line-height:1.75!important}
+#contact.contactBand .contact-icon{color:#111!important}
+@media(max-width:700px){
+ .igt-main-nav a[data-igt-panel="contact"]{min-height:39px!important;padding:8px 14px!important;border-radius:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .igt-main-nav a[data-igt-panel="contact"]{transition:none!important}
+ .igt-main-nav a[data-igt-panel="contact"]:hover{transform:none!important}
+}
+</style>
+
 </body></html>
