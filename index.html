@@ -695,7 +695,8 @@ header{background:#073b9a!important}
    <input id="igt-admin-email" name="email" type="email" autocomplete="username" placeholder="nom@exemple.cd" required>
    <label for="igt-admin-password">Mot de passe</label>
    <input id="igt-admin-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
-   <button type="submit" class="igt-admin-submit">Se connecter</button>
+   <button type="submit" class="igt-admin-submit">Se connecter avec mot de passe</button>
+   <button type="button" class="igt-admin-passkey-login" id="igt-admin-passkey-login">♧ Connexion par empreinte / Passkey</button>
    <button type="button" class="igt-admin-forgot" id="igt-admin-forgot">Mot de passe oublié ?</button>
   </form>
   <form id="igt-admin-recovery-form" class="igt-admin-form" hidden>
@@ -2081,7 +2082,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   publicNoticeLoader();setInterval(publicNoticeLoader,60000);
  }
  window.igtRefreshPublicNotices=()=>publicNoticeLoader?.();
- const markup='<div id="igt-admin-workspace" hidden><header class="igt-admin-topbar"><div class="igt-admin-brand"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="IGT"><div><strong>ADMINISTRATION DU PORTAIL IGT</strong><small id="igt-admin-user">Espace sécurisé</small></div></div><div class="igt-admin-top-actions"><button id="igt-admin-notifications">Notifications <b id="igt-admin-unread">0</b></button><button class="logout" id="igt-admin-logout">Déconnexion</button></div></header><div class="igt-admin-layout"><aside class="igt-admin-sidebar"><small>GESTION DU PORTAIL</small><button class="igt-admin-side-btn active" data-view="overview">▦ Vue générale</button><button class="igt-admin-side-btn" data-view="users">👥 Utilisateurs</button><button class="igt-admin-side-btn" data-view="requests">▤ Demandes reçues <b id="igt-admin-pending">0</b></button><button class="igt-admin-side-btn" data-view="newsletter">✉ Newsletter</button><button class="igt-admin-side-btn" data-view="posts">▣ Actualités et annonces</button><button class="igt-admin-side-btn" data-view="notifications">♧ Centre de notifications</button></aside><main class="igt-admin-main" id="igt-admin-main"><div class="igt-admin-empty">Chargement…</div></main></div></div><div class="igt-admin-layer" id="igt-admin-detail" hidden><div class="igt-admin-dialog" id="igt-admin-detail-content"></div></div><div class="igt-admin-layer" id="igt-admin-composer" hidden><div class="igt-admin-dialog" id="igt-admin-composer-content"></div></div>';
+ const markup='<div id="igt-admin-workspace" hidden><header class="igt-admin-topbar"><div class="igt-admin-brand"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="IGT"><div><strong>ADMINISTRATION DU PORTAIL IGT</strong><small id="igt-admin-user">Espace sécurisé</small></div></div><div class="igt-admin-top-actions"><button id="igt-admin-notifications">Notifications <b id="igt-admin-unread">0</b></button><button id="igt-admin-passkey">♧ Enregistrer ce téléphone</button><button class="logout" id="igt-admin-logout">Déconnexion</button></div></header><div class="igt-admin-layout"><aside class="igt-admin-sidebar"><small>GESTION DU PORTAIL</small><button class="igt-admin-side-btn active" data-view="overview">▦ Vue générale</button><button class="igt-admin-side-btn" data-view="users">👥 Utilisateurs</button><button class="igt-admin-side-btn" data-view="requests">▤ Demandes reçues <b id="igt-admin-pending">0</b></button><button class="igt-admin-side-btn" data-view="newsletter">✉ Newsletter</button><button class="igt-admin-side-btn" data-view="posts">▣ Actualités et annonces</button><button class="igt-admin-side-btn" data-view="notifications">♧ Centre de notifications</button></aside><main class="igt-admin-main" id="igt-admin-main"><div class="igt-admin-empty">Chargement…</div></main></div></div><div class="igt-admin-layer" id="igt-admin-detail" hidden><div class="igt-admin-dialog" id="igt-admin-detail-content"></div></div><div class="igt-admin-layer" id="igt-admin-composer" hidden><div class="igt-admin-dialog" id="igt-admin-composer-content"></div></div>';
  document.body.insertAdjacentHTML('beforeend',markup);
  const dash=document.getElementById('igt-admin-workspace'),main=document.getElementById('igt-admin-main'),detail=document.getElementById('igt-admin-detail'),detailBox=document.getElementById('igt-admin-detail-content'),composer=document.getElementById('igt-admin-composer'),composerBox=document.getElementById('igt-admin-composer-content');
  const state={view:'overview',user:null,profile:null,stats:null,requests:[],subscribers:[],notifications:[],posts:[],portalUsers:[]};
@@ -2197,7 +2198,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 .igt-user-form input:focus,.igt-user-form textarea:focus{outline:2px solid #b6d4f4;border-color:#1d56a5}
 .igt-user-form .full{grid-column:1/-1}
 .igt-user-form button{min-height:44px;border:0;border-radius:8px;background:#123d70;color:#fff;padding:11px 15px;font-weight:800;cursor:pointer}
-.igt-user-form button:disabled{opacity:.6;cursor:wait}
+ .igt-user-form button:disabled{opacity:.6;cursor:wait}.igt-admin-passkey-login{display:block;width:100%;min-height:42px;margin-top:8px;border:1px solid #d6b73c;border-radius:8px;background:#fff9e2;color:#123d68;font-weight:800;cursor:pointer}.igt-admin-top-actions #igt-admin-passkey{border-color:#f3cd27;color:#f3cd27}
 .igt-user-link{border:0;background:transparent;color:#17528a;font-weight:800;text-decoration:underline;cursor:pointer;padding:8px}
 .igt-user-switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:13px;font-size:12px;color:#64748b}
 .igt-user-status{min-height:22px;margin:10px 0 0;color:#a51f29;font-size:12px;font-weight:700}.igt-user-status[data-state=success]{color:#17633e}
@@ -2224,6 +2225,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 <form class="igt-user-form" id="igt-user-reset-form" hidden><label class="full">Nouveau mot de passe (8 caractères minimum)<input id="igt-user-reset-password" type="password" minlength="8" required autocomplete="new-password"></label><button class="full" type="submit">Enregistrer le nouveau mot de passe</button></form>
 <p class="igt-user-status" id="igt-user-auth-status" role="status" aria-live="polite"></p><div class="igt-user-switch" id="igt-user-switch"><span>Vous n’avez pas de compte ?</span><button type="button" class="igt-user-link" id="igt-user-show-register">Créer un compte</button><button type="button" class="igt-user-link" id="igt-user-show-forgot">Mot de passe oublié ?</button></div></div></div>
 <div class="igt-user-modal" id="igt-user-inbox" hidden><div class="igt-user-card"><button class="igt-user-close" type="button" data-inbox-close>×</button><h2>Ma boîte de réception IGT</h2><p>Réponses de l’administration et messages échangés avec l’Inspection.</p><div class="igt-user-inbox-list" id="igt-user-inbox-list"><div class="igt-admin-empty">Chargement…</div></div><form class="igt-user-form" id="igt-user-message-form"><label class="full">Objet<input name="subject" maxlength="180" required placeholder="Objet de votre message"></label><label class="full">Votre message<textarea name="body" maxlength="8000" minlength="2" required placeholder="Écrivez à l’Inspection Générale du Travail…"></textarea></label><button class="full" type="submit">Envoyer un message à l’IGT</button></form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13.3.2/dist/bundle/index.umd.min.js"></script>
 <script id="igt-portal-user-accounts-v1">
 (()=>{
  const gate=document.getElementById('igt-auth-gate'),authModal=document.getElementById('igt-user-auth-modal'),inbox=document.getElementById('igt-user-inbox'),loginForm=document.getElementById('igt-user-login-form'),registerForm=document.getElementById('igt-user-register-form'),forgotForm=document.getElementById('igt-user-forgot-form'),resetForm=document.getElementById('igt-user-reset-form'),status=document.getElementById('igt-user-auth-status'),switcher=document.getElementById('igt-user-switch');
@@ -2311,6 +2313,36 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  });
  forgotForm.addEventListener('submit',async e=>{e.preventDefault();const btn=forgotForm.querySelector('button[type=submit]'),email=document.getElementById('igt-user-forgot-email').value.trim();btn.disabled=true;setStatus('Envoi du lien sécurisé…');try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#type=recovery'});if(error)throw error;setStatus('Si cette adresse correspond à un compte, un lien de récupération a été envoyé.',true)}catch(err){setStatus(err.message)}finally{btn.disabled=false}});
  resetForm.addEventListener('submit',async e=>{e.preventDefault();const btn=resetForm.querySelector('button[type=submit]'),password=document.getElementById('igt-user-reset-password').value;btn.disabled=true;setStatus('Mise à jour du mot de passe…');try{const {error}=await db.auth.updateUser({password});if(error)throw error;history.replaceState(null,'',location.pathname+location.search);showForm('igt-user-login-form');setStatus('Mot de passe mis à jour. Connectez-vous avec votre nouveau mot de passe.',true)}catch(err){setStatus(err.message)}finally{btn.disabled=false}});
+
+ async function passkeyApi(action,payload={},auth=true){
+  const headers={'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY};
+  if(auth){const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session)throw new Error('Connectez-vous d’abord comme administrateur.');headers.Authorization='Bearer '+data.session.access_token;}
+  const response=await fetch(SUPABASE_URL+'/functions/v1/igt-portal-admin',{method:'POST',headers,body:JSON.stringify({action,...payload})});
+  const out=await response.json().catch(()=>({success:false,message:'Réponse serveur illisible.'}));
+  if(!response.ok||!out.success)throw new Error(out.message||'Opération biométrique impossible.');return out;
+ }
+ document.getElementById('igt-admin-passkey-login')?.addEventListener('click',async()=>{
+  const btn=document.getElementById('igt-admin-passkey-login'),email=document.getElementById('igt-admin-email').value.trim().toLowerCase();btn.disabled=true;setStatus('Préparation de la connexion biométrique…');
+  try{
+   if(!window.SimpleWebAuthnBrowser?.startAuthentication)throw new Error('La fonction Passkey n’est pas disponible dans ce navigateur. Utilisez un navigateur récent sur HTTPS.');
+   if(!email)throw new Error('Saisissez d’abord votre adresse e-mail administrateur.');
+   const opt=await passkeyApi('admin_passkey_auth_options',{email},false);
+   const response=await window.SimpleWebAuthnBrowser.startAuthentication({optionsJSON:opt.options});
+   const verified=await passkeyApi('admin_passkey_auth_verify',{challenge_id:opt.challenge_id,response},false);
+   const {error}=await db.auth.verifyOtp({email:verified.email,token:verified.token_hash,type:'magiclink'});if(error)throw error;
+   saveEmail(email);closeAuth();gate.hidden=true;await window.igtAdminDashboard.open();
+  }catch(err){setStatus(err.message||'Connexion biométrique refusée.')}finally{btn.disabled=false}
+ });
+ document.getElementById('igt-admin-passkey')?.addEventListener('click',async()=>{
+  const btn=document.getElementById('igt-admin-passkey');btn.disabled=true;
+  try{
+   if(!window.SimpleWebAuthnBrowser?.startRegistration)throw new Error('Ce navigateur ne prend pas en charge les Passkeys.');
+   const opt=await passkeyApi('admin_passkey_register_options');
+   const response=await window.SimpleWebAuthnBrowser.startRegistration({optionsJSON:opt.options});
+   const result=await passkeyApi('admin_passkey_register_verify',{challenge_id:opt.challenge_id,response});
+   toast(result.message||'Passkey enregistrée.');
+  }catch(err){toast(err.message||'Impossible d’enregistrer cet appareil.',true)}finally{btn.disabled=false}
+ });
  document.getElementById('igt-user-message-form').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return;const form=e.currentTarget,fd=new FormData(form),btn=form.querySelector('button');btn.disabled=true;try{const {data:sessionData,error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;const response=await fetch(SUPABASE_URL+'/functions/v1/igt-portal-admin',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+sessionData.session.access_token},body:JSON.stringify({action:'user_send_message',subject:String(fd.get('subject')).trim(),body:String(fd.get('body')).trim()})});const out=await response.json();if(!response.ok||!out.success)throw new Error(out.message||'Envoi impossible.');form.reset();await loadInbox();toastUser('Votre message a été transmis à l’IGT.')}catch(err){toastUser(err.message)}finally{btn.disabled=false}});
  function toastUser(msg){const el=document.getElementById('igt-user-inbox-list');el.insertAdjacentHTML('afterbegin','<div class="igt-user-message"><strong>Information</strong><p>'+esc(msg)+'</p></div>')}
  db.auth.onAuthStateChange(async(event,session)=>{
