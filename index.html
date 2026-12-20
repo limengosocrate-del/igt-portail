@@ -1478,4 +1478,19 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 }
 @media(max-width:520px){.igt-hero-track>.igt-hero-slide>.igt-hero-copy h1{font-size:clamp(19px,5.5vw,25px)!important}}
 </style>
+<style id="igt-hero-image-proportions-all-screens">
+/* Préserver les proportions natives des photos du héro sur ordinateur, tablette et mobile. */
+.igt-hero-track>.igt-hero-slide>.igt-hero-image{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+}
+.igt-hero-track>.igt-hero-slide{
+  background-color:#071b3c!important;
+}
+</style>
 </body></html>
