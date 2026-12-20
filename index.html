@@ -441,7 +441,24 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
-</head><body>
+<style id="igt-startup-clean-render-v1">
+html.igt-booting,body.igt-booting{background:#071b39!important}
+body.igt-booting>*:not(#igt-startup-screen){visibility:hidden!important}
+#igt-startup-screen{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#071b39,#123d70);color:#fff;text-align:center}
+#igt-startup-screen[hidden]{display:none!important}
+.igt-startup-inner{display:grid;justify-items:center;gap:14px;max-width:340px}
+.igt-startup-emblem{width:68px;height:68px;object-fit:contain;padding:5px;border-radius:50%;background:#fff}
+.igt-startup-spinner{width:30px;height:30px;border:3px solid #ffffff45;border-top-color:#f3cd27;border-radius:50%;animation:igt-start-spin .8s linear infinite}
+.igt-startup-label{font:700 13px 'DM Sans',Arial,sans-serif;letter-spacing:.3px;color:#f2f6fc}
+@keyframes igt-start-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.igt-startup-spinner{animation:none}}
+</style>
+<script id="igt-startup-clean-render-script">
+document.documentElement.classList.add('igt-booting');
+window.igtFinishBoot=function(){document.documentElement.classList.remove('igt-booting');document.body?.classList.remove('igt-booting');const screen=document.getElementById('igt-startup-screen');if(screen)screen.hidden=true;};
+window.setTimeout(()=>window.igtFinishBoot?.(),15000);
+</script>
+</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
 <style id="igt-clean-top-navigation">.igt-site-header{position:relative;z-index:30;background:#f8f8f8;border-top:1px solid #e8dfc6;border-bottom:1px solid #eee;margin:0}.igt-header-inner{width:min(1440px,calc(100% - 48px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:center;gap:28px}.igt-main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);width:100%;flex:1;flex-wrap:wrap;position:relative;top:0}.igt-main-nav a{color:#C49A25;text-decoration:none;font-size:clamp(15px,1.55vw,22px);font-weight:600;white-space:nowrap;transition:color .2s ease}.igt-main-nav a:hover{color:#987313}@media(max-width:700px){.igt-header-inner{width:calc(100% - 24px);min-height:0;padding:12px 0;justify-content:center}.igt-main-nav{width:100%;gap:10px 18px;justify-content:center;top:0}.igt-main-nav a{font-size:15px}}@media(prefers-reduced-motion:reduce){.igt-main-nav a{transition:none}}.igt-site-header{height:230px;min-height:230px;position:relative;overflow:hidden;background:#123f9b}.igt-site-header:before{background-position:center center!important;background-size:cover!important;opacity:1!important}.igt-site-header:after{background:linear-gradient(90deg,rgba(4,24,58,.08),rgba(4,24,58,.02) 55%,rgba(4,24,58,.08))!important}.igt-country-title{position:absolute;top:28px;left:0;right:0;z-index:2;text-align:center;color:#d4a72c;font-size:clamp(20px,3.2vw,38px);font-weight:800;letter-spacing:.04em;line-height:1.2;text-shadow:0 2px 5px #001b50}.igt-header-inner{position:absolute;left:0;right:0;bottom:16px;width:100%;min-height:0;padding:0 20px;z-index:3}.igt-main-nav{justify-content:center;gap:clamp(18px,3vw,48px)}.igt-main-nav a{color:#fff!important;font-size:clamp(15px,1.7vw,22px);font-weight:700;text-shadow:0 2px 4px #001b50}@media(max-width:700px){.igt-site-header{height:190px;min-height:190px}.igt-country-title{top:22px;font-size:clamp(17px,4.5vw,25px)}.igt-header-inner{bottom:14px;padding:0 10px}.igt-main-nav{gap:10px 18px}.igt-main-nav a{font-size:14px}}
@@ -2473,8 +2490,8 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  window.igtRefreshNewsNotifications=()=>loadNewsNotifications().catch(e=>console.warn('Actualisation des actualités impossible',e));
  async function openInbox(){inbox.hidden=false;document.body.style.overflow='hidden';try{await loadInbox()}catch(e){document.getElementById('igt-user-inbox-list').textContent=e.message}}
  async function verifyPortalAccountStatus(){if(!currentUser)return;try{const {data,error}=await db.from('igt_portal_accounts').select('is_active').eq('id',currentUser.id).maybeSingle();if(error)throw error;if(data&&data.is_active===false){await db.auth.signOut();toastUser('Votre compte a été désactivé par l’administration de l’IGT. Veuillez contacter le service d’assistance.');}}catch(e){console.warn('Vérification du statut du compte indisponible',e)}}
- function unlock(){gate.hidden=true;document.body.style.overflow='';updateHeader();startPortalPresence();loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});if(poll)clearInterval(poll);poll=setInterval(()=>{loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});portalPresence().catch(()=>{});verifyPortalAccountStatus()},30000)}
- function lock(){if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;currentUser=null;currentAccount=null;currentPortalRole='';inboxInitialized=false;notifiedMessageIds.clear();gate.hidden=false;document.body.style.overflow='hidden';if(poll)clearInterval(poll);inbox.hidden=true;authModal.hidden=true;if(settingsModal)settingsModal.hidden=true;updateHeader();}
+ function unlock(){window.igtFinishBoot?.();gate.hidden=true;document.body.style.overflow='';updateHeader();startPortalPresence();loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});if(poll)clearInterval(poll);poll=setInterval(()=>{loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});portalPresence().catch(()=>{});verifyPortalAccountStatus()},30000)}
+ function lock(){window.igtFinishBoot?.();if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;currentUser=null;currentAccount=null;currentPortalRole='';inboxInitialized=false;notifiedMessageIds.clear();gate.hidden=false;document.body.style.overflow='hidden';if(poll)clearInterval(poll);inbox.hidden=true;authModal.hidden=true;if(settingsModal)settingsModal.hidden=true;updateHeader();}
  window.igtLockPortal=lock;
  document.getElementById('igt-gate-login').onclick=()=>openAuth('igt-user-login-form');
  document.getElementById('igt-gate-register').onclick=()=>openAuth('igt-user-register-form');
@@ -2599,7 +2616,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  });
  function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el){el=document.createElement('div');el.id='igt-user-toast';el.style.cssText='position:fixed;right:16px;bottom:16px;z-index:22000;max-width:min(360px,calc(100vw - 32px));padding:13px 16px;border-radius:9px;background:#123d68;color:#fff;box-shadow:0 8px 30px #0003;font:700 13px DM Sans,Arial';document.body.append(el)}el.textContent=msg;el.hidden=false;clearTimeout(window.igtUserToastTimer);window.igtUserToastTimer=setTimeout(()=>el.hidden=true,4500)}
  let adminRestorePromise=null;
- async function enterAdminWorkspace(user,role){
+ async function enterAdminWorkspace(user,role){window.igtFinishBoot?.();
   currentUser=user;currentPortalRole=role;currentAccount=null;gate.hidden=true;authModal.hidden=true;
   if(adminRestorePromise)return adminRestorePromise;
   adminRestorePromise=(async()=>{updateHeader();document.body.style.overflow='hidden';if(!window.igtAdminDashboard?.open)throw new Error('Espace d’administration momentanément indisponible.');await window.igtAdminDashboard.open()})();
