@@ -2329,7 +2329,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
    const opt=await passkeyApi('admin_passkey_auth_options',{email},false);
    const response=await window.SimpleWebAuthnBrowser.startAuthentication({optionsJSON:opt.options});
    const verified=await passkeyApi('admin_passkey_auth_verify',{challenge_id:opt.challenge_id,response},false);
-   const {error}=await db.auth.verifyOtp({email:verified.email,token:verified.token_hash,type:'magiclink'});if(error)throw error;
+   const {error}=await db.auth.verifyOtp({token_hash:verified.token_hash,type:'magiclink'});if(error)throw error;
    saveEmail(email);closeAuth();gate.hidden=true;await window.igtAdminDashboard.open();
   }catch(err){setStatus(err.message||'Connexion biométrique refusée.')}finally{btn.disabled=false}
  });
