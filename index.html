@@ -1549,4 +1549,92 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  }
 }
 </style>
+
+<style id="igt-en-savoir-plus-unified-design">
+/* Même identité visuelle professionnelle que les modules Code du travail et SMIG :
+   bleu institutionnel, accents dorés/tricolores et paysage fixe derrière le contenu. */
+#igt-article-overlay{
+ background:rgba(4,20,43,.46)!important;
+ backdrop-filter:blur(5px)!important;
+ -webkit-backdrop-filter:blur(5px)!important;
+}
+.igt-article-panel{
+ background:rgba(255,255,255,.78)!important;
+ border:1px solid rgba(255,255,255,.72)!important;
+ border-radius:18px!important;
+ box-shadow:0 18px 55px rgba(7,29,60,.24)!important;
+ color:#1b2d40!important;
+}
+.igt-article-panel:after{
+ opacity:.34!important;
+ background-position:center 42%!important;
+ background-attachment:fixed!important;
+}
+.igt-article-panel:before{
+ height:5px!important;
+ background:linear-gradient(90deg,#0876c9 0 33.33%,#f4d21f 33.33% 66.66%,#d62828 66.66% 100%)!important;
+}
+#igt-article-content{position:relative;z-index:1;min-width:0}
+.igt-article-panel h2{
+ color:#102d49!important;
+ font-family:Inter,system-ui,"Segoe UI",sans-serif!important;
+ font-weight:800!important;
+ letter-spacing:-.35px!important;
+ border-bottom:1px solid rgba(16,45,73,.16);
+ padding:0 0 15px!important;
+}
+.igt-article-panel h3{
+ color:#174d78!important;
+ font-weight:800!important;
+ padding-left:11px;
+ border-left:3px solid #b88a32;
+}
+.igt-article-panel p,.igt-article-panel li{
+ color:#26384b!important;
+ line-height:1.78!important;
+}
+.igt-article-panel strong{color:#102d49!important}
+.igt-article-panel ul,.igt-article-panel ol{padding-left:25px!important}
+.igt-article-panel a:not(.igt-article-back){
+ color:#075f9f!important;
+ font-weight:700;
+ text-decoration:underline;
+ text-underline-offset:3px;
+ overflow-wrap:anywhere;
+}
+.igt-article-panel hr{border:0!important;border-top:1px solid rgba(16,45,73,.2)!important;margin:24px 0!important}
+.igt-article-panel blockquote,.igt-article-panel .igt-presidential-conclusion{
+ border:1px solid rgba(184,138,50,.38)!important;
+ border-left:4px solid #b88a32!important;
+ border-radius:10px!important;
+ background:rgba(255,255,255,.72)!important;
+ padding:15px 18px!important;
+}
+.igt-article-panel .igt-document-kicker{color:#8b681f!important;font-weight:800!important;letter-spacing:.07em}
+.igt-article-close{
+ z-index:3!important;
+ background:rgba(255,255,255,.94)!important;
+ border:1px solid #dce4ec!important;
+ color:#102d49!important;
+ box-shadow:0 3px 12px rgba(16,45,73,.12)!important;
+}
+.igt-article-back{
+ position:relative!important;z-index:2!important;
+ border-radius:10px!important;
+ color:#102d49!important;
+ font-weight:800!important;
+}
+@media(max-width:700px){
+ .igt-article-overlay{align-items:flex-start!important;padding:8px!important}
+ .igt-article-panel{width:100%!important;max-height:calc(100dvh - 16px)!important;padding:22px 16px!important;border-radius:14px!important}
+ .igt-article-panel h2{font-size:clamp(21px,6vw,28px)!important;margin-right:42px!important}
+ .igt-article-panel h3{font-size:16px!important}
+ .igt-article-panel p,.igt-article-panel li{font-size:14px!important}
+ .igt-article-panel:after{background-position:center center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .igt-article-panel,.igt-article-panel *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+
 </body></html>
