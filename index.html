@@ -2546,7 +2546,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  document.getElementById('igt-admin-passkey')?.addEventListener('click',async()=>{
   const btn=document.getElementById('igt-admin-passkey');btn.disabled=true;
   try{
-   const webauthn=await ensureBiometricLibrary();
+   const webauthn=await window.igtEnsureBiometricLibrary();
    const opt=await passkeyApi('admin_passkey_register_options');
    const response=await webauthn.startRegistration({optionsJSON:opt.options});
    const result=await passkeyApi('admin_passkey_register_verify',{challenge_id:opt.challenge_id,response});
@@ -2569,6 +2569,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   }
   return window.igtWebAuthnLibraryPromise;
  }
+ window.igtEnsureBiometricLibrary=ensureBiometricLibrary;
  async function registerPortalPasskey(){
   const btn=controls?.querySelector('#igt-user-passkey-register'),isAdmin=!!currentPortalRole;if(btn)btn.disabled=true;
   try{
