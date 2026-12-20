@@ -855,6 +855,7 @@ try{
   .on('postgres_changes',{event:'*',schema:'public',table:'igt_posts'},()=>{
    loadFeed().catch(e=>console.warn('Actualisation des publications impossible',e));
    if(window.igtRefreshInbox)window.igtRefreshInbox();
+   if(typeof loadNewsNotifications==='function')loadNewsNotifications().catch(e=>console.warn('Actualisation des alertes actualités impossible',e));
   }).subscribe();
 }catch(e){console.warn('Canal de publications en direct indisponible',e)}
 
