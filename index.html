@@ -855,7 +855,7 @@ try{
   .on('postgres_changes',{event:'*',schema:'public',table:'igt_posts'},()=>{
    loadFeed().catch(e=>console.warn('Actualisation des publications impossible',e));
    if(window.igtRefreshInbox)window.igtRefreshInbox();
-   if(typeof loadNewsNotifications==='function')loadNewsNotifications().catch(e=>console.warn('Actualisation des alertes actualités impossible',e));
+   if(window.igtRefreshNewsNotifications)window.igtRefreshNewsNotifications();
   }).subscribe();
 }catch(e){console.warn('Canal de publications en direct indisponible',e)}
 
@@ -2466,6 +2466,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   const unreadIds=unreadRows.map(m=>m.id);if(!inbox.hidden){if(unreadIds.length)await db.from('igt_portal_messages').update({is_read:true,read_at:new Date().toISOString()}).in('id',unreadIds);try{localStorage.setItem(seenKey,JSON.stringify(replyKeys))}catch{}if(badge){badge.hidden=true;badge.textContent='0';}}
  }
  window.igtRefreshInbox=()=>loadInbox().catch(e=>console.warn('Actualisation de la messagerie impossible',e));
+ window.igtRefreshNewsNotifications=()=>loadNewsNotifications().catch(e=>console.warn('Actualisation des actualités impossible',e));
  async function openInbox(){inbox.hidden=false;document.body.style.overflow='hidden';try{await loadInbox()}catch(e){document.getElementById('igt-user-inbox-list').textContent=e.message}}
  async function verifyPortalAccountStatus(){if(!currentUser)return;try{const {data,error}=await db.from('igt_portal_accounts').select('is_active').eq('id',currentUser.id).maybeSingle();if(error)throw error;if(data&&data.is_active===false){await db.auth.signOut();toastUser('Votre compte a été désactivé par l’administration de l’IGT. Veuillez contacter le service d’assistance.');}}catch(e){console.warn('Vérification du statut du compte indisponible',e)}}
  function unlock(){gate.hidden=true;document.body.style.overflow='';updateHeader();startPortalPresence();loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});if(poll)clearInterval(poll);poll=setInterval(()=>{loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});portalPresence().catch(()=>{});verifyPortalAccountStatus()},30000)}
