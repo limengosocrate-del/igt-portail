@@ -1205,4 +1205,80 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  footer.igt-footer>.wrap,#contact>.wrap,#contact .contact-wrap{padding-left:14px!important;padding-right:14px!important}
  .igt-admin-logo img{width:78px;height:78px}
 }
-</style></body></html>
+</style>
+<style id="igt-navigation-readable-tricolor">
+/* Navigation principale : typographie plus lisible et zones de clic confortables */
+.igt-main-nav{gap:clamp(18px,3vw,38px)!important}
+.igt-main-nav a{
+ font-size:clamp(19px,2vw,25px)!important;
+ font-weight:800!important;line-height:1.35!important;
+ padding:12px 5px!important;min-height:48px;display:inline-flex!important;
+ align-items:center;border-bottom:3px solid transparent!important;
+ text-decoration:none!important;transition:color .2s ease,border-color .2s ease;
+}
+.igt-main-nav a:hover,.igt-main-nav a:focus-visible{
+ color:#f2cc25!important;border-bottom-color:#d62828!important;
+ outline:2px solid rgba(255,255,255,.55);outline-offset:3px;border-radius:3px;
+}
+@media(max-width:700px){
+ .igt-main-nav{gap:8px 16px!important;flex-wrap:wrap!important;justify-content:center!important}
+ .igt-main-nav a{font-size:18px!important;padding:9px 4px!important;min-height:44px}
+}
+/* Encadrement tricolore bleu-jaune-rouge pour les actions de lecture */
+.igt-read-more,.igt-more,.igt-article-back,.igt-menu-back,
+.tile .btn,.igt-catalogue-link a{
+ position:relative!important;isolation:isolate;
+ border:2px solid transparent!important;
+ border-radius:7px!important;
+ background:
+   linear-gradient(#123d70,#123d70) padding-box,
+   linear-gradient(105deg,#0876c9 0 34%,#f4d21f 34% 67%,#d62828 67% 100%) border-box!important;
+ color:#fff!important;font-weight:800!important;letter-spacing:.25px;
+ box-shadow:0 3px 10px rgba(8,39,78,.16)!important;
+ text-decoration:none!important;cursor:pointer;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.igt-read-more{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;margin-top:13px;padding:10px 16px!important;font-size:13px!important;min-height:42px}
+.igt-more{padding:12px 22px!important;min-height:46px;font-size:14px!important}
+.igt-article-back,.igt-menu-back,.tile .btn,.igt-catalogue-link a{padding:10px 16px!important}
+.igt-read-more:hover,.igt-more:hover,.igt-article-back:hover,.igt-menu-back:hover,
+.tile .btn:hover,.igt-catalogue-link a:hover,
+.igt-read-more:focus-visible,.igt-more:focus-visible,.tile .btn:focus-visible{
+ transform:translateY(-2px);filter:brightness(1.08);
+ box-shadow:0 7px 17px rgba(8,39,78,.24)!important;
+ outline:3px solid rgba(8,118,201,.2)!important;outline-offset:3px;
+}
+.igt-read-more::after{content:"›";font-size:19px;line-height:12px}
+@media(max-width:520px){
+ .igt-read-more{font-size:12px!important;padding:9px 12px!important;min-height:40px}
+ .igt-more{font-size:12px!important;padding:10px 16px!important}
+}
+</style>
+<script id="igt-rubriques-read-more">
+(()=> {
+ const addReadMore=()=>{
+  document.querySelectorAll('main .tile').forEach(tile=>{
+   if(tile.querySelector('.igt-read-more'))return;
+   const section=tile.closest('section[id]');
+   if(!section||!section.id)return;
+   const button=document.createElement('button');
+   button.type='button';button.className='igt-read-more';
+   button.textContent='EN SAVOIR PLUS';
+   button.setAttribute('aria-label','En savoir plus : '+(tile.querySelector('h3,h4')?.textContent?.trim()||section.querySelector('h2')?.textContent?.trim()||'rubrique'));
+   button.dataset.igtReadMore=section.id;
+   tile.append(button);
+  });
+ };
+ addReadMore();
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-igt-read-more]');
+  if(!button)return;
+  event.preventDefault();
+  const sectionId=button.dataset.igtReadMore;
+  if(window.igtShowMenu){window.igtShowMenu(sectionId)}
+  else{document.getElementById(sectionId)?.scrollIntoView({behavior:'smooth',block:'start'})}
+ });
+})();
+</script>
+
+</body></html>
