@@ -2844,81 +2844,64 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   denonciation:{title:'Dénonciation / signalement',guidance:'Décrivez les faits connus, leur lieu et leur période, ainsi que les éléments permettant de les vérifier.',label:'Décrivez les faits à signaler *',placeholder:'Faits précis, lieu, période, personnes ou entreprise concernées et éléments vérifiables…',subject:'Signalement — '},
   authentification:{title:'Vérification et authentification de document',guidance:'Indiquez le type de document, sa référence, son émetteur présumé et le motif de vérification.',label:'Précisez le document à vérifier *',placeholder:'Nature du document, numéro/référence, date, organisme émetteur présumé et motif de vérification…',subject:'Vérification de document — '}
  };
- let homeMarker=null;
- function getDialog(){
-  let dlg=document.getElementById('igt-request-dialog');
-  if(dlg)return dlg;
-  dlg=document.createElement('div');dlg.id='igt-request-dialog';
-  dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-labelledby','igt-request-dialog-heading');
-  dlg.style.cssText='position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(3,14,34,.86);overflow:auto;';
-  const box=document.createElement('section');
-  box.style.cssText='position:relative;width:min(760px,100%);max-height:94dvh;overflow:auto;background:#fff;color:#17243a;border-radius:16px;padding:20px;box-shadow:0 20px 70px #0008;';
-  const close=document.createElement('button');close.type='button';close.textContent='✕ Fermer';close.style.cssText='position:sticky;top:0;float:right;z-index:5;padding:10px 14px;border:0;border-radius:8px;background:#e9eef5;color:#102b52;font-weight:700;cursor:pointer;';
-  close.addEventListener('click',()=>window.igtCloseRequest());
-  const heading=document.createElement('h2');heading.id='igt-request-dialog-heading';heading.style.cssText='margin:4px 0 14px;color:#123466;font-size:22px;';
-  const content=document.createElement('div');content.id='igt-request-dialog-content';
-  box.append(close,heading,content);dlg.append(box);
-  dlg.addEventListener('click',e=>{if(e.target===dlg)window.igtCloseRequest()});
-  document.body.append(dlg);return dlg;
- }
  window.igtLaunchRequest=(type,event)=>{
   if(event){event.preventDefault();event.stopPropagation();}
-  const cfg=TYPES[type],panel=document.getElementById('requestPanel');
-  if(!cfg||!panel){console.error('Formulaire IGT indisponible',type);alert('Le formulaire est momentanément indisponible. Actualisez la page et réessayez.');return false;}
-  try{window.igtCloseMenu?.();}catch(err){console.warn('Fermeture du menu:',err);}
-  const dlg=getDialog(),form=document.getElementById('requestForm');
-  if(!homeMarker){homeMarker=document.createComment('igt-request-home');panel.parentNode.insertBefore(homeMarker,panel);}
-  const content=dlg.querySelector('#igt-request-dialog-content');
-  content.replaceChildren();content.append(panel);
-  dlg.querySelector('#igt-request-dialog-heading').textContent=cfg.title;
+  const cfg=TYPES[type],panel=document.getElementById('requestPanel'),form=document.getElementById('requestForm');
+  if(!cfg||!panel||!form||typeof window.igtOpenRequestPanel!=='function'){
+   console.error('Portail IGT : formulaire ou navigation indisponible',type);
+   alert('Le formulaire ne peut pas être ouvert actuellement. Rechargez la page et réessayez.');
+   return false;
+  }
   document.getElementById('requestTitle').textContent=cfg.title;
   document.getElementById('requestGuidance').textContent=cfg.guidance;
   document.getElementById('requestType').value=type;
   document.getElementById('requestMessage').textContent='';
-  const subject=form.elements.namedItem('subject');subject.value='';subject.placeholder=cfg.subject+'…';
+  document.getElementById('requestMessage').removeAttribute('data-state');
+  form.reset();
+  document.getElementById('requestType').value=type;
+  const subject=form.elements.namedItem('subject');subject.placeholder=cfg.subject+'…';
   const fields=document.getElementById('requestSpecificFields');fields.replaceChildren();
   const label=document.createElement('label');label.textContent=cfg.label;
-  const area=document.createElement('textarea');area.id='requestSpecificDetail';area.required=true;area.maxLength=5000;area.rows=4;area.placeholder=cfg.placeholder;
+  const area=document.createElement('textarea');area.id='requestSpecificDetail';area.name='specific_detail';area.required=true;area.maxLength=5000;area.rows=4;area.placeholder=cfg.placeholder;
   area.style.cssText='display:block;width:100%;min-height:110px;margin-top:7px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;color:#17243a;background:#fff;';
   label.append(area);fields.append(label);
-  panel.style.setProperty('display','block','important');
-  dlg.style.display='flex';document.body.style.overflow='hidden';
-  setTimeout(()=>area.focus(),80);
+  window.igtOpenRequestPanel();
+  setTimeout(()=>area.focus(),100);
   return false;
  };
  window.igtCloseRequest=()=>{
-  const panel=document.getElementById('requestPanel'),dlg=document.getElementById('igt-request-dialog');
-  if(panel&&homeMarker?.parentNode){homeMarker.parentNode.insertBefore(panel,homeMarker);homeMarker.remove();}
-  homeMarker=null;if(panel)panel.style.setProperty('display','none','important');
-  if(dlg)dlg.style.display='none';document.body.style.overflow='';
+  if(typeof window.igtCloseMenu==='function')window.igtCloseMenu();
+  else if(typeof window.igtCloseRequestPanel==='function')window.igtCloseRequestPanel();
  };
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('igt-request-dialog')?.style.display==='flex')window.igtCloseRequest()});
  const form=document.getElementById('requestForm');
- if(form)form.addEventListener('submit',async e=>{
-  e.preventDefault();e.stopImmediatePropagation();
-  const fd=new FormData(form),file=document.getElementById('requestFile').files[0],msg=document.getElementById('requestMessage'),btn=form.querySelector('button[type="submit"]')||form.querySelector('button');
-  btn.disabled=true;msg.textContent='Transmission de votre demande en cours…';
-  try{
-   let attachment=null;
-   if(file){
-    if(file.size>5242880)throw Error('Le fichier dépasse 5 Mo.');
-    if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Format non accepté. Utilisez PDF, JPG, PNG ou WebP.');
-    attachment={name:file.name,mime:file.type,base64:await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('Lecture du fichier impossible.'));reader.readAsDataURL(file)})};
-   }
-   const specific=document.getElementById('requestSpecificDetail')?.value?.trim()||'';
-   const data={};['request_type','full_name','email','phone','organization','subject','message'].forEach(k=>data[k]=fd.get(k));
-   if(specific)data.message='INFORMATIONS SPÉCIFIQUES À LA DEMANDE :\n'+specific+'\n\n'+data.message;
-   if(attachment)data.file=attachment;
-   const headers={'Content-Type':'application/json','apikey':'sb_publishable_ehMQbO5ac2-9RSdiOmxKJw_yPw2ES7z'};
-   try{const session=await window.igtSupabaseClient?.auth?.getSession?.();const token=session?.data?.session?.access_token;if(token)headers.Authorization='Bearer '+token;}catch(_){}
-   const response=await fetch('https://icymfsvbuandgvrhwmaw.supabase.co/functions/v1/igt-service-request',{method:'POST',headers,body:JSON.stringify(data)});
-   let result={};try{result=await response.json()}catch(_){}
-   if(!response.ok||!result.ok)throw Error(result.error||'Le serveur n’a pas confirmé le dépôt. Réessayez.');
-   msg.dataset.state='success';msg.textContent='Votre demande a été enregistrée et transmise à l’administration de l’IGT. Référence : '+result.reference+'. Conservez ce numéro pour le suivi.';
-   form.reset();
-  }catch(err){msg.dataset.state='error';msg.textContent=err.message||'Une erreur est survenue. Votre demande n’a pas été confirmée.';}
-  finally{btn.disabled=false;}
- },true);
+ if(form&&!form.dataset.igtSubmitBound){
+  form.dataset.igtSubmitBound='true';
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   const fd=new FormData(form),file=document.getElementById('requestFile').files[0],msg=document.getElementById('requestMessage'),btn=form.querySelector('button[type="submit"]');
+   if(btn)btn.disabled=true;msg.dataset.state='pending';msg.textContent='Transmission de votre demande en cours…';
+   try{
+    let attachment=null;
+    if(file){
+     if(file.size>5242880)throw Error('Le fichier dépasse 5 Mo.');
+     if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Format non accepté. Utilisez PDF, JPG, PNG ou WebP.');
+     attachment={name:file.name,mime:file.type,base64:await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('Lecture du fichier impossible.'));reader.readAsDataURL(file)})};
+    }
+    const specific=document.getElementById('requestSpecificDetail')?.value?.trim()||'';
+    const data={};['request_type','full_name','email','phone','organization','subject','message'].forEach(k=>data[k]=fd.get(k));
+    if(specific)data.message='INFORMATIONS SPÉCIFIQUES À LA DEMANDE :\n'+specific+'\n\n'+data.message;
+    if(attachment)data.file=attachment;
+    const headers={'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY};
+    try{if(typeof db!=='undefined'){const session=await db.auth.getSession();const token=session.data?.session?.access_token;if(token)headers.Authorization='Bearer '+token;}}catch(sessionError){console.warn('Session utilisateur non récupérée : envoi public utilisé.',sessionError);}
+    const response=await fetch(SUPABASE_URL+'/functions/v1/igt-service-request',{method:'POST',headers,body:JSON.stringify(data)});
+    let result={};try{result=await response.json()}catch(_){}
+    if(!response.ok||!result.ok)throw Error(result.error||'Le serveur n’a pas confirmé le dépôt. Réessayez.');
+    msg.dataset.state='success';msg.textContent='Votre demande a été enregistrée et transmise à l’administration de l’IGT. Référence : '+result.reference+'. Conservez ce numéro pour le suivi.';
+    form.reset();document.getElementById('requestType').value=data.request_type;
+   }catch(err){msg.dataset.state='error';msg.textContent=err.message||'Une erreur est survenue. Votre demande n’a pas été confirmée.';}
+   finally{if(btn)btn.disabled=false;}
+  });
+ }
 })();
 </script>
 </body></html>
