@@ -882,12 +882,8 @@ body.igt-high-contrast .tile,body.igt-high-contrast .post,body.igt-high-contrast
  if(!header)return;
  // Retire définitivement la barre d'outils ajoutée lors de la version précédente.
  document.querySelectorAll('.igt-portal-tools').forEach(el=>el.remove());
- // Interface en français uniquement : aucune redirection ni traduction externe.
- document.querySelectorAll('.igt-language-wrap').forEach(el=>el.remove());
- const language=document.createElement('div');
- language.className='igt-language-wrap';
- language.innerHTML='<span class="igt-language-static" lang="fr">🌐 Français</span>';
- header.append(language);
+ // Aucun sélecteur de langue ni outil de traduction dans le portail.
+ document.querySelectorAll('.igt-language-wrap,.igt-language-toggle,.igt-language-menu,.igt-language-static').forEach(el=>el.remove());
  document.addEventListener('click',e=>{const link=e.target.closest?.('[data-igt-request]');if(!link)return;e.preventDefault();e.stopPropagation();if(typeof window.openRequest==='function')window.openRequest(link.dataset.igtRequest);},true);
  const quick=document.querySelector('main .quick');
  if(!quick)return;
@@ -981,5 +977,41 @@ html,body{width:100%!important;max-width:100%!important;margin-left:0!important;
  .igt-services-shortcuts .quick .quick-title{font-size:14px!important}
  .igt-services-shortcuts .quick .quick-desc{font-size:11px!important}
 }
+</style>
+
+<style id="igt-final-blue-wide-readable">
+/* Six raccourcis : bleu ciel foncé institutionnel */
+.igt-services-shortcuts .quick a{
+ background:linear-gradient(135deg,#1769aa 0%,#12588f 58%,#0d4778 100%)!important;
+ border:1px solid #0b4779!important;color:#fff!important;
+ box-shadow:0 9px 24px rgba(10,65,112,.20)!important;
+}
+.igt-services-shortcuts .quick a:hover,.igt-services-shortcuts .quick a:focus-visible{
+ background:linear-gradient(135deg,#207bbd 0%,#17649f 58%,#104f83 100%)!important;
+ border-color:#f3cd27!important;
+}
+.igt-services-shortcuts .quick .quick-icon{color:#fff!important}
+.igt-services-shortcuts .quick .quick-title{color:#fff!important;font-size:17px!important}
+.igt-services-shortcuts .quick .quick-desc{color:#e7f2fc!important;font-size:14px!important}
+/* Suppression des contrôles et libellés de traduction, y compris leurs icônes */
+.igt-language-wrap,.igt-language-toggle,.igt-language-menu,.igt-language-static{display:none!important}
+/* Largeur fluide de la page, sans conteneur central étroit */
+html,body{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+.wrap,.igt-header-inner,.igt-services-shortcuts .quick,.igt-public-section .wrap,.igt-newsletter .wrap,.igt-coverage-section .wrap{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+ padding-left:clamp(10px,1.2vw,20px)!important;padding-right:clamp(10px,1.2vw,20px)!important;
+}
+.igt-services-shortcuts,.igt-public-section,.igt-newsletter,.igt-coverage-section{width:100%!important;max-width:none!important}
+.feed{width:100%!important;max-width:none!important}
+.igt-map-canvas{width:100%!important;max-width:none!important}
+@media(max-width:600px){
+ .wrap,.igt-header-inner,.igt-services-shortcuts .quick,.igt-public-section .wrap,.igt-newsletter .wrap,.igt-coverage-section .wrap{padding-left:10px!important;padding-right:10px!important}
+}
+/* Texte général légèrement agrandi pour améliorer la lecture */
+body{font-size:17px!important}
+p,li,label,input,textarea,select{font-size:16px}
+.intro,.igt-coverage-lead,.contact-intro{font-size:16px!important}
+.igt-reference-card p,.igt-feature-card p,.contact-cards .contact-item p{font-size:15px!important}
+.igt-reference-card h3,.igt-feature-card h3{font-size:17px!important}
 </style>
 </body></html>
