@@ -1306,7 +1306,7 @@ body{margin:0!important}
    message('Connexion administrateur vérifiée.','success');
    close();
    if(window.igtAdminDashboard)await window.igtAdminDashboard.open();
-  }catch(err){message(err.message||'Connexion impossible. Vérifiez vos informations.','error')}
+  }catch(err){const raw=String(err?.message||'');message(/invalid login credentials|invalid_credentials|email not confirmed/i.test(raw)?'Adresse e-mail ou mot de passe incorrect. Vérifiez vos identifiants ou utilisez « Mot de passe oublié ? ».':(raw||'Connexion impossible. Veuillez réessayer.'),'error')}
   finally{btn.disabled=false}
  });
  recovery.addEventListener('submit',async e=>{
