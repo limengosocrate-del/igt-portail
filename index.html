@@ -729,7 +729,7 @@ document.getElementById('igt-article-overlay').addEventListener('click',e=>{if(e
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePortalArticle()});
 </script>
 <script>
-const SUPABASE_URL='https://icymfsvbuandgvrhwmaw.supabase.co';const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljeW1mc3ZidWFuZGd2cmh3bWF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0NzM1OTcsImV4cCI6MjEwOTA0OTU5N30.q80fW9cbXU4ynaWgVAWLlYYgFyWBbxxLBt9AURUYqw';const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const SUPABASE_URL='https://icymfsvbuandgvrhwmaw.supabase.co';const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljeW1mc3ZidWFuZGd2cmh3bWF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0NzM1OTcsImV4cCI6MjEwOTA0OTU5N30.q80fW9cbXU4ynaWgVAWLlYYgFyWBbxxLBt9AURUYqw';const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadFeed(){const host=document.getElementById('feed');const {data:posts,error}=await db.from('igt_posts').select('id,title,excerpt,body,category,media_path,media_type,published_at,created_at').eq('status','published').order('published_at',{ascending:false}).limit(20);if(error){host.innerHTML='<div class="empty">Les actualités seront bientôt disponibles.</div>';return}if(!posts?.length){host.innerHTML='<div class="empty">Aucune publication pour le moment. Les informations officielles apparaîtront ici dès leur mise en ligne.</div>';return}host.innerHTML=posts.map(p=>{const media=p.media_path?db.storage.from('igt-publications').getPublicUrl(p.media_path).data.publicUrl:'';return '<article class="post" id="post-'+esc(p.id)+'"><div class="postHead"><div class="avatar">IGT</div><div><b>Inspection Générale du Travail</b><small>'+esc(p.category)+' · '+new Date(p.published_at||p.created_at).toLocaleDateString('fr-FR')+'</small></div></div><div class="postBody"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body||p.excerpt||'')+'</p></div>'+(media?(p.media_type==='video'?'<video class="postMedia" controls playsinline src="'+esc(media)+'"></video>':'<img class="postMedia" loading="lazy" src="'+esc(media)+'" alt="'+esc(p.title)+'">'):'')+'<div class="postActions"><span>◉ Publication institutionnelle</span><a href="#comment-'+esc(p.id)+'">💬 Commenter</a></div><div class="comments"><h4>Commentaires</h4><div id="comments-'+esc(p.id)+'">Chargement…</div><form class="commentForm" id="comment-'+esc(p.id)+'"><input name="name" maxlength="80" placeholder="Votre nom" required><textarea name="body" maxlength="1500" placeholder="Écrire un commentaire…" required></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">Envoyer le commentaire</button><small class="notice">Votre commentaire sera visible après validation par la modération.</small><span class="formmsg" aria-live="polite"></span></form></div></article>'}).join('');for(const p of posts){loadComments(p.id);document.getElementById('comment-'+p.id).addEventListener('submit',e=>sendComment(e,p.id))}}
 async function loadComments(id){const el=document.getElementById('comments-'+id);const {data,error}=await db.from('igt_comments').select('id,author_name,body,created_at').eq('post_id',id).eq('status','approved').order('created_at',{ascending:true}).limit(50);if(error){el.textContent='Commentaires indisponibles.';return}el.innerHTML=data?.length?data.map(c=>'<div class="comment"><b>'+esc(c.author_name)+'</b> · '+new Date(c.created_at).toLocaleDateString('fr-FR')+'<br>'+esc(c.body)+'</div>').join(''):'<small class="notice">Soyez le premier à commenter cette publication.</small>'}
@@ -2083,7 +2083,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   publicNoticeLoader();setInterval(publicNoticeLoader,60000);
  }
  window.igtRefreshPublicNotices=()=>publicNoticeLoader?.();
- const markup='<div id="igt-admin-workspace" hidden><header class="igt-admin-topbar"><div class="igt-admin-brand"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="IGT"><div><strong>ADMINISTRATION DU PORTAIL IGT</strong><small id="igt-admin-user">Espace sécurisé</small></div></div><div class="igt-admin-top-actions"><button id="igt-admin-notifications">Notifications <b id="igt-admin-unread">0</b></button><button id="igt-admin-passkey">♧ Enregistrer ce téléphone</button><button class="logout" id="igt-admin-logout">Déconnexion</button></div></header><div class="igt-admin-layout"><aside class="igt-admin-sidebar"><small>GESTION DU PORTAIL</small><button class="igt-admin-side-btn active" data-view="overview">▦ Vue générale</button><button class="igt-admin-side-btn" data-view="users">👥 Utilisateurs</button><button class="igt-admin-side-btn" data-view="requests">▤ Demandes reçues <b id="igt-admin-pending">0</b></button><button class="igt-admin-side-btn" data-view="newsletter">✉ Newsletter</button><button class="igt-admin-side-btn" data-view="posts">▣ Actualités et annonces</button><button class="igt-admin-side-btn" data-view="notifications">♧ Centre de notifications</button></aside><main class="igt-admin-main" id="igt-admin-main"><div class="igt-admin-empty">Chargement…</div></main></div></div><div class="igt-admin-layer" id="igt-admin-detail" hidden><div class="igt-admin-dialog" id="igt-admin-detail-content"></div></div><div class="igt-admin-layer" id="igt-admin-composer" hidden><div class="igt-admin-dialog" id="igt-admin-composer-content"></div></div>';
+ const markup='<div id="igt-admin-workspace" hidden><header class="igt-admin-topbar"><div class="igt-admin-brand"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="IGT"><div><strong>ADMINISTRATION DU PORTAIL IGT</strong><small id="igt-admin-user">Espace sécurisé</small></div></div><div class="igt-admin-top-actions"><button id="igt-admin-notifications">Notifications <b id="igt-admin-unread">0</b></button><button id="igt-admin-passkey">♧ Enregistrer ce téléphone</button><button class="logout" id="igt-admin-logout">Déconnexion</button></div></header><div class="igt-admin-layout"><aside class="igt-admin-sidebar"><small>GESTION DU PORTAIL</small><button class="igt-admin-side-btn active" data-view="overview">▦ Vue générale</button><button class="igt-admin-side-btn" data-view="users">👥 Utilisateurs</button><button class="igt-admin-side-btn" data-view="online">🟢 Utilisateurs en ligne</button><button class="igt-admin-side-btn" data-view="requests">▤ Demandes reçues <b id="igt-admin-pending">0</b></button><button class="igt-admin-side-btn" data-view="newsletter">✉ Newsletter</button><button class="igt-admin-side-btn" data-view="posts">▣ Actualités et annonces</button><button class="igt-admin-side-btn" data-view="notifications">♧ Centre de notifications</button></aside><main class="igt-admin-main" id="igt-admin-main"><div class="igt-admin-empty">Chargement…</div></main></div></div><div class="igt-admin-layer" id="igt-admin-detail" hidden><div class="igt-admin-dialog" id="igt-admin-detail-content"></div></div><div class="igt-admin-layer" id="igt-admin-composer" hidden><div class="igt-admin-dialog" id="igt-admin-composer-content"></div></div>';
  document.body.insertAdjacentHTML('beforeend',markup);
  const dash=document.getElementById('igt-admin-workspace'),main=document.getElementById('igt-admin-main'),detail=document.getElementById('igt-admin-detail'),detailBox=document.getElementById('igt-admin-detail-content'),composer=document.getElementById('igt-admin-composer'),composerBox=document.getElementById('igt-admin-composer-content');
  const state={view:'overview',user:null,profile:null,stats:null,requests:[],subscribers:[],notifications:[],posts:[],portalUsers:[]};
@@ -2097,9 +2097,9 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  function bindRefresh(){document.getElementById('igt-admin-refresh')?.addEventListener('click',()=>navigate(state.view,true).catch(e=>toast(e.message,true)))}
  function badges(){const n=Number.isFinite(state.stats?.unread)?state.stats.unread:state.notifications.filter(x=>!x.is_read).length;document.getElementById('igt-admin-unread').textContent=n;document.getElementById('igt-admin-pending').textContent=state.stats?.pending||0}
  async function overview(){
-  const o=await api('admin_overview');state.stats=o.stats;state.notifications=o.notifications||[];badges();
+  const [o,online]=await Promise.all([api('admin_overview'),api('admin_online_users')]);state.stats=o.stats;state.notifications=o.notifications||[];badges();
   const names={plainte:'Plaintes',denonciation:'Signalements',correspondance:'Correspondances',inspection:'Inspections',formation:'Formations',authentification:'Authentifications'};
-  main.innerHTML=head('Tableau de bord','Suivi des activités et des demandes adressées à l’Inspection Générale du Travail.')+'<div class="igt-admin-stats"><div class="igt-admin-stat"><small>Demandes reçues</small><strong>'+state.stats.requests+'</strong><span>Toutes catégories</span></div><div class="igt-admin-stat"><small>À traiter</small><strong>'+state.stats.pending+'</strong><span>Nouvelles demandes</span></div><div class="igt-admin-stat"><small>En cours</small><strong>'+state.stats.in_progress+'</strong><span>Dossiers suivis</span></div><div class="igt-admin-stat"><small>Abonnés newsletter</small><strong>'+state.stats.subscribers+'</strong><span>Adresses actives</span></div><div class="igt-admin-stat"><small>Comptes utilisateurs</small><strong>'+state.stats.users+'</strong><span>Comptes portail enregistrés</span></div></div><div class="igt-admin-card"><h3>Répartition par catégorie</h3><div class="igt-admin-type-grid">'+Object.keys(names).map(k=>'<div class="igt-admin-type"><strong>'+Number(state.stats.by_type[k]||0)+'</strong><span>'+names[k]+'</span></div>').join('')+'</div></div><div class="igt-admin-card"><h3>Demandes récentes</h3>'+table(o.recent_requests||[])+'</div>';
+  main.innerHTML=head('Tableau de bord','Suivi des activités et des demandes adressées à l’Inspection Générale du Travail.')+'<div class="igt-admin-stats"><div class="igt-admin-stat"><small>Demandes reçues</small><strong>'+state.stats.requests+'</strong><span>Toutes catégories</span></div><div class="igt-admin-stat"><small>À traiter</small><strong>'+state.stats.pending+'</strong><span>Nouvelles demandes</span></div><div class="igt-admin-stat"><small>En cours</small><strong>'+state.stats.in_progress+'</strong><span>Dossiers suivis</span></div><div class="igt-admin-stat"><small>Abonnés newsletter</small><strong>'+state.stats.subscribers+'</strong><span>Adresses actives</span></div><div class="igt-admin-stat"><small>Comptes utilisateurs</small><strong>'+state.stats.users+'</strong><span>Comptes portail enregistrés</span></div><div class="igt-admin-stat"><small>Utilisateurs en ligne</small><strong>'+Number(online.total||0)+'</strong><span>Connectés récemment</span></div></div><div class="igt-admin-card"><h3>Répartition par catégorie</h3><div class="igt-admin-type-grid">'+Object.keys(names).map(k=>'<div class="igt-admin-type"><strong>'+Number(state.stats.by_type[k]||0)+'</strong><span>'+names[k]+'</span></div>').join('')+'</div></div><div class="igt-admin-card"><h3>Demandes récentes</h3>'+table(o.recent_requests||[])+'</div>';
   bindRefresh();bindRows();
  }
  function table(rows){
@@ -2158,6 +2158,11 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   const draw=()=>{const term=document.getElementById('igt-users-search').value.toLowerCase(),rows=state.portalUsers.filter(x=>[x.nom,x.post_nom,x.prenom,x.email,x.telephone,x.adresse,x.secteur].join(' ').toLowerCase().includes(term));document.getElementById('igt-users-table').innerHTML=rows.length?'<div class="igt-admin-table-wrap"><table class="igt-admin-table"><thead><tr><th>Nom</th><th>Post-nom</th><th>Prénom</th><th>E-mail</th><th>Téléphone</th><th>Adresse</th><th>Secteur d’activité</th><th>Inscription</th><th>Action</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.nom)+'</td><td>'+esc(x.post_nom)+'</td><td>'+esc(x.prenom)+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.telephone)+'</td><td>'+esc(x.adresse)+'</td><td>'+esc(x.secteur)+'</td><td>'+esc(dt(x.created_at))+'</td><td><button class="igt-admin-action" data-user-reply="'+esc(x.id)+'" data-user-name="'+esc([x.prenom,x.nom].filter(Boolean).join(' '))+'">Répondre</button></td></tr>').join('')+'</tbody></table></div>':'<div class="igt-admin-empty">Aucun compte trouvé.</div>';main.querySelectorAll('[data-user-reply]').forEach(b=>b.onclick=()=>replyUser(b.dataset.userReply,b.dataset.userName))};
   draw();document.getElementById('igt-users-search').addEventListener('input',draw);bindRefresh();
  }
+ async function onlineUsers(){
+  const o=await api('admin_online_users');const rows=o.users||[];
+  main.innerHTML=head('Utilisateurs en ligne','Comptes utilisateurs actuellement actifs sur le portail. Le statut est actualisé automatiquement.')+'<div class="igt-admin-stats"><div class="igt-admin-stat"><small>Connectés</small><strong>'+Number(o.total||0)+'</strong><span>Présence récente (2 minutes)</span></div></div><div class="igt-admin-card"><div class="igt-admin-table-wrap"><table class="igt-admin-table"><thead><tr><th>Nom complet</th><th>Statut</th><th>Dernière activité</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.display_name)+'</td><td><span class="igt-admin-pill processed">En ligne</span></td><td>'+esc(dt(x.last_seen))+'</td></tr>').join('')+'</tbody></table></div>'+(rows.length?'':'<div class="igt-admin-empty">Aucun utilisateur actif pour le moment.</div>')+'</div>';
+  bindRefresh();
+ }
  async function replyUser(userId,name){
   composerBox.innerHTML='<div class="igt-admin-dialog-head"><div><h2>Répondre à '+esc(name)+'</h2><p class="igt-admin-note">La réponse sera déposée dans la boîte de réception privée de cet utilisateur.</p></div><button class="igt-admin-close" data-close>×</button></div><form class="igt-admin-form" id="igt-user-reply-form"><label class="full">Objet<input name="subject" value="Réponse de l’Inspection Générale du Travail" maxlength="180" required></label><label class="full">Message<textarea name="body" required minlength="2" maxlength="8000" placeholder="Rédigez votre réponse officielle…"></textarea></label><button class="igt-admin-action full" type="submit">Envoyer la réponse</button></form>';
   composerBox.querySelector('[data-close]').onclick=()=>composer.hidden=true;
@@ -2166,7 +2171,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  }
  async function navigate(view,force){
   state.view=view;document.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
-  if(view==='overview')await overview();else if(view==='users')await users();else if(view==='requests')await requests(!!force);else if(view==='newsletter')await newsletter();else if(view==='posts')await posts();else if(view==='notifications')await notifications();
+  if(view==='overview')await overview();else if(view==='users')await users();else if(view==='online')await onlineUsers();else if(view==='requests')await requests(!!force);else if(view==='newsletter')await newsletter();else if(view==='posts')await posts();else if(view==='notifications')await notifications();
  }
  document.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view,true).catch(e=>toast(e.message,true))));
  document.getElementById('igt-admin-notifications').onclick=()=>navigate('notifications',true).catch(e=>toast(e.message,true));
@@ -2230,7 +2235,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 <script id="igt-portal-user-accounts-v1">
 (()=>{
  const gate=document.getElementById('igt-auth-gate'),authModal=document.getElementById('igt-user-auth-modal'),inbox=document.getElementById('igt-user-inbox'),loginForm=document.getElementById('igt-user-login-form'),registerForm=document.getElementById('igt-user-register-form'),forgotForm=document.getElementById('igt-user-forgot-form'),resetForm=document.getElementById('igt-user-reset-form'),status=document.getElementById('igt-user-auth-status'),switcher=document.getElementById('igt-user-switch');
- const nav=document.querySelector('.igt-main-nav');let controls=null,currentUser=null,currentAccount=null,captchaAnswer=0,poll=null,ensureAccountPromise=null;
+ const nav=document.querySelector('.igt-main-nav');let controls=null,currentUser=null,currentAccount=null,captchaAnswer=0,poll=null,ensureAccountPromise=null,settingsModal=null,presenceTimer=null,inboxInitialized=false;const notifiedMessageIds=new Set();
  const sectors=document.getElementById('igt-sectors-list');
  const lastEmail=()=>{try{return localStorage.getItem('igt_portal_last_email')||''}catch{return ''}};
  const saveEmail=v=>{try{localStorage.setItem('igt_portal_last_email',v)}catch{}};
@@ -2257,33 +2262,48 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  }
  function updateHeader(){
   if(!nav)return;
-  if(!controls){controls=document.createElement('div');controls.className='igt-user-controls';controls.innerHTML='<button type="button" class="igt-user-icon-btn" id="igt-user-bell" aria-label="Ma boîte de réception">✉<span class="igt-user-badge" id="igt-user-unread" hidden>0</span></button><button type="button" class="igt-user-icon-btn" id="igt-user-account">👤 <span id="igt-user-shortname">Mon compte</span></button><div class="igt-user-pop" id="igt-user-account-menu" hidden><strong id="igt-user-account-email"></strong><small>Compte utilisateur du portail IGT</small><button type="button" class="igt-admin-action ghost" id="igt-user-passkey-register">♧ Enregistrer empreinte / Passkey</button><button type="button" class="igt-admin-action ghost" id="igt-user-signout">Déconnexion</button></div>';
+  if(!controls){controls=document.createElement('div');controls.className='igt-user-controls';controls.innerHTML='<button type="button" class="igt-user-icon-btn" id="igt-user-bell" aria-label="Ma boîte de réception">✉<span class="igt-user-badge" id="igt-user-unread" hidden>0</span></button><button type="button" class="igt-user-icon-btn" id="igt-user-account">👤 <span id="igt-user-shortname">Mon compte</span></button><div class="igt-user-pop" id="igt-user-account-menu" hidden><strong id="igt-user-account-email"></strong><small>Compte utilisateur du portail IGT</small><button type="button" class="igt-admin-action ghost" id="igt-user-settings-open">⚙ Paramètres</button><button type="button" class="igt-admin-action ghost" id="igt-user-passkey-register">🫆 Enregistrer mon empreinte digitale</button><button type="button" class="igt-admin-action ghost" id="igt-user-signout">Déconnexion</button></div>';
    nav.append(controls);
+   settingsModal=document.createElement('div');settingsModal.className='igt-user-modal';settingsModal.id='igt-user-settings-modal';settingsModal.hidden=true;settingsModal.innerHTML='<div class="igt-user-card igt-settings-card"><button class="igt-user-close" type="button" data-settings-close>×</button><h2>Paramètres du compte</h2><p>Gérez les notifications et la connexion biométrique sur cet appareil.</p><label class="igt-settings-option"><input type="checkbox" id="igt-user-notifications-toggle"> <span><strong>Activer les notifications</strong><small>Recevoir une alerte lorsque l’IGT vous adresse un nouveau message.</small></span></label><button type="button" class="igt-settings-primary" id="igt-user-notifications-enable">Autoriser les notifications sur cet appareil</button><button type="button" class="igt-settings-secondary" id="igt-user-settings-passkey">🫆 Ajouter mon empreinte digitale pour la prochaine connexion</button><p class="igt-user-status" id="igt-user-settings-status" role="status" aria-live="polite"></p></div>';document.body.append(settingsModal);
+   const notifToggle=settingsModal.querySelector('#igt-user-notifications-toggle'),notifStatus=settingsModal.querySelector('#igt-user-settings-status');try{notifToggle.checked=localStorage.getItem('igt_portal_notifications_enabled_v1')==='true'}catch{}
+   settingsModal.querySelector('[data-settings-close]').onclick=()=>{settingsModal.hidden=true;document.body.style.overflow=''};
+   settingsModal.addEventListener('click',e=>{if(e.target===settingsModal){settingsModal.hidden=true;document.body.style.overflow=''}});
+   settingsModal.querySelector('#igt-user-settings-passkey').onclick=()=>registerPortalPasskey();
+   async function setNotificationPreference(enabled){if(!enabled){try{localStorage.setItem('igt_portal_notifications_enabled_v1','false')}catch{}notifToggle.checked=false;notifStatus.textContent='Notifications désactivées sur cet appareil.';return}if(!('Notification'in window)){notifToggle.checked=false;notifStatus.textContent='Les notifications ne sont pas prises en charge par ce navigateur.';return}const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();if(permission!=='granted'){notifToggle.checked=false;try{localStorage.setItem('igt_portal_notifications_enabled_v1','false')}catch{}notifStatus.textContent='Autorisation refusée. Activez les notifications dans les paramètres du navigateur.';return}try{localStorage.setItem('igt_portal_notifications_enabled_v1','true')}catch{}notifToggle.checked=true;notifStatus.textContent='Notifications activées sur cet appareil.'}
+   notifToggle.addEventListener('change',()=>setNotificationPreference(notifToggle.checked));settingsModal.querySelector('#igt-user-notifications-enable').onclick=()=>setNotificationPreference(true);
    controls.querySelector('#igt-user-bell').onclick=()=>openInbox();
    controls.querySelector('#igt-user-account').onclick=()=>{if(!currentUser){openAuth('igt-user-login-form');return}const m=controls.querySelector('#igt-user-account-menu');m.hidden=!m.hidden};
+   controls.querySelector('#igt-user-settings-open').onclick=()=>{settingsModal.hidden=false;document.body.style.overflow='hidden';controls.querySelector('#igt-user-account-menu').hidden=true};
    controls.querySelector('#igt-user-passkey-register').onclick=()=>registerPortalPasskey();
-   controls.querySelector('#igt-user-signout').onclick=async()=>{saveEmail(currentUser.email||'');await db.auth.signOut();};
+   controls.querySelector('#igt-user-signout').onclick=async()=>{saveEmail(currentUser.email||'');await portalPresence('user_presence_offline').catch(()=>{});await db.auth.signOut();};
    document.addEventListener('click',e=>{if(controls&&!controls.contains(e.target))controls.querySelector('#igt-user-account-menu').hidden=true});
   }
   controls.querySelector('#igt-user-account-email').textContent=currentUser?.email||'Connectez-vous pour accéder à votre compte';
   controls.querySelector('#igt-user-shortname').textContent=currentAccount?.prenom||(currentUser?'Mon compte':'Connexion');
   controls.querySelector('#igt-user-bell').hidden=!currentUser;
-  controls.querySelector('#igt-user-signout').hidden=!currentUser;
+  controls.querySelector('#igt-user-signout').hidden=!currentUser;controls.querySelector('#igt-user-settings-open').hidden=!currentUser;controls.querySelector('#igt-user-passkey-register').hidden=!currentUser;
   controls.hidden=false;
  }
+ async function portalPresence(action='user_presence_heartbeat'){
+  if(!currentUser)return;const {data,error}=await db.auth.getSession();if(error||!data.session)return;
+  const response=await fetch(SUPABASE_URL+'/functions/v1/igt-portal-admin',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+data.session.access_token},body:JSON.stringify({action})});
+  const out=await response.json().catch(()=>({success:false}));if(!response.ok||!out.success)throw new Error(out.message||'Présence non actualisée.');
+ }
+ function startPortalPresence(){if(presenceTimer)clearInterval(presenceTimer);portalPresence().catch(()=>{});presenceTimer=setInterval(()=>portalPresence().catch(()=>{}),45000)}
+ function showPortalNotification(message){try{if(localStorage.getItem('igt_portal_notifications_enabled_v1')!=='true'||!('Notification'in window)||Notification.permission!=='granted')return;const n=new Notification('Nouveau message de l’Inspection Générale du Travail',{body:String(message.subject||'Une réponse est disponible dans votre boîte de réception.'),tag:'igt-portal-'+message.id});n.onclick=()=>{window.focus();openInbox();n.close()}}catch{}}
  async function loadInbox(){
   if(!currentUser)return;
   const {data,error}=await db.from('igt_portal_messages').select('id,user_id,sender_id,sender_role,subject,body,is_read,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
   if(error)throw error;
-  const rows=data||[],unread=rows.filter(m=>m.sender_role==='admin'&&!m.is_read).length,badge=document.getElementById('igt-user-unread');badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;
+  const rows=data||[];if(inboxInitialized){rows.filter(m=>m.sender_role==='admin'&&!m.is_read&&!notifiedMessageIds.has(String(m.id))).forEach(m=>showPortalNotification(m))}else inboxInitialized=true;rows.forEach(m=>notifiedMessageIds.add(String(m.id)));const unread=rows.filter(m=>m.sender_role==='admin'&&!m.is_read).length,badge=document.getElementById('igt-user-unread');badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;
   const list=document.getElementById('igt-user-inbox-list');
   list.innerHTML=rows.length?rows.map(m=>'<div class="igt-user-message"><strong>'+(m.sender_role==='admin'?'Inspection Générale du Travail — Réponse':'Votre message à l’IGT')+'</strong><small>'+esc(m.subject)+' · '+new Date(m.created_at).toLocaleString('fr-FR')+'</small><p>'+esc(m.body)+'</p></div>').join(''):'<div class="igt-admin-empty">Votre boîte de réception est vide.</div>';
   const unreadIds=rows.filter(m=>m.sender_role==='admin'&&!m.is_read).map(m=>m.id);
   if(unreadIds.length){await db.from('igt_portal_messages').update({is_read:true,read_at:new Date().toISOString()}).in('id',unreadIds);badge.hidden=true;badge.textContent='0';}
  }
  async function openInbox(){inbox.hidden=false;document.body.style.overflow='hidden';try{await loadInbox()}catch(e){document.getElementById('igt-user-inbox-list').textContent=e.message}}
- function unlock(){gate.hidden=true;document.body.style.overflow='';updateHeader();loadInbox().catch(()=>{});if(poll)clearInterval(poll);poll=setInterval(()=>loadInbox().catch(()=>{}),30000)}
- function lock(){currentUser=null;currentAccount=null;gate.hidden=false;document.body.style.overflow='hidden';if(poll)clearInterval(poll);inbox.hidden=true;authModal.hidden=true;updateHeader();}
+ function unlock(){gate.hidden=true;document.body.style.overflow='';updateHeader();startPortalPresence();loadInbox().catch(()=>{});if(poll)clearInterval(poll);poll=setInterval(()=>{loadInbox().catch(()=>{});portalPresence().catch(()=>{})},30000)}
+ function lock(){if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;currentUser=null;currentAccount=null;inboxInitialized=false;notifiedMessageIds.clear();gate.hidden=false;document.body.style.overflow='hidden';if(poll)clearInterval(poll);inbox.hidden=true;authModal.hidden=true;if(settingsModal)settingsModal.hidden=true;updateHeader();}
  window.igtLockPortal=lock;
  document.getElementById('igt-gate-login').onclick=()=>openAuth('igt-user-login-form');
  document.getElementById('igt-gate-register').onclick=()=>openAuth('igt-user-register-form');
@@ -2545,10 +2565,9 @@ body{overflow-x:hidden!important}
  width:min(62vw,520px);height:min(72vh,560px);
  right:-5%;bottom:-13%;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 520'%3E%3Cg fill='none' stroke='%23f3cd27' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' opacity='.82'%3E%3Cpath d='M210 510V120M210 260L115 165M210 310L315 205M210 190L155 95M210 225L275 105M210 370L105 300M210 390L325 305'/%3E%3Cpath d='M115 165Q55 150 70 95Q125 80 145 135M315 205Q370 185 360 130Q305 125 285 180M155 95Q115 55 145 20Q195 40 180 90M275 105Q295 45 350 55Q355 105 295 130M105 300Q45 285 35 235Q95 215 125 275M325 305Q385 285 390 235Q335 215 305 280'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
- opacity:.34;transform-origin:bottom center;animation:igtTreeDrift 9s ease-in-out infinite alternate;
+ opacity:.34;transform-origin:bottom center;
 }
 #igt-auth-gate .igt-auth-gate-card>*{position:relative;z-index:1}
-@keyframes igtTreeDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-9px,-5px,0) scale(1.025)}}
 /* Connexion et création de compte : voile allégé pour rendre l'arbre nettement visible. */
 #igt-user-auth-modal .igt-user-card{
  background:
@@ -2561,8 +2580,29 @@ body{overflow-x:hidden!important}
 #igt-user-auth-modal .igt-user-card .igt-auth-label{
  color:#fff!important;text-shadow:0 2px 6px rgba(0,0,0,.9)!important;
 }
-@media(prefers-reduced-motion:reduce){#igt-auth-gate .igt-auth-gate-card:after{animation:none}}
 @media(max-width:600px){
  #igt-auth-gate .igt-auth-gate-card:after{width:88vw;height:58vh;right:-18%;bottom:-8%;opacity:.25}
 }
+</style>
+
+
+<style id="igt-portal-user-settings-online-v2">
+/* Liens de connexion : blanc cassé pour rester lisibles sur la photographie. */
+#igt-user-auth-modal .igt-user-switch,
+#igt-user-auth-modal .igt-user-switch span,
+#igt-user-auth-modal .igt-user-link{color:#f4f0e8!important}
+#igt-user-auth-modal .igt-user-link:hover{color:#f3cd27!important}
+#igt-user-register-form button[type="submit"]{background:#07549a!important;color:#fff!important;border:1px solid #0b67ad!important;box-shadow:0 6px 16px rgba(4,35,75,.28)!important;font-weight:900!important}
+#igt-user-register-form button[type="submit"]:hover{background:#06447f!important}
+#igt-user-settings-modal .igt-settings-card{background:#fff!important;color:#17243a!important;border-top:5px solid #f3cd27}
+#igt-user-settings-modal .igt-settings-card h2{color:#102c5c!important;text-shadow:none!important}
+#igt-user-settings-modal .igt-settings-card>p{background:transparent!important;color:#64748b!important;border:0!important;text-shadow:none!important}
+.igt-settings-option{display:flex!important;align-items:flex-start;gap:12px;padding:15px;border:1px solid #dbe4ef;border-radius:10px;background:#f6f9fd;color:#173b70!important}
+.igt-settings-option input{width:20px!important;height:20px!important;flex:0 0 20px;margin:2px 0 0;accent-color:#07549a}
+.igt-settings-option span{display:grid;gap:4px}.igt-settings-option strong{color:#123d68;font-size:14px}.igt-settings-option small{color:#617187;font-size:12px;line-height:1.5}
+.igt-settings-primary,.igt-settings-secondary{display:block;width:100%;margin-top:12px;padding:12px 14px;border-radius:8px;font-weight:800;cursor:pointer}
+.igt-settings-primary{border:1px solid #07549a;background:#07549a;color:#fff}
+.igt-settings-secondary{border:1px solid #d3b43b;background:#fff9e5;color:#123d68}
+#igt-user-settings-open[hidden],#igt-user-passkey-register[hidden]{display:none!important}
+@media(max-width:600px){.igt-user-controls{gap:5px;margin-left:4px}.igt-user-icon-btn{padding:7px 9px;font-size:11px}}
 </style>
