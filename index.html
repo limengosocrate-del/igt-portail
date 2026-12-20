@@ -2472,38 +2472,48 @@ body{overflow-x:hidden!important}
 @media(max-width:600px){.igt-portal-bottom-watermark{min-height:165px;padding:28px 18px}}
 </style>
 
-<style id="igt-auth-visible-arboreal-design">
-/* Filigrane arboré renforcé sur l'accueil, la connexion et la création de compte */
+<style id="igt-auth-reuse-en-savoir-plus-photo">
+/* Même photographie de fond que les fiches « En savoir plus » : aucun visuel ajouté. */
+#igt-auth-gate{
+ background:
+  linear-gradient(120deg,rgba(4,20,45,.82),rgba(8,48,79,.68)),
+  url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg') center 42%/cover no-repeat!important;
+}
 #igt-auth-gate .igt-auth-gate-card{
  position:relative;isolation:isolate;overflow:hidden;
- background-image:linear-gradient(115deg,rgba(4,24,52,.91),rgba(7,35,69,.76)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 520'%3E%3Cg fill='none' stroke='%23f3cd27' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' opacity='.78'%3E%3Cpath d='M210 510V120M210 260L115 165M210 310L315 205M210 190L155 95M210 225L275 105M210 370L105 300M210 390L325 305'/%3E%3Cpath d='M115 165Q55 150 70 95Q125 80 145 135M315 205Q370 185 360 130Q305 125 285 180M155 95Q115 55 145 20Q195 40 180 90M275 105Q295 45 350 55Q355 105 295 130M105 300Q45 285 35 235Q95 215 125 275M325 305Q385 285 390 235Q335 215 305 280'/%3E%3C/g%3E%3C/svg%3E");
- background-repeat:no-repeat;background-position:center,right center;background-size:cover, min(54%,290px) auto;
+ background:
+  linear-gradient(115deg,rgba(5,29,61,.88),rgba(10,61,99,.76)),
+  url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg') center 42%/cover no-repeat!important;
+ border:1px solid rgba(244,208,39,.72)!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)!important;
 }
 #igt-auth-gate .igt-auth-gate-card h1{
- position:relative;color:#fff!important;font-weight:900!important;
- text-shadow:0 3px 10px rgba(0,0,0,.9),0 0 18px rgba(243,205,39,.25)!important;
+ color:#fff!important;font-weight:900!important;
+ text-shadow:0 3px 10px rgba(0,0,0,.9),0 0 16px rgba(244,208,39,.24)!important;
 }
 #igt-auth-gate .igt-auth-gate-card>p{
- position:relative;color:#fff!important;font-weight:700;
+ color:#fff!important;font-weight:700!important;line-height:1.65;
  text-shadow:0 2px 7px rgba(0,0,0,.95)!important;
 }
 #igt-user-auth-modal .igt-user-card{
- position:relative;isolation:isolate;
- background-image:linear-gradient(112deg,rgba(255,255,255,.93),rgba(247,250,255,.78)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 520'%3E%3Cg fill='none' stroke='%23123d70' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' opacity='.72'%3E%3Cpath d='M210 510V120M210 260L115 165M210 310L315 205M210 190L155 95M210 225L275 105M210 370L105 300M210 390L325 305'/%3E%3Cpath d='M115 165Q55 150 70 95Q125 80 145 135M315 205Q370 185 360 130Q305 125 285 180M155 95Q115 55 145 20Q195 40 180 90M275 105Q295 45 350 55Q355 105 295 130M105 300Q45 285 35 235Q95 215 125 275M325 305Q385 285 390 235Q335 215 305 280'/%3E%3C/g%3E%3C/svg%3E");
- background-repeat:no-repeat;background-position:right center;background-size:cover, min(48%,270px) auto;
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  linear-gradient(115deg,rgba(5,29,61,.91),rgba(10,61,99,.84)),
+  url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg') center 42%/cover no-repeat!important;
+ border:1px solid rgba(244,208,39,.72)!important;
+ border-top:5px solid #d7b438!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.42)!important;
 }
-#igt-user-auth-modal .igt-user-card>h2,
-#igt-user-auth-modal .igt-user-card>p,
-#igt-user-auth-modal .igt-user-card>form,
-#igt-user-auth-modal .igt-user-card>.igt-user-close{position:relative;z-index:1}
+#igt-user-auth-modal .igt-user-card>h2{color:#fff!important;text-shadow:0 2px 7px rgba(0,0,0,.85)!important}
 #igt-user-auth-modal .igt-user-card>p{
- max-width:560px;padding:10px 12px;border-left:4px solid #f3cd27;border-radius:0 8px 8px 0;
- background:rgba(255,255,255,.82);color:#123d68;font-weight:700;line-height:1.65;
- text-shadow:0 1px 1px rgba(18,61,104,.08);
+ color:#fff!important;background:rgba(4,22,48,.48)!important;
+ border-left:4px solid #f3cd27!important;text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
 }
-#igt-user-auth-modal .igt-user-card>h2{text-shadow:0 2px 5px rgba(18,61,104,.18)}
+#igt-user-auth-modal .igt-user-card label,
+#igt-user-auth-modal .igt-user-card .igt-auth-label{color:#fff!important;text-shadow:0 1px 3px #0008}
 @media(max-width:600px){
- #igt-auth-gate .igt-auth-gate-card{background-size:cover,58% auto;background-position:center,right center}
- #igt-user-auth-modal .igt-user-card{background-size:cover,56% auto;background-position:center,right bottom}
+ #igt-auth-gate{background-attachment:scroll!important}
+ #igt-auth-gate .igt-auth-gate-card,
+ #igt-user-auth-modal .igt-user-card{background-position:center 42%!important;background-size:cover!important}
 }
 </style>
