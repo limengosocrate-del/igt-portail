@@ -73,4 +73,17 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 input,select{font-weight:750!important;box-shadow:0 3px 10px rgba(8,40,62,.13)!important}
 button,.back-main{font-weight:900!important;text-shadow:0 1px 2px rgba(0,0,0,.28)!important;box-shadow:0 4px 12px rgba(5,28,55,.2)!important}
 </style>
+
+<style id="smig-title-shadow-only-font-v3">
+/* Ombre portée uniquement sur le grand titre du SMIG ; alléger les contours et textes. */
+.top h1{font-size:clamp(23px,2.3vw,30px)!important;font-weight:900!important;text-shadow:0 3px 7px rgba(5,28,55,.34)!important}
+.top p,.hero-card h2,.hero-card p,.current-card,.panel h2,.panel-head p,.field label,.note,.result-card,.smig-table th,.smig-table td,.calc-actions button,.back-main{ text-shadow:none!important }
+.hero-card h2,.panel h2{font-size:18px!important}
+.hero-card p,.panel-head p,.field label,.note,.current-card,.result-card{font-size:1.04em!important}
+.smig-table{font-size:13px!important}
+.hero-card,.current-card,.panel,.note,.result-card,.table-wrap{box-shadow:none!important}
+button,.back-main{box-shadow:none!important}
+input,select{box-shadow:none!important}
+@media(max-width:720px){.top h1{font-size:23px!important}.hero-card p,.panel-head p,.field label,.note{font-size:1.02em!important}}
+</style>
 </body></html>
