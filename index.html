@@ -387,58 +387,58 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 </style>
 
 <style id="igt-header-compact-single-row-v6">
-/* En-tête compact : emblème, identité et navigation sur une seule ligne. */
+/* Identité officielle conservée sur ordinateur et téléphone. */
 .igt-site-header{
  display:flex!important;flex-direction:row!important;align-items:center!important;
- justify-content:space-between!important;gap:clamp(8px,1.5vw,20px)!important;
- width:100%!important;height:auto!important;min-height:0!important;
- padding:7px clamp(10px,2vw,24px)!important;margin:0!important;
- overflow:visible!important;background:#fff!important;
+ justify-content:space-between!important;gap:16px!important;width:100%!important;
+ min-height:0!important;height:auto!important;padding:9px clamp(10px,2vw,24px)!important;
+ margin:0!important;overflow:visible!important;background:#fff!important;
 }
 .igt-site-header .igt-identity{
  display:flex!important;flex:1 1 auto!important;align-items:center!important;
- justify-content:flex-start!important;gap:clamp(7px,1.2vw,14px)!important;
- width:auto!important;min-width:0!important;min-height:0!important;
- margin:0!important;padding:0!important;
+ justify-content:flex-start!important;gap:12px!important;width:auto!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
 }
 .igt-site-header .igt-official-logo{
- flex:0 0 clamp(44px,5.2vw,64px)!important;
- width:clamp(44px,5.2vw,64px)!important;height:clamp(44px,5.2vw,64px)!important;
- max-width:none!important;border-radius:0!important;box-shadow:none!important;
+ flex:0 0 58px!important;width:58px!important;height:58px!important;
+ max-width:none!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important;
 }
-.igt-site-header .igt-identity-copy{gap:2px!important;min-width:0!important}
-.igt-site-header .igt-country-title,
-.igt-site-header .igt-ministry-line{font-size:clamp(8px,.82vw,11px)!important;line-height:1.18!important;letter-spacing:0!important}
-.igt-site-header .igt-identity-copy h1{font-size:clamp(10px,1.15vw,15px)!important;line-height:1.15!important}
+.igt-site-header .igt-identity-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+.igt-site-header .igt-country-title,.igt-site-header .igt-ministry-line{
+ font-size:clamp(9px,.85vw,12px)!important;line-height:1.2!important;letter-spacing:0!important;
+}
+.igt-site-header .igt-identity-copy h1{font-size:clamp(12px,1.2vw,16px)!important;line-height:1.2!important}
 .igt-site-header .igt-header-inner{
- flex:0 0 auto!important;width:auto!important;min-width:0!important;
+ display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+ align-items:center!important;width:auto!important;min-width:0!important;
  min-height:0!important;margin:0!important;padding:0!important;
 }
 .igt-site-header .igt-main-nav{
  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
  align-items:center!important;justify-content:flex-end!important;
- gap:clamp(9px,1.8vw,24px)!important;width:auto!important;margin:0!important;padding:0!important;
+ gap:clamp(12px,1.8vw,24px)!important;width:auto!important;margin:0!important;padding:0!important;
 }
 .igt-site-header .igt-main-nav a{
- font-size:clamp(10px,1.05vw,14px)!important;line-height:1.2!important;
+ font-size:clamp(11px,1.05vw,14px)!important;line-height:1.2!important;
  white-space:nowrap!important;padding:7px 0!important;
 }
-@media(max-width:560px){
- .igt-site-header{gap:6px!important;padding:6px 8px!important}
- .igt-site-header .igt-identity{gap:6px!important;flex:1 1 auto!important}
- .igt-site-header .igt-official-logo{flex-basis:40px!important;width:40px!important;height:40px!important}
- .igt-site-header .igt-country-title,.igt-site-header .igt-ministry-line{font-size:7px!important;line-height:1.15!important}
- .igt-site-header .igt-identity-copy h1{font-size:9px!important;line-height:1.1!important}
- .igt-site-header .igt-main-nav{gap:8px!important}
- .igt-site-header .igt-main-nav a{font-size:9px!important;padding:5px 0!important}
+/* Sur téléphone : même identité/logo, navigation horizontale juste en dessous. */
+@media(max-width:620px){
+ .igt-site-header{flex-direction:column!important;align-items:stretch!important;gap:7px!important;padding:9px 12px 7px!important}
+ .igt-site-header .igt-identity{flex:0 0 auto!important;width:100%!important;gap:10px!important}
+ .igt-site-header .igt-official-logo{flex-basis:52px!important;width:52px!important;height:52px!important}
+ .igt-site-header .igt-country-title,.igt-site-header .igt-ministry-line{font-size:10px!important;line-height:1.2!important}
+ .igt-site-header .igt-identity-copy h1{font-size:14px!important;line-height:1.2!important}
+ .igt-site-header .igt-header-inner{width:100%!important;justify-content:center!important}
+ .igt-site-header .igt-main-nav{width:100%!important;justify-content:space-around!important;gap:10px!important}
+ .igt-site-header .igt-main-nav a{font-size:12px!important;padding:7px 3px!important}
 }
-@media(max-width:380px){
- .igt-site-header{padding-left:6px!important;padding-right:6px!important}
- .igt-site-header .igt-official-logo{flex-basis:34px!important;width:34px!important;height:34px!important}
- .igt-site-header .igt-country-title,.igt-site-header .igt-ministry-line{font-size:6.5px!important}
- .igt-site-header .igt-identity-copy h1{font-size:8px!important}
- .igt-site-header .igt-main-nav{gap:6px!important}
- .igt-site-header .igt-main-nav a{font-size:8px!important}
+@media(max-width:360px){
+ .igt-site-header{padding-left:9px!important;padding-right:9px!important}
+ .igt-site-header .igt-official-logo{flex-basis:46px!important;width:46px!important;height:46px!important}
+ .igt-site-header .igt-country-title,.igt-site-header .igt-ministry-line{font-size:9px!important}
+ .igt-site-header .igt-identity-copy h1{font-size:12px!important}
+ .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
 </head><body>
@@ -2377,7 +2377,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   const badge=document.getElementById('igt-user-unread');
   if(badge){badge.textContent=unread>99?'99+':String(unread);badge.hidden=!unread;}
   const list=document.getElementById('igt-user-inbox-list');
-  list.innerHTML=rows.length?rows.map(m=>'<div class="igt-user-message"><strong>Réponse de l’administration de l’IGT</strong><small>'+esc(m.subject)+' · '+new Date(m.created_at).toLocaleString('fr-FR')+'</small><p>'+esc(m.body)+'</p></div>').join(''):'<div class="igt-admin-empty">Aucune réponse de l’administration pour le moment. Les réponses à vos demandes apparaîtront ici.</div>';
+  list.innerHTML=rows.length?rows.map(m=>'<div class="igt-user-message"><strong>Administration centrale de l’Inspection générale du Travail — RDC</strong><small>'+esc(m.subject)+' · '+new Date(m.created_at).toLocaleString('fr-FR')+'</small><p>'+esc(m.body)+'</p></div>').join(''):'<div class="igt-admin-empty">Aucune réponse de l’administration pour le moment. Les réponses à vos demandes apparaîtront ici.</div>';
   const unreadIds=unreadRows.map(m=>m.id);
   if(unreadIds.length&&!inbox.hidden){await db.from('igt_portal_messages').update({is_read:true,read_at:new Date().toISOString()}).in('id',unreadIds);if(badge){badge.hidden=true;badge.textContent='0';}}
  }
