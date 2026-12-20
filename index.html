@@ -1684,4 +1684,78 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 .igt-article-close,.igt-article-back{box-shadow:none!important}
 @media(max-width:700px){.igt-article-panel h2{font-size:clamp(22px,6.2vw,29px)!important}.igt-article-panel p,.igt-article-panel li{font-size:15px!important}}
 </style>
+
+<style id="igt-contact-nav-and-admin-tree-background-v1">
+/* Bouton Contact du haut : reprend le fond arboré, le bleu institutionnel et l'effet du bloc Contact inférieur. */
+.igt-main-nav a[data-igt-panel="contact"]{
+ position:relative!important;
+ isolation:isolate!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-height:42px!important;
+ padding:9px 19px!important;
+ overflow:hidden!important;
+ border:1px solid rgba(244,208,39,.9)!important;
+ border-radius:9px!important;
+ color:#fff!important;
+ font-weight:900!important;
+ text-shadow:0 1px 3px rgba(0,0,0,.7)!important;
+ background:
+  linear-gradient(115deg,rgba(5,29,61,.88),rgba(10,61,99,.78)),
+  url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg') center 42%/cover no-repeat!important;
+ box-shadow:0 5px 15px rgba(5,24,49,.22)!important;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.igt-main-nav a[data-igt-panel="contact"]:after{
+ content:none!important;
+}
+.igt-main-nav a[data-igt-panel="contact"]:hover,
+.igt-main-nav a[data-igt-panel="contact"]:focus-visible{
+ color:#ffe477!important;
+ border-color:#ffe477!important;
+ transform:translateY(-2px);
+ box-shadow:0 8px 20px rgba(5,24,49,.3)!important;
+ filter:brightness(1.08);
+ outline:2px solid rgba(244,208,39,.35)!important;
+ outline-offset:2px;
+}
+/* Le panneau de connexion conserve son formulaire, avec le paysage arboré visible derrière le contenu. */
+.igt-admin-panel{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ background:
+  linear-gradient(135deg,rgba(255,255,255,.94),rgba(235,244,250,.91)),
+  url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg') center 42%/cover no-repeat!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ border-top:5px solid #d7b438!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.36)!important;
+}
+.igt-admin-panel:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background:url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg') center 42%/cover no-repeat;
+ opacity:.20;
+}
+.igt-admin-panel>*{
+ position:relative;
+ z-index:1;
+}
+.igt-admin-panel .igt-admin-close{z-index:2!important}
+.igt-admin-form input{
+ background:rgba(255,255,255,.94)!important;
+}
+@media(max-width:700px){
+ .igt-main-nav a[data-igt-panel="contact"]{min-height:36px!important;padding:7px 10px!important;border-radius:7px!important}
+ .igt-admin-modal{padding:12px!important}
+ .igt-admin-panel{max-height:calc(100dvh - 24px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .igt-main-nav a[data-igt-panel="contact"]{transition:none!important}
+}
+</style>
 </body></html>
