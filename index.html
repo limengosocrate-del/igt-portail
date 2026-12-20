@@ -2207,7 +2207,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  const dt=v=>v?new Date(v).toLocaleString('fr-FR'):'—';
  let publicNoticeLoader=null;
  window.igtRefreshPublicNotices=()=>publicNoticeLoader?.();
- const markup='<div id="igt-admin-workspace" hidden><header class="igt-admin-topbar"><div class="igt-admin-brand"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="IGT"><div><strong>ADMINISTRATION DU PORTAIL IGT</strong><small id="igt-admin-user">Espace sécurisé</small></div></div><div class="igt-admin-top-actions"><button type="button" id="igt-admin-menu-toggle" class="igt-admin-menu-toggle" aria-expanded="false" aria-controls="igt-admin-sidebar">☰ Menu</button><button id="igt-admin-notifications">Notifications <b id="igt-admin-unread">0</b></button><button type="button" id="igt-admin-open-public" class="igt-admin-public-link" title="Afficher le portail public">🏛️ Portail public</button><button id="igt-admin-passkey">♧ Enregistrer ce téléphone</button><button class="logout" id="igt-admin-logout">Déconnexion</button></div></header><div class="igt-admin-layout"><aside class="igt-admin-sidebar" id="igt-admin-sidebar"><div class="igt-admin-sidebar-heading"><span>MENU PRINCIPAL</span><button type="button" id="igt-admin-menu-close" aria-label="Fermer le menu">×</button></div><small>GESTION DU PORTAIL</small><button class="igt-admin-side-btn active" data-view="overview">▦ Vue générale</button><button class="igt-admin-side-btn" data-view="users">👥 Utilisateurs</button><button class="igt-admin-side-btn" data-view="online">🟢 Utilisateurs en ligne</button><button class="igt-admin-side-btn" data-view="requests">▤ Demandes reçues <b id="igt-admin-pending">0</b></button><button class="igt-admin-side-btn" data-view="newsletter">✉ Newsletter</button><button class="igt-admin-side-btn" data-view="posts">▣ Actualités et annonces</button><button class="igt-admin-side-btn" data-view="notifications">♧ Centre de notifications</button></aside><main class="igt-admin-main" id="igt-admin-main"><div class="igt-admin-empty">Chargement…</div></main></div></div><div class="igt-admin-layer" id="igt-admin-detail" hidden><div class="igt-admin-dialog" id="igt-admin-detail-content"></div></div><div class="igt-admin-layer" id="igt-admin-composer" hidden><div class="igt-admin-dialog" id="igt-admin-composer-content"></div></div>';
+ const markup='<div id="igt-admin-workspace" hidden><header class="igt-admin-topbar"><div class="igt-admin-brand"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="IGT"><div><strong>ADMINISTRATION DU PORTAIL IGT</strong><small id="igt-admin-user">Espace sécurisé</small></div></div><div class="igt-admin-top-actions"><button type="button" id="igt-admin-menu-toggle" class="igt-admin-menu-toggle" aria-expanded="false" aria-controls="igt-admin-sidebar">☰ Menu</button><button type="button" id="igt-admin-notifications" class="igt-admin-notice-button" aria-label="Ouvrir les notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="igt-admin-unread" class="igt-admin-notice-count">0</span></button><button type="button" id="igt-admin-open-public" class="igt-admin-public-link" title="Afficher le portail public">🏛️ Portail public</button><button id="igt-admin-passkey">♧ Enregistrer ce téléphone</button><button class="logout" id="igt-admin-logout">Déconnexion</button></div></header><div class="igt-admin-layout"><nav class="igt-admin-nav" id="igt-admin-sidebar" aria-label="Navigation de l’administration"><button class="igt-admin-side-btn active" data-view="overview">▦ Vue générale</button><button class="igt-admin-side-btn" data-view="users">👥 Utilisateurs</button><button class="igt-admin-side-btn" data-view="online">🟢 Utilisateurs en ligne</button><button class="igt-admin-side-btn" data-view="requests">▤ Demandes reçues <b id="igt-admin-pending">0</b></button><button class="igt-admin-side-btn" data-view="newsletter">✉ Newsletter</button><button class="igt-admin-side-btn" data-view="posts">▣ Actualités et annonces</button><button class="igt-admin-side-btn" data-view="notifications">♧ Centre de notifications</button></nav><main class="igt-admin-main" id="igt-admin-main"><div class="igt-admin-empty">Chargement…</div></main></div></div><div class="igt-admin-layer" id="igt-admin-detail" hidden><div class="igt-admin-dialog" id="igt-admin-detail-content"></div></div><div class="igt-admin-layer" id="igt-admin-composer" hidden><div class="igt-admin-dialog" id="igt-admin-composer-content"></div></div>';
  document.body.insertAdjacentHTML('beforeend',markup);
  const dash=document.getElementById('igt-admin-workspace'),main=document.getElementById('igt-admin-main'),detail=document.getElementById('igt-admin-detail'),detailBox=document.getElementById('igt-admin-detail-content'),composer=document.getElementById('igt-admin-composer'),composerBox=document.getElementById('igt-admin-composer-content');
  const state={view:'overview',user:null,profile:null,stats:null,requests:[],subscribers:[],notifications:[],posts:[],portalUsers:[]};
@@ -2299,12 +2299,8 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  }
  document.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view,true).catch(e=>toast(e.message,true))));
  document.getElementById('igt-admin-notifications').onclick=()=>navigate('notifications',true).catch(e=>toast(e.message,true));
- const adminMenu=document.getElementById('igt-admin-sidebar'),menuToggle=document.getElementById('igt-admin-menu-toggle');
- const closeAdminMenu=()=>{adminMenu.classList.remove('is-open');dash.classList.remove('igt-admin-menu-visible');menuToggle?.setAttribute('aria-expanded','false');};
- menuToggle?.addEventListener('click',()=>{const opening=!adminMenu.classList.contains('is-open');adminMenu.classList.toggle('is-open',opening);dash.classList.toggle('igt-admin-menu-visible',opening);menuToggle.setAttribute('aria-expanded',String(opening));});
- document.getElementById('igt-admin-menu-close')?.addEventListener('click',closeAdminMenu);
- adminMenu?.querySelectorAll('.igt-admin-side-btn').forEach(b=>b.addEventListener('click',closeAdminMenu));
- document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAdminMenu();});
+ const adminMenu=document.getElementById('igt-admin-sidebar');
+
 
  document.getElementById('igt-admin-open-public').onclick=()=>{dash.hidden=true;detail.hidden=true;composer.hidden=true;document.body.style.overflow='';window.scrollTo({top:0,behavior:'smooth'});};
  document.getElementById('igt-admin-logout').onclick=async()=>{try{const session=await db.auth.getSession();if(session.data.session?.user?.email)try{localStorage.setItem('igt_portal_last_email',session.data.session.user.email)}catch{}await db.auth.signOut();dash.hidden=true;window.igtLockPortal?.();toast('Vous êtes déconnecté(e).')}catch(e){toast(e.message,true)}};
@@ -3045,6 +3041,43 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 }
 @media(max-width:360px){.igt-admin-top-actions{grid-template-columns:1fr 1fr!important}.igt-admin-stats{grid-template-columns:1fr 1fr!important}.igt-admin-head{flex-wrap:wrap!important}}
 @media(prefers-reduced-motion:reduce){.igt-admin-sidebar{transition:none!important}}
+</style>
+
+<style id="igt-admin-public-portal-navigation">
+/* Navigation admin inspirée directement du portail institutionnel public */
+#igt-admin-workspace{background:#f2f5fb!important}
+.igt-admin-topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;padding:13px clamp(14px,3vw,34px)!important;background:linear-gradient(110deg,#082b63,#124b98)!important;border-bottom:5px solid #f2cc25!important}
+.igt-admin-brand{min-width:0!important}.igt-admin-brand img{width:50px!important;height:50px!important}
+.igt-admin-brand strong{font-size:clamp(12px,1.4vw,16px)!important;letter-spacing:.02em!important}.igt-admin-brand small{font-size:12px!important;color:#e0eafa!important}
+.igt-admin-top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;flex-wrap:wrap!important}
+.igt-admin-top-actions button{min-height:42px!important;padding:9px 13px!important;border-radius:9px!important;font-size:12px!important;font-weight:800!important}
+.igt-admin-top-actions #igt-admin-menu-toggle{display:none!important}
+.igt-admin-notice-button{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border:1px solid #d8e2ef!important;border-radius:50%!important;background:#fff!important;color:#123d68!important;cursor:pointer!important;box-shadow:0 3px 12px #061b3b18!important}
+.igt-admin-notice-button svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.igt-admin-notice-count{position:absolute!important;right:-4px!important;top:-5px!important;min-width:19px!important;height:19px!important;padding:0 5px!important;border-radius:20px!important;background:#d32932!important;color:#fff!important;font:800 10px/19px Arial!important;text-align:center!important}
+.igt-admin-nav{position:sticky!important;top:0!important;z-index:15!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(10px,2.2vw,30px)!important;width:100%!important;min-height:62px!important;padding:6px clamp(10px,2vw,24px)!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;background:#fff!important;border-bottom:1px solid #e7eaf0!important;box-shadow:0 5px 16px rgba(16,44,92,.055)!important;scrollbar-width:thin!important}
+.igt-admin-nav .igt-admin-sidebar-heading,.igt-admin-nav>small{display:none!important}
+.igt-admin-nav .igt-admin-side-btn{position:relative!important;flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:46px!important;width:auto!important;margin:0!important;padding:10px 12px!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:8px 8px 0 0!important;background:transparent!important;color:#29415f!important;font-size:clamp(12px,1.2vw,15px)!important;font-weight:800!important;white-space:nowrap!important;text-decoration:none!important;box-shadow:none!important;transform:none!important}
+.igt-admin-nav .igt-admin-side-btn:hover{background:#f5f8fc!important;color:#0c4e87!important}
+.igt-admin-nav .igt-admin-side-btn.active{background:#edf3fb!important;color:#0d477f!important;border-bottom-color:#d32932!important;box-shadow:none!important}
+.igt-admin-nav .igt-admin-side-btn b{margin-left:2px!important;padding:2px 7px!important;border-radius:20px!important;background:#d32932!important;color:white!important;font-size:10px!important}
+.igt-admin-layout{display:block!important;min-height:calc(100dvh - 150px)!important;background:#f2f5fb!important}
+.igt-admin-main{width:100%!important;max-width:1450px!important;margin:0 auto!important;padding:clamp(17px,3vw,34px)!important}
+.igt-admin-head h1{color:#123663!important}
+@media(max-width:680px){
+ .igt-admin-topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;padding:10px 12px!important}
+ .igt-admin-brand img{width:44px!important;height:44px!important}.igt-admin-brand strong{font-size:11px!important}.igt-admin-brand small{font-size:10px!important}
+ .igt-admin-top-actions{grid-column:1/-1!important;display:flex!important;justify-content:space-between!important;gap:7px!important;width:100%!important}
+ .igt-admin-top-actions button{flex:1 1 auto!important;min-width:0!important;min-height:40px!important;padding:7px 8px!important;font-size:10px!important;white-space:normal!important}
+ .igt-admin-top-actions #igt-admin-menu-toggle{display:none!important}
+ .igt-admin-top-actions .igt-admin-notice-button{flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:42px!important;padding:0!important}
+ .igt-admin-nav{position:sticky!important;top:0!important;justify-content:flex-start!important;gap:5px!important;min-height:56px!important;padding:5px 8px!important}
+ .igt-admin-nav .igt-admin-side-btn{min-height:43px!important;padding:9px 11px!important;font-size:12px!important}
+ .igt-admin-main{padding:16px 11px 28px!important}
+ .igt-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .igt-admin-stat{min-height:116px!important;padding:13px!important}
+ .igt-admin-card{padding:13px!important}
+}
 </style>
 </body></html>
 <style id="igt-portal-bottom-watermark-scroll">
