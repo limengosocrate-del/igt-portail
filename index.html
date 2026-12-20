@@ -1493,4 +1493,18 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   background-color:#071b3c!important;
 }
 </style>
+<style id="igt-hero-image-full-bleed-desktop-tablet">
+/* Pleine largeur sans bandes latérales : recadrage maîtrisé, sans étirer les visages. */
+.igt-hero-track>.igt-hero-slide{overflow:hidden!important;background:#071b3c!important}
+.igt-hero-track>.igt-hero-slide>.igt-hero-image{
+  width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:cover!important;
+  object-position:center 36%!important;
+  transform:none!important;
+}
+@media(max-width:520px){
+ .igt-hero-track>.igt-hero-slide>.igt-hero-image{object-position:center center!important}
+}
+</style>
 </body></html>
