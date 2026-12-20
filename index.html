@@ -1134,7 +1134,7 @@ body{margin:0!important}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
  document.getElementById('igt-admin-forgot')?.addEventListener('click',()=>{document.getElementById('igt-admin-recovery-email').value=document.getElementById('igt-admin-email').value;show(recovery)});
  document.getElementById('igt-admin-back-login')?.addEventListener('click',()=>show(login));
- const client=window.db;
+ const client=(typeof db!=='undefined'?db:null);
  if(!client){message('Le service de connexion est momentanément indisponible.','error');return}
  login.addEventListener('submit',async e=>{
   e.preventDefault();const btn=login.querySelector('button[type="submit"]');btn.disabled=true;message('Vérification des identifiants…');
@@ -1171,7 +1171,7 @@ body{margin:0!important}
    const {error}=await client.auth.updateUser({password});
    if(error)throw error;
    history.replaceState(null,'',window.location.pathname+window.location.search);
-   message('Mot de passe mis à jour. Vous pouvez maintenant vous connecter.','success');show(login);
+   show(login);message('Mot de passe mis à jour. Vous pouvez maintenant vous connecter.','success');
   }catch(err){message(err.message||'Le lien a expiré ou ne peut plus être utilisé.','error')}
   finally{btn.disabled=false}
  });
