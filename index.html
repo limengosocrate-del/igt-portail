@@ -2241,8 +2241,9 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  async function openDetail(id){
   try{if(!state.requests.some(r=>r.id===id)){const o=await api('admin_requests');state.requests=o.requests||[]}const r=state.requests.find(x=>x.id===id);if(!r)throw new Error('Dossier introuvable.');
    const names={plainte:'Dépôt de plainte',denonciation:'Dénonciation / Signalement',correspondance:'Correspondance à l’IGT',inspection:'Demande d’inspection',formation:'Demande de formation',authentification:'Vérification et authentification'};
-   detailBox.innerHTML='<div class="igt-admin-dialog-head"><div><h2>'+esc(names[r.request_type]||'Demande IGT')+'</h2><small class="igt-admin-note">Référence : '+esc(r.id)+'</small></div><button class="igt-admin-close" data-close>×</button></div><div class="igt-admin-detail-grid"><div class="igt-admin-detail-item"><small>Demandeur</small><strong>'+esc(r.full_name)+'</strong></div><div class="igt-admin-detail-item"><small>Réception</small><strong>'+esc(dt(r.created_at))+'</strong></div><div class="igt-admin-detail-item"><small>E-mail</small><strong>'+esc(r.email||'Non communiqué')+'</strong></div><div class="igt-admin-detail-item"><small>Téléphone / Organisation</small><strong>'+esc([r.phone,r.organization].filter(Boolean).join(' · ')||'—')+'</strong></div></div><div class="igt-admin-detail-item"><small>Objet</small><strong>'+esc(r.subject)+'</strong></div><div class="igt-admin-message">'+esc(r.message)+'</div>'+(r.attachment_url?'<p><a class="igt-admin-action ghost" href="'+esc(r.attachment_url)+'" target="_blank" rel="noopener">Télécharger : '+esc(r.attachment_name||'pièce jointe')+'</a></p>':'<p class="igt-admin-note">Aucune pièce jointe.</p>')+'<form class="igt-admin-form" id="igt-detail-form"><label>État<select name="status"><option value="pending">À traiter</option><option value="in_progress">En cours</option><option value="processed">Traité</option><option value="rejected">Rejeté</option></select></label><label>Priorité<select name="priority"><option value="low">Faible</option><option value="normal">Normale</option><option value="high">Élevée</option><option value="urgent">Urgente</option></select></label><label class="full">Note interne<textarea name="admin_note" placeholder="Observations réservées à l’administration…"></textarea></label><label class="full">Réponse au demandeur<textarea name="admin_response" placeholder="Réponse institutionnelle…"></textarea></label><div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="igt-admin-action" type="submit">Enregistrer le suivi</button>'+(r.email?'<a class="igt-admin-action gold" href="mailto:'+encodeURIComponent(r.email)+'?subject='+encodeURIComponent('Réponse de l’IGT — '+r.subject)+'&body='+encodeURIComponent(r.admin_response||'')+'">Répondre par e-mail</a>':'')+'</div></form>';
+   detailBox.innerHTML='<div class="igt-admin-dialog-head"><div><h2>'+esc(names[r.request_type]||'Demande IGT')+'</h2><small class="igt-admin-note">Référence : '+esc(r.id)+'</small></div><button class="igt-admin-close" data-close>×</button></div><div class="igt-admin-detail-grid"><div class="igt-admin-detail-item"><small>Demandeur</small><strong>'+esc(r.full_name)+'</strong></div><div class="igt-admin-detail-item"><small>Réception</small><strong>'+esc(dt(r.created_at))+'</strong></div><div class="igt-admin-detail-item"><small>E-mail</small><strong>'+esc(r.email||'Non communiqué')+'</strong></div><div class="igt-admin-detail-item"><small>Téléphone / Organisation</small><strong>'+esc([r.phone,r.organization].filter(Boolean).join(' · ')||'—')+'</strong></div></div><div class="igt-admin-detail-item"><small>Objet</small><strong>'+esc(r.subject)+'</strong></div><div class="igt-admin-message">'+esc(r.message)+'</div>'+((()=>{const files=Array.isArray(r.attachments)?r.attachments:(r.attachment_url?[{url:r.attachment_url,name:r.attachment_name||'Pièce jointe'}]:[]);return files.length?'<section class="igt-admin-attachments"><h3>Pièces jointes du demandeur</h3><div class="igt-admin-attachment-list">'+files.map((f,i)=>'<a class="igt-admin-action ghost" href="'+esc(f.url||f.attachment_url||'')+'" target="_blank" rel="noopener" download>⬇ Télécharger '+esc(f.name||f.file_name||('Document '+(i+1)))+'</a>').join('')+'</div></section>':'<p class="igt-admin-note">Aucune pièce jointe.</p>'})())+'<form class="igt-admin-form" id="igt-detail-form"><label>État<select name="status"><option value="pending">À traiter</option><option value="in_progress">En cours</option><option value="processed">Traité</option><option value="rejected">Rejeté</option></select></label><label>Priorité<select name="priority"><option value="low">Faible</option><option value="normal">Normale</option><option value="high">Élevée</option><option value="urgent">Urgente</option></select></label><label class="full">Note interne<textarea name="admin_note" placeholder="Observations réservées à l’administration…"></textarea></label><label class="full">Réponse au demandeur<textarea name="admin_response" placeholder="Réponse institutionnelle…"></textarea></label><div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="igt-admin-action" type="submit">Enregistrer le suivi</button><button class="igt-admin-action igt-admin-delete-request" type="button" data-delete-request="'"+esc(r.id)+"'">🗑 Supprimer définitivement</button>'+(r.email?'<a class="igt-admin-action gold" href="mailto:'+encodeURIComponent(r.email)+'?subject='+encodeURIComponent('Réponse de l’IGT — '+r.subject)+'&body='+encodeURIComponent(r.admin_response||'')+'">Répondre par e-mail</a>':'')+'</div></form>';
    detailBox.querySelector('[data-close]').onclick=()=>detail.hidden=true;
+   detailBox.querySelector('[data-delete-request]')?.addEventListener('click',async()=>{if(!confirm('Confirmez-vous la suppression définitive de cette demande ? Cette action est irréversible.'))return;const btn=detailBox.querySelector('[data-delete-request]');btn.disabled=true;try{await api('admin_delete_request',{id:r.id});state.requests=state.requests.filter(x=>x.id!==r.id);detail.hidden=true;toast('Demande supprimée.');await overview();await requests(true)}catch(err){toast(err.message||'La suppression n’est pas disponible côté serveur. Vérifiez la fonction administrative Supabase.',true);btn.disabled=false}});
    const form=detailBox.querySelector('#igt-detail-form');form.elements.status.value=r.status;form.elements.priority.value=r.priority||'normal';form.elements.admin_note.value=r.admin_note||'';form.elements.admin_response.value=r.admin_response||'';
    form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;try{await api('admin_update_request',{id:r.id,status:form.elements.status.value,priority:form.elements.priority.value,admin_note:form.elements.admin_note.value,admin_response:form.elements.admin_response.value});detail.hidden=true;toast('Dossier mis à jour.');await overview();await requests(true)}catch(err){toast(err.message,true)}finally{btn.disabled=false}});
    detail.hidden=false;
@@ -3432,5 +3433,36 @@ body{overflow-x:hidden!important}
  #igt-auth-gate .igt-gate-divider{margin-bottom:11px}
  #igt-auth-gate .igt-auth-gate-card h1{margin-bottom:7px;font-size:21px}
  #igt-auth-gate .igt-auth-gate-card .igt-gate-intro{font-size:12px;line-height:1.5}
+}
+</style>
+
+<style id="igt-portal-admin-readable-delete-download-v1">
+/* Lisibilité renforcée sur toutes les rubriques publiques et l'espace administratif. */
+body{font-size:16px}
+main p,main li,main label,main input,main select,main textarea,main button,
+.igt-main-nav a,.igt-services-shortcuts,.tile,.igt-admin-layout,
+.igt-admin-layout p,.igt-admin-layout label,.igt-admin-layout input,
+.igt-admin-layout select,.igt-admin-layout textarea,.igt-admin-layout button,
+.igt-admin-table{font-size:clamp(15px,1.05vw,17px)!important;line-height:1.65}
+main h1,.igt-admin-head h1{font-size:clamp(25px,3vw,34px)!important;line-height:1.25}
+main h2{font-size:clamp(22px,2.5vw,29px)!important;line-height:1.3}
+main h3,.igt-admin-card h3{font-size:clamp(19px,2vw,24px)!important;line-height:1.35}
+.igt-admin-table th{font-size:14px!important;font-weight:900!important}
+.igt-admin-table td{font-size:15px!important}
+.igt-admin-tools input,.igt-admin-tools select{min-height:48px!important;padding:11px 13px!important}
+.igt-admin-detail-item strong,.igt-admin-message{font-size:16px!important;line-height:1.75!important}
+.igt-admin-attachments{margin:18px 0;padding:16px;border:1px solid #d9e3ef;border-radius:12px;background:#f7faff}
+.igt-admin-attachments h3{margin:0 0 12px;color:#123d68;font-size:18px;font-weight:900}
+.igt-admin-attachment-list{display:flex;flex-wrap:wrap;gap:10px}
+.igt-admin-attachment-list a{min-height:44px;display:inline-flex;align-items:center}
+.igt-admin-delete-request{background:#a51f29!important;color:#fff!important;border:1px solid #8f1721!important}
+.igt-admin-delete-request:hover{background:#821923!important}
+@media(max-width:620px){
+ body{font-size:15px}
+ main p,main li,main label,main input,main select,main textarea,main button,
+ .igt-admin-layout p,.igt-admin-layout label,.igt-admin-layout input,
+ .igt-admin-layout select,.igt-admin-layout textarea,.igt-admin-layout button{font-size:15px!important}
+ .igt-admin-table th,.igt-admin-table td{font-size:13px!important;padding:10px 9px!important}
+ .igt-admin-attachments{padding:12px}
 }
 </style>
