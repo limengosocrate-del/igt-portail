@@ -1507,4 +1507,42 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  .igt-hero-track>.igt-hero-slide>.igt-hero-image{object-position:center center!important}
 }
 </style>
+
+<style id="igt-unified-rotating-backgrounds">
+/* Fonds photographiques alternés automatiquement dans les espaces de lecture et de démarche. */
+@keyframes igtBackgroundRotation{
+  0%,27%{opacity:.27;background-image:url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg')}
+  31%,34%{opacity:0;background-image:url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg')}
+  35%,61%{opacity:.27;background-image:url('./assets/images/hero-4-inspection-travail.jpg')}
+  65%,68%{opacity:0;background-image:url('./assets/images/hero-4-inspection-travail.jpg')}
+  69%,95%{opacity:.27;background-image:url('./assets/images/hero-3-inspecteur.jpg')}
+  99%,100%{opacity:0;background-image:url('./assets/images/hero-3-inspecteur.jpg')}
+}
+#services,.igt-article-panel,.igt-menu-panel,#requestPanel{
+  position:relative!important;
+  isolation:isolate!important;
+}
+#services:after,.igt-article-panel:after,.igt-menu-panel:after,#requestPanel:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background-position:center 42%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:.27;
+  animation:igtBackgroundRotation 27s linear infinite;
+}
+#services .wrap,.igt-article-panel>* ,.igt-menu-panel>* ,#requestPanel>*{
+  position:relative;
+  z-index:1;
+}
+#services:before{z-index:0!important}
+#services .wrap{z-index:1!important}
+@media(prefers-reduced-motion:reduce){
+ #services:after,.igt-article-panel:after,.igt-menu-panel:after,#requestPanel:after{animation:none;background-image:url('./assets/images/hero-4-inspection-travail.jpg');opacity:.20}
+}
+</style>
 </body></html>
