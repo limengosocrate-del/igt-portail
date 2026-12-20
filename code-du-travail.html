@@ -454,5 +454,93 @@ PARTIE 10 : MODULES JAVASCRIPT PROFESSIONNELS
 
 
 
+
+<style id="igt-tree-background-code-travail">
+/* Paysage unique du portail IGT : fond fixe, contenu juridique qui défile au premier plan. */
+html{min-height:100%;background:#102b45!important}
+body{
+ position:relative!important;
+ isolation:isolate!important;
+ min-height:100vh!important;
+ background:transparent!important;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background-image:url('https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg');
+ background-position:center 42%;
+ background-size:cover;
+ background-repeat:no-repeat;
+ opacity:.32;
+}
+body.light-theme{
+ background:transparent!important;
+ color:#172b35!important;
+}
+body.dark-theme{
+ background:transparent!important;
+ color:#f1f5f3!important;
+}
+/* Cartes et rubriques légèrement translucides pour laisser apparaître le même paysage. */
+body.light-theme .search-section,
+body.light-theme .categories-section,
+body.light-theme .article-section,
+body.light-theme .article-card,
+body.light-theme .legal-detail-view,
+body.light-theme .legal-article-view,
+body.light-theme .legal-result-card,
+body.light-theme .ct-library-launcher,
+body.light-theme .legal-library-card{
+ background:rgba(245,249,250,.86)!important;
+ backdrop-filter:blur(3px);
+ -webkit-backdrop-filter:blur(3px);
+}
+body.dark-theme .search-section,
+body.dark-theme .categories-section,
+body.dark-theme .article-section,
+body.dark-theme .article-card,
+body.dark-theme .legal-detail-view,
+body.dark-theme .legal-article-view,
+body.dark-theme .legal-result-card,
+body.dark-theme .ct-library-launcher,
+body.dark-theme .legal-library-card{
+ background:rgba(15,34,49,.86)!important;
+ backdrop-filter:blur(3px);
+ -webkit-backdrop-filter:blur(3px);
+}
+body.light-theme .category-card,
+body.light-theme .result-item{
+ background:rgba(250,252,252,.88)!important;
+}
+body.dark-theme .category-card,
+body.dark-theme .result-item{
+ background:rgba(24,48,65,.88)!important;
+}
+.top-header{
+ backdrop-filter:blur(5px);
+ -webkit-backdrop-filter:blur(5px);
+}
+@media(max-width:700px){
+ body:before{background-position:center center;opacity:.28}
+ body.light-theme .search-section,
+ body.light-theme .categories-section,
+ body.light-theme .article-section,
+ body.light-theme .article-card,
+ body.light-theme .legal-detail-view,
+ body.dark-theme .search-section,
+ body.dark-theme .categories-section,
+ body.dark-theme .article-section,
+ body.dark-theme .article-card,
+ body.dark-theme .legal-detail-view{
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+ }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+
 </body>
 </html>
