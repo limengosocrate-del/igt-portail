@@ -27,11 +27,38 @@ body.dark-theme .hero-card:before,body.dark-theme .current-card:before,
 body.dark-theme .panel:before,body.dark-theme .note:before,body.dark-theme .result-card:before{
  opacity:.16;
 }
-</style></head><body><header class="top"><div><h1>💰 Simulateur SMIG — RDC</h1><p>Barème professionnel et estimation salariale</p></div><div><button id="themeToggle" type="button">Changer de thème</button> <a href="./index.html">← Retour au portail</a></div></header><main class="shell">
+</style></head><body><header class="top"><div><h1>💰 Simulateur SMIG — RDC</h1><p>Barème professionnel et estimation salariale</p></div><div><button id="themeToggle" type="button">Changer de thème</button> <a class="back-main" href="./index.html" aria-label="Retour au menu principal">← Menu principal</a></div></header><main class="shell">
 <div class="note"><b>Référence :</b> Décret n° 25/22 du 30 mai 2025. Le montant de référence du manœuvre ordinaire est de 21 500 FC par jour à compter du 1er janvier 2026. Vérifiez le texte officiel et les dispositions applicables avant toute décision de paie.</div>
 <section class="intro"><article class="hero-card"><h2>Calculateur SMIG professionnel</h2><p>Consultez les classes professionnelles, recherchez une fonction et réalisez une estimation selon le barème intégré et le nombre d'enfants à charge.</p></article><aside class="current-card"><span class="label">SMIG journalier de référence</span><strong id="smig-actuel">— FC</strong><small>Décret n° 25/22 du 30 mai 2025 · Taux appliqué selon la date de référence</small></aside></section>
 <section class="panel"><div class="panel-head"><div><h2>Barème des classes professionnelles</h2><p>17 classes · montants calculés à partir du taux journalier en vigueur</p></div><div class="search-row"><input id="filtre" type="search" placeholder="Rechercher une fonction, catégorie ou classe…"><button class="btn secondary" id="clearSearch">Effacer</button></div></div><div id="tableau"></div></section>
 <section class="panel"><div class="panel-head"><div><h2>Calculateur selon la fonction</h2><p>Choisissez une fonction ou une classe dans la liste proposée.</p></div></div><div class="calc-grid"><div class="field"><label for="calc-fonction">Fonction, échelon ou classe</label><input id="calc-fonction" list="calc-list" placeholder="Ex. Gardien, M.O, classe 1"><datalist id="calc-list"></datalist></div><div class="field"><label for="calc-enfants">Nombre d'enfants à charge</label><input id="calc-enfants" type="number" min="0" max="30" value="0"></div></div><div class="calc-actions"><button class="btn" id="calculate">Calculer</button><button class="btn secondary" id="resetCalc">Réinitialiser</button></div><div id="calc-resultat"></div></section>
 </main><script src="./assets/js/smig-data.js"></script><script src="./assets/js/smig-calc.js"></script><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),money=n=>Math.round(Number(n)||0).toLocaleString('fr-FR');let theme=localStorage.getItem('igt-smig-theme')||'light';function setTheme(){document.body.classList.toggle('dark-theme',theme==='dark');$('themeToggle').textContent=theme==='dark'?'Thème clair':'Thème sombre';} $('themeToggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';localStorage.setItem('igt-smig-theme',theme);setTheme();});setTheme();$('smig-actuel').textContent=money(SMIG_DATA.getSmigActuel())+' FC';const dl=$('calc-list'),seen=new Set();SMIG_DATA.bareme.forEach(r=>r.fonctions.split(',').forEach(v=>seen.add(v.trim())));SMIG_DATA.bareme.forEach(r=>[r.ech,String(r.classe),r.cat].forEach(v=>seen.add(v)));seen.forEach(v=>{const o=document.createElement('option');o.value=v;dl.appendChild(o);});function render(){$('tableau').innerHTML=SMIGCALC.genererTableau($('filtre').value);} $('filtre').addEventListener('input',render);$('clearSearch').addEventListener('click',()=>{$('filtre').value='';render();});function calculate(){const f=$('calc-fonction').value.trim(),e=Math.max(0,Math.min(30,Number($('calc-enfants').value)||0)),r=SMIGCALC.calculer(f,e),box=$('calc-resultat');if(!r){box.innerHTML='<div class="note" style="margin-top:14px">Fonction ou classe non reconnue. Choisissez une valeur proposée dans la liste.</div>';return;}const rows=[['SMIG journalier',money(r.classe.smigJour)+' FC'],['SMIG mensuel (26 jours)',money(r.classe.smigMois)+' FC'],['Indemnité logement estimée (30 %)',money(r.logement30pct)+' FC'],['Allocations familiales / jour',money(r.allocationsFamilialesJour)+' FC'],['Allocations familiales / mois ('+e+' enfant(s))',money(r.allocationsFamilialesMois)+' FC'],['Contre-valeur logement / jour',money(r.contreValeurLogementJour)+' FC'],['Total estimatif',money(r.salaireTotal)+' FC']];box.innerHTML='<div class="result-card"><h3>Résultat de l’estimation</h3><table class="result-table">'+rows.map((x,i)=>'<tr class="'+(i===rows.length-1?'total':'')+'"><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table></div>';}$('calculate').addEventListener('click',calculate);$('resetCalc').addEventListener('click',()=>{$('calc-fonction').value='';$('calc-enfants').value='0';$('calc-resultat').innerHTML='';});$('calc-fonction').addEventListener('keydown',e=>{if(e.key==='Enter')calculate();});render();})();
-</script></body></html>
+</script>
+<style id="smig-scroll-and-tricolor-back-v2">
+/* Défilement vertical naturel jusqu'au bas de toutes les rubriques SMIG. */
+html{min-height:100%;overflow-y:auto!important;scroll-behavior:smooth}
+body{min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!important}
+.shell{height:auto!important;min-height:0!important;overflow:visible!important}
+.top .back-main{
+ position:relative;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ min-height:42px;
+ padding:10px 15px;
+ border:2px solid rgba(255,255,255,.9)!important;
+ border-radius:10px;
+ background:linear-gradient(90deg,#0876c9 0 33.33%,#f4d21f 33.33% 66.66%,#d62828 66.66% 100%)!important;
+ color:#102b55!important;
+ font-weight:900;
+ text-decoration:none;
+ text-shadow:0 1px 1px rgba(255,255,255,.55);
+ box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+.top .back-main:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.top .back-main:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</body></html>
