@@ -2301,7 +2301,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   e.preventDefault();const btn=loginForm.querySelector('button[type=submit]'),email=document.getElementById('igt-user-login-email').value.trim(),password=document.getElementById('igt-user-login-password').value;btn.disabled=true;setStatus('Vérification du compte…');
   try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;saveEmail(email);const {data:profile,error:pe}=await db.from('profiles').select('role,is_active').eq('id',data.user.id).maybeSingle();if(pe)throw pe;
    if(profile&&profile.is_active&&['admin','super_admin'].includes(profile.role)){closeAuth();gate.hidden=true;await window.igtAdminDashboard.open();return;}
-   await ensureAccount(data.user);if(!currentAccount){setStatus('Ce compte ne possède pas encore de fiche utilisateur du portail. Utilisez « Créer un compte » pour compléter vos coordonnées.',false);await db.auth.signOut();return;}
+   await ensureAccount(data.user);if(!currentAccount){openAuth('igt-user-register-form');setStatus('Complétez vos coordonnées pour activer votre compte sur le portail IGT.');return;}
    closeAuth();unlock();
   }catch(err){setStatus(err.message||'Connexion impossible. Vérifiez vos identifiants.')}finally{btn.disabled=false}
  });
@@ -2378,7 +2378,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
    saveEmail(verified.email);
    const {data:profile}=await db.from('profiles').select('role,is_active').eq('id',data.user.id).maybeSingle();
    if(profile&&profile.is_active&&['admin','super_admin'].includes(profile.role)){closeAuth();gate.hidden=true;await window.igtAdminDashboard.open();return;}
-   await ensureAccount(data.user);if(!currentAccount)throw new Error('Aucune fiche utilisateur du portail n’est associée à ce compte.');
+   await ensureAccount(data.user);if(!currentAccount){openAuth('igt-user-register-form');setStatus('Complétez vos coordonnées pour activer votre compte sur le portail IGT.');return;}
    closeAuth();unlock();
   }catch(err){setStatus(err.message||'Connexion biométrique impossible.')}finally{btn.disabled=false}
  });
