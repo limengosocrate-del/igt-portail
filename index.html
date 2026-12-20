@@ -2229,7 +2229,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 <script id="igt-portal-user-accounts-v1">
 (()=>{
  const gate=document.getElementById('igt-auth-gate'),authModal=document.getElementById('igt-user-auth-modal'),inbox=document.getElementById('igt-user-inbox'),loginForm=document.getElementById('igt-user-login-form'),registerForm=document.getElementById('igt-user-register-form'),forgotForm=document.getElementById('igt-user-forgot-form'),resetForm=document.getElementById('igt-user-reset-form'),status=document.getElementById('igt-user-auth-status'),switcher=document.getElementById('igt-user-switch');
- const nav=document.querySelector('.igt-main-nav');let controls=null,currentUser=null,currentAccount=null,captchaAnswer=0,poll=null;
+ const nav=document.querySelector('.igt-main-nav');let controls=null,currentUser=null,currentAccount=null,captchaAnswer=0,poll=null,ensureAccountPromise=null;
  const sectors=document.getElementById('igt-sectors-list');
  const lastEmail=()=>{try{return localStorage.getItem('igt_portal_last_email')||''}catch{return ''}};
  const saveEmail=v=>{try{localStorage.setItem('igt_portal_last_email',v)}catch{}};
@@ -2241,13 +2241,18 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  const sectorSet=new Set([...sectors.options].map(o=>o.value.toLowerCase()));
  async function notifyAccountRegistered(){try{const {data,error}=await db.auth.getSession();if(error||!data.session)return;await fetch(SUPABASE_URL+'/functions/v1/igt-portal-admin',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+data.session.access_token},body:JSON.stringify({action:'user_account_registered'})})}catch{}}
  async function ensureAccount(user){
-  currentUser=user;
-  const {data:row,error}=await db.from('igt_portal_accounts').select('*').eq('id',user.id).maybeSingle();if(error)throw error;
-  if(row){currentAccount=row;return row;}
-  const m=user.user_metadata||{},required=['nom','post_nom','prenom','adresse','telephone','secteur'];
-  if(!required.every(k=>String(m[k]||'').trim())){currentAccount=null;return null;}
-  const value={id:user.id,email:user.email,nom:String(m.nom).trim(),post_nom:String(m.post_nom).trim(),prenom:String(m.prenom).trim(),adresse:String(m.adresse).trim(),telephone:String(m.telephone).trim(),secteur:String(m.secteur).trim()};
-  const {data,error:insertError}=await db.from('igt_portal_accounts').insert(value).select('*').single();if(insertError)throw insertError;currentAccount=data;notifyAccountRegistered();return data;
+  if(ensureAccountPromise)return ensureAccountPromise;
+  ensureAccountPromise=(async()=>{
+   currentUser=user;
+   const {data:row,error}=await db.from('igt_portal_accounts').select('*').eq('id',user.id).maybeSingle();if(error)throw error;
+   if(row){currentAccount=row;return row;}
+   const m=user.user_metadata||{},required=['nom','post_nom','prenom','adresse','telephone','secteur'];
+   if(!required.every(k=>String(m[k]||'').trim())){currentAccount=null;return null;}
+   const value={id:user.id,email:user.email,nom:String(m.nom).trim(),post_nom:String(m.post_nom).trim(),prenom:String(m.prenom).trim(),adresse:String(m.adresse).trim(),telephone:String(m.telephone).trim(),secteur:String(m.secteur).trim()};
+   const {data,error:insertError}=await db.from('igt_portal_accounts').insert(value).select('*').single();
+   if(insertError)throw insertError;currentAccount=data;notifyAccountRegistered();return data;
+  })();
+  try{return await ensureAccountPromise}finally{ensureAccountPromise=null}
  }
  function updateHeader(){
   if(!nav)return;
