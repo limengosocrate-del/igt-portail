@@ -1795,4 +1795,34 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 }
 @media(prefers-reduced-motion:reduce){.igt-main-nav a[data-igt-panel="contact"]{transition:none!important}}
 </style>
+
+<style id="igt-contact-nav-original-style-content-only-v3">
+/* Restaurer le bouton Contact dans le style simple des autres liens de navigation.
+   Seul son libellé reprend exactement les deux intitulés du bloc inférieur. */
+.igt-main-nav a[data-igt-panel="contact"]{
+ display:inline!important;flex:none!important;flex-direction:initial!important;
+ align-items:initial!important;justify-content:initial!important;
+ gap:0!important;min-width:0!important;min-height:0!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:none!important;box-shadow:none!important;
+ color:#C49A25!important;text-shadow:none!important;
+ transform:none!important;filter:none!important;overflow:visible!important;
+}
+.igt-main-nav a[data-igt-panel="contact"]:hover,
+.igt-main-nav a[data-igt-panel="contact"]:focus-visible{
+ color:#987313!important;border:0!important;box-shadow:none!important;
+ transform:none!important;
+}
+.igt-main-nav a[data-igt-panel="contact"] .igt-nav-contact-kicker,
+.igt-main-nav a[data-igt-panel="contact"] .igt-nav-contact-title{
+ display:inline!important;margin:0!important;padding:0!important;
+ color:inherit!important;font:inherit!important;letter-spacing:inherit!important;
+ text-transform:none!important;text-shadow:none!important;
+}
+.igt-main-nav a[data-igt-panel="contact"] .igt-nav-contact-kicker:after{
+ content:" ";}
+@media(max-width:700px){
+ .igt-main-nav a[data-igt-panel="contact"]{min-width:0!important;min-height:0!important;padding:0!important}
+}
+</style>
 </body></html>
