@@ -1206,7 +1206,7 @@ body{margin:0!important}
   }catch(err){message(err.message||'Le lien a expiré ou ne peut plus être utilisé.','error')}
   finally{btn.disabled=false}
  });
- const savedEmail=(()=>{try{return localStorage.getItem('igt_portal_last_email')||''}catch{return ''}})();if(savedEmail)document.getElementById('igt-admin-email').value=savedEmail;
+ const savedEmail=(()=>{try{return localStorage.getItem('igt_portal_last_email')||''}catch{return ''}})();document.getElementById('igt-admin-email').value=savedEmail||'limengosocrate@gmail.com';
 })();
 </script>
 <style id="igt-admin-footer-and-full-bleed">
