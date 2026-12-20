@@ -813,4 +813,113 @@ body.igt-high-contrast .tile,body.igt-high-contrast .post,body.igt-high-contrast
  }
 })();
 </script>
+
+<style id="igt-fonctionpublique-inspired-v2">
+/* Refonte inspirée des parcours de services publics numériques — identité IGT conservée */
+.igt-header-inner{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important}
+.igt-portal-tools{display:none!important}
+.igt-language-wrap{position:absolute;right:clamp(12px,3vw,38px);top:12px;z-index:8}
+.igt-language-toggle{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.55);border-radius:9px;background:#fff;color:#12366b;padding:9px 13px;font:800 13px 'DM Sans',Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px #061a3822}
+.igt-language-menu{position:absolute;right:0;top:calc(100% + 7px);width:205px;padding:7px;background:#fff;border:1px solid #dce5f1;border-radius:12px;box-shadow:0 14px 35px #061a3830}
+.igt-language-menu[hidden]{display:none}
+.igt-language-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:7px;background:#fff;color:#17345f;text-align:left;font:600 13px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.igt-language-menu button:hover{background:#edf3fb}
+.igt-language-note{padding:8px 11px;color:#6b7890;font-size:11px;line-height:1.45}
+.igt-public-section{padding:54px 0;background:#f3f6fb}
+.igt-public-head{max-width:850px;margin:0 auto 24px;text-align:center}
+.igt-public-head .kicker{letter-spacing:1.8px}
+.igt-public-head .heading{margin:8px 0}
+.igt-public-head .intro{margin:0 auto}
+.igt-reference-panel{background:#fff;border:1px solid #dce5f1;border-radius:17px;padding:clamp(18px,3vw,30px);box-shadow:0 12px 34px rgba(16,44,92,.07)}
+.igt-reference-search{display:flex;gap:10px;margin:20px 0 14px}
+.igt-reference-search input{width:100%;min-width:0;min-height:48px;padding:12px 15px;border:1px solid #cbd6e4;border-radius:8px;font:500 14px 'DM Sans',Arial,sans-serif}
+.igt-reference-search button{border:0;border-radius:8px;background:#174b91;color:#fff;padding:0 20px;font-weight:800;cursor:pointer}
+.igt-reference-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.igt-reference-filters button{border:1px solid #d9e2ee;border-radius:7px;background:#f7f9fc;color:#29466d;padding:8px 12px;font:700 12px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.igt-reference-filters button[aria-pressed="true"]{background:#173b70;border-color:#173b70;color:#fff}
+.igt-reference-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.igt-reference-card{min-width:0;padding:17px;border:1px solid #e0e7f0;border-radius:11px;background:#fff}
+.igt-reference-card h3{margin:0 0 8px;color:#173b70;font-size:16px}
+.igt-reference-card p{margin:6px 0;color:#53647a;font-size:13px;line-height:1.6}
+.igt-reference-meta{display:inline-block;margin-bottom:7px;padding:4px 8px;border-radius:20px;background:#edf3fb;color:#174b91;font-size:10px;font-weight:800}
+.igt-reference-empty{grid-column:1/-1;padding:24px;text-align:center;border:1px dashed #cbd6e4;border-radius:10px;color:#66758a}
+.igt-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.igt-feature-card{display:flex;align-items:flex-start;gap:14px;min-height:130px;padding:20px;border:1px solid #dce5f1;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(16,44,92,.05);transition:transform .18s,box-shadow .18s}
+.igt-feature-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,44,92,.11)}
+.igt-feature-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:12px;background:#edf3fb;color:#174b91;font-size:24px}
+.igt-feature-card h3{margin:0 0 5px;color:#173b70;font-size:16px}
+.igt-feature-card p{margin:0;color:#5d6c81;font-size:12px;line-height:1.55}
+.igt-feature-card a{display:inline-block;margin-top:10px;color:#174b91;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.igt-map-filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 14px;padding:16px;background:#fff;border:1px solid #dce5f1;border-radius:12px}
+.igt-map-filters input{flex:1;min-width:210px;min-height:44px;padding:10px 13px;border:1px solid #cbd6e4;border-radius:8px;font:500 14px 'DM Sans',Arial,sans-serif}
+.igt-map-filters span{color:#66758a;font-size:12px}
+.igt-coverage-section .igt-map-shell{border-radius:14px;box-shadow:0 10px 28px rgba(16,44,92,.07)}
+.igt-coverage-section .igt-map-heading{background:#f8fafd}
+.igt-newsletter{padding:34px 0;background:#edf3fb;border-top:1px solid #dce5f1;border-bottom:1px solid #dce5f1}
+.igt-newsletter-inner{display:grid;grid-template-columns:1fr minmax(280px,470px);gap:25px;align-items:center}
+.igt-newsletter h2{margin:0 0 5px;color:#173b70;font:700 25px 'Playfair Display',serif}
+.igt-newsletter p{margin:0;color:#596a81;font-size:14px}
+.igt-newsletter-form{display:flex;gap:9px}
+.igt-newsletter-form input{flex:1;min-width:0;min-height:46px;padding:10px 13px;border:1px solid #cbd6e4;border-radius:8px;background:#fff;font:500 14px 'DM Sans',Arial,sans-serif}
+.igt-newsletter-form button{border:0;border-radius:8px;background:#173b70;color:#fff;padding:0 17px;font-weight:800;cursor:pointer}
+.igt-newsletter-note{grid-column:1/-1;font-size:11px!important;color:#6b7890!important}
+@media(max-width:760px){.igt-language-wrap{top:7px;right:10px}.igt-language-toggle{padding:7px 9px;font-size:11px}.igt-reference-results{grid-template-columns:1fr}.igt-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.igt-newsletter-inner{grid-template-columns:1fr}.igt-newsletter-form{width:100%}}
+@media(max-width:480px){.igt-feature-grid{grid-template-columns:1fr}.igt-reference-search{flex-direction:column}.igt-reference-search button{min-height:43px}.igt-newsletter-form{flex-direction:column}.igt-newsletter-form button{min-height:44px}}
+</style>
+<script id="igt-fonctionpublique-inspired-v2">
+(()=> {
+ const header=document.querySelector('.igt-site-header .igt-header-inner');
+ if(!header)return;
+ // Retire définitivement la barre d'outils ajoutée lors de la version précédente.
+ document.querySelectorAll('.igt-portal-tools').forEach(el=>el.remove());
+ // Sélecteur de langue : traduction intégrale par le service externe Google Traduction.
+ if(!document.querySelector('.igt-language-wrap')){
+  const wrap=document.createElement('div');wrap.className='igt-language-wrap';
+  wrap.innerHTML='<button class="igt-language-toggle" type="button" aria-expanded="false" aria-haspopup="true">🌐 Langue ▾</button><div class="igt-language-menu" hidden><button type="button" data-lang="en">English</button><button type="button" data-lang="ln">Lingála</button><button type="button" data-lang="sw">Kiswahili</button><button type="button" data-lang="kg">Kikongo ya leta</button><button type="button" data-lang="lua">Tshiluba</button><div class="igt-language-note">La traduction s’ouvre dans Google Traduction. La disponibilité de chaque langue dépend de ce service.</div></div>';
+  header.append(wrap);
+  const toggle=wrap.querySelector('.igt-language-toggle'),menu=wrap.querySelector('.igt-language-menu');
+  toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;const lang=b.dataset.lang;const url='https://translate.google.com/translate?sl=fr&tl='+encodeURIComponent(lang)+'&u='+encodeURIComponent(location.href);window.open(url,'_blank','noopener');menu.hidden=true;toggle.setAttribute('aria-expanded','false')});
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target)){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}});
+ }
+ const quick=document.querySelector('main .quick');
+ if(!quick)return;
+ // Référentiel documentaire placé immédiatement après les quatre raccourcis existants.
+ if(!document.getElementById('igt-reference-public')){
+  const section=document.createElement('section');section.className='igt-public-section';section.id='igt-reference-public';
+  section.innerHTML='<div class="wrap"><div class="igt-public-head"><div class="kicker">BIBLIOTHÈQUE INSTITUTIONNELLE</div><h2 class="heading">Référentiel de documents de l’Inspection Générale du Travail</h2><p class="intro">Vous recherchez une ordonnance, un décret, un arrêté, une loi, une note circulaire ou une note de service en matière de travail ? Consultez les références documentaires disponibles sur le portail de l’IGT.</p></div><div class="igt-reference-panel"><div class="igt-reference-search"><input id="igt-reference-query" type="search" placeholder="Rechercher un document, un numéro, un mot-clé…"><button type="button" id="igt-reference-submit">Rechercher</button></div><div class="igt-reference-filters" role="group" aria-label="Filtrer par type de document"><button type="button" data-type="Tous" aria-pressed="true">Tous</button><button type="button" data-type="Arrêté" aria-pressed="false">Arrêté</button><button type="button" data-type="Autres" aria-pressed="false">Autres</button><button type="button" data-type="Décret" aria-pressed="false">Décret</button><button type="button" data-type="Loi" aria-pressed="false">Loi</button><button type="button" data-type="Note circulaire" aria-pressed="false">Note circulaire</button><button type="button" data-type="Note de service" aria-pressed="false">Note de service</button><button type="button" data-type="Ordonnance" aria-pressed="false">Ordonnance</button><button type="button" data-type="Textes légaux et réglementaires" aria-pressed="false">Textes légaux et réglementaires</button></div><div class="igt-reference-results" id="igt-reference-results" aria-live="polite"></div><p class="notice">Le référentiel affiche les références documentaires déjà publiées dans cette rubrique. Les documents non encore versés ne sont pas présentés comme disponibles.</p></div></div>';
+  quick.insertAdjacentElement('afterend',section);
+  const source=document.querySelectorAll('#documents .tile');
+  const records=[...source].map((el,i)=>{const title=el.querySelector('h3')?.innerText?.trim()||'Référence documentaire '+(i+1);const txt=(el.innerText||'').trim();let type='Autres';const t=(title+' '+txt.slice(0,350)).toLocaleLowerCase('fr');if(t.includes('décret'))type='Décret';else if(t.includes('arrêté'))type='Arrêté';else if(t.includes('ordonnance'))type='Ordonnance';else if(t.includes('loi'))type='Loi';else if(t.includes('note circulaire'))type='Note circulaire';else if(t.includes('note de service'))type='Note de service';return {title,text:txt,type,html:el.innerHTML}});
+  const input=section.querySelector('#igt-reference-query'),out=section.querySelector('#igt-reference-results'),filters=[...section.querySelectorAll('[data-type]')];let selected='Tous';
+  function render(){const q=input.value.trim().toLocaleLowerCase('fr');const found=records.filter(r=>(selected==='Tous'||(selected==='Textes légaux et réglementaires'?['Arrêté','Décret','Loi','Ordonnance','Note circulaire','Note de service'].includes(r.type):r.type===selected))&&(!q||(r.title+' '+r.text).toLocaleLowerCase('fr').includes(q)));out.replaceChildren();if(!found.length){const e=document.createElement('div');e.className='igt-reference-empty';e.textContent='Aucun document ne correspond à votre recherche dans les références actuellement publiées.';out.append(e);return}found.forEach(r=>{const card=document.createElement('article');card.className='igt-reference-card';const tag=document.createElement('span');tag.className='igt-reference-meta';tag.textContent=r.type;const h=document.createElement('h3');h.textContent=r.title;const p=document.createElement('p');p.textContent=r.text.slice(r.title.length).trim().slice(0,520);card.append(tag,h,p);out.append(card)})}
+  filters.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.type;filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));input.addEventListener('input',render);section.querySelector('#igt-reference-submit').addEventListener('click',render);render();
+ }
+ // Six accès directs inspirés de l’application Fonction Publique, adaptés au périmètre IGT.
+ if(!document.getElementById('igt-six-services')){
+  const section=document.createElement('section');section.className='igt-public-section';section.id='igt-six-services';
+  section.innerHTML='<div class="wrap"><div class="igt-public-head"><div class="kicker">SERVICES NUMÉRIQUES</div><h2 class="heading">Vos services IGT en un clic</h2><p class="intro">Des accès rapides pour les travailleurs, les employeurs, les agents de l’IGT et les partenaires sociaux.</p></div><div class="igt-feature-grid"><article class="igt-feature-card"><span class="igt-feature-icon">📇</span><div><h3>Annuaire</h3><p>Accès à l’annuaire numérique des services et agents de l’IGT.</p><a href="mailto:infoinsp.gt@gmail.com?subject=Acc%C3%A8s%20%C3%A0%20l%E2%80%99annuaire%20num%C3%A9rique%20IGT">Demander l’accès à l’annuaire</a></div></article><article class="igt-feature-card"><span class="igt-feature-icon">🪪</span><div><h3>Suis-je mécanisé ?</h3><p>Pour les vérifications de mécanisation des agents publics, consultez le portail officiel de la Fonction Publique.</p><a href="https://fonctionpublique.gouv.cd/" target="_blank" rel="noopener noreferrer">Ouvrir le portail officiel ↗</a></div></article><article class="igt-feature-card"><span class="igt-feature-icon">🏛️</span><div><h3>Retraites</h3><p>Demandez une orientation sur les démarches et les documents relatifs à votre dossier de retraite.</p><a href="mailto:infoinsp.gt@gmail.com?subject=Demande%20d%E2%80%99information%20sur%20la%20retraite">Demander une orientation</a></div></article><article class="igt-feature-card"><span class="igt-feature-icon">✉️</span><div><h3>Écrire au VPM</h3><p>Transmettez une correspondance destinée à l’autorité ministérielle de tutelle de l’IGT.</p><a href="#services" data-request-kind="correspondance">Rédiger une correspondance</a></div></article><article class="igt-feature-card"><span class="igt-feature-icon">📢</span><div><h3>Dénoncer</h3><p>Signalez des faits susceptibles de constituer une violation de la législation du travail.</p><a href="#services" data-request-kind="denonciation">Faire un signalement</a></div></article><article class="igt-feature-card"><span class="igt-feature-icon">❓</span><div><h3>Questions ?</h3><p>Contactez les services de l’Inspection Générale du Travail pour obtenir une orientation.</p><a href="#contact">Contacter l’IGT</a></div></article></div></div>';
+  section.querySelectorAll('[data-request-kind]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(typeof window.openRequest==='function')window.openRequest(a.dataset.requestKind);else document.querySelector('#services')?.scrollIntoView({behavior:'smooth'})}));
+  document.getElementById('igt-reference-public').insertAdjacentElement('afterend',section);
+ }
+ // Cartographie : présentation harmonisée avec un panneau de recherche et filtrage des 26 provinces.
+ const map=document.getElementById('igt-coverage-map');
+ if(map&&!document.getElementById('igt-map-search')){
+  const bar=document.createElement('div');bar.className='igt-map-filters';bar.innerHTML='<input id="igt-map-search" type="search" placeholder="Rechercher une province (ex. : Kinshasa, Kongo Central…)"><span id="igt-map-count" aria-live="polite">26 provinces</span>';
+  map.parentElement.insertAdjacentElement('beforebegin',bar);
+  const input=bar.querySelector('input'),count=bar.querySelector('#igt-map-count');
+  const pins=[...map.querySelectorAll('.igt-province-pin')];
+  input.addEventListener('input',()=>{const q=input.value.trim().toLocaleLowerCase('fr');let n=0;pins.forEach(pin=>{const yes=!q||(pin.dataset.province||pin.innerText).toLocaleLowerCase('fr').includes(q);pin.hidden=!yes;if(yes)n++});count.textContent=n+' province'+(n>1?'s':'')+' affichée'+(n>1?'s':'')});
+ }
+ // Newsletter : prépare un courriel à l’adresse institutionnelle, sans prétendre enregistrer une adresse en base.
+ const contact=document.getElementById('contact');
+ if(contact&&!document.getElementById('igt-newsletter')){
+  const news=document.createElement('section');news.className='igt-newsletter';news.id='igt-newsletter';
+  news.innerHTML='<div class="wrap igt-newsletter-inner"><div><h2>Newsletter</h2><p>Pour être toujours informé des activités de l’Inspection Générale du Travail.</p></div><form class="igt-newsletter-form"><input type="email" name="email" placeholder="Votre adresse email" aria-label="Votre adresse email" required><button type="submit">S’inscrire</button></form><p class="igt-newsletter-note">L’inscription sera transmise par courrier électronique à l’adresse institutionnelle de l’IGT. L’enregistrement automatique nécessitera un service de newsletter sécurisé.</p></div>';
+  contact.insertAdjacentElement('beforebegin',news);
+  news.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const email=news.querySelector('input').value.trim();const subject=encodeURIComponent('Inscription à la newsletter IGT');const body=encodeURIComponent('Bonjour,\nJe souhaite recevoir les actualités de l’Inspection Générale du Travail.\nAdresse e-mail : '+email);location.href='mailto:infoinsp.gt@gmail.com?subject='+subject+'&body='+body});
+ }
+})();
+</script>
+
 </body></html>
