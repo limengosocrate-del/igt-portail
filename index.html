@@ -1281,4 +1281,44 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 })();
 </script>
 
+
+<style id="igt-final-nav-and-outline-adjustments">
+/* Boutons de lecture : fond totalement transparent, seul le contour est tricolore */
+.igt-read-more,.igt-more,.igt-article-back,.igt-menu-back,
+.tile .btn,.igt-catalogue-link a{
+ background:linear-gradient(transparent,transparent) padding-box,
+ linear-gradient(105deg,#0876c9 0 34%,#f4d21f 34% 67%,#d62828 67% 100%) border-box!important;
+ border:2px solid transparent!important;
+ color:#17345f!important;
+ box-shadow:none!important;
+}
+.igt-read-more:hover,.igt-more:hover,.igt-article-back:hover,.igt-menu-back:hover,
+.tile .btn:hover,.igt-catalogue-link a:hover{
+ background:linear-gradient(rgba(8,118,201,.06),rgba(8,118,201,.06)) padding-box,
+ linear-gradient(105deg,#0876c9 0 34%,#f4d21f 34% 67%,#d62828 67% 100%) border-box!important;
+ color:#123d70!important;box-shadow:0 3px 10px rgba(8,39,78,.10)!important;
+}
+/* Quatre rubriques sur une seule ligne, avec une taille maîtrisée */
+.igt-header-inner{width:100%!important;max-width:none!important;padding-left:clamp(8px,2vw,28px)!important;padding-right:clamp(8px,2vw,28px)!important;box-sizing:border-box!important}
+.igt-main-nav{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:clamp(8px,2vw,26px)!important;width:100%!important}
+.igt-main-nav a{font-size:clamp(12px,1.15vw,15px)!important;font-weight:750!important;white-space:nowrap!important;min-height:40px!important;padding:8px 4px!important;flex:0 1 auto!important}
+@media(max-width:700px){
+ .igt-header-inner{padding-left:7px!important;padding-right:7px!important}
+ .igt-main-nav{flex-flow:row nowrap!important;justify-content:space-around!important;gap:4px!important}
+ .igt-main-nav a{font-size:clamp(10px,2.8vw,12px)!important;padding:7px 2px!important;min-height:36px!important;letter-spacing:0!important}
+}
+</style>
+<script id="igt-remove-read-more-from-main-nav-sections">
+(()=> {
+ const excluded=new Set(['services','documents','actualites','contact']);
+ const removeFromExcluded=()=>{
+  document.querySelectorAll('main .tile .igt-read-more').forEach(button=>{
+   if(excluded.has(button.closest('section[id]')?.id))button.remove();
+  });
+ };
+ removeFromExcluded();
+ document.addEventListener('DOMContentLoaded',removeFromExcluded,{once:true});
+})();
+</script>
+
 </body></html>
