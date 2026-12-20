@@ -2094,7 +2094,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  function toast(msg,error){let el=document.getElementById('igt-admin-toast');if(!el){el=document.createElement('div');el.id='igt-admin-toast';el.style.cssText='position:fixed;right:16px;bottom:16px;z-index:10120;max-width:340px;padding:13px 16px;border-radius:9px;background:#123d68;color:white;box-shadow:0 8px 30px #0003;font:700 13px DM Sans,Arial';document.body.append(el)}el.textContent=msg;el.style.background=error?'#a51f29':'#123d68';el.hidden=false;setTimeout(()=>el.hidden=true,4200)}
  function head(title,desc){return '<div class="igt-admin-head"><div><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><button class="igt-admin-refresh" id="igt-admin-refresh">↻ Actualiser</button></div>'}
  function bindRefresh(){document.getElementById('igt-admin-refresh')?.addEventListener('click',()=>navigate(state.view,true).catch(e=>toast(e.message,true)))}
- function badges(){const n=state.notifications.filter(x=>!x.is_read).length;document.getElementById('igt-admin-unread').textContent=n;document.getElementById('igt-admin-pending').textContent=state.stats?.pending||0}
+ function badges(){const n=Number.isFinite(state.stats?.unread)?state.stats.unread:state.notifications.filter(x=>!x.is_read).length;document.getElementById('igt-admin-unread').textContent=n;document.getElementById('igt-admin-pending').textContent=state.stats?.pending||0}
  async function overview(){
   const o=await api('admin_overview');state.stats=o.stats;state.notifications=o.notifications||[];badges();
   const names={plainte:'Plaintes',denonciation:'Signalements',correspondance:'Correspondances',inspection:'Inspections',formation:'Formations',authentification:'Authentifications'};
@@ -2278,7 +2278,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   const list=document.getElementById('igt-user-inbox-list');
   list.innerHTML=rows.length?rows.map(m=>'<div class="igt-user-message"><strong>'+(m.sender_role==='admin'?'Inspection Générale du Travail — Réponse':'Votre message à l’IGT')+'</strong><small>'+esc(m.subject)+' · '+new Date(m.created_at).toLocaleString('fr-FR')+'</small><p>'+esc(m.body)+'</p></div>').join(''):'<div class="igt-admin-empty">Votre boîte de réception est vide.</div>';
   const unreadIds=rows.filter(m=>m.sender_role==='admin'&&!m.is_read).map(m=>m.id);
-  if(unreadIds.length)await db.from('igt_portal_messages').update({is_read:true,read_at:new Date().toISOString()}).in('id',unreadIds);
+  if(unreadIds.length){await db.from('igt_portal_messages').update({is_read:true,read_at:new Date().toISOString()}).in('id',unreadIds);badge.hidden=true;badge.textContent='0';}
  }
  async function openInbox(){inbox.hidden=false;document.body.style.overflow='hidden';try{await loadInbox()}catch(e){document.getElementById('igt-user-inbox-list').textContent=e.message}}
  function unlock(){gate.hidden=true;document.body.style.overflow='';updateHeader();loadInbox().catch(()=>{});if(poll)clearInterval(poll);poll=setInterval(()=>loadInbox().catch(()=>{}),30000)}
@@ -2383,7 +2383,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   }catch(err){setStatus(err.message||'Connexion biométrique impossible.')}finally{btn.disabled=false}
  });
  document.getElementById('igt-user-message-form').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return;const form=e.currentTarget,fd=new FormData(form),btn=form.querySelector('button');btn.disabled=true;try{const {data:sessionData,error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;const response=await fetch(SUPABASE_URL+'/functions/v1/igt-portal-admin',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+sessionData.session.access_token},body:JSON.stringify({action:'user_send_message',subject:String(fd.get('subject')).trim(),body:String(fd.get('body')).trim()})});const out=await response.json();if(!response.ok||!out.success)throw new Error(out.message||'Envoi impossible.');form.reset();await loadInbox();toastUser('Votre message a été transmis à l’IGT.')}catch(err){toastUser(err.message)}finally{btn.disabled=false}});
- function toastUser(msg){const el=document.getElementById('igt-user-inbox-list');el.insertAdjacentHTML('afterbegin','<div class="igt-user-message"><strong>Information</strong><p>'+esc(msg)+'</p></div>')}
+ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el){el=document.createElement('div');el.id='igt-user-toast';el.style.cssText='position:fixed;right:16px;bottom:16px;z-index:22000;max-width:min(360px,calc(100vw - 32px));padding:13px 16px;border-radius:9px;background:#123d68;color:#fff;box-shadow:0 8px 30px #0003;font:700 13px DM Sans,Arial';document.body.append(el)}el.textContent=msg;el.hidden=false;clearTimeout(window.igtUserToastTimer);window.igtUserToastTimer=setTimeout(()=>el.hidden=true,4500)}
  db.auth.onAuthStateChange(async(event,session)=>{
   if(event==='PASSWORD_RECOVERY'){authModal.hidden=false;document.body.style.overflow='hidden';showForm('igt-user-reset-form');return}
   if(event==='SIGNED_OUT'){lock();return}
