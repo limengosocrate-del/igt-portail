@@ -2225,7 +2225,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 <form class="igt-user-form" id="igt-user-reset-form" hidden><label class="full">Nouveau mot de passe (8 caractères minimum)<input id="igt-user-reset-password" type="password" minlength="8" required autocomplete="new-password"></label><button class="full" type="submit">Enregistrer le nouveau mot de passe</button></form>
 <p class="igt-user-status" id="igt-user-auth-status" role="status" aria-live="polite"></p><div class="igt-user-switch" id="igt-user-switch"><span>Vous n’avez pas de compte ?</span><button type="button" class="igt-user-link" id="igt-user-show-register">Créer un compte</button><button type="button" class="igt-user-link" id="igt-user-show-forgot">Mot de passe oublié ?</button></div></div></div>
 <div class="igt-user-modal" id="igt-user-inbox" hidden><div class="igt-user-card"><button class="igt-user-close" type="button" data-inbox-close>×</button><h2>Ma boîte de réception IGT</h2><p>Réponses de l’administration et messages échangés avec l’Inspection.</p><div class="igt-user-inbox-list" id="igt-user-inbox-list"><div class="igt-admin-empty">Chargement…</div></div><form class="igt-user-form" id="igt-user-message-form"><label class="full">Objet<input name="subject" maxlength="180" required placeholder="Objet de votre message"></label><label class="full">Votre message<textarea name="body" maxlength="8000" minlength="2" required placeholder="Écrivez à l’Inspection Générale du Travail…"></textarea></label><button class="full" type="submit">Envoyer un message à l’IGT</button></form></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13.3.2/dist/bundle/index.umd.min.js"></script>
+<script src="https://unpkg.com/@simplewebauthn/browser@13.3.2/dist/bundle/index.umd.min.js"></script>
 <script id="igt-portal-user-accounts-v1">
 (()=>{
  const gate=document.getElementById('igt-auth-gate'),authModal=document.getElementById('igt-user-auth-modal'),inbox=document.getElementById('igt-user-inbox'),loginForm=document.getElementById('igt-user-login-form'),registerForm=document.getElementById('igt-user-register-form'),forgotForm=document.getElementById('igt-user-forgot-form'),resetForm=document.getElementById('igt-user-reset-form'),status=document.getElementById('igt-user-auth-status'),switcher=document.getElementById('igt-user-switch');
@@ -2239,6 +2239,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  const closeAuth=()=>{authModal.hidden=true;document.body.style.overflow=''};
  function makeCaptcha(){const a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);captchaAnswer=a+b;document.getElementById('igt-captcha-question').textContent=a+' + '+b+' = ?';document.getElementById('igt-user-captcha-answer').value='';}
  const sectorSet=new Set([...sectors.options].map(o=>o.value.toLowerCase()));
+ async function notifyAccountRegistered(){try{const {data,error}=await db.auth.getSession();if(error||!data.session)return;await fetch(SUPABASE_URL+'/functions/v1/igt-portal-admin',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+data.session.access_token},body:JSON.stringify({action:'user_account_registered'})})}catch{}}
  async function ensureAccount(user){
   currentUser=user;
   const {data:row,error}=await db.from('igt_portal_accounts').select('*').eq('id',user.id).maybeSingle();if(error)throw error;
@@ -2246,7 +2247,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   const m=user.user_metadata||{},required=['nom','post_nom','prenom','adresse','telephone','secteur'];
   if(!required.every(k=>String(m[k]||'').trim())){currentAccount=null;return null;}
   const value={id:user.id,email:user.email,nom:String(m.nom).trim(),post_nom:String(m.post_nom).trim(),prenom:String(m.prenom).trim(),adresse:String(m.adresse).trim(),telephone:String(m.telephone).trim(),secteur:String(m.secteur).trim()};
-  const {data,error:insertError}=await db.from('igt_portal_accounts').insert(value).select('*').single();if(insertError)throw insertError;currentAccount=data;return data;
+  const {data,error:insertError}=await db.from('igt_portal_accounts').insert(value).select('*').single();if(insertError)throw insertError;currentAccount=data;notifyAccountRegistered();return data;
  }
  function updateHeader(){
   if(!nav)return;
