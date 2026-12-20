@@ -1286,7 +1286,7 @@ body{margin:0!important}
 .igt-admin-status[data-state="success"]{color:#167044}
 @media(max-width:900px){.igt-services-shortcuts .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:520px){.igt-services-shortcuts .quick{width:calc(100% - 24px)!important;gap:10px!important}.igt-services-shortcuts .quick a{min-height:132px!important;padding:15px!important}.igt-services-shortcuts .quick .quick-title{font-size:15px!important}.igt-services-shortcuts .quick .quick-desc{font-size:12px!important}.igt-admin-panel{padding:30px 20px 22px}}
-.igt-admin-account-details{display:grid;gap:0;margin:12px 0 16px;border:1px solid #dce5ef;border-radius:10px;overflow:hidden;background:#f8fafc}.igt-admin-account-row{display:grid;grid-template-columns:minmax(115px,.8fr) minmax(0,1.2fr);gap:12px;padding:10px 12px;border-bottom:1px solid #e3eaf2;font-size:13px}.igt-admin-account-row:last-child{border-bottom:0}.igt-admin-account-row span{color:#62748a}.igt-admin-account-row strong{color:#123d68;overflow-wrap:anywhere;text-align:right}#igt-admin-account-tools{padding:15px;margin:14px 0;border:1px solid #d8e3ef;border-left:4px solid #d6b73c;border-radius:10px;background:#f7faff}#igt-admin-account-tools h3{margin:0;color:#123d68;font-size:16px}@media(max-width:480px){.igt-admin-account-row{grid-template-columns:1fr;gap:3px}.igt-admin-account-row strong{text-align:left}}
+#igt-admin-account-tools{display:grid;gap:9px;margin:12px 0}
 </style>
 <script id="igt-admin-auth">
 (()=>{
@@ -2578,18 +2578,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   }
   return window.igtWebAuthnLibraryPromise;
  }
- window.igtEnsureBiometricLibrary=ensureBiometricLibrary;
- async function registerPortalPasskey(){
-  const btn=controls?.querySelector('#igt-user-passkey-register'),isAdmin=!!currentPortalRole;if(btn)btn.disabled=true;
-  try{
-   const webauthn=await ensureBiometricLibrary();
-   const actionPrefix=isAdmin?'admin':'portal';
-   const opt=await passkeyApi(actionPrefix+'_passkey_register_options');
-   const response=await webauthn.startRegistration({optionsJSON:opt.options});
-   const result=await passkeyApi(actionPrefix+'_passkey_register_verify',{challenge_id:opt.challenge_id,response});
-   toastUser(result.message||'Protection biométrique activée sur cet appareil.');
-  }catch(err){toastUser(err.message||'Impossible d’enregistrer cet appareil.')}finally{if(btn)btn.disabled=false}
- }
+
  document.getElementById('igt-user-passkey-login')?.addEventListener('click',async()=>{
   const btn=document.getElementById('igt-user-passkey-login'),email=document.getElementById('igt-user-login-email').value.trim().toLowerCase();btn.disabled=true;setStatus('Préparation de la connexion biométrique…');
   try{
@@ -3221,7 +3210,7 @@ body{overflow-x:hidden!important}
 .igt-settings-primary,.igt-settings-secondary{display:block;width:100%;margin-top:12px;padding:12px 14px;border-radius:8px;font-weight:800;cursor:pointer}
 .igt-settings-primary{border:1px solid #07549a;background:#07549a;color:#fff}
 .igt-settings-secondary{border:1px solid #d3b43b;background:#fff9e5;color:#123d68}
-#igt-user-settings-open[hidden],#igt-user-passkey-register[hidden]{display:none!important}
+#igt-user-settings-open[hidden]{display:none!important}
 @media(max-width:600px){.igt-user-controls{gap:5px;margin-left:4px}.igt-user-icon-btn{padding:7px 9px;font-size:11px}}
 </style>
 
