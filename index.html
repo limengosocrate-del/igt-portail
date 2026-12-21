@@ -458,7 +458,51 @@ document.documentElement.classList.add('igt-booting');
 window.igtFinishBoot=function(){document.documentElement.classList.remove('igt-booting');document.body?.classList.remove('igt-booting');const screen=document.getElementById('igt-startup-screen');if(screen)screen.hidden=true;};
 window.setTimeout(()=>window.igtFinishBoot?.(),15000);
 </script>
-<style id="igt-post-engagement-style">.postActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #e8edf4}.igt-post-action{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:0;border-radius:9px;background:#f1f5f9;color:#29415f;font:700 13px inherit;text-decoration:none;cursor:pointer}.igt-post-action:hover,.igt-post-action.is-liked{background:#e7f0ff;color:#1455a0}.igt-post-action span{font-variant-numeric:tabular-nums;font-weight:800}.igt-post-action:disabled{opacity:.55;cursor:wait}</style></head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
+<style id="igt-post-engagement-style">.postActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #e8edf4}.igt-post-action{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:0;border-radius:9px;background:#f1f5f9;color:#29415f;font:700 13px inherit;text-decoration:none;cursor:pointer}.igt-post-action:hover,.igt-post-action.is-liked{background:#e7f0ff;color:#1455a0}.igt-post-action span{font-variant-numeric:tabular-nums;font-weight:800}.igt-post-action:disabled{opacity:.55;cursor:wait}</style>
+<style id="igt-auth-institutional-identity-v4">
+.igt-auth-institution{width:100%;margin:0 auto 20px;padding:2px 0 14px;color:#102c5c;text-align:left}
+.igt-auth-country{display:flex;align-items:center;gap:15px;padding:5px 0 14px;border-bottom:1px solid #e5eaf1}
+.igt-auth-flag{display:block;width:78px;height:48px;flex:0 0 78px;object-fit:cover;border:1px solid #dce4ef;border-radius:3px;box-shadow:0 2px 7px #102c5c14}
+.igt-auth-country strong{font-size:clamp(15px,2.1vw,19px);line-height:1.25;font-weight:900;color:#102448}
+.igt-auth-office{display:flex;align-items:center;gap:14px;padding:14px 0 13px}
+.igt-auth-logo{display:block;width:70px;height:70px;flex:0 0 70px;object-fit:contain}
+.igt-auth-office div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.igt-auth-office small{font-size:9px;line-height:1.3;letter-spacing:.8px;font-weight:900;color:#64748b}
+.igt-auth-office strong{font-size:clamp(16px,2.2vw,21px);line-height:1.2;font-weight:900;color:#102c5c}
+.igt-auth-office span{font-size:12px;color:#64748b}
+.igt-auth-colors{height:5px;width:100%;display:grid;grid-template-columns:2fr 1fr 1fr;overflow:hidden;border-radius:5px}
+.igt-auth-colors i:nth-child(1){background:#0875d1}.igt-auth-colors i:nth-child(2){background:#f3cd27}.igt-auth-colors i:nth-child(3){background:#d32932}
+.igt-auth-institution-modal{margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid #e5eaf1}
+.igt-auth-institution-modal .igt-auth-flag{width:68px;height:43px;flex-basis:68px}
+.igt-auth-institution-modal .igt-auth-logo{width:60px;height:60px;flex-basis:60px}
+.igt-auth-institution-modal .igt-auth-office{padding:10px 0}
+.igt-auth-institution-modal .igt-auth-colors{height:4px}
+.igt-auth-institution-modal+.igt-user-close{z-index:2}
+#igt-auth-gate .igt-auth-institution{max-width:530px;padding:0 0 14px;margin-bottom:20px;background:#fff;border-radius:12px;overflow:hidden}
+#igt-auth-gate .igt-auth-country{padding:15px 18px 13px;border:0}
+#igt-auth-gate .igt-auth-office{padding:10px 18px 14px}
+#igt-auth-gate .igt-auth-colors{border-radius:0}
+#igt-auth-gate .igt-gate-institution-name{display:none}
+#igt-auth-gate .igt-auth-institution{color:#102c5c}
+#igt-auth-gate .igt-auth-country strong{color:#102448}
+#igt-auth-gate .igt-auth-office strong{color:#102c5c}
+#igt-auth-gate .igt-auth-office small,#igt-auth-gate .igt-auth-office span{color:#53647b}
+#igt-user-auth-modal .igt-user-card{width:min(650px,100%);max-height:94vh;overflow-y:auto}
+#igt-user-auth-modal .igt-user-card h2{margin-top:0}
+@media(max-width:520px){
+ #igt-auth-gate{padding:12px;align-items:center}
+ #igt-auth-gate .igt-auth-institution{margin-bottom:15px}
+ .igt-auth-country{gap:11px;padding-bottom:11px}
+ .igt-auth-flag{width:66px;height:42px;flex-basis:66px}
+ .igt-auth-office{gap:10px;padding:11px 0}
+ .igt-auth-logo{width:58px;height:58px;flex-basis:58px}
+ .igt-auth-office small{font-size:8px;letter-spacing:.45px}
+ .igt-auth-office strong{font-size:16px}
+ .igt-auth-office span{font-size:11px}
+ #igt-user-auth-modal .igt-user-card{padding:19px 15px}
+}
+</style>
+</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
 <style id="igt-clean-top-navigation">.igt-site-header{position:relative;z-index:30;background:#f8f8f8;border-top:1px solid #e8dfc6;border-bottom:1px solid #eee;margin:0}.igt-header-inner{width:min(1440px,calc(100% - 48px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:center;gap:28px}.igt-main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);width:100%;flex:1;flex-wrap:wrap;position:relative;top:0}.igt-main-nav a{color:#C49A25;text-decoration:none;font-size:clamp(15px,1.55vw,22px);font-weight:600;white-space:nowrap;transition:color .2s ease}.igt-main-nav a:hover{color:#987313}@media(max-width:700px){.igt-header-inner{width:calc(100% - 24px);min-height:0;padding:12px 0;justify-content:center}.igt-main-nav{width:100%;gap:10px 18px;justify-content:center;top:0}.igt-main-nav a{font-size:15px}}@media(prefers-reduced-motion:reduce){.igt-main-nav a{transition:none}}.igt-site-header{height:230px;min-height:230px;position:relative;overflow:hidden;background:#123f9b}.igt-site-header:before{background-position:center center!important;background-size:cover!important;opacity:1!important}.igt-site-header:after{background:linear-gradient(90deg,rgba(4,24,58,.08),rgba(4,24,58,.02) 55%,rgba(4,24,58,.08))!important}.igt-country-title{position:absolute;top:28px;left:0;right:0;z-index:2;text-align:center;color:#d4a72c;font-size:clamp(20px,3.2vw,38px);font-weight:800;letter-spacing:.04em;line-height:1.2;text-shadow:0 2px 5px #001b50}.igt-header-inner{position:absolute;left:0;right:0;bottom:16px;width:100%;min-height:0;padding:0 20px;z-index:3}.igt-main-nav{justify-content:center;gap:clamp(18px,3vw,48px)}.igt-main-nav a{color:#fff!important;font-size:clamp(15px,1.7vw,22px);font-weight:700;text-shadow:0 2px 4px #001b50}@media(max-width:700px){.igt-site-header{height:190px;min-height:190px}.igt-country-title{top:22px;font-size:clamp(17px,4.5vw,25px)}.igt-header-inner{bottom:14px;padding:0 10px}.igt-main-nav{gap:10px 18px}.igt-main-nav a{font-size:14px}}
@@ -2392,13 +2436,16 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 </style>
 <div id="igt-auth-gate">
  <div class="igt-auth-gate-card">
-  <div class="igt-gate-institution">
-   <img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="Logo de l’Inspection Générale du Travail">
-   <div class="igt-gate-institution-name">
-    <span>RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</span>
-    <small>MINISTÈRE DE L’EMPLOI ET DU TRAVAIL</small>
-    <strong>INSPECTION GÉNÉRALE DU TRAVAIL</strong>
+  <div class="igt-auth-institution" aria-label="Identité institutionnelle de la République démocratique du Congo et de l’Inspection générale du Travail">
+   <div class="igt-auth-country">
+    <img class="igt-auth-flag" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Flag_of_the_Democratic_Republic_of_the_Congo.svg" alt="Drapeau de la République démocratique du Congo">
+    <strong>République<br>Démocratique du Congo</strong>
    </div>
+   <div class="igt-auth-office">
+    <img class="igt-auth-logo" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="Logo de l’Inspection Générale du Travail">
+    <div><small>MINISTÈRE DE L’EMPLOI ET DU TRAVAIL</small><strong>Inspection Générale du Travail</strong><span>Portail numérique officiel</span></div>
+   </div>
+   <div class="igt-auth-colors" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
   <div class="igt-gate-divider" aria-hidden="true"></div>
   <h1>Bienvenue sur le Portail numérique de l’Inspection Générale du Travail</h1>
@@ -2408,7 +2455,7 @@ Effectuez vos démarches et transmettez vos demandes en ligne, simplement et en 
   <div class="igt-auth-gate-actions"><button id="igt-gate-login">Se connecter</button><button id="igt-gate-register" class="secondary">Créer un compte</button></div>
  </div>
 </div>
-<div class="igt-user-modal" id="igt-user-auth-modal" hidden><div class="igt-user-card"><button class="igt-user-close" type="button" data-user-close>×</button><h2 id="igt-user-auth-title">Connexion au portail IGT</h2><p id="igt-user-auth-description">Accédez aux services de l’Inspection Générale du Travail, transmettez vos demandes et suivez les réponses de l’administration.</p>
+<div class="igt-user-modal" id="igt-user-auth-modal" hidden><div class="igt-user-card"><button class="igt-user-close" type="button" data-user-close>×</button><div class="igt-auth-institution igt-auth-institution-modal" aria-label="Identité institutionnelle"><div class="igt-auth-country"><img class="igt-auth-flag" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Flag_of_the_Democratic_Republic_of_the_Congo.svg" alt="Drapeau de la République démocratique du Congo"><strong>République<br>Démocratique du Congo</strong></div><div class="igt-auth-office"><img class="igt-auth-logo" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="Logo de l’Inspection Générale du Travail"><div><small>MINISTÈRE DE L’EMPLOI ET DU TRAVAIL</small><strong>Inspection Générale du Travail</strong><span>Portail numérique officiel</span></div></div><div class="igt-auth-colors" aria-hidden="true"><i></i><i></i><i></i></div></div><h2 id="igt-user-auth-title">Connexion au portail IGT</h2><p id="igt-user-auth-description">Accédez aux services de l’Inspection Générale du Travail, transmettez vos demandes et suivez les réponses de l’administration.</p>
 <form class="igt-user-form" id="igt-user-login-form"><label class="full">Adresse e-mail<input name="email" id="igt-user-login-email" type="email" autocomplete="username" required></label><label class="full">Mot de passe<div class="igt-password-field"><button class="igt-password-toggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">👁</button><input name="password" id="igt-user-login-password" type="password" autocomplete="current-password" required></div></label><button class="full" type="submit">Se connecter</button></form>
 <form class="igt-user-form" id="igt-user-register-form" hidden>
 <label>Nom<input name="nom" maxlength="80" required></label><label>Post-nom<input name="post_nom" maxlength="80" required></label><label>Prénom<input name="prenom" maxlength="80" required></label><label>Adresse physique<input name="adresse" maxlength="220" placeholder="Commune, quartier, avenue…" required></label><label>Numéro de téléphone<input name="telephone" type="tel" maxlength="30" placeholder="+243…" required></label><label>Secteur d’activité<input name="secteur" list="igt-sectors-list" maxlength="100" placeholder="Rechercher ou sélectionner…" required><datalist id="igt-sectors-list"><option>Fonctionnaire</option><option>Agriculture, élevage et pêche</option><option>Foresterie, sylviculture et bois</option><option>Défense nationale et sécurité publique</option><option>Diplomatie et relations internationales</option><option>Action humanitaire et coopération</option><option>Organisations religieuses et communautaires</option><option>Économie sociale et solidaire</option><option>Services funéraires et cérémonies</option><option>Industrie pharmaceutique et biotechnologies</option><option>Industrie cosmétique et soins personnels</option><option>Énergies renouvelables</option><option>Services portuaires et manutention</option><option>Aviation civile et services aéroportuaires</option><option>Commerce électronique et plateformes numériques</option><option>Maintenance industrielle et réparation</option><option>Nettoyage professionnel et entretien</option><option>Gestion des déchets et recyclage</option><option>Services à domicile et aide familiale</option><option>Mode, textile et habillement</option><option>Beauté, coiffure et bien-être</option><option>Architecture, ingénierie et urbanisme</option><option>Services vétérinaires et santé animale</option><option>Agroalimentaire</option><option>Industries extractives et mines</option><option>Pétrole, gaz et énergie</option><option>Industrie manufacturière</option><option>Construction et travaux publics</option><option>Commerce de gros et de détail</option><option>Transport routier et logistique</option><option>Transport aérien et aéroportuaire</option><option>Transport ferroviaire</option><option>Transport maritime et fluvial</option><option>Postes et télécommunications</option><option>Technologies de l’information et numérique</option><option>Banques et finances</option><option>Assurances</option><option>Administration publique</option><option>Éducation et enseignement</option><option>Santé et services sociaux</option><option>Hôtellerie, tourisme et restauration</option><option>Arts, culture et médias</option><option>Sport et loisirs</option><option>Sécurité et gardiennage</option><option>Services professionnels et conseils</option><option>Justice et professions juridiques</option><option>Environnement et assainissement</option><option>Eau et électricité</option><option>Immobilier et gestion foncière</option><option>ONG et organisations internationales</option><option>Associations et organisations communautaires</option><option>Travail domestique et services à la personne</option><option>Artisanat et métiers</option><option>Économie informelle et entrepreneuriat</option><option>Recherche scientifique et innovation</option><option>Autre secteur</option></datalist></label><label class="full">Adresse e-mail<input name="email" id="igt-user-register-email" type="email" autocomplete="email" required></label><label class="full">Mot de passe (8 caractères minimum)<div class="igt-password-field"><button class="igt-password-toggle" type="button" aria-label="Afficher le mot de passe" aria-pressed="false">👁</button><input name="password" id="igt-user-register-password" type="password" minlength="8" autocomplete="new-password" required></div></label><label class="full">Confirmer le mot de passe<div class="igt-password-field"><button class="igt-password-toggle" type="button" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false">👁</button><input name="password_confirmation" id="igt-user-register-password-confirm" type="password" minlength="8" autocomplete="new-password" required></div></label><div class="full igt-turnstile-wrap"><span class="igt-turnstile-label">Vérification de sécurité</span><div id="igt-turnstile-widget"></div><small class="igt-turnstile-help">Protection anti-robot sécurisée de Cloudflare.</small></div><label style="position:absolute;left:-9999px" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label><button class="full igt-register-validate-btn" type="submit"><span aria-hidden="true">✓</span> Valider et créer mon compte</button></form>
