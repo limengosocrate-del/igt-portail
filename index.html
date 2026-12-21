@@ -1299,7 +1299,8 @@ async function loadFeed(){
  if(error){host.innerHTML='<div class="empty">Les actualités seront bientôt disponibles.</div>';return}
  if(!posts?.length){host.innerHTML='<div class="empty">Aucune publication pour le moment.</div>';return}
  host.innerHTML=posts.map(p=>{
-  const media=p.media_path?(/^https?:\\/\\//i.test(p.media_path)?p.media_path:db.storage.from('igt-publications').getPublicUrl(p.media_path).data.publicUrl):'';
+  const mediaPath=String(p.media_path||'').trim();
+  const media=mediaPath?(/^https?:\/\//i.test(mediaPath)?mediaPath:db.storage.from('igt-publications').getPublicUrl(mediaPath).data.publicUrl):'';
   const mediaHtml=media?(p.media_type==='video'?'<video class="postMedia" controls playsinline src="'+esc(media)+'"></video>':p.media_type==='document'?'<a class="postDocument" href="'+esc(media)+'" target="_blank" rel="noopener">📄 Consulter le document officiel (PDF)</a>':'<img class="postMedia" loading="lazy" src="'+esc(media)+'" alt="'+esc(p.title)+'">'):'';
   return '<article class="post" id="post-'+esc(p.id)+'"><div class="postHead"><div class="avatar">IGT</div><div><b>Inspection Générale du Travail</b><small>'+esc(p.category)+' · '+new Date(p.published_at||p.created_at).toLocaleDateString('fr-FR')+'</small></div></div><div class="postBody"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body||p.excerpt||'')+'</p></div>'+mediaHtml+'<div class="postSocialSummary"><span class="reactionSummary" data-reaction-summary="'+esc(p.id)+'">😍 🥰 👍 <b data-likes="'+esc(p.id)+'">0</b></span><button type="button" class="summaryComments" data-open-comments="'+esc(p.id)+'"><span data-comments="'+esc(p.id)+'">0</span> commentaires</button></div><div class="postActions"><div class="reactionWrap"><button type="button" class="igt-post-action reactionMain" data-reaction-toggle="'+esc(p.id)+'" aria-expanded="false"><span data-current-reaction="'+esc(p.id)+'">👍</span> <span data-reaction-label="'+esc(p.id)+'">J’aime</span></button><div class="reactionPicker" id="reaction-picker-'+esc(p.id)+'" hidden><button type="button" data-reaction="😍" aria-label="Adore">😍</button><button type="button" data-reaction="🥰" aria-label="Adore avec tendresse">🥰</button><button type="button" data-reaction="😂" aria-label="Rire">😂</button><button type="button" data-reaction="❤️" aria-label="J’adore">❤️</button><button type="button" data-reaction="🙏" aria-label="Merci">🙏</button><button type="button" data-reaction="👍" aria-label="J’aime">👍</button><button type="button" data-reaction="👎" aria-label="Je n’aime pas">👎</button></div></div><button type="button" class="igt-post-action" data-open-comments="'+esc(p.id)+'">💬 Commentaire</button><button type="button" class="igt-post-action" data-share="'+esc(p.id)+'">↗ Partager <span data-shares="'+esc(p.id)+'">0</span></button></div><section class="comments" id="comments-panel-'+esc(p.id)+'" hidden><div class="commentList" id="comments-'+esc(p.id)+'"></div><form class="commentForm" id="comment-'+esc(p.id)+'"><input name="name" maxlength="80" placeholder="Votre nom" aria-label="Votre nom" required><textarea name="body" maxlength="1500" placeholder="Écrire un commentaire…" aria-label="Écrire un commentaire" required></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">Publier</button><span class="formmsg" aria-live="polite"></span></form></section></article>';
  }).join('');
@@ -1317,7 +1318,21 @@ async function loadFeed(){
 }
 async function loadPostEngagement(id){const {data,error}=await db.rpc('igt_post_engagement',{p_post_id:id,p_visitor_id:igtVisitorId()});if(error)return;const likes=document.querySelector('[data-likes="'+id+'"]'),shares=document.querySelector('[data-shares="'+id+'"]'),comments=document.querySelector('[data-comments="'+id+'"]'),current=document.querySelector('[data-current-reaction="'+id+'"]'),label=document.querySelector('[data-reaction-label="'+id+'"]'),summary=document.querySelector('[data-reaction-summary="'+id+'"]');if(likes)likes.textContent=Number(data.likes||0).toLocaleString('fr-FR');if(shares)shares.textContent=Number(data.shares||0).toLocaleString('fr-FR');if(current)current.textContent=data.reaction||'👍';if(label)label.textContent=data.reaction?'Réagi':'J’aime';if(summary){const counts=data.reaction_counts||{};const top=Object.entries(counts).sort((a,b)=>Number(b[1])-Number(a[1])).slice(0,3).map(x=>x[0]).join(' ');summary.innerHTML=(top||'👍')+' <b data-likes="'+id+'">'+Number(data.likes||0).toLocaleString('fr-FR')+'</b>'}const {count}=await db.from('igt_comments').select('id',{count:'exact',head:true}).eq('post_id',id).eq('status','approved');if(comments)comments.textContent=Number(count||0).toLocaleString('fr-FR')}
 async function togglePostReaction(id,reaction){const picker=document.getElementById('reaction-picker-'+id);try{const {data,error}=await db.rpc('igt_toggle_post_reaction',{p_post_id:id,p_visitor_id:igtVisitorId(),p_reaction:reaction});if(error)throw error;if(picker)picker.hidden=true;const toggle=document.querySelector('[data-reaction-toggle="'+id+'"]');if(toggle)toggle.setAttribute('aria-expanded','false');await loadPostEngagement(id)}catch(e){alert('Impossible d’enregistrer votre réaction. Réessayez.')}}
-async function sharePost(id,title){const btn=document.querySelector('[data-share="'+id+'"]');if(!btn)return;const shareUrl=location.origin+location.pathname+'#post-'+id;const text=title+' — Inspection Générale du Travail (IGT)';const tab=window.open('about:blank','_blank');btn.disabled=true;try{const {data,error}=await db.rpc('igt_register_post_share',{p_post_id:id,p_visitor_id:igtVisitorId()});if(error)throw error;const count=document.querySelector('[data-shares="'+id+'"]');if(count)count.textContent=Number(data||0).toLocaleString('fr-FR');const target='https://wa.me/?text='+encodeURIComponent(text+' '+shareUrl);if(tab)tab.location.href=target;else location.href=target}catch(e){if(tab)tab.close();alert('Le partage n’a pas pu être comptabilisé. Réessayez.')}finally{btn.disabled=false}}
+async function sharePost(id,title){
+ const btn=document.querySelector('[data-share="'+id+'"]');if(!btn)return;
+ const shareUrl=location.origin+location.pathname+'#post-'+id;
+ const shareData={title:title,text:title+' — Inspection Générale du Travail (IGT)',url:shareUrl};
+ btn.disabled=true;
+ try{
+  if(navigator.share){await navigator.share(shareData)}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.text+' '+shareUrl);alert('Lien de la publication copié. Vous pouvez le partager.') }
+  else{window.prompt('Copiez le lien de cette publication :',shareUrl);return}
+  const {data,error}=await db.rpc('igt_register_post_share',{p_post_id:id,p_visitor_id:igtVisitorId()});
+  if(error)throw error;
+  const count=document.querySelector('[data-shares="'+id+'"]');if(count)count.textContent=Number(data||0).toLocaleString('fr-FR');
+ }catch(e){if(e?.name!=='AbortError')alert('Le partage n’a pas pu être effectué. Réessayez.')}
+ finally{btn.disabled=false}
+}
 async function loadComments(id){
  const el=document.getElementById('comments-'+id);if(!el)return;
  const {data,error}=await db.from('igt_comments').select('id,author_name,body,created_at').eq('post_id',id).eq('status','approved').order('created_at',{ascending:true}).limit(100);
@@ -4143,3 +4158,23 @@ main h3,.igt-admin-card h3{font-size:clamp(19px,2vw,24px)!important;line-height:
 #igt-user-settings-signout{margin:0 0 16px;border-color:#d32932;background:#fff;color:#a51f29}
 #igt-user-settings-signout:hover{background:#fff4f4}
 </style>
+<style id="igt-hero-photo-visibility-repair">
+/* Rétablir la visibilité des cinq photos du carrousel sans modifier les rubriques du portail. */
+#hero.igt-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#hero .igt-hero-track{position:absolute!important;inset:0!important;z-index:0!important}
+#hero .igt-hero-track>.igt-hero-slide{position:absolute!important;inset:0!important;overflow:hidden!important;background-color:#071b3c!important}
+#hero .igt-hero-slide>img.igt-hero-image{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;transform:none!important}
+#hero .igt-hero-slide:before{z-index:1!important;pointer-events:none!important}
+#hero .igt-hero-copy{position:relative!important;z-index:2!important}
+#hero .igt-hero-arrow,#hero .igt-hero-indicators{z-index:4!important}
+</style>
+<style id="igt-actualites-media-rendering-repair">
+#actualites .feed{display:grid;gap:22px}
+#actualites .post{overflow:hidden;border:1px solid #e1e7ef;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(16,42,78,.08)}
+#actualites .postMedia{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;background:#f2f4f7;margin:0}
+#actualites .postBody{padding:18px 20px 14px}
+#actualites .postBody h3{margin:0 0 12px;color:#102c5c;line-height:1.3}
+#actualites .postBody p{white-space:pre-line;line-height:1.7;color:#26364a}
+@media(max-width:600px){#actualites .postBody{padding:15px}#actualites .postMedia{max-height:none}}
+</style>
+
