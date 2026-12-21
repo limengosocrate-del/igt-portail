@@ -933,7 +933,8 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
 /* Même cadrage haut sur téléphone, tablette et ordinateur. */
 @media (max-width:520px){
   #hero.igt-hero{height:clamp(470px,72vh,620px)!important;min-height:470px!important;max-height:620px!important;aspect-ratio:auto!important}
-  #hero .igt-hero-slide img.igt-hero-image{object-position:center 10%!important}
+  /* Restaurer le cadrage mobile précédent, indépendant des réglages ordinateur/tablette. */
+  #hero .igt-hero-slide img.igt-hero-image{object-position:center center!important}
 }
 
 /* Ordinateur et tablette uniquement : remonter le cadrage des photos 1 et 3. */
