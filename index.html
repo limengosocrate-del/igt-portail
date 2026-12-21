@@ -813,6 +813,42 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
  #igt-user-auth-modal .igt-user-card{width:min(720px,100%)}
 }
 </style>
+
+<style id="igt-hero-no-crop-desktop-tablet-v1">
+/* Les cinq photos du héro restent intégralement visibles sur ordinateur et tablette. */
+@media (min-width:521px){
+  .igt-hero{
+    height:clamp(420px,56.25vw,690px)!important;
+    min-height:0!important;
+    max-height:690px!important;
+    aspect-ratio:16/9;
+    overflow:hidden!important;
+  }
+  .igt-hero-track,
+  .igt-hero-track>.igt-hero-slide{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+  }
+  .igt-hero-track>.igt-hero-slide{
+    overflow:hidden!important;
+    background:#071b3c!important;
+  }
+  .igt-hero-track>.igt-hero-slide>.igt-hero-image{
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    transform:none!important;
+  }
+}
+</style>
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
