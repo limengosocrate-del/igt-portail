@@ -2840,7 +2840,34 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  window.igtRefreshNewsNotifications=()=>loadNewsNotifications().catch(e=>console.warn('Actualisation des actualités impossible',e));
  async function openInbox(){inbox.hidden=false;document.body.style.overflow='hidden';try{await loadInbox()}catch(e){document.getElementById('igt-user-inbox-list').textContent=e.message}}
  async function verifyPortalAccountStatus(){if(!currentUser)return;try{const {data,error}=await db.from('igt_portal_accounts').select('is_active').eq('id',currentUser.id).maybeSingle();if(error)throw error;if(data&&data.is_active===false){await db.auth.signOut();toastUser('Votre compte a été désactivé par l’administration de l’IGT. Veuillez contacter le service d’assistance.');}}catch(e){console.warn('Vérification du statut du compte indisponible',e)}}
- function unlock(){if(!['admin','super_admin'].includes(currentPortalRole))currentPortalRole='';document.getElementById('igt-admin-account-tools')?.setAttribute('hidden','');window.igtFinishBoot?.();gate.hidden=true;document.body.style.overflow='';updateHeader();startPortalPresence();loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});if(poll)clearInterval(poll);poll=setInterval(()=>{loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});portalPresence().catch(()=>{});verifyPortalAccountStatus()},30000)}
+ function unlock(){
+  window.igtFinishBoot?.();
+  /* Un administrateur doit retrouver automatiquement son espace, y compris après
+     restauration d'une session existante ou rechargement de la page. */
+  if(['admin','super_admin'].includes(currentPortalRole)){
+   currentAccount=null;gate.hidden=true;authModal.hidden=true;document.body.style.overflow='hidden';
+   updateHeader();startPortalPresence();
+   if(poll)clearInterval(poll);
+   poll=setInterval(()=>{portalPresence().catch(()=>{});},30000);
+   if(!window.igtAdminDashboard?.open){
+    gate.hidden=false;document.body.style.overflow='';
+    setStatus("Votre compte administrateur est reconnu, mais le module d’administration n’a pas pu être chargé. Actualisez la page ou contactez l’assistance.");
+    return;
+   }
+   window.igtAdminDashboard.open().catch(err=>{
+    console.error('Ouverture de l’espace administrateur impossible:',err);
+    gate.hidden=false;document.body.style.overflow='';
+    setStatus(err?.message||"Impossible d’ouvrir l’espace administrateur. Veuillez réessayer.");
+   });
+   return;
+  }
+  currentPortalRole='';
+  document.getElementById('igt-admin-account-tools')?.setAttribute('hidden','');
+  gate.hidden=true;document.body.style.overflow='';updateHeader();startPortalPresence();
+  loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});
+  if(poll)clearInterval(poll);
+  poll=setInterval(()=>{loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});portalPresence().catch(()=>{});verifyPortalAccountStatus()},30000)
+ }
  function lock(){window.igtFinishBoot?.();if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;currentUser=null;currentAccount=null;currentPortalRole='';inboxInitialized=false;notifiedMessageIds.clear();gate.hidden=false;document.body.style.overflow='hidden';if(poll)clearInterval(poll);inbox.hidden=true;authModal.hidden=true;if(settingsModal)settingsModal.hidden=true;updateHeader();}
  window.igtLockPortal=lock;
  document.getElementById('igt-gate-login').onclick=()=>openAuth('igt-user-login-form');
