@@ -758,6 +758,29 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
  #igt-auth-gate .igt-auth-office span{font-size:11px!important}
 }
 </style>
+
+<style id="igt-welcome-actions-spacing-v10">
+/* Espacement visuel entre le texte d'accueil et les actions principales. */
+#igt-auth-gate .igt-auth-gate-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:14px!important;
+  margin:30px auto 0!important;
+  padding-top:4px!important;
+}
+#igt-auth-gate .igt-auth-gate-card .igt-auth-gate-actions button{
+  margin-top:0!important;
+}
+@media(max-width:600px){
+  #igt-auth-gate .igt-auth-gate-actions{
+    margin-top:26px!important;
+    gap:12px!important;
+  }
+}
+</style>
+
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
