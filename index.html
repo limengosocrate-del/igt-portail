@@ -849,6 +849,64 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
   }
 }
 </style>
+
+<style id="igt-hero-unified-image-display-v2">
+/* Même rendu des cinq photos sur téléphone, tablette et ordinateur :
+   image entière, proportions natives et cadrage légèrement abaissé. */
+.igt-hero{
+  position:relative!important;
+  overflow:hidden!important;
+  background:#071b3c!important;
+}
+.igt-hero-track{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+}
+.igt-hero-track>.igt-hero-slide{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  overflow:hidden!important;
+  background:#071b3c!important;
+}
+.igt-hero-track>.igt-hero-slide>.igt-hero-image{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:50% 58%!important;
+  transform:none!important;
+}
+/* Ordinateur et tablette : format large, sans couper les bords des photos. */
+@media (min-width:521px){
+  .igt-hero{
+    height:clamp(460px,56.25vw,700px)!important;
+    min-height:460px!important;
+    max-height:700px!important;
+    aspect-ratio:16/9;
+  }
+}
+/* Téléphone : même traitement d'image, avec une zone de présentation adaptée. */
+@media (max-width:520px){
+  .igt-hero{
+    height:clamp(470px,72vh,620px)!important;
+    min-height:470px!important;
+    max-height:620px!important;
+    aspect-ratio:auto!important;
+  }
+  .igt-hero-track>.igt-hero-slide>.igt-hero-image{
+    object-fit:contain!important;
+    object-position:50% 58%!important;
+  }
+}
+</style>
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
