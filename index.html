@@ -935,6 +935,14 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
   #hero.igt-hero{height:clamp(470px,72vh,620px)!important;min-height:470px!important;max-height:620px!important;aspect-ratio:auto!important}
   #hero .igt-hero-slide img.igt-hero-image{object-position:center 10%!important}
 }
+
+/* Ordinateur et tablette uniquement : remonter le cadrage des photos 1 et 3. */
+@media (min-width:521px){
+  #hero .igt-hero-slide:nth-child(1) img.igt-hero-image,
+  #hero .igt-hero-slide:nth-child(3) img.igt-hero-image{
+    object-position:center 0%!important;
+  }
+}
 </style>
 
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
