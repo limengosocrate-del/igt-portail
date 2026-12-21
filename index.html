@@ -908,17 +908,13 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
 }
 </style>
 
-<style id="igt-hero-full-width-final-v4">
-/* Affichage bord à bord sur ordinateur/tablette, sans bandes vides latérales. */
+<style id="igt-hero-head-priority-final-v5">
+/* Pleine largeur avec priorité au haut de la photo : les visages restent visibles. */
 #hero.igt-hero{
-  position:relative!important;
-  width:100%!important;
+  position:relative!important;width:100%!important;
   height:clamp(460px,56.25vw,760px)!important;
-  min-height:460px!important;
-  max-height:760px!important;
-  aspect-ratio:16/9!important;
-  overflow:hidden!important;
-  background:#071b3c!important;
+  min-height:460px!important;max-height:760px!important;
+  aspect-ratio:16/9!important;overflow:hidden!important;background:#071b3c!important;
 }
 #hero .igt-hero-track{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
 #hero .igt-hero-slide,#hero .igt-hero-slide.active{
@@ -930,12 +926,14 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
   position:absolute!important;inset:0!important;display:block!important;
   width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
   max-width:none!important;max-height:none!important;
-  object-fit:cover!important;object-position:center center!important;transform:none!important;
+  object-fit:cover!important;
+  object-position:center 10%!important;
+  transform:none!important;
 }
-/* Téléphone : même présentation bord à bord. */
+/* Même cadrage haut sur téléphone, tablette et ordinateur. */
 @media (max-width:520px){
   #hero.igt-hero{height:clamp(470px,72vh,620px)!important;min-height:470px!important;max-height:620px!important;aspect-ratio:auto!important}
-  #hero .igt-hero-slide img.igt-hero-image{object-fit:cover!important;object-position:center center!important}
+  #hero .igt-hero-slide img.igt-hero-image{object-position:center 10%!important}
 }
 </style>
 
