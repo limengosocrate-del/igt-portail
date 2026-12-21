@@ -989,32 +989,7 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
 .reactionWrap .reactionPicker:not([hidden]){display:flex}
 #igt-startup-screen .igt-startup-label{font-size:15px;font-weight:800}
 </style>
-<style id="igt-social-bar-facebook-layout-v1">
-.postSocialSummary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px!important;min-height:46px;color:#68778c!important;font-size:14px!important;border-top:1px solid #edf0f4!important}
-.reactionSummary{display:flex!important;align-items:center;gap:3px!important;font-size:19px!important;white-space:nowrap}
-.reactionSummary b{font-size:14px!important;font-weight:500!important;color:#626f80!important;margin:0 2px!important}
-.igt-reaction-separator{color:#a1aab7;margin:0 3px}
-.summaryComments{padding:5px 0!important;font-size:13px!important;white-space:nowrap}
-.postActions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:8px!important;padding:9px 12px!important;border-top:1px solid #edf0f4!important}
-.igt-post-action{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;min-height:52px!important;padding:10px 8px!important;border:0!important;border-radius:28px!important;background:#f0f1f3!important;color:#4c5665!important;font-size:clamp(13px,1.25vw,16px)!important;font-weight:600!important;white-space:nowrap}
-.igt-post-action span{font-weight:500!important;font-variant-numeric:tabular-nums}
-.igt-post-action:hover,.igt-post-action.is-liked{background:#e4efff!important;color:#1769c2!important}
-.igt-like-controls{display:flex;align-items:stretch;min-width:0;gap:3px}
-.igt-like-controls>[data-reaction="👍"]{flex:1;min-width:0}
-.igt-dislike-button{flex:0 0 46px!important;width:46px;min-width:46px!important;padding:8px!important}
-.postActions>[data-open-comments],.postActions>[data-share]{width:100%}
-.igt-post-action:disabled{opacity:.6}
-@media(max-width:520px){
- .postSocialSummary{padding:8px 12px!important;min-height:42px}
- .reactionSummary{font-size:17px!important}
- .reactionSummary b{font-size:12px!important}
- .summaryComments{font-size:12px!important}
- .postActions{gap:6px!important;padding:8px 7px!important}
- .igt-post-action{min-height:47px!important;padding:8px 5px!important;font-size:12px!important;gap:4px!important}
- .igt-dislike-button{flex-basis:40px!important;width:40px;min-width:40px!important}
-}
-@media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
-</style>
+
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Bienvenue sur le portail numérique de l’IGT</span></div></div>
 <div class="flag"></div>
 
@@ -3885,6 +3860,32 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 #igt-auth-gate #igt-gate-login{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:min(300px,100%)!important;min-height:52px!important}
 #igt-auth-gate #igt-gate-register{display:none!important}
 .igt-user-controls[hidden]{display:none!important}
+</style>
+<style id="igt-social-bar-facebook-layout-v1">
+.postSocialSummary{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px!important;min-height:46px;color:#68778c!important;font-size:14px!important;border-top:1px solid #edf0f4!important}
+.reactionSummary{display:flex!important;align-items:center;gap:3px!important;font-size:19px!important;white-space:nowrap}
+.reactionSummary b{font-size:14px!important;font-weight:500!important;color:#626f80!important;margin:0 2px!important}
+.igt-reaction-separator{color:#a1aab7;margin:0 3px}
+.summaryComments{padding:5px 0!important;font-size:13px!important;white-space:nowrap}
+.postActions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:8px!important;padding:9px 12px!important;border-top:1px solid #edf0f4!important}
+.igt-post-action{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;min-height:52px!important;padding:10px 8px!important;border:0!important;border-radius:28px!important;background:#f0f1f3!important;color:#4c5665!important;font-size:clamp(13px,1.25vw,16px)!important;font-weight:600!important;white-space:nowrap}
+.igt-post-action span{font-weight:500!important;font-variant-numeric:tabular-nums}
+.igt-post-action:hover,.igt-post-action.is-liked{background:#e4efff!important;color:#1769c2!important}
+.igt-like-controls{display:flex;align-items:stretch;min-width:0;gap:3px}
+.igt-like-controls>[data-reaction="👍"]{flex:1;min-width:0}
+.igt-dislike-button{flex:0 0 46px!important;width:46px;min-width:46px!important;padding:8px!important}
+.postActions>[data-open-comments],.postActions>[data-share]{width:100%}
+.igt-post-action:disabled{opacity:.6}
+@media(max-width:520px){
+ .postSocialSummary{padding:8px 12px!important;min-height:42px}
+ .reactionSummary{font-size:17px!important}
+ .reactionSummary b{font-size:12px!important}
+ .summaryComments{font-size:12px!important}
+ .postActions{gap:6px!important;padding:8px 7px!important}
+ .igt-post-action{min-height:47px!important;padding:8px 5px!important;font-size:12px!important;gap:4px!important}
+ .igt-dislike-button{flex-basis:40px!important;width:40px;min-width:40px!important}
+}
+@media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
 </style>
 </body></html>
 <style id="igt-portal-bottom-watermark-scroll">
