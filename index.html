@@ -1376,11 +1376,9 @@ header{background:#073b9a!important}
   <p class="igt-admin-status" id="igt-admin-status" role="status" aria-live="polite"></p>
  </div>
 </section><footer class="igt-footer"><div class="wrap"><div class="igt-footer-brand"><img src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="Emblème officiel de l’Inspection Générale du Travail"><div><strong>INSPECTION GÉNÉRALE DU TRAVAIL</strong><span>« Garant du respect de la législation du travail en RDC »</span></div></div>
-<section class="igt-presentation-video" aria-label="Vidéo de présentation de l’Inspection Générale du Travail">
- <div class="igt-presentation-video-heading"><span>PRÉSENTATION INSTITUTIONNELLE</span><h2>Découvrez l’Inspection Générale du Travail</h2></div>
- <video id="igt-presentation-video" autoplay muted loop playsinline controls preload="none" aria-label="Présentation vidéo de l’Inspection Générale du Travail">
+<section class="igt-presentation-video" aria-label="Présentation vidéo">
+ <video id="igt-presentation-video" autoplay muted loop playsinline controls preload="auto">
   <source src="./assets/videos/presentation-igt.mp4" type="video/mp4">
-  Votre navigateur ne prend pas en charge la lecture vidéo.
  </video>
 </section><div class="igt-footer-grid"><section class="igt-footer-about"><h3>INSPECTION GÉNÉRALE DU TRAVAIL</h3><p>Plateforme numérique institutionnelle dédiée à l’information, à l’orientation et aux services de l’Inspection Générale du Travail en République Démocratique du Congo.</p><div class="igt-social-links" aria-label="Réseaux sociaux"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">▶</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></div></section><section class="igt-footer-quick"><h3>Liens rapides</h3><a href="#services" data-igt-request="plainte">› Dépôt de plainte en ligne</a><a href="#services" data-igt-request="inspection">› Demande d’une inspection</a><a href="#services" data-igt-request="denonciation">› Dénonciation / Signalement</a><a href="#services" data-igt-request="authentification">› Vérification et authentification de document</a><a href="./smig.html">› 💰 Application SMIG</a><a href="./smig.html">› Barème et calcul salarial</a><a href="./code-du-travail.html">› Code du travail</a></section></div><div class="igt-footer-copy">© 2026 Inspection Générale du Travail — Tous droits réservés.</div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script id="igt-portal-articles">
@@ -3917,21 +3915,20 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 @media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
 </style>
 <script id="igt-image-cache-registration">
-(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=2',{scope:'./'}).catch(e=>console.warn('Cache images non disponible',e)));})();
+(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=3',{scope:'./'}).catch(e=>console.warn('Cache images non disponible',e)));})();
 </script>
 <style id="igt-presentation-video-style">
-.igt-presentation-video{width:min(1050px,calc(100% - 36px));margin:26px auto 34px;padding:clamp(16px,3vw,28px);border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(145deg,#102c5c,#071a36);box-shadow:0 14px 34px #0002}
-.igt-presentation-video-heading{text-align:center;margin:0 auto 16px}
-.igt-presentation-video-heading span{color:#f3cd27;font-size:10px;font-weight:800;letter-spacing:2px}
-.igt-presentation-video-heading h2{margin:6px 0 0;color:#fff;font:700 clamp(19px,2.5vw,27px)/1.25 'DM Sans',Arial,sans-serif}
-.igt-presentation-video video{display:block;width:100%;height:auto;max-height:560px;aspect-ratio:16/9;object-fit:contain;background:#020914;border:1px solid #ffffff20;border-radius:12px}
-@media(max-width:520px){.igt-presentation-video{width:calc(100% - 22px);margin:18px auto 24px;padding:12px;border-radius:13px}.igt-presentation-video video{border-radius:8px}}
+/* Vidéo pleine largeur, collée à la signature institutionnelle, sans recadrage */
+.igt-presentation-video{display:block;width:100vw;max-width:none;margin:0 calc(50% - 50vw);padding:0;border:0;border-radius:0;background:#000;box-shadow:none;overflow:hidden;line-height:0}
+.igt-presentation-video video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:#000;border:0;border-radius:0}
+@media(max-width:520px){.igt-presentation-video{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.igt-presentation-video video{width:100%;height:auto}}
 </style>
 <script id="igt-presentation-video-runtime">
 (()=>{const video=document.getElementById('igt-presentation-video');if(!video)return;
- const start=()=>{video.preload='auto';const p=video.play();if(p&&p.catch)p.catch(()=>{});};
- if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){start();}else{video.pause();}}},{rootMargin:'180px 0px',threshold:.12});observer.observe(video);}
- else{video.preload='metadata';}
+ video.muted=true;video.loop=true;video.playsInline=true;video.preload='auto';
+ const play=()=>{const result=video.play();if(result&&result.catch)result.catch(()=>{});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',play,{once:true});else play();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)play();});
 })();
 </script></body></html>
 <style id="igt-portal-bottom-watermark-scroll">
