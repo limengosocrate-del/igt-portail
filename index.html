@@ -1419,7 +1419,7 @@ try{
    if(window.igtRefreshNewsNotifications)window.igtRefreshNewsNotifications();
   }).subscribe();
 }catch(e){console.warn('Canal de publications en direct indisponible',e)}
-try{db.channel('igt-social-live').on('postgres_changes',{event:'*',schema:'public',table:'igt_comments'},payload=>{const id=payload.new?.post_id||payload.old?.post_id;if(id){loadComments(id);loadPostEngagement(id)}}).on('postgres_changes',{event:'*',schema:'public',table:'igt_post_likes'},payload=>{const id=payload.new?.post_id||payload.old?.post_id;if(id)loadPostEngagement(id)}).on('postgres_changes',{event:'*',schema:'public',table:'igt_post_shares'},payload=>{const id=payload.new?.post_id||payload.old?.post_id;if(id)loadPostEngagement(id)}).subscribe()}catch(e){console.warn('Actualisation des interactions indisponible',e)}
+try{db.channel('igt-social-live').on('postgres_changes',{event:'*',schema:'public',table:'igt_comments'},payload=>{const id=payload.new?.post_id||payload.old?.post_id;if(id){loadComments(id);loadPostEngagement(id)}}).on('postgres_changes',{event:'*',schema:'public',table:'igt_post_likes'},payload=>{const id=payload.new?.post_id||payload.old?.post_id;if(id)loadPostEngagement(id)}).on('postgres_changes',{event:'*',schema:'public',table:'igt_post_shares'},payload=>{const id=payload.new?.post_id||payload.old?.post_id;if(id)loadPostEngagement(id)}).on('postgres_changes',{event:'*',schema:'public',table:'igt_comment_likes'},payload=>{const id=payload.new?.comment_id||payload.old?.comment_id;if(id)loadCommentEngagement(id)}).subscribe()}catch(e){console.warn('Actualisation des interactions indisponible',e)}
 
 </script>
 <script>
