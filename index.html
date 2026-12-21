@@ -2802,7 +2802,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   <div class="igt-gate-divider" aria-hidden="true"></div>
   <h1>Bienvenue sur le Portail numérique de l’Inspection Générale du Travail</h1>
   <p class="igt-gate-intro">Effectuez vos démarches et transmettez vos demandes en ligne, simplement et en toute sécurité.</p>
-  <div class="igt-auth-gate-actions"><button id="igt-gate-login">Se connecter</button><button id="igt-gate-register" class="secondary">Créer un compte</button></div>
+  <div class="igt-auth-gate-actions"><button id="igt-gate-login" type="button">Se connecter</button></div>
  </div>
 </div>
 <div class="igt-user-modal" id="igt-user-auth-modal" hidden><div class="igt-user-card"><button class="igt-user-close" type="button" data-user-close>×</button><div class="igt-auth-institution igt-auth-institution-modal" aria-label="Identité institutionnelle"><div class="igt-auth-country"><img class="igt-auth-flag" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Flag_of_the_Democratic_Republic_of_the_Congo.svg" alt="Drapeau de la République démocratique du Congo"><strong>République<br>Démocratique du Congo</strong></div><div class="igt-auth-office"><img class="igt-auth-logo" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="Logo de l’Inspection Générale du Travail"><div><small>MINISTÈRE DE L’EMPLOI ET DU TRAVAIL</small><strong>Inspection Générale du Travail</strong><span>Portail numérique officiel</span></div></div><div class="igt-auth-colors" aria-hidden="true"><i></i><i></i><i></i></div></div><h2 id="igt-user-auth-title">Connexion au portail IGT</h2><p id="igt-user-auth-description">Accédez aux services de l’Inspection Générale du Travail, transmettez vos demandes et suivez les réponses de l’administration.</p>
@@ -2869,7 +2869,8 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   controls.querySelector('#igt-user-shortname').textContent=currentPortalRole?'Administration':(currentAccount?.prenom||(currentUser?'Mon compte':'Connexion'));
   controls.querySelector('#igt-user-bell').hidden=!currentUser;controls.querySelector('#igt-user-mail').hidden=!currentUser;
   controls.querySelector('#igt-user-signout').hidden=!currentUser;controls.querySelector('#igt-user-settings-open').hidden=!currentUser;
-  controls.hidden=false;
+  /* Les commandes personnelles ne sont affichées qu'aux comptes authentifiés. */
+  controls.hidden=!currentUser;
  }
  async function portalPresence(action='user_presence_heartbeat'){
   if(!currentUser)return;const {data,error}=await db.auth.getSession();if(error||!data.session)return;
@@ -2936,15 +2937,19 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   }
   currentPortalRole='';
   document.getElementById('igt-admin-account-tools')?.setAttribute('hidden','');
-  gate.hidden=true;document.body.style.overflow='';updateHeader();startPortalPresence();
-  loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});
-  if(poll)clearInterval(poll);
-  poll=setInterval(()=>{loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});portalPresence().catch(()=>{});verifyPortalAccountStatus()},30000)
+  gate.hidden=true;authModal.hidden=true;document.body.style.overflow='';updateHeader();
+  if(currentUser){
+   startPortalPresence();loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});
+   if(poll)clearInterval(poll);
+   poll=setInterval(()=>{loadInbox().catch(()=>{});loadNewsNotifications().catch(()=>{});portalPresence().catch(()=>{});verifyPortalAccountStatus()},30000);
+  }else{
+   if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;
+   if(poll)clearInterval(poll);poll=null;
+  }
  }
  function lock(){window.igtFinishBoot?.();if(presenceTimer)clearInterval(presenceTimer);presenceTimer=null;currentUser=null;currentAccount=null;currentPortalRole='';inboxInitialized=false;notifiedMessageIds.clear();gate.hidden=false;document.body.style.overflow='hidden';if(poll)clearInterval(poll);inbox.hidden=true;authModal.hidden=true;if(settingsModal)settingsModal.hidden=true;updateHeader();}
  window.igtLockPortal=lock;
- document.getElementById('igt-gate-login').onclick=()=>openAuth('igt-user-login-form');
- document.getElementById('igt-gate-register').onclick=()=>openAuth('igt-user-register-form');
+ document.getElementById('igt-gate-login').onclick=()=>{currentUser=null;currentAccount=null;currentPortalRole='';unlock();};
 
  document.getElementById('igt-user-show-register').onclick=()=>openAuth('igt-user-register-form');
  document.getElementById('igt-user-show-login').onclick=()=>openAuth('igt-user-login-form');
@@ -3522,6 +3527,14 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 </style><script id="igt-lazy-territorial-map">
 (()=>{const img=document.querySelector('[data-igt-map-b64]');if(!img)return;let started=false;const load=async()=>{if(started)return;started=true;try{const response=await fetch(img.dataset.igtMapB64,{cache:'force-cache'});if(!response.ok)throw new Error('Carte indisponible');const encoded=(await response.text()).trim();if(!encoded||!/^[A-Za-z0-9+/=]+$/.test(encoded))throw new Error('Fichier cartographique invalide');img.src='data:image/webp;base64,'+encoded;img.removeAttribute('data-igt-map-b64')}catch(error){started=false;img.alt='La carte territoriale sera disponible dès le rétablissement de la connexion.';console.warn('Carte IGT :',error)}};if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();load()}},{rootMargin:'250px'});observer.observe(img)}else load()})();
 </script>
+<style id="igt-public-access-welcome-only-v1">
+/* Accès public : un seul écran de bienvenue et un accès direct au portail. */
+#igt-user-auth-modal{display:none!important}
+#igt-auth-gate .igt-auth-gate-actions{display:flex!important;justify-content:center!important;align-items:center!important;grid-template-columns:none!important}
+#igt-auth-gate #igt-gate-login{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:min(300px,100%)!important;min-height:52px!important}
+#igt-auth-gate #igt-gate-register{display:none!important}
+.igt-user-controls[hidden]{display:none!important}
+</style>
 </body></html>
 <style id="igt-portal-bottom-watermark-scroll">
 /* Signature institutionnelle discrète en filigrane au bas du portail */
