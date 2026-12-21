@@ -1601,7 +1601,8 @@ try{db.channel('igt-social-live').on('postgres_changes',{event:'*',schema:'publi
  function showProvince(name){
   if(!provinceNames.includes(name))return;
   host.querySelectorAll('.igt-province-pin').forEach(b=>{const active=b.dataset.province===name;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',active?'true':'false')});
-    detail.innerHTML='<div class="igt-detail-head"><div><span class="igt-detail-tag">COUVERTURE TERRITORIALE · RDC</span><h3>Province de '+esc(name)+'</h3></div><span class="igt-detail-tag">Inspection provinciale</span></div><p class="igt-detail-note"><b>Bureau provincial IGT :</b> '+esc(name==='Kinshasa'?'Direction Provinciale de Kinshasa':'Direction Provinciale de '+name)+'<br><b>Ressort territorial :</b> Province de '+esc(name)+' — conformément à l’Arrêté ministériel relatif à l’organisation territoriale des services de l’IGT.</p>'+renderProvinceLeaders(name);
+    detail.innerHTML='<div class="igt-detail-head"><div><span class="igt-detail-tag">COUVERTURE TERRITORIALE · RDC</span><h3>Province de '+esc(name)+'</h3></div><span class="igt-detail-tag">Inspection provinciale</span><button type="button" class="igt-detail-close" aria-label="Fermer les informations de la province" title="Fermer">×</button></div><p class="igt-detail-note"><b>Bureau provincial IGT :</b> '+esc(name==='Kinshasa'?'Direction Provinciale de Kinshasa':'Direction Provinciale de '+name)+'<br><b>Ressort territorial :</b> Province de '+esc(name)+' — conformément à l’Arrêté ministériel relatif à l’organisation territoriale des services de l’IGT.</p>'+renderProvinceLeaders(name);
+  const closeButton=detail.querySelector('.igt-detail-close');if(closeButton)closeButton.addEventListener('click',()=>{host.querySelectorAll('.igt-province-pin').forEach(pin=>{pin.classList.remove('is-active');pin.setAttribute('aria-pressed','false')});detail.innerHTML='<div class="igt-detail-placeholder"><span class="igt-detail-icon">⌖</span><div><strong>Explorez la couverture territoriale de l’IGT</strong><p>Choisissez l’une des 26 provinces sur la carte pour consulter sa fiche territoriale.</p></div></div>'});
   detail.scrollIntoView({behavior:'smooth',block:'start'});
 }
  host.querySelectorAll('.igt-province-pin').forEach(b=>b.addEventListener('click',()=>showProvince(b.dataset.province)));
@@ -3932,7 +3933,53 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',play,{once:true});else play();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)play();});
 })();
-</script></body></html>
+</script>
+<style id="igt-final-user-refinements-2026-12">
+/* Réseaux sociaux : icônes plus grandes, avec une zone de clic confortable. */
+.igt-footer .social-icons{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.igt-footer .social-icons .social-mark{width:60px;height:60px;min-width:60px;min-height:60px;border-radius:16px}
+.igt-footer .social-icons .social-mark img{width:35px;height:35px;max-width:35px;max-height:35px;object-fit:contain}
+/* Emblème du footer : proportions naturelles, sans pastille, fond, bordure ni contour. */
+.igt-footer-brand img{display:block;width:86px;height:86px;flex:0 0 86px;object-fit:contain;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important}
+/* Le copyright constitue la dernière ligne visible du portail. */
+.igt-footer{padding-bottom:0!important;margin-bottom:0!important}
+.igt-footer-copy{margin-bottom:0!important;padding-bottom:18px!important}
+.igt-footer:after{content:none!important;display:none!important}
+html,body{margin-bottom:0!important;padding-bottom:0!important}
+/* Newsletter : une seule identité visuelle, lisible et institutionnelle. */
+.igt-newsletter{position:relative;overflow:hidden;padding:34px 0;background:linear-gradient(120deg,#102442 0%,#173e69 58%,#1d5683 100%)!important;border:0!important}
+.igt-newsletter:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#1762cf 0 33.33%,#f4d027 33.33% 66.66%,#d52b35 66.66%)}
+.igt-newsletter-inner{position:relative;z-index:1;gap:18px 28px}
+.igt-newsletter h2{color:#fff!important;font-size:clamp(23px,2.6vw,28px)!important;line-height:1.25}
+.igt-newsletter-inner>div>p:not(.igt-newsletter-note){color:#e3edf8!important;font-size:15px!important;line-height:1.7}
+.igt-newsletter-form input{border:1px solid #c7d7e8!important;background:#fff!important;color:#17243a!important}
+.igt-newsletter-form button{background:#f3cd27!important;color:#102442!important;min-height:46px;font-weight:900}
+.igt-newsletter-note{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:12px 15px!important;border:1px solid rgba(255,255,255,.24)!important;border-left:4px solid #f3cd27!important;border-radius:10px!important;background:rgba(255,255,255,.10)!important;color:#fff!important;font-size:13px!important;font-weight:600!important;line-height:1.6!important}
+/* Couverture territoriale : fond bleu profond et carte clairement détachée. */
+.igt-coverage-section{position:relative;background:linear-gradient(145deg,#071b39 0%,#10365f 54%,#174d78 100%)!important;padding-top:76px;padding-bottom:78px}
+.igt-coverage-section .kicker{color:#f3cd27!important}
+.igt-coverage-section .heading{color:#fff!important}
+.igt-coverage-section .intro,.igt-coverage-lead{color:#e0ebf7!important}
+.igt-map-shell{background:#fff!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 22px 58px rgba(0,0,0,.24)!important}
+.igt-map-heading{background:#f7faff!important}
+.igt-map-canvas{background:linear-gradient(180deg,#f4f8fd,#eaf1f8)!important}
+.igt-map-legend{background:#fff!important}
+.igt-province-detail{position:relative;background:#fff!important;border:1px solid #d5e1ee!important;box-shadow:0 16px 38px rgba(0,0,0,.18)!important}
+.igt-detail-head{padding-right:48px}
+.igt-detail-close{position:absolute;top:0;right:0;width:38px;height:38px;display:grid;place-items:center;border:1px solid #d5dfeb;border-radius:50%;background:#edf3fa;color:#153b63;font-size:25px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(16,44,92,.12)}
+.igt-detail-close:hover{background:#dce9f7;color:#0b2948}
+@media(max-width:600px){
+ .igt-footer .social-icons{gap:10px}
+ .igt-footer .social-icons .social-mark{width:54px;height:54px;min-width:54px;min-height:54px;border-radius:14px}
+ .igt-footer .social-icons .social-mark img{width:31px;height:31px;max-width:31px;max-height:31px}
+ .igt-footer-brand{gap:14px}
+ .igt-footer-brand img{width:74px;height:74px;flex-basis:74px}
+ .igt-coverage-section{padding-top:52px;padding-bottom:54px}
+ .igt-newsletter{padding:27px 0}
+}
+</style>
+
+</body></html>
 <style id="igt-portal-bottom-watermark-scroll">
 /* Signature institutionnelle discrète en filigrane au bas du portail */
 html,body{min-height:100%;overflow-y:auto!important}
