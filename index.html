@@ -1390,17 +1390,12 @@ async function loadFeed(){
   const media=mediaPath?( /^https?:\/\//i.test(mediaPath)?mediaPath:db.storage.from('igt-publications').getPublicUrl(mediaPath).data.publicUrl):(fallbackImage||'');
   const imageSource=media||fallbackImage;
   const mediaHtml=media||fallbackImage?(p.media_type==='video'?'<video class="postMedia" controls playsinline src="'+esc(media)+'"></video>':p.media_type==='document'?'<a class="postDocument" href="'+esc(media)+'" target="_blank" rel="noopener">📄 Consulter le document officiel (PDF)</a>':'<img class="postMedia" loading="eager" decoding="async" referrerpolicy="no-referrer" data-fallback="'+esc(fallbackImage)+'" onerror="if(this.dataset.fallback && !this.dataset.fallbackTried){this.dataset.fallbackTried=\'1\';this.src=this.dataset.fallback}else{this.hidden=true;this.alt=\'Photo indisponible\'}" src="'+esc(imageSource)+'" alt="'+esc(p.title)+'">'):'';
-  return '<article class="post" id="post-'+esc(p.id)+'"><div class="postHead"><div class="avatar">IGT</div><div><b>Inspection Générale du Travail</b><small>'+esc(p.category)+' · '+new Date(p.published_at||p.created_at||Date.now()).toLocaleDateString('fr-FR')+'</small></div></div><div class="postBody"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body||p.excerpt||'')+'</p></div>'+mediaHtml+'<div class="postSocialSummary"><span class="reactionSummary" data-reaction-summary="'+esc(p.id)+'">😍 🥰 👍 <b data-likes="'+esc(p.id)+'">0</b></span><button type="button" class="summaryComments" data-open-comments="'+esc(p.id)+'"><span data-comments="'+esc(p.id)+'">0</span> commentaires</button></div><div class="postActions"><div class="reactionWrap"><button type="button" class="igt-post-action reactionMain" data-reaction-toggle="'+esc(p.id)+'" aria-expanded="false"><span data-current-reaction="'+esc(p.id)+'">👍</span> <span data-reaction-label="'+esc(p.id)+'">J’aime</span></button><div class="reactionPicker" id="reaction-picker-'+esc(p.id)+'" hidden><button type="button" data-reaction="😍" aria-label="Adore">😍</button><button type="button" data-reaction="🥰" aria-label="Adore avec tendresse">🥰</button><button type="button" data-reaction="😂" aria-label="Rire">😂</button><button type="button" data-reaction="❤️" aria-label="J’adore">❤️</button><button type="button" data-reaction="🙏" aria-label="Merci">🙏</button><button type="button" data-reaction="👍" aria-label="J’aime">👍</button><button type="button" data-reaction="👎" aria-label="Je n’aime pas">👎</button></div></div><button type="button" class="igt-post-action" data-open-comments="'+esc(p.id)+'">💬 Commentaire</button><button type="button" class="igt-post-action" data-share="'+esc(p.id)+'">↗ Partager <span data-shares="'+esc(p.id)+'">0</span></button></div><section class="comments" id="comments-panel-'+esc(p.id)+'" hidden><div class="commentList" id="comments-'+esc(p.id)+'"></div><form class="commentForm" id="comment-'+esc(p.id)+'"><input name="name" maxlength="80" placeholder="Votre nom" aria-label="Votre nom" required><textarea name="body" maxlength="1500" placeholder="Écrire un commentaire…" aria-label="Écrire un commentaire" required></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">Publier</button><span class="formmsg" aria-live="polite"></span></form></section></article>';
+  return '<article class="post" id="post-'+esc(p.id)+'"><div class="postHead"><div class="avatar">IGT</div><div><b>Inspection Générale du Travail</b><small>'+esc(p.category)+' · '+new Date(p.published_at||p.created_at||Date.now()).toLocaleDateString('fr-FR')+'</small></div></div><div class="postBody"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body||p.excerpt||'')+'</p></div>'+mediaHtml+'<div class="postSocialSummary"><span class="reactionSummary" data-reaction-summary="'+esc(p.id)+'">👍 <b data-likes="'+esc(p.id)+'">0</b> · 👎 <b data-dislikes="'+esc(p.id)+'">0</b></span><button type="button" class="summaryComments" data-open-comments="'+esc(p.id)+'"><span data-comments="'+esc(p.id)+'">0</span> commentaires</button></div><div class="postActions"><button type="button" class="igt-post-action reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👍" aria-label="J’aime">👍 J’aime <span data-likes="'+esc(p.id)+'">0</span></button><button type="button" class="igt-post-action reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👎" aria-label="Je n’aime pas">👎 Je n’aime pas <span data-dislikes="'+esc(p.id)+'">0</span></button><button type="button" class="igt-post-action" data-open-comments="'+esc(p.id)+'">💬 Commentaire</button><button type="button" class="igt-post-action" data-share="'+esc(p.id)+'">↗ Partager <span data-shares="'+esc(p.id)+'">0</span></button></div><section class="comments" id="comments-panel-'+esc(p.id)+'" hidden><div class="commentList" id="comments-'+esc(p.id)+'"></div><form class="commentForm" id="comment-'+esc(p.id)+'"><input name="name" maxlength="80" placeholder="Votre nom" aria-label="Votre nom" required><textarea name="body" maxlength="1500" placeholder="Écrire un commentaire…" aria-label="Écrire un commentaire" required></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">Publier</button><span class="formmsg" aria-live="polite"></span></form></section></article>';
  }).join('');
  for(const p of posts){
   loadComments(p.id).catch(err=>console.warn('Commentaires momentanément indisponibles',err));loadPostEngagement(p.id).catch(err=>console.warn('Réactions momentanément indisponibles',err));
   document.getElementById('comment-'+p.id)?.addEventListener('submit',e=>sendComment(e,p.id));
-  const reactionToggle=document.querySelector('[data-reaction-toggle="'+p.id+'"]');
-  let holdTimer=null,held=false;
-  reactionToggle?.addEventListener('pointerdown',()=>{held=false;holdTimer=setTimeout(()=>{held=true;const picker=document.getElementById('reaction-picker-'+p.id);if(picker){picker.hidden=false;reactionToggle.setAttribute('aria-expanded','true')}},450)});
-  ['pointerup','pointerleave','pointercancel'].forEach(eventName=>reactionToggle?.addEventListener(eventName,()=>{if(holdTimer)clearTimeout(holdTimer)}));
-  reactionToggle?.addEventListener('click',()=>{if(held){held=false;return}togglePostReaction(p.id,'👍')});
-  document.querySelectorAll('#reaction-picker-'+p.id+' [data-reaction]').forEach(btn=>btn.addEventListener('click',()=>togglePostReaction(p.id,btn.dataset.reaction)));
+  document.querySelectorAll('[data-reaction-toggle="'+p.id+'"]').forEach(btn=>btn.addEventListener('click',()=>togglePostReaction(p.id,btn.dataset.reaction)));
   document.querySelector('[data-share="'+p.id+'"]')?.addEventListener('click',()=>sharePost(p.id,p.title));
   document.querySelectorAll('[data-open-comments="'+p.id+'"]').forEach(btn=>btn.addEventListener('click',()=>{const panel=document.getElementById('comments-panel-'+p.id);if(!panel)return;panel.hidden=false;const field=panel.querySelector('textarea');field?.focus({preventScroll:false});panel.scrollIntoView({behavior:'smooth',block:'nearest'})}));
  }
@@ -1408,39 +1403,35 @@ async function loadFeed(){
 async function loadPostEngagement(id){
  const {data,error}=await db.rpc('igt_post_engagement',{p_post_id:id,p_visitor_id:igtVisitorId()});
  if(error)throw error;if(!data)return;
- const likes=document.querySelector('[data-likes="'+id+'"]'),shares=document.querySelector('[data-shares="'+id+'"]');
- const current=document.querySelector('[data-current-reaction="'+id+'"]'),label=document.querySelector('[data-reaction-label="'+id+'"]'),button=document.querySelector('[data-reaction-toggle="'+id+'"]');
+ const likes=document.querySelector('[data-likes="'+id+'"]'),dislikes=document.querySelector('[data-dislikes="'+id+'"]'),shares=document.querySelector('[data-shares="'+id+'"]');
  if(likes)likes.textContent=Number(data.likes||0).toLocaleString('fr-FR');
+ if(dislikes)dislikes.textContent=Number(data.dislikes||0).toLocaleString('fr-FR');
  if(shares)shares.textContent=Number(data.shares||0).toLocaleString('fr-FR');
- if(current)current.textContent=data.reaction||'👍';
- if(label)label.textContent=data.reaction?'Réagir':'J’aime';
- if(button)button.classList.toggle('is-liked',!!data.reaction);
+ document.querySelectorAll('[data-reaction-toggle="'+id+'"]').forEach(btn=>btn.classList.toggle('is-liked',btn.dataset.reaction===data.reaction));
 }
 async function togglePostReaction(id,reaction){
- const button=document.querySelector('[data-reaction-toggle="'+id+'"]');if(button)button.disabled=true;
+ if(!['👍','👎'].includes(reaction))return;
+ const buttons=[...document.querySelectorAll('[data-reaction-toggle="'+id+'"]')];buttons.forEach(b=>b.disabled=true);
  try{
   const {data,error}=await db.rpc('igt_toggle_post_reaction',{p_post_id:id,p_visitor_id:igtVisitorId(),p_reaction:reaction});
   if(error)throw error;
-  const likes=document.querySelector('[data-likes="'+id+'"]'),current=document.querySelector('[data-current-reaction="'+id+'"]'),label=document.querySelector('[data-reaction-label="'+id+'"]');
-  if(likes)likes.textContent=Number(data.count||0).toLocaleString('fr-FR');
-  if(current)current.textContent=data.reaction||'👍';
-  if(label)label.textContent=data.reaction?'Réagir':'J’aime';
-  if(button)button.classList.toggle('is-liked',!!data.reaction);
-  const picker=document.getElementById('reaction-picker-'+id);if(picker)picker.hidden=true;
- }catch(err){console.error('Réaction non enregistrée',err);alert('Impossible d’enregistrer votre réaction. Vérifiez votre connexion puis réessayez.')}
- finally{if(button)button.disabled=false}
+  const likes=document.querySelector('[data-likes="'+id+'"]'),dislikes=document.querySelector('[data-dislikes="'+id+'"]');
+  if(likes)likes.textContent=Number(data.likes??data.counts?.['👍']??0).toLocaleString('fr-FR');
+  if(dislikes)dislikes.textContent=Number(data.dislikes??data.counts?.['👎']??0).toLocaleString('fr-FR');
+  buttons.forEach(b=>b.classList.toggle('is-liked',!!data.reaction&&b.dataset.reaction===data.reaction));
+ }catch(err){console.error('Réaction non enregistrée',err);alert('Votre vote n’a pas été enregistré. Réessayez dans un instant.')}
+ finally{buttons.forEach(b=>b.disabled=false)}
 }
 async function sharePost(id,title){
- const url=location.origin+location.pathname+'#actualites';
+ const url=new URL(location.href);url.hash='post-'+id;
+ const shareData={title:title||'Actualités de l’IGT',text:title||'Publication de l’Inspection Générale du Travail',url:url.href};
  try{
+  if(navigator.share){await navigator.share(shareData)}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url.href);toastUser('Lien de la publication copié. Vous pouvez le partager.')}
+  else{const wa='https://wa.me/?text='+encodeURIComponent(shareData.text+' '+url.href);window.open(wa,'_blank','noopener,noreferrer')}
   const {data,error}=await db.rpc('igt_register_post_share',{p_post_id:id,p_visitor_id:igtVisitorId()});
-  if(error)throw error;
-  const count=document.querySelector('[data-shares="'+id+'"]');if(count)count.textContent=Number(data||0).toLocaleString('fr-FR');
-  const shareData={title:title||'Actualités de l’IGT',text:title||'Publication de l’Inspection Générale du Travail',url};
-  if(navigator.share){try{await navigator.share(shareData)}catch(e){if(e.name!=='AbortError')throw e}}
-  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);alert('Lien de la publication copié. Vous pouvez le partager.')}
-  else{window.open('https://wa.me/?text='+encodeURIComponent((title||'Actualités IGT')+' '+url),'_blank','noopener')}
- }catch(err){console.error('Partage impossible',err);alert('Le partage n’a pas pu être enregistré. Réessayez.')}
+  if(!error){const count=document.querySelector('[data-shares="'+id+'"]');if(count)count.textContent=Number(data||0).toLocaleString('fr-FR')}
+ }catch(err){if(err?.name==='AbortError')return;console.error('Partage externe indisponible',err);try{await navigator.clipboard.writeText(url.href);toastUser('Lien copié. Vous pouvez le partager.')}catch{alert('Copiez ce lien pour partager la publication : '+url.href)}}
 }
 async function loadComments(id){
  const el=document.getElementById('comments-'+id);if(!el)return;
@@ -4267,3 +4258,32 @@ main h3,.igt-admin-card h3{font-size:clamp(19px,2vw,24px)!important;line-height:
 #igt-user-settings-signout{margin:0 0 16px;border-color:#d32932;background:#fff;color:#a51f29}
 #igt-user-settings-signout:hover{background:#fff4f4}
 </style>
+
+<style id="igt-public-mode-final">
+/* Mode public : masquer les commandes de compte et les écrans d'administration. */
+.igt-user-controls,#igt-user-bell,#igt-user-mail,#igt-user-account,
+#igt-user-notification-menu,#igt-user-account-menu,#igt-user-inbox,
+#igt-user-settings-modal,#igt-admin-open-console,#igt-admin-modal,
+#igt-admin-workspace,.igt-admin-modal{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#igt-auth-gate{display:none!important}
+#igt-admin-workspace{display:none!important}
+.comments{position:relative;padding-top:42px}
+.igt-comments-close{position:absolute;right:10px;top:8px;width:29px;height:29px;display:grid;place-items:center;border:1px solid #d8e0eb;border-radius:50%;background:#fff;color:#34445c;font-size:19px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 8px #102c5c18}
+.igt-comments-close:hover{background:#eaf1fb;color:#102c5c}
+.postActions{gap:8px;flex-wrap:wrap}
+.postActions .igt-post-action{flex:1 1 28%;min-width:100px}
+.postActions .igt-post-action.is-liked{background:#e8f1ff;color:#1459a5;font-weight:800}
+@media(max-width:520px){.postActions .igt-post-action{font-size:11px;padding:9px 4px;min-width:0}}
+</style>
+<script id="igt-public-comments-close-and-admin-disable">
+(()=> {
+ document.addEventListener('click',e=>{
+  const open=e.target.closest('[data-open-comments]');
+  if(open){const id=open.getAttribute('data-open-comments');const panel=document.getElementById('comments-panel-'+id);if(panel&&!panel.querySelector('.igt-comments-close')){const close=document.createElement('button');close.type='button';close.className='igt-comments-close';close.setAttribute('aria-label','Fermer les commentaires');close.title='Fermer les commentaires';close.textContent='×';close.addEventListener('click',()=>{panel.hidden=true});panel.prepend(close)}}
+ });
+ const adminOpen=document.getElementById('igt-admin-open-console');
+ if(adminOpen){adminOpen.disabled=true;adminOpen.setAttribute('aria-hidden','true');adminOpen.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();return false}}
+ const adminModal=document.getElementById('igt-admin-modal');if(adminModal)adminModal.hidden=true;
+ const adminWorkspace=document.getElementById('igt-admin-workspace');if(adminWorkspace)adminWorkspace.hidden=true;
+})();
+</script>
