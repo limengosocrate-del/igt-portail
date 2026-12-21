@@ -547,6 +547,51 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
  .igt-auth-country strong,.igt-auth-office small,.igt-auth-office strong,.igt-auth-office span{text-shadow:0 1px 2px rgba(4,24,52,.24)!important}
 }
 </style>
+
+<style id="igt-auth-background-unification-v6">
+/* Identité institutionnelle : aucun rectangle blanc derrière les logos. */
+.igt-auth-institution,
+#igt-auth-gate .igt-auth-institution,
+#igt-user-auth-modal .igt-auth-institution-modal{
+ background:transparent!important;
+ background-image:none!important;
+ box-shadow:none!important;
+ border:0!important;
+ border-radius:0!important;
+}
+/* Drapeau et logo restent nets, directement posés sur le fond commun. */
+.igt-auth-flag,.igt-auth-logo{
+ background:transparent!important;
+ background-color:transparent!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ border-radius:0!important;
+ padding:0!important;
+}
+/* Retirer le motif arboré du seul bloc des logos; il ne doit plus apparaître derrière eux. */
+.igt-auth-institution:before,.igt-auth-institution:after{display:none!important;content:none!important}
+/* La bienvenue reprend exactement le fond clair texturé des cartes connexion/inscription. */
+#igt-auth-gate .igt-auth-gate-card{
+ background-image:linear-gradient(115deg,rgba(255,255,255,.96),rgba(247,250,255,.94)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 520'%3E%3Cg fill='none' stroke='%231d5688' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' opacity='.42'%3E%3Cpath d='M210 510V120M210 260L115 165M210 310L315 205M210 190L155 95M210 225L275 105M210 370L105 300M210 390L325 305'/%3E%3Cpath d='M115 165Q55 150 70 95Q125 80 145 135M315 205Q370 185 360 130Q305 125 285 180M155 95Q115 55 145 20Q195 40 180 90M275 105Q295 45 350 55Q355 105 295 130M105 300Q45 285 35 235Q95 215 125 275M325 305Q385 285 390 235Q335 215 305 280'/%3E%3C/g%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;
+ background-position:center,right bottom!important;
+ background-size:cover,300px auto!important;
+ color:#102c5c!important;
+}
+/* Le fond extérieur de bienvenue devient identique au fond des écrans sécurisés. */
+#igt-auth-gate{
+ background:linear-gradient(115deg,rgba(255,255,255,.94),rgba(239,245,253,.92)),url("https://upload.wikimedia.org/wikipedia/commons/8/8b/Sun_Set_by_the_Congo_River-4_-_Kinshasa%2C_DRC.jpg") center/cover no-repeat!important;
+}
+/* Textes et boutons restent contrastés sur le fond clair commun. */
+#igt-auth-gate .igt-auth-gate-card h1,
+#igt-auth-gate .igt-auth-gate-card>p{color:#102c5c!important;text-shadow:0 1px 2px rgba(16,44,92,.12)!important}
+#igt-auth-gate .igt-auth-gate-actions button.secondary{color:#102c5c!important;border-color:#174b91!important;background:rgba(255,255,255,.72)!important}
+#igt-auth-gate .igt-auth-gate-admin{color:#102c5c!important;border-color:#174b91!important;text-shadow:none!important}
+@media(max-width:520px){
+ #igt-auth-gate .igt-auth-gate-card{background-size:cover,230px auto!important}
+}
+</style>
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
