@@ -721,6 +721,43 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
  #igt-user-auth-modal .igt-user-card{background:#fff!important}
 }
 </style>
+
+<style id="igt-welcome-match-register-design-v9">
+/* Reprendre strictement la composition institutionnelle du formulaire de création de compte. */
+#igt-auth-gate .igt-auth-institution{
+ width:100%!important;max-width:100%!important;margin:0 auto 18px!important;
+ padding:0 0 12px!important;background:#fff!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;text-align:left!important;
+}
+#igt-auth-gate .igt-auth-country{
+ display:flex!important;align-items:center!important;gap:15px!important;
+ padding:5px 0 12px!important;border:0!important;background:#fff!important;
+}
+#igt-auth-gate .igt-auth-country strong{font-size:clamp(15px,2.1vw,19px)!important;line-height:1.25!important;color:#102448!important;font-weight:900!important}
+#igt-auth-gate .igt-auth-office{
+ display:flex!important;align-items:center!important;gap:14px!important;
+ padding:12px 0!important;background:#fff!important;
+}
+#igt-auth-gate .igt-auth-flag{width:68px!important;height:43px!important;flex:0 0 68px!important;object-fit:cover!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#igt-auth-gate .igt-auth-logo{width:60px!important;height:60px!important;flex:0 0 60px!important;object-fit:cover!important;border-radius:50%!important}
+#igt-auth-gate .igt-auth-office small{font-size:9px!important;letter-spacing:.55px!important;color:#102448!important;font-weight:900!important}
+#igt-auth-gate .igt-auth-office strong{font-size:clamp(16px,2.2vw,21px)!important;line-height:1.2!important;color:#102448!important;font-weight:900!important}
+#igt-auth-gate .igt-auth-office span{font-size:12px!important;color:#102448!important;font-weight:900!important}
+#igt-auth-gate .igt-auth-colors{height:5px!important;width:100%!important;display:grid!important;grid-template-columns:2fr 1fr 1fr!important}
+#igt-auth-gate .igt-auth-institution-modal{margin:0 0 16px!important;padding:0 0 12px!important}
+#igt-auth-gate .igt-gate-divider{display:none!important}
+#igt-auth-gate .igt-auth-gate-card{background:#fff!important;background-image:none!important;color:#102448!important}
+#igt-auth-gate .igt-gate-intro{color:#102448!important;text-shadow:none!important;font-weight:600!important}
+@media(max-width:520px){
+ #igt-auth-gate .igt-auth-country{gap:11px!important;padding-bottom:10px!important}
+ #igt-auth-gate .igt-auth-flag{width:60px!important;height:39px!important;flex-basis:60px!important}
+ #igt-auth-gate .igt-auth-logo{width:54px!important;height:54px!important;flex-basis:54px!important}
+ #igt-auth-gate .igt-auth-office{gap:10px!important}
+ #igt-auth-gate .igt-auth-office small{font-size:8px!important}
+ #igt-auth-gate .igt-auth-office strong{font-size:16px!important}
+ #igt-auth-gate .igt-auth-office span{font-size:11px!important}
+}
+</style>
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
@@ -2668,9 +2705,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
   </div>
   <div class="igt-gate-divider" aria-hidden="true"></div>
   <h1>Bienvenue sur le Portail numérique de l’Inspection Générale du Travail</h1>
-  <p class="igt-gate-intro">Le portail officiel de l’Inspection Générale du Travail (IGT), dédié à l’information et aux services.
-Consultez les communications institutionnelles et les ressources officielles.
-Effectuez vos démarches et transmettez vos demandes en ligne, simplement et en toute sécurité.</p>
+  <p class="igt-gate-intro">Effectuez vos démarches et transmettez vos demandes en ligne, simplement et en toute sécurité.</p>
   <div class="igt-auth-gate-actions"><button id="igt-gate-login">Se connecter</button><button id="igt-gate-register" class="secondary">Créer un compte</button></div>
  </div>
 </div>
