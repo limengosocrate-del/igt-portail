@@ -3483,3 +3483,9 @@ main h3,.igt-admin-card h3{font-size:clamp(19px,2vw,24px)!important;line-height:
 .igt-user-switch .igt-user-link{font-size:14px;font-weight:800;color:#174b91;text-decoration:underline;text-underline-offset:3px}
 #igt-admin-open-console:disabled{opacity:.7;cursor:wait}
 </style>
+
+<style id="igt-account-role-separation-final">
+/* La zone réservée aux administrateurs reste masquée pour tout compte standard. */
+#igt-admin-account-tools[hidden]{display:none!important}
+#igt-admin-account-tools:not([hidden]){display:grid;gap:8px}
+</style>
