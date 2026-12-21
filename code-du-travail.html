@@ -269,6 +269,12 @@ body.dark-theme .legal-library-card{background:#192c41;border-color:#354a60;colo
 @media(max-width:650px){.title-box{ text-align:center!important}.title-box .ct-library-subtitle{font-size:11px!important}}
 </style>
 
+<style id="igt-code-return-portal-style">
+.ct-return-portal{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 15px;border:1px solid #d8b84d;border-radius:10px;background:linear-gradient(135deg,#123d70,#0b2c55);color:#fff!important;font-size:13px;font-weight:800;text-decoration:none!important;box-shadow:0 5px 14px rgba(10,38,75,.18);transition:transform .18s,filter .18s}
+.ct-return-portal:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.ct-return-portal i{color:#ffd700}
+@media(max-width:650px){.header-actions{display:flex;flex-wrap:wrap;gap:8px}.ct-return-portal{min-height:40px;padding:0 11px;font-size:12px}}
+</style>
 </head>
 
 <body class="light-theme">
@@ -291,6 +297,7 @@ body.dark-theme .legal-library-card{background:#192c41;border-color:#354a60;colo
         <!-- Compatibilité des scripts historiques : données temporelles masquées. --><div hidden aria-hidden="true"><span id="clock"></span><span id="day"></span><span id="date"></span><span id="temperature"></span><span id="city"></span></div>
 
         <div class="header-actions">
+            <a class="ct-return-portal" href="./index.html" aria-label="Retour au menu principal"><i class="fa-solid fa-house"></i><span>Menu principal</span></a>
             <button id="openCodeLibrary" class="ct-library-menu-btn" type="button" aria-label="Ouvrir la Bibliothèque Code du travail"><i class="fa-solid fa-book-open"></i><span>Bibliothèque Code du travail</span></button>
             <button id="themeToggle" class="theme-btn" title="Changer le thème Jour / Nuit" aria-label="Changer le thème">
                 <span id="themeIcon">🌙</span>
