@@ -781,6 +781,38 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
 }
 </style>
 
+<style id="igt-responsive-auth-forms-v2">
+/* Formulaires d'inscription et de connexion : adaptés aux grands écrans,
+   tablettes et téléphones, avec boutons toujours accessibles. */
+#igt-user-auth-modal{box-sizing:border-box;padding:clamp(8px,2.5vw,24px);overflow-y:auto;overscroll-behavior:contain}
+#igt-user-auth-modal .igt-user-card{box-sizing:border-box;width:min(680px,100%);max-width:100%;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,30px)}
+#igt-user-register-form,#igt-user-login-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;width:100%;min-width:0}
+#igt-user-register-form[hidden],#igt-user-login-form[hidden]{display:none!important}
+#igt-user-register-form label,#igt-user-login-form label{display:flex;flex-direction:column;gap:6px;min-width:0;width:100%;box-sizing:border-box}
+#igt-user-register-form input,#igt-user-login-form input{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:46px}
+#igt-user-register-form .full,#igt-user-login-form .full,
+#igt-user-register-form .igt-turnstile-wrap{grid-column:1/-1;width:100%;min-width:0}
+#igt-user-register-form button[type=submit],#igt-user-login-form button[type=submit]{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;grid-column:1/-1;width:100%;min-height:50px;margin:8px 0 4px;z-index:2}
+#igt-user-register-form .igt-turnstile-wrap{overflow:visible;min-height:78px}
+#igt-user-register-form #igt-turnstile-widget{max-width:100%;overflow-x:auto}
+#igt-user-auth-modal .igt-user-status{display:block;overflow-wrap:anywhere}
+#igt-admin-modal{box-sizing:border-box;padding:clamp(8px,2.5vw,24px);overflow-y:auto}
+#igt-admin-modal .igt-admin-panel{box-sizing:border-box;width:min(460px,100%);max-width:100%;max-height:calc(100dvh - 24px);overflow-y:auto}
+#igt-admin-modal .igt-admin-form{width:100%;min-width:0}
+#igt-admin-modal .igt-admin-form input{box-sizing:border-box;width:100%;min-width:0;min-height:46px}
+#igt-admin-modal .igt-admin-submit{display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:50px;position:relative!important;z-index:2}
+@media(max-width:640px){
+ #igt-user-auth-modal .igt-user-card{width:100%;max-height:calc(100dvh - 16px);padding:16px 14px}
+ #igt-user-register-form,#igt-user-login-form{grid-template-columns:minmax(0,1fr);gap:10px}
+ #igt-user-register-form .full,#igt-user-login-form .full,
+ #igt-user-register-form .igt-turnstile-wrap{grid-column:1}
+ #igt-user-register-form button[type=submit],#igt-user-login-form button[type=submit]{grid-column:1}
+ #igt-user-auth-modal .igt-auth-institution-modal{margin-bottom:10px}
+}
+@media(min-width:641px) and (max-width:900px){
+ #igt-user-auth-modal .igt-user-card{width:min(720px,100%)}
+}
+</style>
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
@@ -1647,9 +1679,15 @@ body{margin:0!important}
     await client.auth.signOut();
     throw new Error('Ce compte est authentifié, mais il ne possède pas le rôle administrateur autorisé.');
    }
-   message('Connexion administrateur vérifiée.','success');
+   /* Confirmer que la session est bien persistée avant d'ouvrir le tableau
+      de bord : même comportement sur ordinateur, tablette et mobile. */
+   const {data:restored,error:sessionError}=await client.auth.getSession();
+   if(sessionError)throw sessionError;
+   if(!restored.session?.access_token)throw new Error('La session administrateur n’a pas pu être restaurée. Autorisez les données du site dans votre navigateur puis réessayez.');
+   if(typeof window.igtAdminDashboard?.open!=='function')throw new Error('Le module de l’espace administrateur n’est pas chargé. Actualisez le portail puis réessayez.');
+   message('Connexion administrateur vérifiée. Ouverture de votre espace…','success');
    close();
-   if(window.igtAdminDashboard)await window.igtAdminDashboard.open();
+   await window.igtAdminDashboard.open();
   }catch(err){const raw=String(err?.message||'');message(/invalid login credentials|invalid_credentials|email not confirmed/i.test(raw)?'Adresse e-mail ou mot de passe incorrect. Vérifiez vos identifiants ou utilisez « Mot de passe oublié ? ».':(raw||'Connexion impossible. Veuillez réessayer.'),'error')}
   finally{btn.disabled=false}
  });
