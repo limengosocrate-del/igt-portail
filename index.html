@@ -502,6 +502,51 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
  #igt-user-auth-modal .igt-user-card{padding:19px 15px}
 }
 </style>
+
+<style id="igt-auth-identity-uniformity-v5">
+/* Même fond arboré dans le bloc institutionnel de bienvenue, connexion et inscription. */
+.igt-auth-institution{
+ background-image:linear-gradient(115deg,rgba(255,255,255,.90),rgba(247,250,255,.84)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 520'%3E%3Cg fill='none' stroke='%231d5688' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' opacity='.42'%3E%3Cpath d='M210 510V120M210 260L115 165M210 310L315 205M210 190L155 95M210 225L275 105M210 370L105 300M210 390L325 305'/%3E%3Cpath d='M115 165Q55 150 70 95Q125 80 145 135M315 205Q370 185 360 130Q305 125 285 180M155 95Q115 55 145 20Q195 40 180 90M275 105Q295 45 350 55Q355 105 295 130M105 300Q45 285 35 235Q95 215 125 275M325 305Q385 285 390 235Q335 215 305 280'/%3E%3C/g%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat,no-repeat!important;
+ background-position:center,right bottom!important;
+ background-size:cover,300px auto!important;
+}
+/* Uniformiser les textes officiels : plus foncés, gras et avec une ombre discrète. */
+.igt-auth-country strong,
+.igt-auth-office small,
+.igt-auth-office strong,
+.igt-auth-office span{
+ color:#071d42!important;
+ font-weight:900!important;
+ text-shadow:0 1px 2px rgba(4,24,52,.24),0 2px 5px rgba(4,24,52,.10)!important;
+}
+.igt-auth-office small{letter-spacing:.55px!important}
+.igt-auth-office strong{color:#061a3b!important}
+.igt-auth-office span{color:#18365d!important}
+/* Drapeau sans contour ni cadre. */
+.igt-auth-flag{
+ border:0!important;
+ outline:0!important;
+ box-shadow:0 3px 9px rgba(4,24,52,.20)!important;
+ border-radius:0!important;
+}
+/* Retirer les filets blancs sous le drapeau, sous l'identité IGT et autour du bloc modal. */
+.igt-auth-country{border:0!important}
+.igt-auth-institution-modal{border:0!important}
+.igt-auth-office{border:0!important}
+.igt-auth-institution:after,.igt-auth-institution:before{border:0!important;box-shadow:none!important}
+#igt-auth-gate .igt-auth-institution{border:0!important;box-shadow:none!important}
+#igt-user-auth-modal .igt-auth-institution-modal{border-bottom:0!important}
+#igt-user-auth-modal .igt-user-card>h2{border-top:0!important}
+#igt-user-register-form{border:0!important;box-shadow:none!important}
+#igt-user-register-form:before,#igt-user-register-form:after{display:none!important;content:none!important}
+#igt-user-auth-modal #igt-user-switch{border:0!important}
+#igt-user-auth-modal #igt-user-switch .igt-user-link{text-decoration:none!important;border:0!important;box-shadow:none!important}
+@media(max-width:520px){
+ .igt-auth-institution{background-size:cover,230px auto!important}
+ .igt-auth-country strong,.igt-auth-office small,.igt-auth-office strong,.igt-auth-office span{text-shadow:0 1px 2px rgba(4,24,52,.24)!important}
+}
+</style>
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
