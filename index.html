@@ -4120,7 +4120,7 @@ html,body{margin-bottom:0!important;padding-bottom:0!important}
  const open=source=>{image.src=source.currentSrc||source.src;image.alt=source.alt||'Photographie de publication institutionnelle';zoom=1;applyZoom();viewer.hidden=false;document.body.style.overflow='hidden';viewer.querySelector('.igt-photo-viewer-close').focus()};
  document.addEventListener('click',e=>{
   const photo=e.target.closest('#feed img.postMedia, .igt-menu-content #feed img.postMedia, img.postMedia');
-  if(photo&&photo.closest('#feed')){e.preventDefault();open(photo);return}
+  if(photo){e.preventDefault();open(photo);return}
   if(e.target.closest('.igt-photo-viewer-close')){close();return}
   const control=e.target.closest('[data-photo-zoom]');
   if(control&&viewer.contains(control)){
