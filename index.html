@@ -2656,6 +2656,41 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 })();
 </script>
 
+<script id="igt-admin-recovery-console-v2">
+/* Console de secours indépendante : activée uniquement si le module principal
+   n'a pas pu s'initialiser. Elle conserve les contrôles d'accès côté serveur. */
+(()=>{
+ if(typeof window.igtAdminDashboard?.open==='function')return;
+ const endpoint=SUPABASE_URL+'/functions/v1/igt-portal-admin';
+ const api=async(action,payload={})=>{
+  const {data,error}=await db.auth.getSession();if(error)throw error;
+  const token=data.session?.access_token;if(!token)throw new Error('Session expirée. Reconnectez-vous.');
+  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+token},body:JSON.stringify({action,...payload})});
+  const out=await res.json().catch(()=>({success:false,message:'Réponse serveur invalide.'}));
+  if(!res.ok||!out.success)throw new Error(out.message||'Accès administrateur refusé.');
+  return out;
+ };
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const css='<style id="igt-admin-recovery-style">#igt-admin-recovery{position:fixed;inset:0;z-index:25000;background:#f2f5fa;overflow:auto;color:#142d4d;font:15px Arial,sans-serif}#igt-admin-recovery .bar{position:sticky;top:0;background:#082b59;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}#igt-admin-recovery .wrap{max-width:1100px;margin:24px auto;padding:0 16px}#igt-admin-recovery .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}#igt-admin-recovery .card{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:18px;box-shadow:0 5px 18px #102b5010}#igt-admin-recovery button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;font-weight:700;background:#0b4a88;color:#fff}#igt-admin-recovery button.gold{background:#f0c329;color:#172b45}#igt-admin-recovery input,#igt-admin-recovery select,#igt-admin-recovery textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd6e4;border-radius:8px;margin:6px 0 14px;font:inherit}#igt-admin-recovery label{display:block;font-weight:700}#igt-admin-recovery .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}#igt-admin-recovery .full{grid-column:1/-1}#igt-admin-recovery .postrow{padding:12px 0;border-bottom:1px solid #e5eaf1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}#igt-admin-recovery .muted{color:#62738a;font-size:13px}#igt-admin-recovery .status{padding:10px 0;color:#9b2525}#igt-admin-recovery h1{margin:4px 0 8px}@media(max-width:600px){#igt-admin-recovery .formgrid{grid-template-columns:1fr}}</style>';
+ if(!document.getElementById('igt-admin-recovery-style'))document.head.insertAdjacentHTML('beforeend',css);
+ let root=document.getElementById('igt-admin-recovery');
+ if(!root){root=document.createElement('section');root.id='igt-admin-recovery';root.hidden=true;document.body.append(root)}
+ const status=(m)=>{const el=root.querySelector('.status');if(el)el.textContent=m||''};
+ const shell=(name,role)=>{root.innerHTML='<header class="bar"><div><b>RÉPUBLIQUE DÉMOCRATIQUE DU CONGO · IGT</b><div class="muted" style="color:#dbe8f7">Administration sécurisée · '+esc(name)+' · '+esc(role)+'</div></div><button id="igt-recovery-close" class="gold">Retour au portail</button></header><main class="wrap"><h1>Administration du portail IGT</h1><p class="muted">Gestion des actualités, annonces et communications officielles.</p><div class="grid"><article class="card"><h3>📢 Actualités et annonces</h3><p>Créer, publier et archiver les communications officielles.</p><button id="igt-recovery-posts">Gérer les publications</button></article><article class="card"><h3>📊 Tableau de bord</h3><p>Consulter les indicateurs de l’administration.</p><button id="igt-recovery-overview">Actualiser les indicateurs</button></article></div><div id="igt-recovery-content" class="card" style="margin-top:18px"><p>Choisissez un service administratif.</p></div><p class="status" role="status"></p></main>';
+  root.querySelector('#igt-recovery-close').onclick=()=>{root.hidden=true;document.body.style.overflow='';};
+  root.querySelector('#igt-recovery-posts').onclick=()=>posts();
+  root.querySelector('#igt-recovery-overview').onclick=()=>overview();
+ };
+ async function overview(){const box=root.querySelector('#igt-recovery-content');box.innerHTML='<p>Chargement des indicateurs…</p>';try{const o=await api('admin_overview');const x=o.stats||{};box.innerHTML='<h2>Tableau de bord</h2><div class="grid">'+[['Demandes reçues',x.requests],['À traiter',x.pending],['En cours',x.in_progress],['Abonnés',x.subscribers],['Comptes utilisateurs',x.users]].map(([a,b])=>'<article class="card"><div class="muted">'+a+'</div><h2>'+Number(b||0)+'</h2></article>').join('')+'</div>';}catch(e){status(e.message)}}
+ async function posts(){const box=root.querySelector('#igt-recovery-content');box.innerHTML='<p>Chargement des publications…</p>';try{const o=await api('admin_posts');const rows=o.posts||[];box.innerHTML='<h2>Publier une actualité ou une annonce</h2><form id="igt-recovery-publish"><div class="formgrid"><label>Titre<input name="title" minlength="5" maxlength="180" required></label><label>Catégorie<select name="category"><option>Actualité</option><option>Annonce</option><option>Consigne</option><option>Communiqué</option><option>Information importante</option></select></label><label class="full">Résumé<input name="excerpt" maxlength="500"></label><label class="full">Texte complet<textarea name="body" rows="7" required maxlength="30000"></textarea></label></div><button class="gold" type="submit">Publier sur le portail IGT</button></form><h2 style="margin-top:25px">Publications récentes</h2>'+ (rows.length?rows.map(p=>'<div class="postrow"><div><b>'+esc(p.title)+'</b><div class="muted">'+esc(p.category)+' · '+esc(p.status)+'</div></div>'+(p.status==='published'?'<button data-archive="'+esc(p.id)+'">Archiver</button>':'<span class="muted">Archivée</span>')+'</div>').join(''):'<p class="muted">Aucune publication pour le moment.</p>');
+  box.querySelector('#igt-recovery-publish').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('button[type=submit]'),d=new FormData(f);b.disabled=true;try{await api('admin_publish_post',{title:d.get('title'),category:d.get('category'),excerpt:d.get('excerpt'),body:d.get('body'),file:null});f.reset();status('Publication mise en ligne avec succès.');await posts();window.loadFeed?.();window.igtRefreshPublicNotices?.()}catch(err){status(err.message)}finally{b.disabled=false}};
+  box.querySelectorAll('[data-archive]').forEach(b=>b.onclick=async()=>{if(!confirm('Archiver cette publication ?'))return;try{await api('admin_archive_post',{id:b.dataset.archive});status('Publication archivée.');await posts();window.loadFeed?.()}catch(e){status(e.message)}});
+ }catch(e){status(e.message)}}
+ async function open(){const auth=await api('admin_session');if(!['admin','super_admin'].includes(auth.profile?.role))throw new Error('Ce compte ne dispose pas des droits administrateur.');shell(auth.profile.display_name||auth.user.email,auth.profile.role);root.hidden=false;document.body.style.overflow='hidden';await overview();}
+ window.igtAdminDashboard={open:async()=>{try{await open()}catch(e){root.hidden=true;document.body.style.overflow='';throw e}},close:()=>{root.hidden=true;document.body.style.overflow=''}};
+})();
+</script>
+
 
 <style id="igt-portal-user-accounts-v1">
 .igt-user-controls{display:inline-flex;align-items:center;gap:9px;margin-left:12px}
