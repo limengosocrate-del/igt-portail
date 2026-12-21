@@ -432,7 +432,7 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-country-title,.igt-site-header .igt-ministry-line{font-size:10px!important;line-height:1.2!important}
  .igt-site-header .igt-identity-copy h1{font-size:14px!important;line-height:1.2!important}
  .igt-site-header .igt-header-inner{width:100%!important;justify-content:center!important}
- .igt-site-header .igt-main-nav{width:100%!important;justify-content:space-around!important;gap:10px!important}
+ .igt-site-header .igt-main-nav{width:100%!important;justify-content:flex-start!important;gap:clamp(14px,4vw,24px)!important}
  .igt-site-header .igt-main-nav a{font-size:12px!important;padding:7px 3px!important}
 }
 @media(max-width:360px){
@@ -1253,8 +1253,6 @@ header{background:#073b9a!important}
 <h4>4. Autonomie et organisation financière</h4>
 <p>Le décret reconnaît à l’IGT une autonomie administrative et financière. L’exercice financier commence le 1er janvier et se clôture le 31 décembre de chaque année (article 21). Le budget est subdivisé en trois composantes : fonctionnement, investissement et trésorerie. Il est élaboré et soumis au ministre chargé de l’Emploi, du Travail et de la Prévoyance sociale pour approbation dans le cadre de la loi budgétaire (article 22).</p>
 <div class="igt-org-grid igt-org-finance">
-<section><h5>Budget de fonctionnement — recettes</h5><p>Il comprend la dotation budgétaire de l’État, les rémunérations pour services rendus, les quarante pour cent du produit des amendes contentieuses, les ressources diverses et toute autre redevance pouvant être instituée par la loi (article 23).</p></section>
-<section><h5>Budget de fonctionnement — dépenses</h5><p>Il couvre les charges du personnel, les charges de fonctionnement des services et les charges d’amortissement (article 23).</p></section>
 <section><h5>Budget d’investissement</h5><p>En recettes, il comprend les dotations et subventions d’équipement de l’État ainsi que les bonis de subvention de l’exercice antérieur, les dix pour cent du produit des amendes contentieuses et les aides extérieures dans le cadre de l’assistance bilatérale ou multilatérale. En dépenses, il finance l’acquisition, la maintenance, le renouvellement ou l’extension des immobilisations affectées aux activités professionnelles (article 24).</p></section>
 <section><h5>Budget de trésorerie</h5><p>Il retrace les encaissements et les décaissements résultant des opérations inscrites aux budgets de fonctionnement et d’investissement (article 25).</p></section>
 </div>
@@ -4064,6 +4062,78 @@ html,body{margin-bottom:0!important;padding-bottom:0!important}
 .igt-coverage-section .igt-province-bars .igt-province-bar>span{color:#fff!important;font-weight:800!important;text-shadow:0 1px 3px rgba(0,0,0,.45)!important}
 .igt-coverage-section .igt-province-bars .igt-province-bar{color:#fff!important}
 </style>
+
+
+<style id="igt-final-blue-buttons-photo-viewer-mobile-nav-v1">
+/* Uniformiser en bleu les boutons qui portaient un fond ou contour tricolore. */
+.igt-read-more,.igt-more,.igt-article-back,.igt-menu-back,
+.tile .btn,.igt-catalogue-link a,
+.igt-hero-slide:first-child .igt-more{
+ background:#1762cf!important;
+ background-image:none!important;
+ border:1px solid #1762cf!important;
+ border-radius:9px!important;
+ color:#fff!important;
+ box-shadow:0 5px 14px rgba(23,98,207,.20)!important;
+}
+.igt-read-more:hover,.igt-more:hover,.igt-article-back:hover,.igt-menu-back:hover,
+.tile .btn:hover,.igt-catalogue-link a:hover,
+.igt-hero-slide:first-child .igt-more:hover{
+ background:#124fa8!important;background-image:none!important;
+ border-color:#124fa8!important;color:#fff!important;
+}
+.igt-photo-open{cursor:zoom-in!important}
+.igt-photo-viewer{position:fixed;inset:0;z-index:2147483200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 18px 22px;background:rgba(3,12,27,.96);touch-action:pan-y}
+.igt-photo-viewer[hidden]{display:none!important}
+.igt-photo-viewer-image-wrap{width:100%;height:calc(100% - 58px);display:flex;align-items:center;justify-content:center;overflow:auto;overscroll-behavior:contain}
+.igt-photo-viewer-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform:scale(1);transform-origin:center center;transition:transform .12s ease;cursor:grab;user-select:none;-webkit-user-drag:none}
+.igt-photo-viewer-image.is-zoomed{max-width:none;max-height:none;cursor:grab}
+.igt-photo-viewer-close{position:absolute;top:14px;right:16px;width:44px;height:44px;border:1px solid #ffffff88;border-radius:50%;background:#1762cf;color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.igt-photo-viewer-tools{display:flex;align-items:center;justify-content:center;gap:10px}
+.igt-photo-viewer-tools button{min-width:42px;height:38px;padding:0 12px;border:1px solid #ffffff70;border-radius:8px;background:#1762cf;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.igt-photo-viewer-tools button:hover{background:#124fa8}
+.igt-photo-viewer-tools span{min-width:52px;text-align:center;color:#fff;font-size:13px;font-weight:700}
+@media(max-width:620px){
+ .igt-site-header .igt-main-nav{justify-content:flex-start!important;gap:16px!important}
+ .igt-site-header .igt-main-nav a{flex:0 0 auto!important}
+}
+</style>
+<div class="igt-photo-viewer" id="igt-photo-viewer" role="dialog" aria-modal="true" aria-label="Aperçu de la photographie" hidden>
+ <button class="igt-photo-viewer-close" type="button" aria-label="Fermer la photo" title="Fermer">×</button>
+ <div class="igt-photo-viewer-image-wrap"><img class="igt-photo-viewer-image" id="igt-photo-viewer-image" alt=""></div>
+ <div class="igt-photo-viewer-tools" aria-label="Commandes de zoom">
+  <button type="button" data-photo-zoom="out" aria-label="Dézoomer">−</button>
+  <span id="igt-photo-zoom-level">100 %</span>
+  <button type="button" data-photo-zoom="in" aria-label="Zoomer">+</button>
+  <button type="button" data-photo-zoom="reset">Réinitialiser</button>
+ </div>
+</div>
+<script id="igt-publication-photo-viewer">
+(()=> {
+ const viewer=document.getElementById('igt-photo-viewer');
+ const image=document.getElementById('igt-photo-viewer-image');
+ const level=document.getElementById('igt-photo-zoom-level');
+ if(!viewer||!image||!level)return;
+ let zoom=1;
+ const applyZoom=()=>{image.style.transform='scale('+zoom+')';image.classList.toggle('is-zoomed',zoom>1);level.textContent=Math.round(zoom*100)+' %'};
+ const close=()=>{viewer.hidden=true;image.removeAttribute('src');image.style.transform='scale(1)';zoom=1;document.body.style.overflow=''};
+ const open=source=>{image.src=source.currentSrc||source.src;image.alt=source.alt||'Photographie de publication institutionnelle';zoom=1;applyZoom();viewer.hidden=false;document.body.style.overflow='hidden';viewer.querySelector('.igt-photo-viewer-close').focus()};
+ document.addEventListener('click',e=>{
+  const photo=e.target.closest('#feed img.postMedia, .igt-menu-content #feed img.postMedia, img.postMedia');
+  if(photo&&photo.closest('#feed')){e.preventDefault();open(photo);return}
+  if(e.target.closest('.igt-photo-viewer-close')){close();return}
+  const control=e.target.closest('[data-photo-zoom]');
+  if(control&&viewer.contains(control)){
+   const action=control.dataset.photoZoom;
+   zoom=action==='reset'?1:Math.max(1,Math.min(4,zoom+(action==='in'?.25:-.25)));
+   applyZoom();
+  }
+  if(e.target===viewer)close();
+ });
+ viewer.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(1,Math.min(4,zoom+(e.deltaY<0?.15:-.15)));applyZoom()},{passive:false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.hidden)close()});
+})();
+</script>
 
 </body></html>
 <style id="igt-portal-bottom-watermark-scroll">
