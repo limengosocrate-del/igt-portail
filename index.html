@@ -592,6 +592,46 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
  #igt-auth-gate .igt-auth-gate-card{background-size:cover,230px auto!important}
 }
 </style>
+
+<style id="igt-auth-white-text-outline-round-logo-v7">
+/* Fin liseré blanc autour des textes de l'identité institutionnelle. */
+.igt-auth-country strong,
+.igt-auth-office small,
+.igt-auth-office strong,
+.igt-auth-office span{
+ -webkit-text-stroke:.35px #fff!important;
+ paint-order:stroke fill!important;
+ text-shadow:
+  -1px -1px 0 rgba(255,255,255,.92),
+   1px -1px 0 rgba(255,255,255,.92),
+  -1px  1px 0 rgba(255,255,255,.92),
+   1px  1px 0 rgba(255,255,255,.92),
+   0 2px 4px rgba(4,24,52,.30)!important;
+}
+/* Emblème IGT circulaire dans les écrans d'accueil, connexion et inscription,
+   ainsi que dans les zones de marque du portail. */
+.igt-auth-logo,
+.igt-startup-emblem,
+.igt-admin-logo img,
+.igt-admin-brand img,
+.igt-footer-brand img{
+ border-radius:50%!important;
+ overflow:hidden!important;
+ object-fit:cover!important;
+ clip-path:circle(50% at 50% 50%)!important;
+}
+/* Fond transparent et finition régulière du logo circulaire. */
+.igt-auth-logo{
+ background:transparent!important;
+ border:2px solid rgba(255,255,255,.92)!important;
+ box-shadow:0 2px 8px rgba(4,24,52,.22)!important;
+ padding:2px!important;
+}
+.igt-startup-emblem,.igt-admin-logo img,.igt-admin-brand img,.igt-footer-brand img{
+ border:2px solid rgba(255,255,255,.92)!important;
+ box-shadow:0 2px 8px rgba(4,24,52,.22)!important;
+}
+</style>
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Initialisation sécurisée du portail IGT…</span></div></div>
 <div class="flag"></div>
 
