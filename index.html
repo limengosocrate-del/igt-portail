@@ -2022,7 +2022,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePortalArticle()
 <script>
 const SUPABASE_URL='https://icymfsvbuandgvrhwmaw.supabase.co';const SUPABASE_ANON_KEY='sb_publishable_ehMQbO5ac2-9RSdiOmxKJw_yPw2ES7z';const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let igtFallbackVisitorId=null;function igtVisitorId(){try{let id=localStorage.getItem('igt_public_visitor_id');if(!id){id=crypto.randomUUID();localStorage.setItem('igt_public_visitor_id',id)}return id}catch(e){if(!igtFallbackVisitorId)igtFallbackVisitorId=crypto.randomUUID();return igtFallbackVisitorId}}
+let igtFallbackVisitorId=null,igtResolvedVisitorId=null;async function igtVisitorId(){if(igtResolvedVisitorId)return igtResolvedVisitorId;try{if(db?.auth?.getUser){const {data,error}=await db.auth.getUser();if(!error&&data?.user?.id){igtResolvedVisitorId=data.user.id;return igtResolvedVisitorId}}}catch(e){}try{let id=localStorage.getItem('igt_public_visitor_id');if(!id){id=crypto.randomUUID();localStorage.setItem('igt_public_visitor_id',id)}igtResolvedVisitorId=id;return id}catch(e){if(!igtFallbackVisitorId)igtFallbackVisitorId=crypto.randomUUID();igtResolvedVisitorId=igtFallbackVisitorId;return igtResolvedVisitorId}}
 async function loadFeed(){
  const host=document.getElementById('feed');
  if(!host)return;
@@ -2086,7 +2086,7 @@ function igtAnimate(button,kind='tap'){
  window.setTimeout(()=>button.classList.remove('igt-tap','igt-share-pulse'),420);
 }
 async function loadPostEngagement(id){
- const {data,error}=await db.rpc('igt_post_engagement',{p_post_id:id,p_visitor_id:igtVisitorId()});
+ const {data,error}=await db.rpc('igt_post_engagement',{p_post_id:id,p_visitor_id:await igtVisitorId()});
  if(error)throw error;if(!data)return;
  igtSetCount('[data-likes="'+id+'"]',data.likes);
  igtSetCount('[data-dislikes="'+id+'"]',data.dislikes);
@@ -2123,7 +2123,7 @@ async function togglePostReaction(id,reaction){
  // Les requêtes sont mises en file par publication, mais l'interface ne bloque jamais le clic.
  const prior=state.queue||Promise.resolve();
  state.queue=prior.catch(()=>{}).then(async()=>{
-  const {data,error}=await db.rpc('igt_toggle_post_reaction',{p_post_id:id,p_visitor_id:igtVisitorId(),p_reaction:reaction});
+  const {data,error}=await db.rpc('igt_toggle_post_reaction',{p_post_id:id,p_visitor_id:await igtVisitorId(),p_reaction:reaction});
   if(error)throw error;
   if(data&&state.revision===revision){
    state.reaction=data.reaction||state.reaction;
@@ -2152,7 +2152,7 @@ async function sharePost(id,title){
   // Feedback immédiat, puis synchronisation avec le compteur IP côté serveur.
   state.shares=Number(state.shares??igtCount('[data-shares="'+id+'"]'))+1;
   igtSetCount('[data-shares="'+id+'"]',state.shares);
-  db.rpc('igt_register_post_share',{p_post_id:id,p_visitor_id:igtVisitorId()}).then(({data,error})=>{
+  db.rpc('igt_register_post_share',{p_post_id:id,p_visitor_id:await igtVisitorId()}).then(({data,error})=>{
    if(error)throw error;
    state.shares=Number(data||0);igtSetCount('[data-shares="'+id+'"]',state.shares);
   }).catch(err=>{console.warn('Comptage du partage en attente de synchronisation',err);loadPostEngagement(id).catch(()=>{});});
@@ -2208,7 +2208,7 @@ async function sendReply(e,postId,parentId){
  e.preventDefault();const form=e.currentTarget,msg=form.querySelector('.igt-reply-message'),btn=form.querySelector('button[type="submit"]'),fd=new FormData(form);
  btn.disabled=true;msg.textContent='Envoi…';
  try{
-  const {data,error}=await db.rpc('igt_submit_public_reply',{p_post_id:postId,p_parent_id:parentId,p_visitor_id:igtVisitorId(),p_author_name:String(fd.get('name')||'').trim(),p_body:String(fd.get('body')||'').trim(),p_website:String(fd.get('website')||'')});
+  const {data,error}=await db.rpc('igt_submit_public_reply',{p_post_id:postId,p_parent_id:parentId,p_visitor_id:await igtVisitorId(),p_author_name:String(fd.get('name')||'').trim(),p_body:String(fd.get('body')||'').trim(),p_website:String(fd.get('website')||'')});
   if(error)throw error;
   await loadComments(postId);
   const newReply=document.getElementById('comment-item-'+data.id);newReply?.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -2216,14 +2216,14 @@ async function sendReply(e,postId,parentId){
 }
 async function loadCommentEngagement(id){
 async function loadCommentEngagement(id){
- const {data,error}=await db.rpc('igt_comment_engagement',{p_comment_id:id,p_visitor_id:igtVisitorId()});if(error||!data)return;
+ const {data,error}=await db.rpc('igt_comment_engagement',{p_comment_id:id,p_visitor_id:await igtVisitorId()});if(error||!data)return;
  const count=document.querySelector('[data-comment-likes="'+id+'"]'),btn=document.querySelector('[data-comment-like="'+id+'"]');
  if(count)count.textContent=Number(data.likes||0).toLocaleString('fr-FR');
  if(btn){btn.setAttribute('aria-pressed',String(!!data.liked));btn.classList.toggle('is-liked',!!data.liked)}
 }
 async function toggleCommentLike(id){
  const btn=document.querySelector('[data-comment-like="'+id+'"]');if(!btn)return;btn.disabled=true;
- try{const {data,error}=await db.rpc('igt_toggle_comment_like',{p_comment_id:id,p_visitor_id:igtVisitorId()});if(error)throw error;
+ try{const {data,error}=await db.rpc('igt_toggle_comment_like',{p_comment_id:id,p_visitor_id:await igtVisitorId()});if(error)throw error;
  const count=document.querySelector('[data-comment-likes="'+id+'"]');if(count)count.textContent=Number(data.count||0).toLocaleString('fr-FR');
  btn.setAttribute('aria-pressed',String(!!data.liked));btn.classList.toggle('is-liked',!!data.liked)
  }catch(e){alert('Impossible d’enregistrer votre réaction. Réessayez.')}finally{btn.disabled=false}
@@ -2232,7 +2232,7 @@ async function sendComment(e,id){
  e.preventDefault();const form=e.currentTarget,msg=form.querySelector('.formmsg'),btn=form.querySelector('button'),fd=new FormData(form);
  const author=String(fd.get('name')||'').trim(),body=String(fd.get('body')||'').trim();btn.disabled=true;msg.textContent='Publication…';
  try{
-  const {data,error}=await db.rpc('igt_submit_public_comment',{p_post_id:id,p_visitor_id:igtVisitorId(),p_author_name:author,p_body:body,p_website:String(fd.get('website')||'')});
+  const {data,error}=await db.rpc('igt_submit_public_comment',{p_post_id:id,p_visitor_id:await igtVisitorId(),p_author_name:author,p_body:body,p_website:String(fd.get('website')||'')});
   if(error)throw error;
   form.querySelector('textarea').value='';
   const panel=document.getElementById('comments-panel-'+id);panel.hidden=false;
