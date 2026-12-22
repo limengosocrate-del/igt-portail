@@ -2164,7 +2164,7 @@ const menuNodeCache=new Map();
 function showFolders(){content.innerHTML='<div class="igt-institution-folders" aria-label="Dossiers institutionnels">'+folders.map(f=>'<button type="button" class="igt-folder-card" data-igt-folder="'+f.id+'"><span class="igt-folder-icon" aria-hidden="true">'+f.icon+'</span><strong>'+f.name+'</strong><small>'+f.desc+'</small><span class="igt-folder-open">OUVRIR LE DOSSIER　›</span></button>').join('')+'</div>'}
 function openNode(id,push=true){
  // Réinitialiser immédiatement la zone visuelle avant toute nouvelle page.
- content.replaceChildren();content.scrollTop=0;const closeControl=overlay.querySelector('.igt-menu-close');if(closeControl)closeControl.hidden=false;const menuPanel=overlay.querySelector('.igt-menu-panel');if(menuPanel)menuPanel.scrollTop=0;
+ content.replaceChildren();content.scrollTop=0;const closeControl=overlay.querySelector('.igt-menu-close');if(closeControl){closeControl.hidden=false;closeControl.style.setProperty('display','inline-flex','important')}const menuPanel=overlay.querySelector('.igt-menu-panel');if(menuPanel)menuPanel.scrollTop=0;
  const src=sourceNode(id);if(!src)return false;
  if(push&&stack.length)stack.push({id,title:title.textContent});else if(!stack.length)stack=[{id,title:labels[id]||'Portail IGT'}];
  title.textContent=folderTitles[id]||labels[id]||src.querySelector('h2,h3')?.textContent||'Portail IGT';
@@ -5687,7 +5687,7 @@ const docs=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const href=file=>base+file.path.split('/').map(encodeURIComponent).join('/');
 function setTitle(value){const t=document.getElementById('igt-menu-title');if(t)t.textContent=value}
-function setMenuCloseVisible(visible){const b=document.querySelector('#igt-menu-overlay .igt-menu-close');if(b)b.hidden=!visible}
+function setMenuCloseVisible(visible){const b=document.querySelector('#igt-menu-overlay .igt-menu-close');if(b){b.hidden=!visible;b.style.setProperty('display',visible?'inline-flex':'none','important')}}
 function renderHome(host){
 if(!host)return;
 setMenuCloseVisible(true);
