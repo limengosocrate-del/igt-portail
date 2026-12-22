@@ -17,9 +17,6 @@ self.addEventListener('fetch',event=>{
   const cache=await caches.open(CACHE_NAME);
   const key=new Request(url.origin+url.pathname,{method:'GET'});
   const cached=await cache.match(key);
-  const refresh=async()=>{
-   try{const response=await fetch(req,{cache:'no-cache'});if(response.ok&&response.status===200)await cache.put(key,response.clone());return response}catch(error){return null}
-  };
   const makePartial=(blob,headers,range)=>{
    const m=/bytes=(\d*)-(\d*)/i.exec(range||'');
    if(!m)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+blob.size}});
@@ -40,9 +37,12 @@ self.addEventListener('fetch',event=>{
     return makePartial(await response.clone().blob(),response.headers,range);
    }catch(error){return cached||Response.error()}
   }
-  // Le portail et les ressources locales sont conservés. Au retour, le cache
-  // répond immédiatement et une mise à jour discrète se fait en arrière-plan.
-  if(cached){event.waitUntil(refresh());return cached}
-  const response=await refresh();return response||Response.error();
+  // Cache-first : aucune re-téléchargement à chaque actualisation.
+  if(cached)return cached;
+  try{
+   const response=await fetch(req);
+   if(response.ok&&response.status===200){try{await cache.put(key,response.clone())}catch(error){console.warn('Cache ressource indisponible',error)}}
+   return response;
+  }catch(error){return Response.error()}
  })());
 });
