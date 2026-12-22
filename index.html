@@ -1555,8 +1555,9 @@ document.addEventListener('click',function(e){
 </style>
 
 <style id="igt-institution-content-strict-folders-v3">
-/* Les cinq rubriques sources restent dans le DOM pour alimenter les dossiers,
-   mais ne doivent jamais apparaître directement dans la page d'accueil. */
+/* Les cinq rubriques complètes sont conservées comme sources et affichées
+   dans leurs dossiers respectifs par clonage. Seule leur copie source est retirée
+   du flux de la page d'accueil afin d'éviter les doublons. */
 body #institution,
 body #organisation-territoriale,
 body #missions,
@@ -2232,8 +2233,8 @@ try{db.channel('igt-social-live').on('postgres_changes',{event:'*',schema:'publi
 <script id="igt-menu-panels">
 (()=>{const overlay=document.getElementById('igt-menu-overlay'),title=document.getElementById('igt-menu-title'),content=document.getElementById('igt-menu-content'),panel=document.getElementById('requestPanel');if(!overlay||!content||!title)return;
 const labels={services:'Services au public',documents:'Documents et références',actualites:'Actualités et publications',contact:'Contact institutionnel',administration:'Administration et couverture territoriale','igt-acces-rapide':'Services numériques',institution:'Institution','organigramme-fonctionnement':'Institution',missions:'Missions et attributions légales','organisation-territoriale':'Compétences et ressorts territoriaux','igt-provincial-full-details-v1':'Les 26 inspections provinciales','igt-coverage-map':'Couverture territoriale de l’IGT',apropos:'À propos de l’IGT'};
-const folderTitles={'organigramme-fonctionnement':'Institution','organisation-territoriale':'Compétences et ressorts territoriaux',missions:'Missions et attributions légales',documents:'Références et ressources administratives','igt-provincial-full-details-v1':'Aperçu synthétique des 26 inspections provinciales'};
-const folders=[{id:'organigramme-fonctionnement',icon:'🏛️',name:'Institution',desc:'Une administration publique spécialisée au service du monde du travail.'},{id:'organisation-territoriale',icon:'🗺️',name:'Compétences et ressorts territoriaux',desc:'Organisation territoriale et champ de compétence de l’IGT.'},{id:'missions',icon:'⚖️',name:'Missions et attributions légales',desc:'Contrôler, informer, prévenir et contribuer au règlement des différends.'},{id:'documents',icon:'📚',name:'Références et ressources administratives',desc:'Textes officiels et documentation de référence.'},{id:'igt-provincial-full-details-v1',icon:'📍',name:'Aperçu synthétique des 26 inspections provinciales',desc:'Les sièges provinciaux et les structures territoriales rattachées, sans la carte interactive.'}];
+const folderTitles={'organigramme-fonctionnement':'Organisation institutionnelle','organisation-territoriale':'Compétences et ressorts territoriaux',missions:'Missions et attributions légales',documents:'Références et ressources administratives','igt-provincial-full-details-v1':'Aperçu synthétique des 26 inspections provinciales'};
+const folders=[{id:'organigramme-fonctionnement',icon:'🏛️',name:'Organisation institutionnelle',desc:'Informez-vous sur les missions, les structures et le cadre juridique de l’Inspection Générale du Travail.'},{id:'organisation-territoriale',icon:'🗺️',name:'Compétences et ressorts territoriaux',desc:'Organisation territoriale et champ de compétence de l’IGT.'},{id:'missions',icon:'⚖️',name:'Missions et attributions légales',desc:'Contrôler, informer, prévenir et contribuer au règlement des différends.'},{id:'documents',icon:'📚',name:'Références et ressources administratives',desc:'Textes officiels et documentation de référence.'},{id:'igt-provincial-full-details-v1',icon:'📍',name:'Aperçu synthétique des 26 inspections provinciales',desc:'Les sièges provinciaux et les structures territoriales rattachées, sans la carte interactive.'}];
 let marker=null,stack=[];
 function sourceNode(id){return Array.from(document.querySelectorAll('[id]')).find(el=>el.id===id&&!content.contains(el))||document.getElementById(id)}
 function restoreRequest(){if(marker&&panel&&marker.parentNode){marker.parentNode.insertBefore(panel,marker);marker.remove()}marker=null;if(panel)panel.style.display='none'}
@@ -2253,7 +2254,7 @@ function openNode(id,push=true){
    if(heading&&intro){
     const introBlock=document.createElement('div');
     introBlock.className='igt-folder-intro';
-    const kicker=document.createElement('div');kicker.className='kicker';kicker.textContent='Institution';
+    const kicker=document.createElement('div');kicker.className='kicker';kicker.textContent='Organisation institutionnelle';
     introBlock.append(kicker,heading.cloneNode(true),intro.cloneNode(true));
     clone.prepend(introBlock);
    }
