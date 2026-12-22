@@ -27,7 +27,7 @@ body.dark-theme .hero-card:before,body.dark-theme .current-card:before,
 body.dark-theme .panel:before,body.dark-theme .note:before,body.dark-theme .result-card:before{
  opacity:.16;
 }
-</style></head><body><header class="top"><div><h1>💰 Simulateur SMIG — RDC</h1><p>Barème professionnel et estimation salariale</p></div><div><button class="close-smig" type="button" aria-label="Fermer le simulateur SMIG" title="Fermer" onclick="if(history.length>1){history.back()}else{location.href='./index.html'}">×</button></div></header><main class="shell">
+</style></head><body><header class="top"><div><h1>💰 Simulateur SMIG — RDC</h1><p>Barème professionnel et estimation salariale</p></div><div><button class="close-smig" type="button" aria-label="Fermer le simulateur SMIG" title="Fermer" onclick="if(history.length>1){history.back()}else{location.href='./index.html'}">Fermer</button></div></header><main class="shell">
 <div class="note"><b>Référence :</b> Décret n° 25/22 du 30 mai 2025. Le montant de référence du manœuvre ordinaire est de 21 500 FC par jour à compter du 1er janvier 2026. Vérifiez le texte officiel et les dispositions applicables avant toute décision de paie.</div>
 <section class="intro"><article class="hero-card"><h2>Calculateur SMIG professionnel</h2><p>Consultez les classes professionnelles, recherchez une fonction et réalisez une estimation selon le barème intégré et le nombre d'enfants à charge.</p></article><aside class="current-card"><span class="label">SMIG journalier de référence</span><strong id="smig-actuel">— FC</strong><small>Décret n° 25/22 du 30 mai 2025 · Taux appliqué selon la date de référence</small></aside></section>
 <section class="panel"><div class="panel-head"><div><h2>Barème des classes professionnelles</h2><p>17 classes · montants calculés à partir du taux journalier en vigueur</p></div><div class="search-row"><input id="filtre" type="search" placeholder="Rechercher une fonction, catégorie ou classe…"><button class="btn secondary" id="clearSearch">Effacer</button></div></div><div id="tableau"></div></section>
@@ -102,5 +102,15 @@ body:before,.hero-card:before,.current-card:before,.panel:before,.note:before,.r
 .close-smig{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;flex:0 0 44px!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:11px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:29px!important;font-weight:800!important;line-height:1!important;cursor:pointer!important}
 .close-smig:hover{background:rgba(255,255,255,.25)!important;transform:scale(1.04)}
 .close-smig:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+</style>
+
+<style id="igt-smig-close-button-top-right-v2">
+header{position:relative!important;padding-right:112px!important}
+.close-smig{position:absolute!important;top:12px!important;right:12px!important;left:auto!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:88px!important;height:42px!important;padding:0 14px!important;
+ border:1px solid #e6c83b!important;border-radius:8px!important;background:#0b3972!important;
+ color:#fff!important;font-size:14px!important;font-weight:800!important;line-height:1!important}
+.close-smig:hover{background:#174f91!important;color:#fff!important}
 </style>
 </body></html>
