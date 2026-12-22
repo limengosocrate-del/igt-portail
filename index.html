@@ -5791,7 +5791,7 @@ const title=document.getElementById('igt-menu-title');if(title)title.textContent
 function renderFolder(key){
 const d=docs.find(x=>x.folder===key);if(!d)return;
 currentFolder=key;const host=document.getElementById('igt-menu-content');if(!host)return;
-const rows=d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\\.pdf$/i,''))+'</h3><p>Document PDF · '+d.title+'</p></div><div class="igt-doc-actions"><button type="button" data-pdf-open="'+esc(file.path)+'">Ouvrir le document</button><a class="download" href="'+esc(url(file))+'" download="'+esc(file.name)+'">Télécharger</a></div></article>').join('');
+const rows=d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\.pdf$/i,''))+'</h3><p>Document PDF · '+d.title+'</p></div><div class="igt-doc-actions"><button type="button" data-pdf-open="'+esc(file.path)+'">Ouvrir le document</button><a class="download" href="'+esc(url(file))+'" download="'+esc(file.name)+'">Télécharger</a></div></article>').join('');
 host.innerHTML='<div class="igt-doc-list">'+rows+'</div>';
 const title=document.getElementById('igt-menu-title');if(title)title.textContent=d.title;
 }
