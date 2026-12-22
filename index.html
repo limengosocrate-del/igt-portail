@@ -1553,6 +1553,32 @@ document.addEventListener('click',function(e){
 }
 @media(prefers-reduced-motion:reduce){.igt-folder-card{transition:none!important}}
 </style>
+
+<style id="igt-institution-content-strict-folders-v3">
+/* Les cinq rubriques sources restent dans le DOM pour alimenter les dossiers,
+   mais ne doivent jamais apparaître directement dans la page d'accueil. */
+body #institution,
+body #organisation-territoriale,
+body #missions,
+body #documents,
+body #igt-provincial-full-details-v1{
+ display:none!important;
+ visibility:hidden!important;
+ height:0!important;
+ min-height:0!important;
+ overflow:hidden!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+}
+/* La carte interactive reste indépendante et visible dans sa rubrique dédiée. */
+body #couverture-territoriale{
+ display:block!important;
+ visibility:visible!important;
+ height:auto!important;
+ overflow:visible!important;
+}
+</style>
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt=""><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Bienvenue sur le portail numérique de l’IGT</span></div></div>
 <div class="flag"></div>
 
@@ -4564,7 +4590,7 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 @media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
 </style>
 <script id="igt-image-cache-registration">
-(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=3',{scope:'./'}).catch(e=>console.warn('Cache images non disponible',e)));})();
+(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=4',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
 </script>
 <style id="igt-presentation-video-style">
 /* Vidéo pleine largeur, collée à la signature institutionnelle, sans recadrage */
