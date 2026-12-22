@@ -1447,7 +1447,7 @@ main h3,.igt-admin-card h3{font-size:clamp(19px,2vw,24px)!important;line-height:
  };
  keepCommentsVisible();
  const observer=new MutationObserver(keepCommentsVisible);
- observer.observe(document.getElementById('actualites')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style']});
+ observer.observe(document.getElementById('actualites')||document.body,{childList:true,subtree:true});
  const adminOpen=document.getElementById('igt-admin-open-console');
  if(adminOpen){adminOpen.disabled=true;adminOpen.setAttribute('aria-hidden','true');adminOpen.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();return false}}
  const adminModal=document.getElementById('igt-admin-modal');if(adminModal)adminModal.hidden=true;
