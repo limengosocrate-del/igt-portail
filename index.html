@@ -5615,5 +5615,46 @@ if(document.readyState==='complete')load();else window.addEventListener('load',l
  #actualites #feed .igt-reaction-circle svg{width:15px!important;height:15px!important;flex-basis:15px}
  #actualites #feed .igt-action-label,#actualites #feed .igt-icon-action span{font-size:10px!important}
 }
-</style></body>
+</style>
+<style id="igt-actualites-actions-visible-v15">
+/* Barre sociale des actualités : quatre commandes toujours visibles */
+#actualites #feed .post{display:flex!important;flex-direction:column!important}
+#actualites #feed .postActions{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:center!important;justify-items:stretch!important;gap:7px!important;
+ width:100%!important;min-height:58px!important;padding:9px 10px!important;
+ margin:0!important;overflow:visible!important;visibility:visible!important;opacity:1!important;
+ border-top:1px solid #e8edf4!important;background:#fff!important;
+}
+#actualites #feed .postActions .igt-like-controls{display:contents!important}
+#actualites #feed .postActions button,
+#actualites #feed .postActions .igt-reaction-circle,
+#actualites #feed .postActions .igt-icon-action{
+ display:inline-flex!important;position:relative!important;float:none!important;
+ align-items:center!important;justify-content:center!important;gap:5px!important;
+ width:100%!important;min-width:0!important;min-height:42px!important;height:42px!important;
+ margin:0!important;padding:6px 4px!important;overflow:visible!important;
+ border:0!important;border-radius:10px!important;background:#f0f2f5!important;
+ color:#46566d!important;visibility:visible!important;opacity:1!important;
+ cursor:pointer!important;white-space:nowrap!important;box-sizing:border-box!important;
+}
+#actualites #feed .postActions button svg{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:20px!important;height:20px!important;min-width:20px!important;flex:0 0 20px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;
+}
+#actualites #feed .postActions button span{display:inline-block!important;color:currentColor!important;font-size:11px!important;line-height:1.1!important}
+#actualites #feed .postActions button.is-liked,
+#actualites #feed .postActions button[aria-pressed="true"]{background:#e7f0ff!important;color:#1769c2!important}
+#actualites #feed .postActions button:hover{filter:brightness(.96)}
+@media(max-width:600px){
+ #actualites #feed .postActions{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:8px 7px!important;min-height:54px!important}
+ #actualites #feed .postActions button{min-height:40px!important;height:40px!important;gap:3px!important;padding:5px 2px!important;border-radius:9px!important}
+ #actualites #feed .postActions button svg{width:19px!important;height:19px!important;min-width:19px!important;flex-basis:19px!important}
+ #actualites #feed .postActions .igt-action-label{display:none!important}
+ #actualites #feed .postActions button span:not(.igt-action-label){font-size:10px!important}
+}
+</style>
+
+</body>
 </html>
