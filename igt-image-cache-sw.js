@@ -1,4 +1,4 @@
-const CACHE_NAME='igt-portal-assets-v18';
+const CACHE_NAME='igt-portal-assets-v18'; // Cache persistant conservé lors des mises à jour du script.
 const SHELL_PATHS=new Set(['/igt-portail/','/igt-portail/index.html','/igt-portail']);
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>(k.startsWith('igt-portal-images-')||k.startsWith('igt-portal-assets-'))&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})())});
@@ -31,11 +31,15 @@ self.addEventListener('fetch',event=>{
   };
   const range=req.headers.get('range');
   if(isPdf||isVideo){
+   // Cache-first : une vidéo complète déjà enregistrée n'est plus téléchargée à chaque actualisation.
    if(cached){if(range)return makePartial(await cached.clone().blob(),cached.headers,range);return cached}
    try{
     const headers=new Headers(req.headers);headers.delete('range');
-    const response=await fetch(new Request(req,{headers,cache:'no-cache'}));
-    if(response.ok&&response.status===200){try{await cache.put(key,response.clone())}catch(error){console.warn('Cache document indisponible',error)}}
+    const response=await fetch(new Request(req,{headers,cache:'default'}));
+    if(response.ok&&response.status===200){
+     try{await cache.put(key,response.clone())}
+     catch(error){console.warn(isVideo?'Mise en cache vidéo impossible':'Cache document indisponible',error)}
+    }
     if(!response.ok||!range)return response;
     return makePartial(await response.clone().blob(),response.headers,range);
    }catch(error){return cached||Response.error()}
