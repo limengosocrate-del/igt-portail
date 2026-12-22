@@ -5670,42 +5670,66 @@ document.addEventListener('click',function(e){
 .igt-doc-folder strong{font-size:17px;color:#fff!important}.igt-doc-folder small{color:#fff!important;line-height:1.5}.igt-doc-folder span{margin-top:auto;color:#fff!important;font-size:12px;font-weight:900}
 .igt-doc-list{display:grid;gap:12px}.igt-doc-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid #dce4ef;border-radius:12px;background:#fff}.igt-doc-item h3{margin:0;color:#173b70;font-size:15px}.igt-doc-item p{margin:5px 0 0;color:#64748b;font-size:12px}.igt-doc-actions{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 auto}.igt-doc-actions a,.igt-doc-actions button{border:0;border-radius:8px;padding:9px 12px;background:#17477f;color:#fff;font-weight:800;font-size:12px;text-decoration:none;cursor:pointer}.igt-doc-actions .download{background:#eaf1fb;color:#173b70;border:1px solid #cbd9eb}
 </style>
-<script id="igt-document-centre-v4">
+<script id="igt-document-centre-v5">
 (()=>{
-const root='https://limengosocrate-del.github.io/igt-portail/assets/Document-pdf/';
+const base='./assets/Document-pdf/';
 const docs=[
 {folder:'arretes',title:'Arrêtés',icon:'⚖️',files:[
 {name:"ARRÊTÉ COTISATION À L'ONEM.pdf",path:"Arretes/ARRÊTÉ COTISATION À L'ONEM.pdf"},
 {name:"ARRÊTÉ MINISTÉRIEL PORTANT LES AMENDES.pdf",path:"Arretes/ARRÊTÉ MINISTÉRIEL PORTANT LES AMENDES.pdf"},
-{name:"Arrêté relatif à l’aptitude au travail.pdf",path:"Arretes/arrêté relatif aptitude au travail.pdf"}]},
+{name:"arrêté relatif aptitude au travail.pdf",path:"Arretes/arrêté relatif aptitude au travail.pdf"}]},
 {folder:'notes',title:'Notes circulaires',icon:'📑',files:[
-{name:"Note circulaire n° 003/2024 – Réglementation des horaires de travail dans le secteur du commerce.pdf",path:"Notes-circulaires/Note circulaire n° 003_2024 – Réglementation des horaires de travail dans le secteur du commerce.pdf"},
-{name:"Note circulaire n° 006/2024 – Augmentation du nombre de courses maximum pour l’indemnité de transport (de 4 à 6).pdf",path:"Notes-circulaires/Note circulaire n° 006_2024 – Augmentation de l’indemnité de transport du travailleur de 4 à 6 courses maximum.pdf"}]},
+{name:"Note circulaire n° 003_2024 – Réglementation des horaires de travail dans le secteur du commerce.pdf",path:"Notes-circulaires/Note circulaire n° 003_2024 – Réglementation des horaires de travail dans le secteur du commerce.pdf"},
+{name:"Note circulaire n° 006_2024 – Augmentation de l’indemnité de transport du travailleur de 4 à 6 courses maximum.pdf",path:"Notes-circulaires/Note circulaire n° 006_2024 – Augmentation de l’indemnité de transport du travailleur de 4 à 6 courses maximum.pdf"}]},
 {folder:'decrets',title:'Décrets',icon:'📘',files:[
-{name:"Décret fixant le SMIG, les allocations familiales et la contre-valeur logement.pdf",path:"Decrets/Décret fixation SMIG, ALLOCATIONS FAMILIALES ET CONTRE VALEUR LOGEMENT .pdf"}]}
+{name:"Décret fixation SMIG, ALLOCATIONS FAMILIALES ET CONTRE VALEUR LOGEMENT .pdf",path:"Decrets/Décret fixation SMIG, ALLOCATIONS FAMILIALES ET CONTRE VALEUR LOGEMENT .pdf"}]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fileUrl(file){return root+file.path.split('/').map(encodeURIComponent).join('/')}
-function render(host){
+const href=file=>base+file.path.split('/').map(encodeURIComponent).join('/');
+function setTitle(value){const t=document.getElementById('igt-menu-title');if(t)t.textContent=value}
+function renderHome(host){
 if(!host)return;
-host.innerHTML='<div class="igt-doc-grid">'+docs.map(d=>'<button class="igt-doc-folder" type="button" data-doc-folder="'+d.folder+'"><span style="font-size:30px">'+d.icon+'</span><strong>'+d.title+'</strong><small>'+d.files.length+' document(s) PDF disponibles au téléchargement.</small><span>ACCÉDER AUX DOCUMENTS　›</span></button>').join('')+'</div><p class="notice">Sélectionnez une catégorie, puis appuyez sur « Télécharger le document » pour enregistrer le fichier sur votre appareil.</p>';
-const title=document.getElementById('igt-menu-title');if(title)title.textContent='Documents officiels';
+host.innerHTML='<div class="igt-doc-grid">'+docs.map(d=>'<button class="igt-doc-folder" type="button" data-doc-folder="'+d.folder+'"><span aria-hidden="true" style="font-size:30px">'+d.icon+'</span><strong>'+d.title+'</strong><small>'+d.files.length+' document(s) PDF disponibles</small><span>CONSULTER LES DOCUMENTS　›</span></button>').join('')+'</div><p class="notice">Choisissez un dossier pour consulter les intitulés et télécharger les documents officiels.</p>';
+setTitle('Documents officiels');
 }
 function renderFolder(host,key){
 const d=docs.find(x=>x.folder===key);if(!d||!host)return;
-host.innerHTML='<div class="igt-doc-list">'+d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\.pdf$/i,''))+'</h3><p>Document officiel PDF · '+d.title+'</p></div><div class="igt-doc-actions"><a class="download" href="'+esc(fileUrl(file))+'" download="'+esc(file.name)+'">⬇ Télécharger le document</a></div></article>').join('')+'</div>';
-const title=document.getElementById('igt-menu-title');if(title)title.textContent=d.title;
+host.innerHTML='<div class="igt-doc-list"><button class="igt-doc-folder" type="button" data-doc-home style="min-height:auto;padding:12px 16px;margin-bottom:4px"><strong>← Retour aux dossiers</strong></button>'+d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\.pdf$/i,''))+'</h3><p>Document officiel PDF · '+esc(d.title)+'</p></div><div class="igt-doc-actions"><a class="download" href="'+esc(href(file))+'" download="'+esc(file.name)+'" target="_self">⬇ Télécharger le document</a></div></article>').join('')+'</div>';
+setTitle(d.title);
+}
+function render(host){
+if(!host)return;
+renderHome(host);
+if(host.dataset.docBound==='1')return;
+host.dataset.docBound='1';
+host.addEventListener('click',e=>{
+const home=e.target.closest('[data-doc-home]');if(home){renderHome(host);return}
+const folder=e.target.closest('[data-doc-folder]');if(folder)renderFolder(host,folder.dataset.docFolder);
+});
 }
 window.igtRenderDocuments=render;
-document.addEventListener('click',e=>{
-const folder=e.target.closest('[data-doc-folder]');if(!folder)return;
-const host=document.getElementById('igt-menu-content');renderFolder(host,folder.dataset.docFolder);
-});
 })();
 </script>
 <style id="igt-news-images-final-fix">#actualites #feed .postMedia{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:560px!important;min-height:180px;object-fit:contain!important;background:#e9eef6!important;margin:0!important}#actualites #feed img.postMedia{cursor:zoom-in!important}</style>
 <script id="igt-news-image-fallback-final">
 (()=>{const fix=img=>{if(!img||img.tagName!=='IMG'||img.dataset.igtFallbackReady)return;img.dataset.igtFallbackReady='1';img.addEventListener('error',()=>{if(img.dataset.igtPagesTried)return;img.dataset.igtPagesTried='1';const name=img.src.split('/').pop().split('?')[0];if(/^(communique-officiel-jours-feries-2026-2027|mission-terrain-sensibilisation-igt-rdc)\.jpg$/i.test(name)){img.hidden=false;img.src='https://limengosocrate-del.github.io/igt-portail/assets/images/'+name}else if(img.dataset.fallback){img.hidden=false;img.src=new URL(img.dataset.fallback,location.href).href}},true)};const start=()=>{const feed=document.getElementById('feed');if(!feed)return;feed.querySelectorAll('img.postMedia').forEach(fix);new MutationObserver(()=>feed.querySelectorAll('img.postMedia').forEach(fix)).observe(feed,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
 </script>
-</body>
+<script id="igt-page-position-persistence-v1">
+(()=>{
+const KEY='igt_portal_last_position_v1';
+try{history.scrollRestoration='manual'}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({x:window.scrollX||0,y:window.scrollY||0,hash:location.hash||''}))}catch(e){}};
+window.addEventListener('pagehide',save);
+window.addEventListener('beforeunload',save);
+window.addEventListener('load',()=>{
+try{
+const raw=sessionStorage.getItem(KEY);if(!raw)return;
+const p=JSON.parse(raw);sessionStorage.removeItem(KEY);
+if(p.hash&&location.hash!==p.hash)history.replaceState(null,'',location.pathname+location.search+p.hash);
+requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({left:Number(p.x)||0,top:Number(p.y)||0,behavior:'instant'})));
+}catch(e){}
+});
+window.addEventListener('scroll',()=>{try{sessionStorage.setItem(KEY,JSON.stringify({x:window.scrollX||0,y:window.scrollY||0,hash:location.hash||''}))}catch(e){}},{passive:true});
+})();
+</script></body>
 </html>
