@@ -5762,8 +5762,6 @@ document.addEventListener('click',function(e){
 .igt-doc-folder{display:flex;flex-direction:column;gap:10px;min-height:170px;padding:20px;border:1px solid #d7e1ee;border-left:5px solid #f3cd27;border-radius:15px;background:linear-gradient(145deg,#17477f,#0d2f5d);color:#fff;text-align:left;cursor:pointer;box-shadow:0 8px 25px #102c5c18}
 .igt-doc-folder strong{font-size:17px;color:#fff!important}.igt-doc-folder small{color:#fff!important;line-height:1.5}.igt-doc-folder span{margin-top:auto;color:#fff!important;font-size:12px;font-weight:900}
 .igt-doc-list{display:grid;gap:12px}.igt-doc-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid #dce4ef;border-radius:12px;background:#fff}.igt-doc-item h3{margin:0;color:#173b70;font-size:15px}.igt-doc-item p{margin:5px 0 0;color:#64748b;font-size:12px}.igt-doc-actions{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 auto}.igt-doc-actions a,.igt-doc-actions button{border:0;border-radius:8px;padding:9px 12px;background:#17477f;color:#fff;font-weight:800;font-size:12px;text-decoration:none;cursor:pointer}.igt-doc-actions .download{background:#eaf1fb;color:#173b70;border:1px solid #cbd9eb}
-.igt-pdf-viewer{position:fixed;inset:0;z-index:2147483600;background:#07182fef;display:flex;flex-direction:column;padding:10px;gap:10px}.igt-pdf-viewer[hidden]{display:none!important}.igt-pdf-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#fff}.igt-pdf-toolbar strong{flex:1;min-width:160px;overflow-wrap:anywhere}.igt-pdf-toolbar button,.igt-pdf-toolbar a{border:1px solid #ffffff55;border-radius:9px;padding:10px 13px;background:#173b70;color:#fff;font-weight:800;text-decoration:none;cursor:pointer}.igt-pdf-toolbar .igt-pdf-back{background:#f3cd27;color:#102c5c;border-color:#f3cd27}.igt-pdf-frame{width:100%;height:calc(100dvh - 82px);border:0;border-radius:9px;background:#fff}
-@media(max-width:600px){.igt-doc-item{align-items:flex-start;flex-direction:column}.igt-doc-actions{width:100%}.igt-doc-actions a,.igt-doc-actions button{flex:1;text-align:center}.igt-pdf-toolbar{gap:6px}.igt-pdf-toolbar strong{flex-basis:100%;order:-1}.igt-pdf-toolbar button,.igt-pdf-toolbar a{flex:1;text-align:center}}
 </style>
 <script id="igt-document-centre-v3">
 (()=>{
@@ -5791,29 +5789,11 @@ const title=document.getElementById('igt-menu-title');if(title)title.textContent
 function renderFolder(key){
 const d=docs.find(x=>x.folder===key);if(!d)return;
 currentFolder=key;const host=document.getElementById('igt-menu-content');if(!host)return;
-const rows=d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\.pdf$/i,''))+'</h3><p>Document PDF · '+d.title+'</p></div><div class="igt-doc-actions"><button type="button" data-pdf-open="'+esc(file.path)+'">Ouvrir le document</button><a class="download" href="'+esc(url(file))+'" download="'+esc(file.name)+'">Télécharger</a></div></article>').join('');
+const rows=d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\.pdf$/i,''))+'</h3><p>Document PDF · '+d.title+'</p></div><div class="igt-doc-actions"><a class="download" href="'+esc(url(file))+'" download="'+esc(file.name)+'">Télécharger le PDF</a></div></article>').join('');
 host.innerHTML='<div class="igt-doc-list">'+rows+'</div>';
 const title=document.getElementById('igt-menu-title');if(title)title.textContent=d.title;
 }
-function ensureViewer(){
-if(document.getElementById('igt-pdf-viewer'))return;
-const v=document.createElement('div');v.className='igt-pdf-viewer';v.id='igt-pdf-viewer';v.hidden=true;
-v.innerHTML='<div class="igt-pdf-toolbar"><button type="button" class="igt-pdf-back" id="igt-pdf-back">← Retour aux documents</button><strong id="igt-pdf-title">Document PDF</strong><a id="igt-pdf-download" download>Télécharger</a></div><iframe class="igt-pdf-frame" id="igt-pdf-frame" title="Lecteur de document PDF" loading="eager" allow="fullscreen"></iframe>';
-document.body.append(v);
-v.querySelector('#igt-pdf-back').addEventListener('click',()=>{v.hidden=true;v.querySelector('iframe').src='about:blank';if(currentFolder)renderFolder(currentFolder)});
-}
-function openPdf(path){
-const d=docs.find(x=>x.files.some(f=>f.path===path));const file=d?.files.find(f=>f.path===path);if(!file)return;
-ensureViewer();const v=document.getElementById('igt-pdf-viewer'),src=url(file);
-v.querySelector('#igt-pdf-title').textContent=file.name;v.querySelector('#igt-pdf-download').href=src;v.querySelector('#igt-pdf-download').download=file.name;
-v.hidden=false;v.querySelector('iframe').src='https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(src);
-}
-document.addEventListener('click',e=>{
-const nav=e.target.closest('a[href="#documents"],[data-igt-panel="documents"]');
-if(nav){e.preventDefault();e.stopImmediatePropagation();if(window.igtShowMenu)window.igtShowMenu('documents');renderHome();return}
-const folder=e.target.closest('[data-doc-folder]');if(folder){renderFolder(folder.dataset.docFolder);return}
-const pdf=e.target.closest('[data-pdf-open]');if(pdf){e.preventDefault();e.stopPropagation();openPdf(pdf.dataset.pdfOpen);return}
-},true);
+
 })();
 </script>
 <style id="igt-news-images-final-fix">#actualites #feed .postMedia{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:560px!important;min-height:180px;object-fit:contain!important;background:#e9eef6!important;margin:0!important}#actualites #feed img.postMedia{cursor:zoom-in!important}</style>
