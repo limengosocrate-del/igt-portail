@@ -5496,4 +5496,46 @@ document.addEventListener('click',function(e){
 .igt-menu-panel,.igt-article-panel{padding-top:22px!important}
 @media(max-width:700px){.igt-menu-panel,.igt-article-panel{padding-top:18px!important}}
 </style>
-</body></html>
+
+<style id="igt-modal-headings-close-and-no-photo-v4">
+/* Rubriques Institution et Services : supprimer le grand titre répété en tête de fenêtre. */
+#igt-menu-title{display:none!important}
+.igt-menu-panel{display:flex!important;flex-direction:column!important}
+.igt-menu-panel>.igt-menu-close{
+ display:inline-flex!important;align-self:flex-start!important;order:0!important;
+ position:relative!important;top:auto!important;float:none!important;
+ width:auto!important;min-width:104px!important;height:42px!important;
+ margin:14px 0 18px!important;padding:0 17px!important;
+ align-items:center!important;justify-content:center!important;
+ border:1px solid #e2bd35!important;border-radius:10px!important;
+ background:#123765!important;color:#fff!important;font-size:14px!important;font-weight:850!important;
+ box-shadow:0 4px 12px rgba(8,35,70,.16)!important
+}
+#igt-menu-content{order:1!important;width:100%!important;min-width:0!important}
+.igt-menu-panel{padding-top:18px!important}
+@media(max-width:700px){
+ .igt-menu-panel{padding-top:12px!important}
+ .igt-menu-panel>.igt-menu-close{margin:12px 0 15px!important}
+}
+/* Réactiver la fermeture dans chaque fiche « En savoir plus ». */
+.igt-article-panel>.igt-article-close{
+ display:inline-flex!important;position:sticky!important;float:right!important;
+ top:8px!important;z-index:30!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;justify-content:center!important;
+ width:42px!important;height:42px!important;border:1px solid #d6e0ed!important;
+ border-radius:50%!important;background:#fff!important;color:#102c5c!important;
+ font-size:27px!important;cursor:pointer!important
+}
+/* Retirer les photos d'arrière-plan de tous les contenus « En savoir plus ». */
+.igt-article-panel:after,#igt-article-overlay .igt-article-panel:after{
+ content:none!important;display:none!important;background:none!important;background-image:none!important
+}
+.igt-article-panel{background:#fff!important;background-image:none!important}
+#igt-article-content,#igt-article-content *{
+ background-image:none!important
+}
+#igt-article-content [style*="background"]{background-image:none!important}
+</style>
+
+</body>
+</html>
