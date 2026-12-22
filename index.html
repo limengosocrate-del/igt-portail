@@ -2039,7 +2039,7 @@ async function loadFeed(){
  // les deux premières images apparaissent ensemble, sans flash de chargement au clic sur un menu.
  const newsImageUrls=posts.filter(p=>p.media_type!=='video'&&p.media_type!=='document'&&p.media_path)
   .slice(0,2).map(p=>String(p.media_path).trim())
-  .map(path=>/^https?:\\/\\//i.test(path)?path:db.storage.from('igt-publications').getPublicUrl(path).data.publicUrl);
+  .map(path=>/^https?:\/\//i.test(path)?path:db.storage.from('igt-publications').getPublicUrl(path).data.publicUrl);
  await Promise.allSettled(newsImageUrls.map(url=>new Promise(resolve=>{
   const preloadImage=new Image();preloadImage.decoding='async';preloadImage.onload=()=>{if(preloadImage.decode)preloadImage.decode().catch(()=>{}).finally(resolve);else resolve()};
   preloadImage.onerror=resolve;preloadImage.src=url;if(preloadImage.complete)resolve();
