@@ -7,11 +7,11 @@ self.addEventListener('fetch',event=>{
  const url=new URL(req.url);if(url.origin!==self.location.origin)return;
  const path=url.pathname.toLowerCase();
  const isShell=req.mode==='navigate'&&SHELL_PATHS.has(path);
- const isImage=req.destination==='image'||/\\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(path);
+ const isImage=req.destination==='image'||/\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(path);
  const isVideo=path.endsWith('/assets/videos/presentation-igt.mp4');
- const isPdf=/\\/assets\\/document-pdf\\/.*\\.pdf$/i.test(url.pathname);
+ const isPdf=/\/assets\/document-pdf\/.*\.pdf$/i.test(url.pathname);
  const isMap=path.endsWith('/assets/igt-rdc-map.webp.b64');
- const isStatic=/\\.(?:css|js|mjs|woff2?|ttf|otf)$/i.test(path);
+ const isStatic=/\.(?:css|js|mjs|woff2?|ttf|otf)$/i.test(path);
  if(!isShell&&!isImage&&!isVideo&&!isPdf&&!isMap&&!isStatic)return;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE_NAME);
@@ -21,7 +21,7 @@ self.addEventListener('fetch',event=>{
    try{const response=await fetch(req,{cache:'no-cache'});if(response.ok&&response.status===200)await cache.put(key,response.clone());return response}catch(error){return null}
   };
   const makePartial=(blob,headers,range)=>{
-   const m=/bytes=(\\d*)-(\\d*)/i.exec(range||'');
+   const m=/bytes=(\d*)-(\d*)/i.exec(range||'');
    if(!m)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+blob.size}});
    const start=m[1]?Number(m[1]):Math.max(0,blob.size-Number(m[2]));
    const end=m[2]?Math.min(Number(m[2]),blob.size-1):blob.size-1;
