@@ -6,7 +6,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request;if(req.method!=='GET')return;
  const url=new URL(req.url);
  const path=url.pathname.toLowerCase();
- const isImage=req.destination==='image'||/\\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(path);
+ const isImage=req.destination==='image'||/\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(path);
  if(url.origin!==self.location.origin&&!isImage)return;
  const isShell=req.mode==='navigate'&&url.origin===self.location.origin&&SHELL_PATHS.has(path);
  const isVideo=path.endsWith('/assets/videos/presentation-igt.mp4');
