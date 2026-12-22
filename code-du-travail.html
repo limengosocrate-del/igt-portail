@@ -610,5 +610,12 @@ body.dark-theme .suggestions button{background:rgba(25,54,65,.96)!important;colo
 .search-box input,.search-box button{box-shadow:none!important}
 @media(max-width:700px){.search-header h2{font-size:22px!important}.search-header p,.search-results p{font-size:1.02em!important}}
 </style>
+
+<style id="code-travail-igt-fond-unified-v1">
+/* Reprendre le même fond photographique et le même traitement portrait que le portail IGT. */
+body:before{background-image:url('./assets/images/igt-fond.png')!important;background-position:center center!important;background-size:auto 72vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important;opacity:.30!important}
+.search-section:before{background-image:url('./assets/images/igt-fond.png')!important;background-position:center center!important;background-size:auto 72vh!important;background-repeat:no-repeat!important;opacity:.24!important}
+@media(max-width:700px){body:before,.search-section:before{background-position:center center!important;background-size:auto 62vh!important;background-attachment:scroll!important}}
+</style>
 </body>
 </html>
