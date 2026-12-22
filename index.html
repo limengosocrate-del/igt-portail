@@ -2261,6 +2261,7 @@ const folders=[{id:'organigramme-fonctionnement',icon:'🏛️',name:'Organisati
 let marker=null,stack=[];
 function sourceNode(id){return Array.from(document.querySelectorAll('[id]')).find(el=>el.id===id&&!content.contains(el))||document.getElementById(id)}
 function restoreRequest(){if(marker&&panel&&marker.parentNode){marker.parentNode.insertBefore(panel,marker);marker.remove()}marker=null;if(panel)panel.style.display='none'}
+const menuNodeCache=new Map();
 function showFolders(){content.innerHTML='<div class="igt-institution-folders" aria-label="Dossiers institutionnels">'+folders.map(f=>'<button type="button" class="igt-folder-card" data-igt-folder="'+f.id+'"><span class="igt-folder-icon" aria-hidden="true">'+f.icon+'</span><strong>'+f.name+'</strong><small>'+f.desc+'</small><span class="igt-folder-open">OUVRIR LE DOSSIER　›</span></button>').join('')+'</div>'}
 function openNode(id,push=true){
  const src=sourceNode(id);if(!src)return false;
@@ -2269,7 +2270,8 @@ function openNode(id,push=true){
  content.replaceChildren();
  if(id==='institution'){showFolders()}
  else{
-  const clone=src.cloneNode(true);clone.removeAttribute('id');clone.querySelector('#requestPanel')?.remove();
+  let clone=menuNodeCache.get(id);
+  if(!clone){clone=src.cloneNode(true);clone.removeAttribute('id');clone.querySelector('#requestPanel')?.remove();
   if(id==='organigramme-fonctionnement'){
    const institution=sourceNode('institution');
    const heading=institution?.querySelector('.heading');
@@ -2285,6 +2287,8 @@ function openNode(id,push=true){
   if(id==='igt-provincial-full-details-v1'){
    clone.querySelectorAll('#igt-coverage-map,#igt-province-detail,.igt-map-shell,.igt-coverage-section,.igt-coverage-map,.igt-interactive-map').forEach(el=>el.remove());
    clone.querySelectorAll('[id]').forEach(el=>{if(/map|carte-interactive/i.test(el.id))el.remove()});
+  }
+  menuNodeCache.set(id,clone);
   }
   content.append(clone);
  }
@@ -4606,7 +4610,7 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 @media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
 </style>
 <script id="igt-image-cache-registration">
-(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=7',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
+(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=8',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
 </script>
 <style id="igt-presentation-video-style">
 /* Vidéo pleine largeur, collée à la signature institutionnelle, sans recadrage */
@@ -4744,8 +4748,6 @@ html,body{margin-bottom:0!important;padding-bottom:0!important}
  const close=()=>{viewer.hidden=true;image.removeAttribute('src');image.style.transform='scale(1)';zoom=1;document.body.style.overflow=''};
  const open=source=>{image.src=source.currentSrc||source.src;image.alt=source.alt||'Photographie de publication institutionnelle';zoom=1;applyZoom();viewer.hidden=false;document.body.style.overflow='hidden';viewer.querySelector('.igt-photo-viewer-close').focus()};
  document.addEventListener('click',e=>{
-  const photo=e.target.closest('#feed img.postMedia, .igt-menu-content #feed img.postMedia, img.postMedia');
-  if(photo){e.preventDefault();open(photo);return}
   if(e.target.closest('.igt-photo-viewer-close')){close();return}
   const control=e.target.closest('[data-photo-zoom]');
   if(control&&viewer.contains(control)){
@@ -5710,8 +5712,8 @@ document.addEventListener('click',function(e){
   scale=1;apply();lockPage();viewer.hidden=false;
  };
  document.addEventListener('click',e=>{
-  const photo=e.target.closest('#actualites #feed img.postMedia');
-  if(photo){e.preventDefault();e.stopPropagation();open(photo);return}
+  const photo=e.target.closest('img.postMedia');
+  if(photo){e.preventDefault();e.stopImmediatePropagation();open(photo);return}
   const control=e.target.closest('[data-news-zoom],[data-news-view-close]');
   if(!control)return;
   if(control.hasAttribute('data-news-view-close')){close();return}
