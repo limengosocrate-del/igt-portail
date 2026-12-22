@@ -4167,6 +4167,26 @@ html,body{margin-bottom:0!important;padding-bottom:0!important}
 .igt-province-table .igt-province-parent td{background:#f4f7fb;font-weight:800;color:#173f78}
 @media(max-width:760px){.igt-province-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+
+<style id="igt-fond-portrait-natural-scale-v2">
+/* Photo igt-fond : conserver le portrait, réduire l'échelle et afficher le visuel entier. */
+#services:after,.igt-article-panel:after,.igt-menu-panel:after,#requestPanel:after,#igt-reference-public:after,#actualites:after,#institution:after,#igt-acces-rapide:after,#missions:after,#documents:after,#couverture-territoriale:after,#contact:after{
+ background-size:auto 72vh!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:scroll!important;
+}
+.nav .brand,#services,.igt-main-nav a[data-igt-panel="contact"],.igt-admin-panel,#igt-user-inbox .igt-user-card,#igt-user-mail,.service-tile,#igt-user-inbox .igt-user-card{
+ background-size:auto 72vh!important;background-position:center center!important;background-repeat:no-repeat!important;
+}
+.igt-admin-panel:before,#contact.contactBand:before,#igt-auth-gate,#igt-auth-gate .igt-auth-gate-card,#igt-user-auth-modal .igt-user-card{
+ background-size:auto 72vh!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:scroll!important;
+}
+#igt-user-mail,#actualites:after{background-size:auto 72vh!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
+@media(max-width:700px){
+ #services:after,.igt-article-panel:after,.igt-menu-panel:after,#requestPanel:after,#igt-reference-public:after,#actualites:after,#institution:after,#igt-acces-rapide:after,#missions:after,#documents:after,#couverture-territoriale:after,#contact:after,
+ .nav .brand,#services,.igt-main-nav a[data-igt-panel="contact"],.igt-admin-panel,#igt-user-inbox .igt-user-card,#igt-user-mail,.service-tile,#igt-auth-gate,#igt-auth-gate .igt-auth-gate-card,#igt-user-auth-modal .igt-user-card{
+  background-size:auto 62vh!important;background-position:center center!important;background-attachment:scroll!important;
+ }
+}
+</style>
 </body></html>
 <style id="igt-portal-bottom-watermark-scroll">
 /* Signature institutionnelle discrète en filigrane au bas du portail */
