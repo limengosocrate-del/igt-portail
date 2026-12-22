@@ -1,4 +1,4 @@
-const CACHE_NAME='igt-portal-assets-v12';
+const CACHE_NAME='igt-portal-assets-v13';
 const SHELL_PATHS=new Set(['/igt-portail/','/igt-portail/index.html','/igt-portail']);
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>(k.startsWith('igt-portal-images-')||k.startsWith('igt-portal-assets-'))&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})())});
@@ -39,7 +39,15 @@ self.addEventListener('fetch',event=>{
     return makePartial(await response.clone().blob(),response.headers,range);
    }catch(error){return cached||Response.error()}
   }
-  // Cache-first : aucune re-téléchargement à chaque actualisation.
+  // La page HTML est toujours vérifiée sur le réseau : une ancienne version ne peut pas remplacer la dernière publication.
+  if(isShell){
+   try{
+    const response=await fetch(new Request(req,{cache:'no-store'}));
+    if(response.ok){try{await cache.put(key,response.clone())}catch(error){console.warn('Cache portail indisponible',error)}}
+    return response;
+   }catch(error){return cached||Response.error()}
+  }
+  // Cache-first pour les ressources statiques et les images, avec récupération réseau si absentes.
   if(cached)return cached;
   try{
    const response=await fetch(req);
