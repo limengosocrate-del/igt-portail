@@ -2035,6 +2035,15 @@ async function loadFeed(){
   if(!result.error&&Array.isArray(result.data)&&result.data.length)posts=result.data;
   else console.warn('Actualités Supabase : affichage de secours activé',result.error||'Aucune publication retournée');
  }catch(err){console.warn('Actualités Supabase indisponibles : affichage de secours activé',err)}
+ // Précharger et décoder les visuels institutionnels avant leur affichage :
+ // les deux premières images apparaissent ensemble, sans flash de chargement au clic sur un menu.
+ const newsImageUrls=posts.filter(p=>p.media_type!=='video'&&p.media_type!=='document'&&p.media_path)
+  .slice(0,2).map(p=>String(p.media_path).trim())
+  .map(path=>/^https?:\\/\\//i.test(path)?path:db.storage.from('igt-publications').getPublicUrl(path).data.publicUrl);
+ await Promise.allSettled(newsImageUrls.map(url=>new Promise(resolve=>{
+  const preloadImage=new Image();preloadImage.decoding='async';preloadImage.onload=()=>{if(preloadImage.decode)preloadImage.decode().catch(()=>{}).finally(resolve);else resolve()};
+  preloadImage.onerror=resolve;preloadImage.src=url;if(preloadImage.complete)resolve();
+ })));
  host.innerHTML=posts.map(p=>{
   const mediaPath=String(p.media_path||'').trim();
   const imageName=p.slug==='communique-officiel-jours-feries-decembre-2026-janvier-2027'?'communique-officiel-jours-feries-2026-2027.jpg':p.slug==='igt-missions-terrain-sensibilisation-contrats-conditions-travail'?'mission-terrain-sensibilisation-igt-rdc.jpg':'';
@@ -5656,16 +5665,49 @@ document.addEventListener('click',function(e){
  <img class="igt-news-view-image" alt="">
  <div class="igt-news-view-help">Utilisez + et − pour zoomer · Pincez l’écran sur téléphone · Échap pour fermer</div>
 </div>
-<script id="igt-actualites-image-zoom-script-v1">
+<script id="igt-actualites-image-zoom-script-v2">
 (()=> {
  const viewer=document.getElementById('igt-news-image-viewer');
  if(!viewer)return;
  const image=viewer.querySelector('.igt-news-view-image');
  const value=viewer.querySelector('.igt-news-zoom-value');
- let scale=1,lastDistance=0,lastScale=1;
+ let scale=1,lastDistance=0,lastScale=1,savedScrollY=0,locked=false;
  const apply=()=>{image.style.transform='scale('+scale+')';value.textContent=Math.round(scale*100)+' %'};
- const close=()=>{viewer.hidden=true;document.body.style.overflow='';image.removeAttribute('src');scale=1;apply()};
- const open=source=>{image.src=source.currentSrc||source.src;image.alt=source.alt||'Photo institutionnelle IGT';scale=1;apply();viewer.hidden=false;document.body.style.overflow='hidden'};
+ const lockPage=()=>{
+  if(locked)return;
+  savedScrollY=window.scrollY||window.pageYOffset||0;
+  const body=document.body;
+  body.dataset.igtOldPosition=body.style.position||'';
+  body.dataset.igtOldTop=body.style.top||'';
+  body.dataset.igtOldWidth=body.style.width||'';
+  body.dataset.igtOldOverflow=body.style.overflow||'';
+  body.style.position='fixed';body.style.top=(-savedScrollY)+'px';body.style.width='100%';body.style.overflow='hidden';
+  locked=true;
+ };
+ const unlockPage=()=>{
+  if(!locked)return;
+  const body=document.body;
+  body.style.position=body.dataset.igtOldPosition||'';
+  body.style.top=body.dataset.igtOldTop||'';
+  body.style.width=body.dataset.igtOldWidth||'';
+  body.style.overflow=body.dataset.igtOldOverflow||'';
+  delete body.dataset.igtOldPosition;delete body.dataset.igtOldTop;delete body.dataset.igtOldWidth;delete body.dataset.igtOldOverflow;
+  locked=false;
+  window.scrollTo({top:savedScrollY,left:0,behavior:'instant'});
+  requestAnimationFrame(()=>window.scrollTo(0,savedScrollY));
+ };
+ const close=()=>{
+  viewer.hidden=true;
+  image.removeAttribute('src');image.style.transform='scale(1)';
+  scale=1;lastDistance=0;apply();
+  unlockPage();
+ };
+ const open=source=>{
+  savedScrollY=window.scrollY||window.pageYOffset||0;
+  image.src=source.currentSrc||source.src;
+  image.alt=source.alt||'Photo institutionnelle IGT';
+  scale=1;apply();lockPage();viewer.hidden=false;
+ };
  document.addEventListener('click',e=>{
   const photo=e.target.closest('#actualites #feed img.postMedia');
   if(photo){e.preventDefault();e.stopPropagation();open(photo);return}
@@ -5684,6 +5726,7 @@ document.addEventListener('click',function(e){
  viewer.addEventListener('touchstart',e=>{if(e.touches.length===2){lastDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);lastScale=scale}},{passive:true});
  viewer.addEventListener('touchmove',e=>{if(e.touches.length===2&&lastDistance){e.preventDefault();const distance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(.5,Math.min(5,lastScale*distance/lastDistance));apply()}},{passive:false});
  viewer.addEventListener('touchend',e=>{if(e.touches.length<2)lastDistance=0},{passive:true});
+ window.addEventListener('pagehide',()=>{if(!viewer.hidden)close()});
 })();
 </script></body>
 </html>
