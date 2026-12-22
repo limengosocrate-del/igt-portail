@@ -5766,7 +5766,7 @@ document.addEventListener('click',function(e){
 </style>
 <script id="igt-document-centre-v2">
 (()=>{
-const root='https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/Document-pdf/';
+const root='https://limengosocrate-del.github.io/igt-portail/assets/Document-pdf/';
 const docs=[
 {folder:'arretes',title:'Arrêtés',icon:'⚖️',files:[
 {name:"ARRÊTÉ COTISATION À L'ONEM.pdf",path:"Arretes/ARRÊTÉ COTISATION À L'ONEM.pdf"},
@@ -5829,7 +5829,7 @@ feed.addEventListener('click',e=>{const img=e.target.closest('.postMedia');if(!i
 </script>
 \n<style id="igt-news-images-final-fix">#actualites #feed .postMedia{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:560px!important;min-height:180px;object-fit:contain!important;background:#e9eef6!important;margin:0!important}#actualites #feed img.postMedia{cursor:zoom-in!important}</style>
 <script id="igt-news-image-fallback-final">
-(()=>{const fix=img=>{if(!img||img.tagName!=='IMG'||img.dataset.igtFallbackReady)return;img.dataset.igtFallbackReady='1';img.addEventListener('error',()=>{if(img.dataset.igtPagesTried)return;img.dataset.igtPagesTried='1';const name=img.src.split('/').pop().split('?')[0];if(/^(communique-officiel-jours-feries-2026-2027|mission-terrain-sensibilisation-igt-rdc)\\.jpg$/i.test(name)){img.hidden=false;img.src='https://limengosocrate-del.github.io/igt-portail/assets/images/'+name}else if(img.dataset.fallback){img.hidden=false;img.src=new URL(img.dataset.fallback,location.href).href}},true)};const start=()=>{const feed=document.getElementById('feed');if(!feed)return;feed.querySelectorAll('img.postMedia').forEach(fix);new MutationObserver(()=>feed.querySelectorAll('img.postMedia').forEach(fix)).observe(feed,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
+(()=>{const fix=img=>{if(!img||img.tagName!=='IMG'||img.dataset.igtFallbackReady)return;img.dataset.igtFallbackReady='1';img.addEventListener('error',()=>{if(img.dataset.igtPagesTried)return;img.dataset.igtPagesTried='1';const name=img.src.split('/').pop().split('?')[0];if(/^(communique-officiel-jours-feries-2026-2027|mission-terrain-sensibilisation-igt-rdc)\.jpg$/i.test(name)){img.hidden=false;img.src='https://limengosocrate-del.github.io/igt-portail/assets/images/'+name}else if(img.dataset.fallback){img.hidden=false;img.src=new URL(img.dataset.fallback,location.href).href}},true)};const start=()=>{const feed=document.getElementById('feed');if(!feed)return;feed.querySelectorAll('img.postMedia').forEach(fix);new MutationObserver(()=>feed.querySelectorAll('img.postMedia').forEach(fix)).observe(feed,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
 </script>
 </body>
 </html>
