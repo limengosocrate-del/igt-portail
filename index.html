@@ -5483,4 +5483,17 @@ document.addEventListener('click',function(e){
 })();
 </script>
 
+
+<style id="igt-final-background-and-return-cleanup-v3">
+/* Le titre du carrousel reste lisible sans voile photographique derrière son texte. */
+.igt-hero-track>.igt-hero-slide:nth-child(5):before,
+.igt-hero-track>.igt-hero-slide:nth-child(5)::before{display:none!important;background:none!important;content:none!important}
+/* Les références documentaires n'ont plus de photographie en arrière-plan. */
+#documents:after,#documents::after{display:none!important;content:none!important;background:none!important}
+#documents{background-image:none!important;background-color:#f5f7fa!important}
+/* Dans les fenêtres disposant déjà d'un bouton de retour, ne pas afficher un second bouton de fermeture. */
+.igt-menu-panel>.igt-menu-close,.igt-article-panel>.igt-article-close{display:none!important}
+.igt-menu-panel,.igt-article-panel{padding-top:22px!important}
+@media(max-width:700px){.igt-menu-panel,.igt-article-panel{padding-top:18px!important}}
+</style>
 </body></html>
