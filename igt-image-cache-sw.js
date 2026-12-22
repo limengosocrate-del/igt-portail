@@ -7,7 +7,7 @@ self.addEventListener('fetch',event=>{
  const url=new URL(req.url);
  const path=url.pathname.toLowerCase();
  const isImage=req.destination==='image'||/\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(path);
- const isNewsImage=/\\/assets\\/images\\/(?:communique-officiel-jours-feries-2026-2027|mission-terrain-sensibilisation-igt-rdc)\\.jpg$/i.test(path);
+ const isNewsImage=path.endsWith('/assets/images/communique-officiel-jours-feries-2026-2027.jpg')||path.endsWith('/assets/images/mission-terrain-sensibilisation-igt-rdc.jpg');
  if(url.origin!==self.location.origin&&!isImage)return;
  const isShell=req.mode==='navigate'&&url.origin===self.location.origin&&SHELL_PATHS.has(path);
  const isVideo=path.endsWith('/assets/videos/presentation-igt.mp4');
