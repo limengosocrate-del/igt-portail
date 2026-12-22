@@ -1,4 +1,4 @@
-const CACHE_NAME='igt-portal-assets-v7';
+const CACHE_NAME='igt-portal-assets-v8';
 const SHELL_PATHS=new Set(['/igt-portail/','/igt-portail/index.html','/igt-portail']);
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>(k.startsWith('igt-portal-images-')||k.startsWith('igt-portal-assets-'))&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})())});
@@ -16,7 +16,8 @@ self.addEventListener('fetch',event=>{
  if(!isShell&&!isImage&&!isVideo&&!isPdf&&!isMap&&!isStatic)return;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE_NAME);
-  const key=new Request(url.href,{method:'GET'});
+  const cacheUrl=isImage?new URL(url.origin+url.pathname):new URL(url.href);
+  const key=new Request(cacheUrl.href,{method:'GET'});
   const cached=await cache.match(key);
   const makePartial=(blob,headers,range)=>{
    const m=/bytes=(\d*)-(\d*)/i.exec(range||'');
@@ -42,7 +43,7 @@ self.addEventListener('fetch',event=>{
   if(cached)return cached;
   try{
    const response=await fetch(req);
-   if(response.ok&&response.status===200){try{await cache.put(key,response.clone())}catch(error){console.warn('Cache ressource indisponible',error)}}
+   if((response.ok&&response.status===200)|| (isImage&&response.type==='opaque')){try{await cache.put(key,response.clone())}catch(error){console.warn('Cache ressource indisponible',error)}}
    return response;
   }catch(error){return Response.error()}
  })());
