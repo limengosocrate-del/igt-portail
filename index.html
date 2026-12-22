@@ -42,10 +42,10 @@ html{scroll-padding-top:105px}section[id],article[id],.kicker[id]{scroll-margin-
 .tile{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}.tile:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(16,44,92,.12);border-color:#b8cce8}
 .quick a{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.quick a:after{content:"↗";position:absolute;right:16px;top:15px;color:var(--igt-red);font-size:18px;transition:transform .25s ease}.quick a:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(16,44,92,.16);border-color:var(--igt-yellow)}.quick a:hover:after{transform:translate(3px,-3px)}
 .btn,.igt-more,.igt-article-back{transition:transform .22s ease,box-shadow .22s ease,background .22s ease}.btn:hover{transform:translateY(-3px);box-shadow:0 9px 22px rgba(16,44,92,.22)}.btn:active,.igt-more:active{transform:translateY(0) scale(.98)}
-.nav .brand{padding:8px 13px;border-radius:15px;min-height:72px;background:linear-gradient(105deg,rgba(4,24,52,.88),rgba(4,24,52,.46)),url('assets/images/igt-fond.png') center 48%/cover;box-shadow:0 5px 18px rgba(7,29,60,.12)}
+.nav .brand{padding:8px 13px;border-radius:15px;min-height:72px;background:linear-gradient(105deg,rgba(4,24,52,.88),rgba(4,24,52,.46)),url('assets/images/igt-fond.png') center 48%/auto;box-shadow:0 5px 18px rgba(7,29,60,.12)}
 .nav .brand strong{color:#fff;text-shadow:0 1px 3px #0008}.nav .brand small{color:#ffe77a;font-weight:800;letter-spacing:1.2px}.nav .portal-igt-logo{filter:drop-shadow(0 2px 5px #0008)}
 .nav .links a{white-space:nowrap}.nav .links a:not(.btn){position:relative}.nav .links a:not(.btn):after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--igt-blue),var(--igt-yellow),var(--igt-red));transition:right .25s ease}.nav .links a:not(.btn):hover:after{right:0}
-#services{position:relative;isolation:isolate;background:url('assets/images/igt-fond.png') center 48%/cover fixed}
+#services{position:relative;isolation:isolate;background:url('assets/images/igt-fond.png') center 48%/auto fixed}
 #services:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(245,248,253,.96),rgba(255,255,255,.91) 58%,rgba(245,248,253,.94))}
 #services .tile{background:rgba(255,255,255,.96);backdrop-filter:blur(4px)}
 .legal-strip{margin-top:22px;padding:17px 20px;border-left:5px solid var(--igt-yellow);border-radius:0 12px 12px 0;background:linear-gradient(100deg,#eaf2ff,#fff7d4);color:#29466d;font-size:14px;line-height:1.7}
@@ -583,7 +583,7 @@ window.setTimeout(()=>window.igtFinishBoot?.(),15000);
 }
 /* Le fond extérieur de bienvenue devient identique au fond des écrans sécurisés. */
 #igt-auth-gate{
- background:linear-gradient(115deg,rgba(255,255,255,.94),rgba(239,245,253,.92)),url("assets/images/igt-fond.png") center/cover no-repeat!important;
+ background:linear-gradient(115deg,rgba(255,255,255,.94),rgba(239,245,253,.92)),url("assets/images/igt-fond.png") center/auto no-repeat!important;
 }
 /* Textes et boutons restent contrastés sur le fond clair commun. */
 #igt-auth-gate .igt-auth-gate-card h1,
@@ -2420,7 +2420,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  pointer-events:none;
  background-image:url('assets/images/igt-fond.png');
  background-position:center 42%;
- background-size:cover;
+ background-size:auto;
  background-repeat:no-repeat;
  background-attachment:fixed;
  opacity:.27;
@@ -2602,7 +2602,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  text-shadow:0 1px 3px rgba(0,0,0,.7)!important;
  background:
   linear-gradient(115deg,rgba(5,29,61,.88),rgba(10,61,99,.78)),
-  url('assets/images/igt-fond.png') center 42%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
  box-shadow:0 5px 15px rgba(5,24,49,.22)!important;
  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
 }
@@ -2626,7 +2626,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  overflow:hidden!important;
  background:
   linear-gradient(135deg,rgba(255,255,255,.94),rgba(235,244,250,.91)),
-  url('assets/images/igt-fond.png') center 42%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
  border:1px solid rgba(255,255,255,.78)!important;
  border-top:5px solid #d7b438!important;
  box-shadow:0 24px 80px rgba(0,0,0,.36)!important;
@@ -2637,7 +2637,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  inset:0;
  z-index:0;
  pointer-events:none;
- background:url('assets/images/igt-fond.png') center 42%/cover no-repeat;
+ background:url('assets/images/igt-fond.png') center 42%/auto no-repeat;
  opacity:.20;
 }
 .igt-admin-panel>*{
@@ -2668,7 +2668,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  color:#fff!important;text-decoration:none!important;
  background:
   linear-gradient(105deg,rgba(8,28,58,.88),rgba(8,48,79,.76)),
-  url('assets/images/igt-fond.png') center 43%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 43%/auto no-repeat!important;
  box-shadow:0 7px 20px rgba(3,18,40,.24)!important;
  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
 }
@@ -2733,7 +2733,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  min-height:42px!important;padding:9px 21px!important;
  border:1px solid rgba(244,208,39,.9)!important;border-radius:9px!important;
  background:linear-gradient(105deg,rgba(5,25,55,.92),rgba(8,48,83,.78)),
- url('assets/images/igt-fond.png') center 48%/cover!important;
+ url('assets/images/igt-fond.png') center 48%/auto!important;
  color:#ffe477!important;font-size:inherit!important;font-weight:800!important;
  letter-spacing:.25px!important;text-shadow:0 1px 3px rgba(0,0,0,.55)!important;
  box-shadow:0 4px 13px rgba(4,20,45,.22),inset 0 1px 0 rgba(255,255,255,.13)!important;
@@ -2743,7 +2743,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 .igt-main-nav a[data-igt-panel="contact"]:focus-visible{
  color:#fff!important;border-color:#fff0a6!important;
  background:linear-gradient(105deg,rgba(5,25,55,.82),rgba(8,48,83,.62)),
- url('assets/images/igt-fond.png') center 48%/cover!important;
+ url('assets/images/igt-fond.png') center 48%/auto!important;
  box-shadow:0 7px 20px rgba(4,20,45,.32),0 0 0 2px rgba(244,208,39,.18)!important;
  transform:translateY(-2px)!important;
 }
@@ -2772,7 +2772,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 .igt-main-nav a[data-igt-panel="contact"]:before{
  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
  background:linear-gradient(105deg,rgba(5,29,61,.64),rgba(10,61,99,.38)),
- url("assets/images/igt-fond.png") center 42%/cover no-repeat!important;
+ url("assets/images/igt-fond.png") center 42%/auto no-repeat!important;
 }
 .igt-main-nav a[data-igt-panel="contact"]:hover,
 .igt-main-nav a[data-igt-panel="contact"]:focus-visible{
@@ -2792,7 +2792,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
  background:
   linear-gradient(115deg,rgba(246,249,250,.91),rgba(238,244,246,.86)),
-  url("assets/images/igt-fond.png") center 48%/cover no-repeat!important;
+  url("assets/images/igt-fond.png") center 48%/auto no-repeat!important;
 }
 #contact.contactBand .contact-item{
  background:rgba(255,255,255,.91)!important;
@@ -2836,7 +2836,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
  background:
   linear-gradient(115deg,rgba(3,18,43,.88),rgba(5,29,61,.78)),
-  url("assets/images/igt-fond.png") center 48%/cover no-repeat!important;
+  url("assets/images/igt-fond.png") center 48%/auto no-repeat!important;
 }
 #contact.contactBand .contact-item{
  background:rgba(4,22,48,.30)!important;
@@ -2879,7 +2879,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 #contact.contactBand:before{
  content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;
  background-image:linear-gradient(115deg,rgba(3,18,43,.88),rgba(5,29,61,.78)),url("assets/images/igt-fond.png")!important;
- background-position:center,center 48%!important;background-size:cover,cover!important;background-repeat:no-repeat,no-repeat!important;
+ background-position:center,center 48%!important;background-size:auto,auto!important;background-repeat:no-repeat,no-repeat!important;
 }
 #contact.contactBand:after{content:none!important;display:none!important;background:none!important}
 #contact.contactBand .kicker{color:#f4d027!important;font-weight:900!important;text-shadow:0 2px 5px rgba(0,0,0,.65)!important}
@@ -2890,7 +2890,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 /* Arbre plus visible et contenu Contact avec un léger effet de panneau flottant. */
 #contact.contactBand:before{
  background-image:linear-gradient(115deg,rgba(3,18,43,.43),rgba(5,29,61,.30)),url("assets/images/igt-fond.png")!important;
- background-position:center,center 48%!important;background-size:cover,cover!important;background-repeat:no-repeat,no-repeat!important;
+ background-position:center,center 48%!important;background-size:auto,auto!important;background-repeat:no-repeat,no-repeat!important;
 }
 #contact.contactBand .contact-wrap{
  position:relative!important;z-index:1!important;
@@ -3142,7 +3142,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 .igt-user-captcha{padding:11px;border-radius:8px;background:#f2f6fb;color:#173b70;font-size:13px}
 .igt-user-message{padding:12px 0;border-bottom:1px solid #edf1f6}.igt-user-message strong{display:block;color:#123d68;font-size:13px}.igt-user-message p{margin:4px 0;color:#42516a;font-size:13px;white-space:pre-wrap;line-height:1.6}.igt-user-message small{color:#8995a6;font-size:10px}
 .igt-user-inbox-list{max-height:45vh;overflow:auto;margin-bottom:12px}
-#igt-auth-gate{position:fixed;inset:0;z-index:19000;display:grid;place-items:center;padding:18px;background:linear-gradient(140deg,#071b39f5,#123d70f0),url('assets/images/igt-fond.png') center/cover;color:#fff}
+#igt-auth-gate{position:fixed;inset:0;z-index:19000;display:grid;place-items:center;padding:18px;background:linear-gradient(140deg,#071b39f5,#123d70f0),url('assets/images/igt-fond.png') center/auto;color:#fff}
 #igt-auth-gate[hidden]{display:none}
 .igt-auth-gate-card{width:min(520px,100%);padding:30px;border:1px solid #ffffff55;border-radius:18px;background:rgba(4,24,52,.78);backdrop-filter:blur(12px);box-shadow:0 24px 70px #0006;text-align:center}
 .igt-auth-gate-card img{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:50%;padding:5px}
@@ -3154,7 +3154,7 @@ footer.igt-footer>.wrap{width:100%!important;max-width:none!important;margin:0!i
 @media(max-width:700px){.igt-user-controls{gap:5px;margin-left:5px}.igt-user-icon-btn{min-height:38px;padding:7px 9px;font-size:11px}.igt-user-form{grid-template-columns:1fr}.igt-user-form .full{grid-column:auto}.igt-auth-gate-card{padding:22px 17px}.igt-auth-gate-card h1{font-size:22px}.igt-user-card{padding:18px 14px}.igt-main-nav{flex-wrap:wrap;justify-content:center}}
 /* Messagerie utilisateur : décor institutionnel inspiré du fleuve Congo et de sa forêt riveraine */
 #igt-user-inbox .igt-user-card{
- background:linear-gradient(135deg,rgba(5,28,57,.88),rgba(10,67,82,.78)),url('assets/images/igt-fond.png') center/cover fixed;
+ background:linear-gradient(135deg,rgba(5,28,57,.88),rgba(10,67,82,.78)),url('assets/images/igt-fond.png') center/auto fixed;
  border:1px solid rgba(255,255,255,.42);border-top:5px solid #f3cd27;color:#fff;
 }
 #igt-user-inbox .igt-user-card h2{color:#fff}
@@ -3633,11 +3633,11 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
  .igt-country-title,.igt-ministry-line,.igt-identity-copy h1,.igt-main-nav a{color:#102448!important}
 }
 </style><style id="igt-service-request-history-and-background-v1">
-.igt-services-shortcuts .quick a[data-igt-request]{position:relative;isolation:isolate;overflow:hidden;min-height:142px;border-color:rgba(255,255,255,.72);background:linear-gradient(135deg,rgba(255,255,255,.91),rgba(235,243,252,.82)),url('assets/images/igt-fond.png') center/cover no-repeat;transition:transform .18s,box-shadow .18s}
+.igt-services-shortcuts .quick a[data-igt-request]{position:relative;isolation:isolate;overflow:hidden;min-height:142px;border-color:rgba(255,255,255,.72);background:linear-gradient(135deg,rgba(255,255,255,.91),rgba(235,243,252,.82)),url('assets/images/igt-fond.png') center/auto no-repeat;transition:transform .18s,box-shadow .18s}
 .igt-services-shortcuts .quick a[data-igt-request]:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(16,44,92,.18)}
-.service-tile{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(238,244,251,.86)),url('assets/images/igt-fond.png') center/cover no-repeat}
-#igt-user-mail{background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(233,241,251,.82)),url('assets/images/igt-fond.png') center/cover no-repeat}
-#igt-user-inbox .igt-user-card{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(235,243,252,.88)),url('assets/images/igt-fond.png') center/cover no-repeat;border-top-color:#f3cd27}
+.service-tile{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(238,244,251,.86)),url('assets/images/igt-fond.png') center/auto no-repeat}
+#igt-user-mail{background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(233,241,251,.82)),url('assets/images/igt-fond.png') center/auto no-repeat}
+#igt-user-inbox .igt-user-card{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(235,243,252,.88)),url('assets/images/igt-fond.png') center/auto no-repeat;border-top-color:#f3cd27}
 .igt-user-request-history{padding:16px;margin:0 0 12px;border:1px solid rgba(29,86,165,.18);border-radius:12px;background:rgba(255,255,255,.83)}
 .igt-user-history-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .igt-user-history-status{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf1fb;color:#174b91;font-size:11px;font-weight:900}
@@ -3662,9 +3662,9 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 #igt-menu-content #requestPanel:after{pointer-events:none!important}
 #igt-menu-overlay .igt-menu-back{position:relative!important;z-index:5!important;display:inline-flex!important}
 /* Le même paysage utilisé derrière les fenêtres « En savoir plus ». */
-#igt-user-mail{background-image:linear-gradient(rgba(255,255,255,.82),rgba(235,243,252,.78)),url('assets/images/igt-fond.png')!important;background-size:cover!important;background-position:center 42%!important;background-repeat:no-repeat!important}
+#igt-user-mail{background-image:linear-gradient(rgba(255,255,255,.82),rgba(235,243,252,.78)),url('assets/images/igt-fond.png')!important;background-size:auto!important;background-position:center 42%!important;background-repeat:no-repeat!important}
 #actualites{position:relative!important;isolation:isolate!important}
-#actualites:after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;border-radius:inherit!important;background-image:url('assets/images/igt-fond.png')!important;background-size:cover!important;background-position:center 42%!important;background-repeat:no-repeat!important;background-attachment:fixed!important;opacity:.27!important}
+#actualites:after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;border-radius:inherit!important;background-image:url('assets/images/igt-fond.png')!important;background-size:auto!important;background-position:center 42%!important;background-repeat:no-repeat!important;background-attachment:fixed!important;opacity:.27!important}
 #actualites>.wrap{position:relative!important;z-index:1!important}
 @media(max-width:700px){#actualites:after{background-position:center center!important;background-attachment:scroll!important}#igt-menu-overlay .igt-menu-panel{width:calc(100% - 14px)!important;max-height:95vh!important;padding:14px!important}}
 </style>
@@ -4200,13 +4200,13 @@ body{overflow-x:hidden!important}
 #igt-auth-gate{
  background:
   linear-gradient(120deg,rgba(4,20,45,.82),rgba(8,48,79,.68)),
-  url('assets/images/igt-fond.png') center 42%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
 }
 #igt-auth-gate .igt-auth-gate-card{
  position:relative;isolation:isolate;overflow:hidden;
  background:
   linear-gradient(115deg,rgba(5,29,61,.88),rgba(10,61,99,.76)),
-  url('assets/images/igt-fond.png') center 42%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
  border:1px solid rgba(244,208,39,.72)!important;
  box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)!important;
 }
@@ -4222,7 +4222,7 @@ body{overflow-x:hidden!important}
  position:relative;isolation:isolate;overflow:hidden;
  background:
   linear-gradient(115deg,rgba(5,29,61,.91),rgba(10,61,99,.84)),
-  url('assets/images/igt-fond.png') center 42%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
  border:1px solid rgba(244,208,39,.72)!important;
  border-top:5px solid #d7b438!important;
  box-shadow:0 24px 80px rgba(0,0,0,.42)!important;
@@ -4255,12 +4255,12 @@ body{overflow-x:hidden!important}
 #igt-auth-gate{
  background:
   linear-gradient(120deg,rgba(4,20,45,.48),rgba(8,48,79,.32)),
-  url('assets/images/igt-fond.png') center 42%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
 }
 #igt-auth-gate .igt-auth-gate-card{
  background:
   linear-gradient(115deg,rgba(5,29,61,.40),rgba(10,61,99,.28)),
-  url('assets/images/igt-fond.png') center 42%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
 }
 /* Suppression complète de l’illustration arborée : la photographie reste seule. */
 #igt-auth-gate .igt-auth-gate-card:after{content:none!important;display:none!important;}
@@ -4269,7 +4269,7 @@ body{overflow-x:hidden!important}
 #igt-user-auth-modal .igt-user-card{
  background:
   linear-gradient(115deg,rgba(5,29,61,.38),rgba(10,61,99,.28)),
-  url('assets/images/igt-fond.png') center 42%/cover no-repeat!important;
+  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
 }
 #igt-user-auth-modal .igt-user-card>h2,
 #igt-user-auth-modal .igt-user-card>p,
