@@ -4892,7 +4892,7 @@ html,body{margin-bottom:0!important;padding-bottom:0!important}
    if(newsletter)grid.appendChild(newsletter);
  }
  const returnButton=document.querySelector('.igt-menu-close');
- if(returnButton){returnButton.textContent='← Retour aux services';returnButton.setAttribute('aria-label','Retour aux services');}
+ if(returnButton){returnButton.textContent='Fermer';returnButton.setAttribute('aria-label','Fermer');returnButton.setAttribute('title','Fermer');}
  document.querySelectorAll('#igt-acces-rapide .igt-resource-close').forEach(button=>button.remove());
 })();
 </script>
@@ -5535,6 +5535,52 @@ document.addEventListener('click',function(e){
  background-image:none!important
 }
 #igt-article-content [style*="background"]{background-image:none!important}
+</style>
+
+
+<style id="igt-uniform-close-buttons-v5">
+/* Un seul modèle pour toutes les commandes de fermeture du portail IGT. */
+.igt-menu-close,.igt-article-close,.igt-user-close,.igt-search-close,
+.igt-detail-close,.igt-photo-viewer-close,.igt-comments-close,
+.igt-menu-back,.igt-article-back,.igt-resource-close,
+.igt-admin-return-menu{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;min-width:96px!important;min-height:42px!important;height:42px!important;
+ padding:0 16px!important;border:1px solid rgba(255,255,255,.48)!important;
+ border-radius:7px!important;background:#123d70!important;color:#fff!important;
+ font-family:inherit!important;font-size:14px!important;font-weight:800!important;
+ line-height:1.15!important;text-align:center!important;text-decoration:none!important;
+ text-shadow:none!important;box-shadow:0 3px 9px rgba(8,35,70,.16)!important;
+ cursor:pointer!important;white-space:nowrap!important;transform:none!important
+}
+.igt-menu-close:hover,.igt-article-close:hover,.igt-user-close:hover,
+.igt-search-close:hover,.igt-detail-close:hover,.igt-photo-viewer-close:hover,
+.igt-comments-close:hover,.igt-menu-back:hover,.igt-article-back:hover,
+.igt-resource-close:hover,.igt-admin-return-menu:hover{
+ background:#1b518b!important;color:#fff!important;filter:none!important;
+ transform:translateY(-1px)!important
+}
+.igt-menu-close:focus-visible,.igt-article-close:focus-visible,.igt-user-close:focus-visible,
+.igt-search-close:focus-visible,.igt-detail-close:focus-visible,
+.igt-photo-viewer-close:focus-visible,.igt-comments-close:focus-visible,
+.igt-menu-back:focus-visible,.igt-article-back:focus-visible,
+.igt-resource-close:focus-visible,.igt-admin-return-menu:focus-visible{
+ outline:3px solid #e6c83b!important;outline-offset:3px!important
+}
+/* Le bouton principal ferme/revient selon la navigation, sans libellé « Retour aux services ». */
+.igt-menu-panel>.igt-menu-close{
+ position:relative!important;top:auto!important;float:none!important;align-self:flex-start!important;
+ margin:14px 0 16px!important;border-radius:7px!important
+}
+.igt-article-panel>.igt-article-close{
+ position:sticky!important;top:8px!important;float:right!important;z-index:30!important;
+ width:auto!important;min-width:96px!important;height:42px!important;border-radius:7px!important;
+ font-size:14px!important
+}
+.igt-resource-close{position:absolute!important;top:12px!important;right:12px!important}
+@media(max-width:700px){
+ .igt-menu-panel>.igt-menu-close{margin:12px 0 14px!important}
+}
 </style>
 
 </body>
