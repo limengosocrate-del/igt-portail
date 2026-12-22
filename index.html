@@ -5714,22 +5714,32 @@ window.igtRenderDocuments=render;
 <script id="igt-news-image-fallback-final">
 (()=>{const fix=img=>{if(!img||img.tagName!=='IMG'||img.dataset.igtFallbackReady)return;img.dataset.igtFallbackReady='1';img.addEventListener('error',()=>{if(img.dataset.igtPagesTried)return;img.dataset.igtPagesTried='1';const name=img.src.split('/').pop().split('?')[0];if(/^(communique-officiel-jours-feries-2026-2027|mission-terrain-sensibilisation-igt-rdc)\.jpg$/i.test(name)){img.hidden=false;img.src='https://limengosocrate-del.github.io/igt-portail/assets/images/'+name}else if(img.dataset.fallback){img.hidden=false;img.src=new URL(img.dataset.fallback,location.href).href}},true)};const start=()=>{const feed=document.getElementById('feed');if(!feed)return;feed.querySelectorAll('img.postMedia').forEach(fix);new MutationObserver(()=>feed.querySelectorAll('img.postMedia').forEach(fix)).observe(feed,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
 </script>
-<script id="igt-page-position-persistence-v1">
+<script id="igt-page-position-persistence-v2">
 (()=>{
-const KEY='igt_portal_last_position_v1';
+const KEY='igt_portal_last_position_v2';
 try{history.scrollRestoration='manual'}catch(e){}
+let saved=null;
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({x:window.scrollX||0,y:window.scrollY||0,hash:location.hash||''}))}catch(e){}};
+const restore=()=>{
+if(!saved)return;
+if(saved.hash&&location.hash!==saved.hash){try{history.replaceState(null,'',location.pathname+location.search+saved.hash)}catch(e){}}
+const x=Math.max(0,Number(saved.x)||0),y=Math.max(0,Number(saved.y)||0);
+window.scrollTo(x,y);
+};
+window.addEventListener('scroll',save,{passive:true});
 window.addEventListener('pagehide',save);
 window.addEventListener('beforeunload',save);
-window.addEventListener('load',()=>{
-try{
-const raw=sessionStorage.getItem(KEY);if(!raw)return;
-const p=JSON.parse(raw);sessionStorage.removeItem(KEY);
-if(p.hash&&location.hash!==p.hash)history.replaceState(null,'',location.pathname+location.search+p.hash);
-requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo({left:Number(p.x)||0,top:Number(p.y)||0,behavior:'instant'})));
-}catch(e){}
-});
-window.addEventListener('scroll',()=>{try{sessionStorage.setItem(KEY,JSON.stringify({x:window.scrollX||0,y:window.scrollY||0,hash:location.hash||''}))}catch(e){}},{passive:true});
+const loadSaved=()=>{
+try{const raw=sessionStorage.getItem(KEY);if(raw)saved=JSON.parse(raw)}catch(e){}
+if(!saved)return;
+requestAnimationFrame(()=>{restore();requestAnimationFrame(restore)});
+setTimeout(restore,150);
+setTimeout(restore,500);
+setTimeout(restore,1000);
+setTimeout(()=>{try{sessionStorage.removeItem(KEY)}catch(e){}saved=null},1200);
+};
+if(document.readyState==='complete')loadSaved();
+else window.addEventListener('load',loadSaved,{once:true});
 })();
 </script></body>
 </html>
