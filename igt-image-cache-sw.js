@@ -1,13 +1,14 @@
-const CACHE_NAME='igt-portal-assets-v6';
+const CACHE_NAME='igt-portal-assets-v7';
 const SHELL_PATHS=new Set(['/igt-portail/','/igt-portail/index.html','/igt-portail']);
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>(k.startsWith('igt-portal-images-')||k.startsWith('igt-portal-assets-'))&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})())});
 self.addEventListener('fetch',event=>{
  const req=event.request;if(req.method!=='GET')return;
- const url=new URL(req.url);if(url.origin!==self.location.origin)return;
+ const url=new URL(req.url);
  const path=url.pathname.toLowerCase();
- const isShell=req.mode==='navigate'&&SHELL_PATHS.has(path);
- const isImage=req.destination==='image'||/\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(path);
+ const isImage=req.destination==='image'||/\\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(path);
+ if(url.origin!==self.location.origin&&!isImage)return;
+ const isShell=req.mode==='navigate'&&url.origin===self.location.origin&&SHELL_PATHS.has(path);
  const isVideo=path.endsWith('/assets/videos/presentation-igt.mp4');
  const isPdf=/\/assets\/document-pdf\/.*\.pdf$/i.test(url.pathname);
  const isMap=path.endsWith('/assets/igt-rdc-map.webp.b64');
@@ -15,7 +16,7 @@ self.addEventListener('fetch',event=>{
  if(!isShell&&!isImage&&!isVideo&&!isPdf&&!isMap&&!isStatic)return;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE_NAME);
-  const key=new Request(url.origin+url.pathname,{method:'GET'});
+  const key=new Request(url.href,{method:'GET'});
   const cached=await cache.match(key);
   const makePartial=(blob,headers,range)=>{
    const m=/bytes=(\d*)-(\d*)/i.exec(range||'');
