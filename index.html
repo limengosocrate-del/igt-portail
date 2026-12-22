@@ -1584,7 +1584,7 @@ body #couverture-territoriale{
 <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
 <meta name="color-scheme" content="light"><style id="igt-social-feedback-v2">
 .igt-reaction-circle,.igt-post-action,.comment-like,.comment-reply{transition:background-color .16s ease,color .16s ease,transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease}
-.igt-reaction-circle.is-liked,.igt-post-action.is-liked{color:#1877f2!important;background:#e7f0ff!important}
+.igt-reaction-circle.is-liked,.igt-post-action.is-liked,.igt-post-action.is-shared{color:#1877f2!important;background:#e7f0ff!important}
 .igt-reaction-circle[aria-pressed=true],.igt-post-action[aria-pressed=true]{color:#1877f2!important}
 .igt-tap{animation:igtTapPop .34s cubic-bezier(.2,.8,.2,1)}
 .igt-share-pulse{animation:igtSharePulse .38s ease}
@@ -2015,6 +2015,7 @@ function igtPaintReaction(id,state){
 async function togglePostReaction(id,reaction){
  if(!['👍','👎'].includes(reaction))return;
  const state=igtSocialPending[id]||(igtSocialPending[id]={reaction:null,likes:igtCount('[data-likes="'+id+'"]'),dislikes:igtCount('[data-dislikes="'+id+'"]'),shares:igtCount('[data-shares="'+id+'"]')});
+ const revision=state.revision=(state.revision||0)+1;
  const previous=state.reaction,next=previous===reaction?previous:reaction;
  if(previous!==next){
   if(previous==='👍')state.likes=Math.max(0,state.likes-1);
@@ -2030,7 +2031,7 @@ async function togglePostReaction(id,reaction){
  state.queue=prior.catch(()=>{}).then(async()=>{
   const {data,error}=await db.rpc('igt_toggle_post_reaction',{p_post_id:id,p_visitor_id:igtVisitorId(),p_reaction:reaction});
   if(error)throw error;
-  if(data){
+  if(data&&state.revision===revision){
    state.reaction=data.reaction||state.reaction;
    state.likes=Number(data.likes??data.counts?.['👍']??state.likes);
    state.dislikes=Number(data.dislikes??data.counts?.['👎']??state.dislikes);
@@ -2039,7 +2040,7 @@ async function togglePostReaction(id,reaction){
   }
  }).catch(err=>{
   console.error('Réaction non enregistrée',err);
-  loadPostEngagement(id).catch(()=>{});
+  if(state.revision===revision)loadPostEngagement(id).catch(()=>{});
  });
 }
 async function sharePost(id,title){
@@ -2052,7 +2053,7 @@ async function sharePost(id,title){
   else if(navigator.clipboard?.writeText)action=navigator.clipboard.writeText(url.href).then(()=>toastUser('Lien de la publication copié. Vous pouvez le partager.'));
   else{window.open('https://wa.me/?text='+encodeURIComponent(shareData.text+' '+url.href),'_blank','noopener,noreferrer');action=Promise.resolve();}
   await action;
-  igtAnimate(button,'share');
+  igtAnimate(button,'share');button?.classList.add('is-shared');
   const state=igtSocialPending[id]||(igtSocialPending[id]={shares:igtCount('[data-shares="'+id+'"]')});
   // Feedback immédiat, puis synchronisation avec le compteur IP côté serveur.
   state.shares=Number(state.shares??igtCount('[data-shares="'+id+'"]'))+1;
@@ -2064,7 +2065,7 @@ async function sharePost(id,title){
  }catch(err){
   if(err?.name==='AbortError')return;
   console.error('Partage externe indisponible',err);
-  try{await navigator.clipboard.writeText(url.href);toastUser('Lien copié. Vous pouvez le partager.');igtAnimate(button,'share');}
+  try{await navigator.clipboard.writeText(url.href);toastUser('Lien copié. Vous pouvez le partager.');igtAnimate(button,'share');button?.classList.add('is-shared');}
   catch{alert('Copiez ce lien pour partager la publication : '+url.href)}
  }
 }
