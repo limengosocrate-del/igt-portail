@@ -5798,16 +5798,15 @@ const title=document.getElementById('igt-menu-title');if(title)title.textContent
 function ensureViewer(){
 if(document.getElementById('igt-pdf-viewer'))return;
 const v=document.createElement('div');v.className='igt-pdf-viewer';v.id='igt-pdf-viewer';v.hidden=true;
-v.innerHTML='<div class="igt-pdf-toolbar"><button type="button" class="igt-pdf-back" id="igt-pdf-back">← Retour aux documents</button><strong id="igt-pdf-title">Document PDF</strong><a id="igt-pdf-download" download>Télécharger</a><button type="button" id="igt-pdf-close">Fermer ✕</button></div><iframe class="igt-pdf-frame" id="igt-pdf-frame" title="Lecteur de document PDF" loading="eager" allow="fullscreen"></iframe>';
+v.innerHTML='<div class="igt-pdf-toolbar"><button type="button" class="igt-pdf-back" id="igt-pdf-back">← Retour aux documents</button><strong id="igt-pdf-title">Document PDF</strong><a id="igt-pdf-download" download>Télécharger</a></div><iframe class="igt-pdf-frame" id="igt-pdf-frame" title="Lecteur de document PDF" loading="eager" allow="fullscreen"></iframe>';
 document.body.append(v);
 v.querySelector('#igt-pdf-back').addEventListener('click',()=>{v.hidden=true;v.querySelector('iframe').src='about:blank';if(currentFolder)renderFolder(currentFolder)});
-v.querySelector('#igt-pdf-close').addEventListener('click',()=>{v.hidden=true;v.querySelector('iframe').src='about:blank';renderHome()});
 }
 function openPdf(path){
 const d=docs.find(x=>x.files.some(f=>f.path===path));const file=d?.files.find(f=>f.path===path);if(!file)return;
 ensureViewer();const v=document.getElementById('igt-pdf-viewer'),src=url(file);
 v.querySelector('#igt-pdf-title').textContent=file.name;v.querySelector('#igt-pdf-download').href=src;v.querySelector('#igt-pdf-download').download=file.name;
-v.hidden=false;v.querySelector('iframe').src=src+'#toolbar=1&navpanes=0&view=FitH';
+v.hidden=false;v.querySelector('iframe').src='https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(src);
 }
 document.addEventListener('click',e=>{
 const nav=e.target.closest('a[href="#documents"],[data-igt-panel="documents"]');
