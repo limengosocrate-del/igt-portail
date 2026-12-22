@@ -4508,7 +4508,7 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 @media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
 </style>
 <script id="igt-image-cache-registration">
-(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=8',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
+(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=9',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
 </script>
 <style id="igt-presentation-video-style">
 /* Vidéo pleine largeur, collée à la signature institutionnelle, sans recadrage */
@@ -4817,499 +4817,46 @@ html,body{margin-bottom:0!important;padding-bottom:0!important}
 (()=>{const clean=()=>{const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const remove=[];while(walker.nextNode()){const n=walker.currentNode;if(/^\s*(?:\/n|\\n)\s*$/.test(n.nodeValue||''))remove.push(n)}remove.forEach(n=>n.remove())};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true})})();
 </script>
 
-<style id="igt-portal-bottom-watermark-scroll">
-/* Signature institutionnelle discrète en filigrane au bas du portail */
-html,body{min-height:100%;overflow-y:auto!important}
-body{overflow-x:hidden!important}
-.igt-portal-bottom-watermark{
- position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
- min-height:190px;padding:34px 22px;overflow:hidden;text-align:center;
- background:linear-gradient(180deg,#eef3f9 0%,#e4ebf4 100%);
- border-top:1px solid rgba(18,61,104,.10);
-}
-.igt-portal-bottom-watermark:before{
- content:"IGT";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-54%);
- color:rgba(18,61,104,.055);font:900 clamp(100px,22vw,230px)/1 Arial,sans-serif;
- letter-spacing:.08em;white-space:nowrap;pointer-events:none;
-}
-.igt-portal-watermark-inner{width:min(900px,100%);display:grid;gap:9px}
-.igt-portal-watermark-inner strong{
- color:#123d68;font:900 clamp(17px,2.6vw,25px)/1.3 'DM Sans',Arial,sans-serif;
- text-shadow:0 2px 5px rgba(18,61,104,.12);
-}
-.igt-portal-watermark-inner span{
- color:#52647a;font-size:13px;line-height:1.7;font-weight:600;
-}
-#igt-auth-gate{overflow-y:auto;overscroll-behavior:contain}
-@media(max-width:600px){.igt-portal-bottom-watermark{min-height:165px;padding:28px 18px}}
-</style>
-
-<style id="igt-auth-reuse-en-savoir-plus-photo">
-/* Même photographie de fond que les fiches « En savoir plus » : aucun visuel ajouté. */
-#igt-auth-gate{
- background:
-  linear-gradient(120deg,rgba(4,20,45,.82),rgba(8,48,79,.68)),
-  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
-}
-#igt-auth-gate .igt-auth-gate-card{
- position:relative;isolation:isolate;overflow:hidden;
- background:
-  linear-gradient(115deg,rgba(5,29,61,.88),rgba(10,61,99,.76)),
-  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
- border:1px solid rgba(244,208,39,.72)!important;
- box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)!important;
-}
-#igt-auth-gate .igt-auth-gate-card h1{
- color:#fff!important;font-weight:900!important;
- text-shadow:0 3px 10px rgba(0,0,0,.9),0 0 16px rgba(244,208,39,.24)!important;
-}
-#igt-auth-gate .igt-auth-gate-card>p{
- color:#fff!important;font-weight:700!important;line-height:1.65;
- text-shadow:0 2px 7px rgba(0,0,0,.95)!important;
-}
-#igt-user-auth-modal .igt-user-card{
- position:relative;isolation:isolate;overflow:hidden;
- background:
-  linear-gradient(115deg,rgba(5,29,61,.91),rgba(10,61,99,.84)),
-  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
- border:1px solid rgba(244,208,39,.72)!important;
- border-top:5px solid #d7b438!important;
- box-shadow:0 24px 80px rgba(0,0,0,.42)!important;
-}
-#igt-user-auth-modal .igt-user-card>h2{color:#fff!important;text-shadow:0 2px 7px rgba(0,0,0,.85)!important}
-#igt-user-auth-modal .igt-user-card>p{
- color:#fff!important;background:rgba(4,22,48,.48)!important;
- border-left:4px solid #f3cd27!important;text-shadow:0 1px 4px rgba(0,0,0,.55)!important;
-}
-#igt-user-auth-modal .igt-user-card label,
-#igt-user-auth-modal .igt-user-card .igt-auth-label{color:#fff!important;text-shadow:0 1px 3px #0008}
-@media(max-width:600px){
- #igt-auth-gate{background-attachment:scroll!important}
- #igt-auth-gate .igt-auth-gate-card,
- #igt-user-auth-modal .igt-user-card{background-position:center 42%!important;background-size:cover!important}
-}
-</style>
 
 
-<style id="igt-auth-tree-photo-visibility">
-/* Ajustement demandé : photo visible, sans illustration d’arbre superposée. */
-/* Le texte d'information reste directement sur la photo, sans cartouche bleu nuit. */
-#igt-user-auth-modal .igt-user-card>p{
- background:transparent!important;
- border-left:0!important;
- padding-left:0!important;
- box-shadow:none!important;
-}
-/* Réduire le voile bleu pour laisser apparaître le fond photographique. */
-#igt-auth-gate{
- background:
-  linear-gradient(120deg,rgba(4,20,45,.48),rgba(8,48,79,.32)),
-  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
-}
-#igt-auth-gate .igt-auth-gate-card{
- background:
-  linear-gradient(115deg,rgba(5,29,61,.40),rgba(10,61,99,.28)),
-  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
-}
-/* Suppression complète de l’illustration arborée : la photographie reste seule. */
-#igt-auth-gate .igt-auth-gate-card:after{content:none!important;display:none!important;}
-#igt-auth-gate .igt-auth-gate-card>*{position:relative;z-index:1}
-/* Connexion et création de compte : photo de fond sans motif arboré. */
-#igt-user-auth-modal .igt-user-card{
- background:
-  linear-gradient(115deg,rgba(5,29,61,.38),rgba(10,61,99,.28)),
-  url('assets/images/igt-fond.png') center 42%/auto no-repeat!important;
-}
-#igt-user-auth-modal .igt-user-card>h2,
-#igt-user-auth-modal .igt-user-card>p,
-#igt-user-auth-modal .igt-user-card label,
-#igt-user-auth-modal .igt-user-card .igt-auth-label{
- color:#fff!important;text-shadow:0 2px 6px rgba(0,0,0,.9)!important;
-}
-@media(max-width:600px){#igt-auth-gate .igt-auth-gate-card:after{display:none!important}}
-</style>
 
 
-<style id="igt-portal-user-settings-online-v2">
-/* Liens de connexion : blanc cassé pour rester lisibles sur la photographie. */
-#igt-user-auth-modal .igt-user-switch,
-#igt-user-auth-modal .igt-user-switch span,
-#igt-user-auth-modal .igt-user-link{color:#f4f0e8!important}
-#igt-user-auth-modal .igt-user-link:hover{color:#f3cd27!important}
-#igt-user-register-form button[type="submit"]{background:#07549a!important;color:#fff!important;border:1px solid #0b67ad!important;box-shadow:0 6px 16px rgba(4,35,75,.28)!important;font-weight:900!important}
-#igt-user-register-form button[type="submit"]:hover{background:#06447f!important}
-#igt-user-settings-modal .igt-settings-card{background:#fff!important;color:#17243a!important;border-top:5px solid #f3cd27}
-#igt-user-settings-modal .igt-settings-card h2{color:#102c5c!important;text-shadow:none!important}
-#igt-user-settings-modal .igt-settings-card>p{background:transparent!important;color:#64748b!important;border:0!important;text-shadow:none!important}
-.igt-settings-option{display:flex!important;align-items:flex-start;gap:12px;padding:15px;border:1px solid #dbe4ef;border-radius:10px;background:#f6f9fd;color:#173b70!important}
-.igt-settings-option input{width:20px!important;height:20px!important;flex:0 0 20px;margin:2px 0 0;accent-color:#07549a}
-.igt-settings-option span{display:grid;gap:4px}.igt-settings-option strong{color:#123d68;font-size:14px}.igt-settings-option small{color:#617187;font-size:12px;line-height:1.5}
-.igt-settings-primary,.igt-settings-secondary{display:block;width:100%;margin-top:12px;padding:12px 14px;border-radius:8px;font-weight:800;cursor:pointer}
-.igt-settings-primary{border:1px solid #07549a;background:#07549a;color:#fff}
-.igt-settings-secondary{border:1px solid #d3b43b;background:#fff9e5;color:#123d68}
-#igt-user-settings-open[hidden]{display:none!important}
-@media(max-width:600px){.igt-user-controls{gap:5px;margin-left:4px}.igt-user-icon-btn{padding:7px 9px;font-size:11px}}
-</style>
 
 
-<style id="igt-cloudflare-turnstile-style">
-.igt-turnstile-wrap{display:grid;gap:7px;justify-items:start;padding:13px 14px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(5,29,61,.38)}
-.igt-turnstile-label{color:#fff;font-size:13px;font-weight:900}
-.igt-turnstile-help{color:#edf4ff;font-size:11px;line-height:1.5}
-#igt-turnstile-widget{min-height:65px;max-width:100%;overflow:hidden}
-</style>
-<style id="igt-register-validation-professional">
-/* Bouton principal de validation du formulaire d’inscription */
-#igt-user-register-form .igt-register-validate-btn{
- display:flex!important;align-items:center;justify-content:center;gap:10px;
- width:100%;min-height:54px;margin-top:18px;padding:14px 20px;
- border:1px solid #0b67ad!important;border-radius:11px!important;
- background:linear-gradient(135deg,#07549a,#123d78)!important;
- color:#fff!important;font-size:15px!important;font-weight:900!important;
- letter-spacing:.15px;box-shadow:0 8px 20px rgba(5,55,105,.30)!important;
- cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;
-}
-#igt-user-register-form .igt-register-validate-btn span{
- display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;
- border-radius:50%;background:#fff;color:#07549a;font-size:17px;font-weight:900;
-}
-#igt-user-register-form .igt-register-validate-btn:hover:not(:disabled){
- transform:translateY(-2px);filter:brightness(1.08);
- box-shadow:0 12px 25px rgba(5,55,105,.38)!important;
-}
-#igt-user-register-form .igt-register-validate-btn:disabled{
- opacity:.72;cursor:wait;transform:none;
-}
-#igt-user-register-form .igt-user-captcha{margin-bottom:4px}
-/* Libellé institutionnel du ministère : bleu foncé, lisible sur le bandeau de connexion. */
-.igt-gate-institution-name small{display:inline-block;width:max-content;max-width:100%;padding:4px 7px;border-radius:4px;background:rgba(255,255,255,.92);color:#102c5c!important;font-weight:900!important;letter-spacing:.55px!important;}
-</style>
 
 
-<style id="igt-portal-mobile-register-and-institutional-home-v3">
-/* Accueil institutionnel : emblème à gauche, identité officielle à droite. */
-#igt-auth-gate .igt-auth-gate-card{
- width:min(850px,100%);padding:clamp(23px,4vw,42px);
- text-align:center;overflow:hidden;
-}
-.igt-gate-institution{
- display:flex;align-items:center;justify-content:center;gap:22px;
- width:min(620px,100%);margin:0 auto 20px;text-align:left;
-}
-.igt-gate-institution img{
- display:block;width:clamp(82px,12vw,116px);height:clamp(82px,12vw,116px);
- flex:0 0 auto;object-fit:contain;padding:7px;border-radius:50%;
- background:#fff;box-shadow:0 5px 18px rgba(0,0,0,.24);
-}
-.igt-gate-institution-name{display:grid;gap:6px;min-width:0}
-.igt-gate-institution-name span{
- color:#ffe477;font-size:clamp(10px,1.5vw,13px);font-weight:900;
- letter-spacing:1.5px;line-height:1.4;
-}
-.igt-gate-institution-name strong{
- color:#fff;font-size:clamp(15px,2.2vw,21px);font-weight:900;
- line-height:1.25;letter-spacing:.35px;
-}
-.igt-gate-institution-name small{
- color:#e6eefb;font-size:11px;font-weight:700;letter-spacing:1.2px;
-}
-.igt-gate-divider{
- width:min(620px,100%);height:2px;margin:0 auto 21px;
- background:linear-gradient(90deg,transparent,#f3cd27,transparent);
-}
-#igt-auth-gate .igt-auth-gate-card h1{
- max-width:720px;margin:0 auto 10px;font-size:clamp(23px,3vw,32px);
- line-height:1.2;
-}
-#igt-auth-gate .igt-auth-gate-card .igt-gate-intro{
- max-width:650px;margin:0 auto 17px;font-size:14px;line-height:1.7;
-}
-.igt-gate-objective{
- max-width:650px;margin:0 auto;padding:14px 18px;
- border:1px solid rgba(255,255,255,.28);border-left:4px solid #f3cd27;
- border-radius:10px;background:rgba(4,25,52,.34);text-align:left;
-}
-.igt-gate-objective strong{display:block;color:#ffe477;font-size:13px;font-weight:900;margin-bottom:4px}
-.igt-gate-objective p{margin:0!important;color:#fff!important;font-size:13px;line-height:1.65}
-#igt-auth-gate .igt-auth-gate-actions{max-width:480px;margin:21px auto 0}
-#igt-auth-gate .igt-auth-gate-actions button{min-height:49px}
-@media(max-width:600px){
- #igt-auth-gate .igt-auth-gate-card{width:100%;padding:22px 16px;border-radius:17px}
- .igt-gate-institution{gap:13px;margin-bottom:16px}
- .igt-gate-institution img{width:72px;height:72px;padding:5px}
- .igt-gate-institution-name{gap:4px}
- .igt-gate-institution-name span{font-size:9px;letter-spacing:.8px}
- .igt-gate-institution-name strong{font-size:14px}
- .igt-gate-institution-name small{font-size:9px;letter-spacing:.6px}
- .igt-gate-divider{margin-bottom:17px}
- #igt-auth-gate .igt-auth-gate-card h1{font-size:22px}
- #igt-auth-gate .igt-auth-gate-card .igt-gate-intro{font-size:12px;margin-bottom:13px}
- .igt-gate-objective{padding:12px 13px}
- .igt-gate-objective p{font-size:12px}
- #igt-auth-gate .igt-auth-gate-actions{gap:8px}
- #igt-auth-gate .igt-auth-gate-actions button{padding:10px 7px;font-size:12px}
-}
-/* Correctif mobile : le panneau d’inscription était masqué par overflow:hidden.
-   Le panneau devient défilable jusqu’au bouton de validation. */
-@media(max-width:700px){
- #igt-user-auth-modal{display:grid;place-items:start center;padding:10px 10px max(10px,env(safe-area-inset-bottom));overflow-y:auto!important}
- #igt-user-auth-modal .igt-user-card{
-  width:100%;max-width:560px;max-height:calc(100vh - 20px);
-  max-height:calc(100dvh - 20px);overflow-x:hidden!important;
-  overflow-y:auto!important;-webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;padding:18px 14px 22px;
- }
- #igt-user-register-form{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:12px}
- #igt-user-register-form[hidden]{display:none!important}
- #igt-user-register-form label,#igt-user-register-form .full{grid-column:1/-1!important;min-width:0}
- #igt-user-register-form .igt-register-validate-btn{
-  position:sticky;bottom:0;z-index:5;display:flex!important;
-  width:100%;min-height:56px;margin:10px 0 2px;padding:15px 12px;
-  background:linear-gradient(135deg,#07549a,#123d78)!important;
-  color:#fff!important;box-shadow:0 -5px 14px rgba(5,35,75,.18),0 7px 18px rgba(5,55,105,.3)!important;
- }
-}
-</style>
 
-<style id="igt-auth-gate-institutional-layout-v4">
-/* Identité institutionnelle alignée et contenu de bienvenue équilibré. */
-#igt-auth-gate .igt-gate-institution{
- width:min(690px,100%);display:flex;align-items:center;justify-content:center;
- gap:clamp(13px,2.5vw,24px);margin:0 auto 22px;text-align:left;
-}
-#igt-auth-gate .igt-gate-institution-name{
- display:flex;flex-direction:column;align-items:flex-start;gap:5px;
- min-width:0;max-width:100%;
-}
-#igt-auth-gate .igt-gate-institution-name span{
- color:#ffe477;font-weight:900;line-height:1.35;
-}
-#igt-auth-gate .igt-gate-institution-name small{
- display:block;width:auto;max-width:100%;padding:0;margin:0;
- border:0;border-radius:0;background:transparent!important;
- color:#102c5c!important;font-size:clamp(10px,1.45vw,13px);
- font-weight:900!important;letter-spacing:.55px!important;line-height:1.4;
-}
-#igt-auth-gate .igt-gate-institution-name strong{
- color:#fff;font-size:clamp(14px,2.1vw,20px);
- font-weight:900;line-height:1.25;letter-spacing:.25px;
-}
-#igt-auth-gate .igt-auth-gate-card h1{
- max-width:660px;margin:0 auto 13px;text-align:center;
- text-wrap:balance;line-height:1.22;
-}
-#igt-auth-gate .igt-auth-gate-card .igt-gate-intro{
- width:min(620px,100%);max-width:620px;margin:0 auto;
- padding:0 5px 2px;text-align:center;text-wrap:pretty;
- font-size:clamp(13px,1.55vw,15px);line-height:1.75;
-}
-#igt-auth-gate .igt-auth-gate-actions{width:min(480px,100%);margin:22px auto 0}
-@media(max-width:600px){
- #igt-auth-gate .igt-gate-institution{width:100%;gap:11px;justify-content:center}
- #igt-auth-gate .igt-gate-institution img{width:68px;height:68px}
- #igt-auth-gate .igt-gate-institution-name{max-width:calc(100% - 82px)}
- #igt-auth-gate .igt-gate-institution-name span{font-size:9px;letter-spacing:.45px}
- #igt-auth-gate .igt-gate-institution-name small{font-size:9px;letter-spacing:.15px!important}
- #igt-auth-gate .igt-gate-institution-name strong{font-size:13px;letter-spacing:0}
- #igt-auth-gate .igt-auth-gate-card h1{max-width:100%;font-size:22px;line-height:1.25}
- #igt-auth-gate .igt-auth-gate-card .igt-gate-intro{
-  width:100%;max-width:100%;padding:0 2px;font-size:12.5px;line-height:1.65;
- }
-}
-</style>
 
-<style id="igt-portal-welcome-final-refinements">
-/* Identité institutionnelle : trois lignes de même corps et de même hiérarchie. */
-#igt-auth-gate .igt-gate-institution-name{gap:4px}
-#igt-auth-gate .igt-gate-institution-name span,
-#igt-auth-gate .igt-gate-institution-name small,
-#igt-auth-gate .igt-gate-institution-name strong{
- display:block;width:auto;max-width:100%;margin:0;padding:0;
- color:#fff!important;font-size:13px!important;font-weight:900!important;
- letter-spacing:.35px!important;line-height:1.3!important;
- text-transform:uppercase;
-}
-#igt-auth-gate .igt-gate-institution-name small{
- background:transparent!important;border:0!important;border-radius:0!important;
-}
-/* Bienvenue : marges rapprochées et largeur commune pour un alignement net. */
-#igt-auth-gate .igt-auth-gate-card{padding-top:clamp(20px,3vw,32px);padding-bottom:clamp(20px,3vw,32px)}
-#igt-auth-gate .igt-gate-institution{margin-bottom:13px}
-#igt-auth-gate .igt-gate-divider{margin-bottom:14px}
-#igt-auth-gate .igt-auth-gate-card h1{
- width:min(620px,100%);max-width:620px;margin:0 auto 8px;
-}
-#igt-auth-gate .igt-auth-gate-card .igt-gate-intro{
- width:min(620px,100%);max-width:620px;margin:0 auto;
- padding:0;text-align:center;line-height:1.55;
-}
-/* Dans les fenêtres de connexion et d’inscription, le lien alternatif apparaît dessous. */
-#igt-user-auth-modal #igt-user-switch{
- display:flex!important;flex-direction:column!important;
- align-items:center!important;justify-content:center!important;
- gap:2px!important;margin-top:14px;text-align:center;
-}
-#igt-user-auth-modal #igt-user-switch .igt-user-link{
- display:block!important;margin:0!important;padding:5px 9px!important;
-}
-#igt-user-auth-modal #igt-user-switch .igt-user-link[hidden]{display:none!important}
-@media(max-width:600px){
- #igt-auth-gate .igt-gate-institution{margin-bottom:10px;gap:9px}
- #igt-auth-gate .igt-gate-institution-name{gap:3px}
- #igt-auth-gate .igt-gate-institution-name span,
- #igt-auth-gate .igt-gate-institution-name small,
- #igt-auth-gate .igt-gate-institution-name strong{
-  font-size:10px!important;letter-spacing:.12px!important;line-height:1.3!important;
- }
- #igt-auth-gate .igt-gate-divider{margin-bottom:11px}
- #igt-auth-gate .igt-auth-gate-card h1{margin-bottom:7px;font-size:21px}
- #igt-auth-gate .igt-auth-gate-card .igt-gate-intro{font-size:12px;line-height:1.5}
-}
-</style>
 
-<style id="igt-portal-admin-readable-delete-download-v1">
-/* Lisibilité renforcée sur toutes les rubriques publiques et l'espace administratif. */
-body{font-size:16px}
-main p,main li,main label,main input,main select,main textarea,main button,
-.igt-main-nav a,.igt-services-shortcuts,.tile,.igt-admin-layout,
-.igt-admin-layout p,.igt-admin-layout label,.igt-admin-layout input,
-.igt-admin-layout select,.igt-admin-layout textarea,.igt-admin-layout button,
-.igt-admin-table{font-size:clamp(15px,1.05vw,17px)!important;line-height:1.65}
-main h1,.igt-admin-head h1{font-size:clamp(25px,3vw,34px)!important;line-height:1.25}
-main h2{font-size:clamp(22px,2.5vw,29px)!important;line-height:1.3}
-main h3,.igt-admin-card h3{font-size:clamp(19px,2vw,24px)!important;line-height:1.35}
-.igt-admin-table th{font-size:14px!important;font-weight:900!important}
-.igt-admin-table td{font-size:15px!important}
-.igt-admin-tools input,.igt-admin-tools select{min-height:48px!important;padding:11px 13px!important}
-.igt-admin-detail-item strong,.igt-admin-message{font-size:16px!important;line-height:1.75!important}
-.igt-admin-attachments{margin:18px 0;padding:16px;border:1px solid #d9e3ef;border-radius:12px;background:#f7faff}
-.igt-admin-attachments h3{margin:0 0 12px;color:#123d68;font-size:18px;font-weight:900}
-.igt-admin-attachment-list{display:flex;flex-wrap:wrap;gap:10px}
-.igt-admin-attachment-list a{min-height:44px;display:inline-flex;align-items:center}
-.igt-admin-delete-request{background:#a51f29!important;color:#fff!important;border:1px solid #8f1721!important}
-.igt-admin-delete-request:hover{background:#821923!important}
-@media(max-width:620px){
- body{font-size:15px}
- main p,main li,main label,main input,main select,main textarea,main button,
- .igt-admin-layout p,.igt-admin-layout label,.igt-admin-layout input,
- .igt-admin-layout select,.igt-admin-layout textarea,.igt-admin-layout button{font-size:15px!important}
- .igt-admin-table th,.igt-admin-table td{font-size:13px!important;padding:10px 9px!important}
- .igt-admin-attachments{padding:12px}
-}
-</style>
 
-<style id="igt-auth-copy-and-switch-fix">
-.igt-gate-intro{white-space:pre-line;max-width:680px;line-height:1.65}
-.igt-user-switch{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 12px;margin-top:18px;padding-top:15px;border-top:1px solid #e2e8f0}
-.igt-user-switch span{font-size:14px;font-weight:600;color:#475569}
-.igt-user-switch .igt-user-link{font-size:14px;font-weight:800;color:#174b91;text-decoration:underline;text-underline-offset:3px}
-#igt-admin-open-console:disabled{opacity:.7;cursor:wait}
-</style>
 
-<style id="igt-account-role-separation-final">
-/* La zone réservée aux administrateurs reste masquée pour tout compte standard. */
-#igt-admin-account-tools[hidden]{display:none!important}
-#igt-admin-account-tools:not([hidden]){display:grid;gap:8px}
-</style>
 
-<style id="igt-inbox-account-polish-v1">
-#igt-user-inbox .igt-user-inbox-description{color:#111!important;font-weight:600!important;text-shadow:none!important}
-#igt-user-inbox .igt-user-receipt{margin:12px 0;padding:13px 15px;border-left:4px solid #f3cd27;border-radius:8px;background:#f3f6fb;color:#17243a}
-#igt-user-inbox .igt-user-receipt strong{display:block;margin-bottom:5px;color:#102c5c;font-size:13px}
-#igt-user-inbox .igt-user-receipt p{margin:0;color:#17243a;font-size:12px;line-height:1.65}
-#igt-user-settings-signout{margin:0 0 16px;border-color:#d32932;background:#fff;color:#a51f29}
-#igt-user-settings-signout:hover{background:#fff4f4}
-</style>
 
-<style id="igt-public-mode-final">
-/* Mode public : masquer les commandes de compte et les écrans d'administration. */
-.igt-user-controls,#igt-user-bell,#igt-user-mail,#igt-user-account,
-#igt-user-notification-menu,#igt-user-account-menu,#igt-user-inbox,
-#igt-user-settings-modal,#igt-admin-open-console,#igt-admin-modal,
-#igt-admin-workspace,.igt-admin-modal{display:none!important;visibility:hidden!important;pointer-events:none!important}
-#igt-auth-gate{display:none!important}
-#igt-admin-workspace{display:none!important}
-.comments{position:relative;padding-top:42px}
-.igt-comments-close{position:absolute;right:10px;top:8px;width:29px;height:29px;display:grid;place-items:center;border:1px solid #d8e0eb;border-radius:50%;background:#fff;color:#34445c;font-size:19px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 8px #102c5c18}
-.igt-comments-close:hover{background:#eaf1fb;color:#102c5c}
-.postActions{gap:8px;flex-wrap:wrap}
-.postActions .igt-post-action{flex:1 1 28%;min-width:100px}
-.postActions .igt-post-action.is-liked{background:#e8f1ff;color:#1459a5;font-weight:800}
-@media(max-width:520px){.postActions .igt-post-action{font-size:11px;padding:9px 4px;min-width:0}}
-</style>
-<script id="igt-public-comments-close-and-admin-disable">
-(()=> {
- document.addEventListener('click',e=>{
-  const open=e.target.closest('[data-open-comments]');
-  if(open){const id=open.getAttribute('data-open-comments');const panel=document.getElementById('comments-panel-'+id);if(panel&&!panel.querySelector('.igt-comments-close')){const close=document.createElement('button');close.type='button';close.className='igt-comments-close';close.setAttribute('aria-label','Fermer les commentaires');close.title='Fermer les commentaires';close.textContent='×';close.addEventListener('click',()=>{panel.hidden=true});panel.prepend(close)}}
- });
- const adminOpen=document.getElementById('igt-admin-open-console');
- if(adminOpen){adminOpen.disabled=true;adminOpen.setAttribute('aria-hidden','true');adminOpen.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();return false}}
- const adminModal=document.getElementById('igt-admin-modal');if(adminModal)adminModal.hidden=true;
- const adminWorkspace=document.getElementById('igt-admin-workspace');if(adminWorkspace)adminWorkspace.hidden=true;
-})();
-</script>
 
-<style id="igt-map-compact-no-grade-and-anonymous-forms-v1">
-.igt-coverage-section .igt-map-shell{border-radius:12px!important}
-.igt-coverage-section .igt-map-heading{padding:10px 16px!important;min-height:0}
-.igt-coverage-section .igt-map-canvas{padding:4px 8px 2px!important;max-width:900px!important}
-.igt-coverage-section .igt-map-canvas>img{width:100%!important;height:auto!important}
-.igt-coverage-section .igt-province-bars{margin:8px 0 12px!important;padding:10px 14px!important;border-radius:11px!important;box-shadow:0 5px 16px rgba(16,44,92,.045)!important}
-.igt-coverage-section .igt-province-bars-grid{gap:9px 18px!important}
-.igt-coverage-section .igt-province-bar{gap:5px!important}
-.igt-coverage-section .igt-map-legend{padding:8px 14px 10px!important}
-.igt-coverage-section .igt-province-detail{margin-top:12px!important;padding:18px!important}
-@media(max-width:640px){
- .igt-coverage-section .igt-map-heading{padding:9px 11px!important}
- .igt-coverage-section .igt-map-canvas{padding:3px 3px 1px!important}
- .igt-coverage-section .igt-province-bars{padding:9px 10px!important;margin:7px 0 10px!important}
- .igt-coverage-section .igt-province-bars-grid{gap:8px 12px!important}
- .igt-coverage-section .igt-province-detail{padding:14px!important}
-}
-</style>
 
-<style id="igt-institution-article-close-buttons-v1">
-.igt-closable-resource{position:relative;padding-top:22px!important}
-.igt-resource-close{position:absolute;right:12px;top:12px;width:30px;height:30px;border:1px solid #cbd5e1;border-radius:50%;background:#fff;color:#334155;font-size:21px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:3;box-shadow:0 2px 8px rgba(15,35,65,.12)}
-.igt-resource-close:hover,.igt-resource-close:focus-visible{background:#eaf1fb;color:#0b2d61;outline:2px solid #8bb8ee;outline-offset:2px}
-.igt-org-full{grid-column:1/-1}
-.igt-org-full h4{margin:24px 0 10px;color:var(--primary,#12366a);font-size:1.08rem}
-.igt-org-full h5{margin:0 0 8px;color:var(--primary,#12366a);font-size:1rem}
-.igt-org-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
-.igt-org-grid>section{padding:16px;border:1px solid rgba(100,120,150,.2);border-radius:12px;background:rgba(120,140,170,.045)}
-.igt-org-grid p{margin:0}
-@media(max-width:640px){.igt-org-grid{grid-template-columns:1fr}.igt-resource-close{right:10px;top:10px}}
-</style>
-<script id="igt-resource-card-close-controls">
-document.addEventListener('click',function(e){
- const button=e.target.closest('.igt-resource-close');
- if(!button)return;
- e.preventDefault();e.stopPropagation();
- const card=button.closest('.igt-closable-resource');
- if(card)card.remove();
-});
-</script>
 
-<style id="igt-institution-consolidation-layout-v1">
-#organisation-territoriale .tile{margin:14px 0!important}
-#organisation-territoriale .tile h3{margin-top:0}
-#organigramme-fonctionnement h4{margin-top:26px}
-</style>
 
-<style id="igt-mobile-modal-and-institution-folders-v1">
-/* Fenêtres Services, Documents et Actualités : titre et retour dégagés sur mobile. */
-.igt-menu-close{float:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;position:relative!important;top:auto!important;margin:10px 0 16px!important;width:auto!important;min-height:42px!important;padding:9px 15px!important;border-radius:24px!important;background:#123765!important;border:1px solid #e2bd35!important;color:#fff!important;font-size:13px!important;font-weight:800!important;white-space:nowrap!important}
-.igt-menu-panel{display:flex!important;flex-direction:column!important}
-#igt-menu-title{order:0!important;margin:12px 0 14px!important;line-height:1.25!important;overflow-wrap:anywhere}
-#igt-menu-content{order:1!important;min-width:0!important}
-.igt-menu-content .igt-menu-back{display:inline-flex!important;position:relative!important;margin:10px 0 16px!important}
-.igt-resource-close{display:none!important}
-.igt-institution-folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 24px}
-.igt-folder-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:175px;padding:18px;border:1px solid #d8e2ef;border-radius:15px;background:#fff;color:#173b70!important;text-decoration:none!important;box-shadow:0 8px 22px rgba(16,44,92,.08)}
-.igt-folder-card>span{font-size:29px;line-height:1.1}.igt-folder-card strong{font-size:16px;line-height:1.35;color:#173b70}.igt-folder-card small{font-size:13px;line-height:1.5;color:#52627a}.igt-folder-card b{margin-top:auto;font-size:12px;color:#174f96}
-@media(max-width:600px){.igt-menu-panel{padding:14px!important;max-height:96dvh!important}.igt-menu-close{align-self:flex-start;margin:14px 0 12px!important}#igt-menu-title{margin:8px 0 16px!important;font-size:clamp(20px,5vw,25px)!important}.igt-institution-folders{grid-template-columns:1fr;gap:11px}.igt-folder-card{min-height:0;padding:15px}.igt-menu-content .section{padding-top:8px!important}}
-</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <style id="igt-final-visual-cleanup-2026">
 /* Fonds photographiques IGT : couverture intégrale, sans bandes vides latérales. */
 .nav .brand,#services,#actualites:after,#institution:after,#igt-acces-rapide:after,#couverture-territoriale:after,#igt-coverage-map:after,#igt-user-mail,#igt-auth-gate,#igt-auth-gate .igt-auth-gate-card,#igt-user-auth-modal .igt-user-card{
