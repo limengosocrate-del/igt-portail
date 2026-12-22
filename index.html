@@ -5632,5 +5632,58 @@ document.addEventListener('click',function(e){
  });
  observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 })();
+</script>
+<style id="igt-actualites-image-zoom-v1">
+#actualites #feed .postMedia:not(video){cursor:zoom-in!important;transition:filter .18s ease}
+#igt-news-image-viewer{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:66px 14px 18px;background:rgba(3,10,24,.94);backdrop-filter:blur(8px);touch-action:none}
+#igt-news-image-viewer[hidden]{display:none!important}
+#igt-news-image-viewer .igt-news-view-image{display:block;max-width:100%;max-height:calc(100dvh - 100px);width:auto;height:auto;object-fit:contain;transform-origin:center center;user-select:none;-webkit-user-drag:none;touch-action:none}
+#igt-news-image-viewer .igt-news-view-toolbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #ffffff35;border-radius:14px;background:#102c5c;color:#fff;box-shadow:0 6px 24px #0005}
+#igt-news-image-viewer button{min-width:42px;height:42px;padding:0 12px;border:1px solid #ffffff55;border-radius:9px;background:#fff;color:#102c5c;font-size:22px;font-weight:800;cursor:pointer}
+#igt-news-image-viewer .igt-news-zoom-value{min-width:58px;text-align:center;font-size:13px;font-weight:800}
+#igt-news-image-viewer .igt-news-view-close{font-size:14px;min-width:84px;background:#f3cd27;border-color:#f3cd27}
+#igt-news-image-viewer .igt-news-view-help{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#e6edf7;font-size:12px;pointer-events:none}
+@media(max-width:520px){#igt-news-image-viewer{padding:68px 7px 30px}#igt-news-image-viewer .igt-news-view-toolbar{gap:5px;padding:6px}#igt-news-image-viewer button{min-width:39px;height:39px;padding:0 9px}#igt-news-image-viewer .igt-news-view-close{min-width:70px}}
+</style>
+<div id="igt-news-image-viewer" hidden role="dialog" aria-modal="true" aria-label="Agrandissement de la photo">
+ <div class="igt-news-view-toolbar">
+  <button type="button" data-news-zoom="out" aria-label="Réduire">−</button>
+  <span class="igt-news-zoom-value">100 %</span>
+  <button type="button" data-news-zoom="in" aria-label="Agrandir">+</button>
+  <button type="button" data-news-zoom="reset" aria-label="Taille normale">↺</button>
+  <button type="button" class="igt-news-view-close" data-news-view-close>Fermer</button>
+ </div>
+ <img class="igt-news-view-image" alt="">
+ <div class="igt-news-view-help">Utilisez + et − pour zoomer · Pincez l’écran sur téléphone · Échap pour fermer</div>
+</div>
+<script id="igt-actualites-image-zoom-script-v1">
+(()=> {
+ const viewer=document.getElementById('igt-news-image-viewer');
+ if(!viewer)return;
+ const image=viewer.querySelector('.igt-news-view-image');
+ const value=viewer.querySelector('.igt-news-zoom-value');
+ let scale=1,lastDistance=0,lastScale=1;
+ const apply=()=>{image.style.transform='scale('+scale+')';value.textContent=Math.round(scale*100)+' %'};
+ const close=()=>{viewer.hidden=true;document.body.style.overflow='';image.removeAttribute('src');scale=1;apply()};
+ const open=source=>{image.src=source.currentSrc||source.src;image.alt=source.alt||'Photo institutionnelle IGT';scale=1;apply();viewer.hidden=false;document.body.style.overflow='hidden'};
+ document.addEventListener('click',e=>{
+  const photo=e.target.closest('#actualites #feed img.postMedia');
+  if(photo){e.preventDefault();e.stopPropagation();open(photo);return}
+  const control=e.target.closest('[data-news-zoom],[data-news-view-close]');
+  if(!control)return;
+  if(control.hasAttribute('data-news-view-close')){close();return}
+  const action=control.dataset.newsZoom;
+  if(action==='in')scale=Math.min(5,scale+.25);
+  if(action==='out')scale=Math.max(.5,scale-.25);
+  if(action==='reset')scale=1;
+  apply();
+ });
+ viewer.addEventListener('click',e=>{if(e.target===viewer)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.hidden)close()});
+ viewer.addEventListener('wheel',e=>{if(viewer.hidden)return;e.preventDefault();scale=Math.max(.5,Math.min(5,scale+(e.deltaY<0?.15:-.15)));apply()},{passive:false});
+ viewer.addEventListener('touchstart',e=>{if(e.touches.length===2){lastDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);lastScale=scale}},{passive:true});
+ viewer.addEventListener('touchmove',e=>{if(e.touches.length===2&&lastDistance){e.preventDefault();const distance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(.5,Math.min(5,lastScale*distance/lastDistance));apply()}},{passive:false});
+ viewer.addEventListener('touchend',e=>{if(e.touches.length<2)lastDistance=0},{passive:true});
+})();
 </script></body>
 </html>
