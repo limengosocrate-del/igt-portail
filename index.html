@@ -1920,7 +1920,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePortalArticle()
 <script>
 const SUPABASE_URL='https://icymfsvbuandgvrhwmaw.supabase.co';const SUPABASE_ANON_KEY='sb_publishable_ehMQbO5ac2-9RSdiOmxKJw_yPw2ES7z';const db=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function igtVisitorId(){try{let id=localStorage.getItem('igt_public_visitor_id');if(!id){id=crypto.randomUUID();localStorage.setItem('igt_public_visitor_id',id)}return id}catch(e){return crypto.randomUUID()}}
+let igtFallbackVisitorId=null;function igtVisitorId(){try{let id=localStorage.getItem('igt_public_visitor_id');if(!id){id=crypto.randomUUID();localStorage.setItem('igt_public_visitor_id',id)}return id}catch(e){if(!igtFallbackVisitorId)igtFallbackVisitorId=crypto.randomUUID();return igtFallbackVisitorId}}
 async function loadFeed(){
  const host=document.getElementById('feed');
  if(!host)return;
@@ -2164,7 +2164,7 @@ const menuNodeCache=new Map();
 function showFolders(){content.innerHTML='<div class="igt-institution-folders" aria-label="Dossiers institutionnels">'+folders.map(f=>'<button type="button" class="igt-folder-card" data-igt-folder="'+f.id+'"><span class="igt-folder-icon" aria-hidden="true">'+f.icon+'</span><strong>'+f.name+'</strong><small>'+f.desc+'</small><span class="igt-folder-open">OUVRIR LE DOSSIER　›</span></button>').join('')+'</div>'}
 function openNode(id,push=true){
  // Réinitialiser immédiatement la zone visuelle avant toute nouvelle page.
- content.replaceChildren();content.scrollTop=0;const menuPanel=overlay.querySelector('.igt-menu-panel');if(menuPanel)menuPanel.scrollTop=0;
+ content.replaceChildren();content.scrollTop=0;const closeControl=overlay.querySelector('.igt-menu-close');if(closeControl)closeControl.hidden=false;const menuPanel=overlay.querySelector('.igt-menu-panel');if(menuPanel)menuPanel.scrollTop=0;
  const src=sourceNode(id);if(!src)return false;
  if(push&&stack.length)stack.push({id,title:title.textContent});else if(!stack.length)stack=[{id,title:labels[id]||'Portail IGT'}];
  title.textContent=folderTitles[id]||labels[id]||src.querySelector('h2,h3')?.textContent||'Portail IGT';
@@ -5687,13 +5687,16 @@ const docs=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const href=file=>base+file.path.split('/').map(encodeURIComponent).join('/');
 function setTitle(value){const t=document.getElementById('igt-menu-title');if(t)t.textContent=value}
+function setMenuCloseVisible(visible){const b=document.querySelector('#igt-menu-overlay .igt-menu-close');if(b)b.hidden=!visible}
 function renderHome(host){
 if(!host)return;
+setMenuCloseVisible(true);
 host.innerHTML='<div class="igt-doc-grid">'+docs.map(d=>'<button class="igt-doc-folder" type="button" data-doc-folder="'+d.folder+'"><span aria-hidden="true" style="font-size:30px">'+d.icon+'</span><strong>'+d.title+'</strong><small>'+d.files.length+' document(s) PDF disponibles</small><span>CONSULTER LES DOCUMENTS　›</span></button>').join('')+'</div><p class="notice">Choisissez un dossier pour consulter les intitulés et télécharger les documents officiels.</p>';
 setTitle('Documents officiels');
 }
 function renderFolder(host,key){
 const d=docs.find(x=>x.folder===key);if(!d||!host)return;
+setMenuCloseVisible(false);
 host.innerHTML='<div class="igt-doc-list"><button class="igt-doc-folder" type="button" data-doc-home style="min-height:auto;padding:12px 16px;margin-bottom:4px"><strong>← Retour aux dossiers</strong></button>'+d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\.pdf$/i,''))+'</h3><p>Document officiel PDF · '+esc(d.title)+'</p></div><div class="igt-doc-actions"><a class="download" href="'+esc(href(file))+'" download="'+esc(file.name)+'" target="_self">⬇ Télécharger le document</a></div></article>').join('')+'</div>';
 setTitle(d.title);
 }
