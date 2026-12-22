@@ -323,7 +323,7 @@ body.dark-theme .legal-library-card{background:#192c41;border-color:#354a60;colo
         <!-- Compatibilité des scripts historiques : données temporelles masquées. --><div hidden aria-hidden="true"><span id="clock"></span><span id="day"></span><span id="date"></span><span id="temperature"></span><span id="city"></span></div>
 
         <div class="header-actions">
-            <a class="ct-return-portal" href="./index.html" aria-label="Retour au menu principal"><i class="fa-solid fa-house"></i><span>Menu principal</span></a>
+            <button class="ct-close-page" type="button" aria-label="Fermer le Code du travail" title="Fermer" onclick="if(history.length>1){history.back()}else{location.href='./index.html'}"><i class="fa-solid fa-xmark"></i></button>
             <button id="openCodeLibrary" class="ct-library-menu-btn" type="button" aria-label="Ouvrir la Bibliothèque Code du travail"><i class="fa-solid fa-book-open"></i><span>Bibliothèque Code du travail</span></button>
             <button id="themeToggle" class="theme-btn" title="Changer le thème Jour / Nuit" aria-label="Changer le thème">
                 <span id="themeIcon">🌙</span>
@@ -616,6 +616,16 @@ body.dark-theme .suggestions button{background:rgba(25,54,65,.96)!important;colo
 body:before{background-image:url('./assets/images/igt-fond.png')!important;background-position:center center!important;background-size:auto 72vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important;opacity:.30!important}
 .search-section:before{background-image:url('./assets/images/igt-fond.png')!important;background-position:center center!important;background-size:auto 72vh!important;background-repeat:no-repeat!important;opacity:.24!important}
 @media(max-width:700px){body:before,.search-section:before{background-position:center center!important;background-size:auto 62vh!important;background-attachment:scroll!important}}
+</style>
+<style id="igt-code-page-close-and-photo-zoom-v1">
+/* Photo du Code du travail agrandie sur toute la largeur, sans bandes latérales. */
+body:before{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+.search-section:before{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
+@media(max-width:700px){body:before{background-size:cover!important;background-position:center center!important;background-attachment:scroll!important}.search-section:before{background-size:cover!important;background-position:center center!important}}
+.header-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important}
+.ct-close-page{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;flex:0 0 44px!important;border:1px solid #d7b85a!important;border-radius:12px!important;background:#092b55!important;color:#fff!important;font-size:23px!important;cursor:pointer!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important}
+.ct-close-page:hover{background:#174b83!important;transform:scale(1.04)}
+.ct-close-page:focus-visible{outline:3px solid #d7b85a!important;outline-offset:3px}
 </style>
 </body>
 </html>
