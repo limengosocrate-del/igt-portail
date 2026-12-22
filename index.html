@@ -5690,12 +5690,14 @@ function setTitle(value){const t=document.getElementById('igt-menu-title');if(t)
 function setMenuCloseVisible(visible){const b=document.querySelector('#igt-menu-overlay .igt-menu-close');if(b){b.hidden=!visible;b.style.setProperty('display',visible?'inline-flex':'none','important')}}
 function renderHome(host){
 if(!host)return;
+document.getElementById('igt-menu-overlay')?.classList.remove('igt-doc-folder-open');
 setMenuCloseVisible(true);
 host.innerHTML='<div class="igt-doc-grid">'+docs.map(d=>'<button class="igt-doc-folder" type="button" data-doc-folder="'+d.folder+'"><span aria-hidden="true" style="font-size:30px">'+d.icon+'</span><strong>'+d.title+'</strong><small>'+d.files.length+' document(s) PDF disponibles</small><span>CONSULTER LES DOCUMENTS　›</span></button>').join('')+'</div><p class="notice">Choisissez un dossier pour consulter les intitulés et télécharger les documents officiels.</p>';
 setTitle('Documents officiels');
 }
 function renderFolder(host,key){
 const d=docs.find(x=>x.folder===key);if(!d||!host)return;
+document.getElementById('igt-menu-overlay')?.classList.add('igt-doc-folder-open');
 setMenuCloseVisible(false);
 host.innerHTML='<div class="igt-doc-list"><button class="igt-doc-folder" type="button" data-doc-home style="min-height:auto;padding:12px 16px;margin-bottom:4px"><strong>← Retour aux dossiers</strong></button>'+d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\.pdf$/i,''))+'</h3><p>Document officiel PDF · '+esc(d.title)+'</p></div><div class="igt-doc-actions"><a class="download" href="'+esc(href(file))+'" download="'+esc(file.name)+'" target="_self">⬇ Télécharger le document</a></div></article>').join('')+'</div>';
 setTitle(d.title);
@@ -5713,6 +5715,9 @@ const folder=e.target.closest('[data-doc-folder]');if(folder)renderFolder(host,f
 window.igtRenderDocuments=render;
 })();
 </script>
+<style id="igt-doc-folder-close-button-final-fix">
+#igt-menu-overlay.igt-doc-folder-open .igt-menu-close{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
 <style id="igt-news-images-final-fix">#actualites #feed .postMedia{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:560px!important;min-height:180px;object-fit:contain!important;background:#e9eef6!important;margin:0!important}#actualites #feed img.postMedia{cursor:zoom-in!important}</style>
 <script id="igt-news-image-fallback-final">
 (()=>{const fix=img=>{if(!img||img.tagName!=='IMG'||img.dataset.igtFallbackReady)return;img.dataset.igtFallbackReady='1';img.addEventListener('error',()=>{if(img.dataset.igtPagesTried)return;img.dataset.igtPagesTried='1';const name=img.src.split('/').pop().split('?')[0];if(/^(communique-officiel-jours-feries-2026-2027|mission-terrain-sensibilisation-igt-rdc)\.jpg$/i.test(name)){img.hidden=false;img.src='https://limengosocrate-del.github.io/igt-portail/assets/images/'+name}else if(img.dataset.fallback){img.hidden=false;img.src=new URL(img.dataset.fallback,location.href).href}},true)};const start=()=>{const feed=document.getElementById('feed');if(!feed)return;feed.querySelectorAll('img.postMedia').forEach(fix);new MutationObserver(()=>feed.querySelectorAll('img.postMedia').forEach(fix)).observe(feed,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
