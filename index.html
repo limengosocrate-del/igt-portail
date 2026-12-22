@@ -5758,10 +5758,10 @@ document.addEventListener('click',function(e){
 <style id="igt-document-centre-v2">
 .igt-doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:18px 0 24px}
 .igt-doc-folder{display:flex;flex-direction:column;gap:10px;min-height:170px;padding:20px;border:1px solid #d7e1ee;border-left:5px solid #f3cd27;border-radius:15px;background:linear-gradient(145deg,#17477f,#0d2f5d);color:#fff;text-align:left;cursor:pointer;box-shadow:0 8px 25px #102c5c18}
-.igt-doc-folder strong{font-size:17px}.igt-doc-folder small{color:#e4edf8;line-height:1.5}.igt-doc-folder span{margin-top:auto;color:#ffe16a;font-size:12px;font-weight:900}
+.igt-doc-folder strong{font-size:17px;color:#fff!important}.igt-doc-folder small{color:#fff!important;line-height:1.5}.igt-doc-folder span{margin-top:auto;color:#fff!important;font-size:12px;font-weight:900}
 .igt-doc-list{display:grid;gap:12px}.igt-doc-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid #dce4ef;border-radius:12px;background:#fff}.igt-doc-item h3{margin:0;color:#173b70;font-size:15px}.igt-doc-item p{margin:5px 0 0;color:#64748b;font-size:12px}.igt-doc-actions{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 auto}.igt-doc-actions a,.igt-doc-actions button{border:0;border-radius:8px;padding:9px 12px;background:#17477f;color:#fff;font-weight:800;font-size:12px;text-decoration:none;cursor:pointer}.igt-doc-actions .download{background:#eaf1fb;color:#173b70;border:1px solid #cbd9eb}
 .igt-pdf-viewer{position:fixed;inset:0;z-index:2147483600;background:#07182feF;display:flex;flex-direction:column;padding:10px;gap:10px}.igt-pdf-viewer[hidden]{display:none}.igt-pdf-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#fff}.igt-pdf-toolbar strong{flex:1;min-width:180px}.igt-pdf-toolbar button,.igt-pdf-toolbar a{border:1px solid #ffffff55;border-radius:8px;padding:9px 12px;background:#173b70;color:#fff;font-weight:800;text-decoration:none;cursor:pointer}.igt-pdf-frame{width:100%;height:calc(100dvh - 76px);border:0;border-radius:9px;background:#fff}
-.igt-news-photo-viewer{position:fixed;inset:0;z-index:2147483500;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(3,12,27,.96);touch-action:none}.igt-news-photo-viewer[hidden]{display:none}.igt-news-photo-viewer img{max-width:100%;max-height:calc(100dvh - 90px);object-fit:contain;transform-origin:center;cursor:zoom-in;user-select:none;-webkit-user-drag:none}.igt-news-photo-viewer img.zoomed{cursor:zoom-out}.igt-news-photo-close{position:absolute;right:14px;top:14px;z-index:2;border:1px solid #fff8;border-radius:50%;width:44px;height:44px;background:#102c5c;color:white;font-size:27px}.igt-news-photo-hint{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:#fff;font-size:12px}
+.igt-news-photo-viewer{position:fixed!important;inset:0!important;z-index:2147483500;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(3,12,27,.96);touch-action:none}.igt-news-photo-viewer[hidden]{display:none}.igt-news-photo-viewer img{max-width:100%;max-height:calc(100dvh - 90px);object-fit:contain;transform-origin:center;cursor:zoom-in;user-select:none;-webkit-user-drag:none}.igt-news-photo-viewer img.zoomed{cursor:zoom-out}.igt-news-photo-close{position:absolute;right:14px;top:14px;z-index:2;border:1px solid #fff8;border-radius:50%;width:44px;height:44px;background:#102c5c;color:white;font-size:27px}.igt-news-photo-hint{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:#fff;font-size:12px}
 @media(max-width:600px){.igt-doc-item{align-items:flex-start;flex-direction:column}.igt-doc-actions{width:100%}.igt-doc-actions a,.igt-doc-actions button{flex:1;text-align:center}.igt-pdf-toolbar strong{flex-basis:100%}}
 </style>
 <script id="igt-document-centre-v2">
@@ -5791,7 +5791,7 @@ function renderFolder(key){
 const d=docs.find(x=>x.folder===key);if(!d)return;
 currentFolder=key;const host=document.getElementById('igt-menu-content');if(!host)return;
 const rows=d.files.map(file=>'<article class="igt-doc-item"><div><h3>📄 '+esc(file.name.replace(/\.pdf$/i,''))+'</h3><p>Document PDF · '+d.title+'</p></div><div class="igt-doc-actions"><button type="button" data-pdf-open="'+esc(file.path)+'">Consulter / Zoomer</button><a class="download" href="'+esc(url(file))+'" download="'+esc(file.name)+'">Télécharger</a></div></article>').join('');
-host.innerHTML='<button type="button" class="igt-menu-back" data-doc-home>← Retour aux dossiers</button><div class="igt-doc-list">'+rows+'</div>';
+host.innerHTML='<div class="igt-doc-list">'+rows+'</div>';
 const title=document.getElementById('igt-menu-title');if(title)title.textContent=d.title;
 }
 function ensureViewer(){
@@ -5803,27 +5803,27 @@ function openPdf(path){
 const d=docs.find(x=>x.files.some(f=>f.path===path));const file=d?.files.find(f=>f.path===path);if(!file)return;
 ensureViewer();const v=document.getElementById('igt-pdf-viewer'),src=url(file);
 v.querySelector('#igt-pdf-title').textContent=file.name;v.querySelector('#igt-pdf-download').href=src;v.querySelector('#igt-pdf-download').download=file.name;
-v.querySelector('iframe').src=src+'#toolbar=1&navpanes=0&view=FitH';v.hidden=false;
+v.hidden=false;v.querySelector('iframe').src=src+'#toolbar=1&navpanes=0&view=FitH';
 }
 document.addEventListener('click',e=>{
 const nav=e.target.closest('a[href="#documents"],[data-igt-panel="documents"]');
 if(nav){e.preventDefault();e.stopImmediatePropagation();if(window.igtShowMenu)window.igtShowMenu('documents');renderHome();return}
 const folder=e.target.closest('[data-doc-folder]');if(folder){renderFolder(folder.dataset.docFolder);return}
 if(e.target.closest('[data-doc-home]')){renderHome();return}
-const pdf=e.target.closest('[data-pdf-open]');if(pdf){openPdf(pdf.dataset.pdfOpen);return}
+const pdf=e.target.closest('[data-pdf-open]');if(pdf){e.preventDefault();e.stopPropagation();const d=docs.find(x=>x.files.some(f=>f.path===pdf.dataset.pdfOpen));const file=d?.files.find(f=>f.path===pdf.dataset.pdfOpen);if(file)window.open(url(file),'_blank','noopener');return}
 },true);
 document.addEventListener('DOMContentLoaded',()=>{
 const feed=document.getElementById('feed');if(!feed)return;
 const viewer=document.createElement('div');viewer.className='igt-news-photo-viewer';viewer.id='igt-news-photo-viewer';viewer.hidden=true;viewer.innerHTML='<button type="button" class="igt-news-photo-close" aria-label="Fermer">×</button><img alt="Photographie agrandie"><div class="igt-news-photo-hint">Pincez pour zoomer · Double-touchez l’image pour agrandir · Touchez × pour fermer</div>';document.body.append(viewer);
 const image=viewer.querySelector('img');let scale=1,startDistance=0,startScale=1;
-const close=()=>{viewer.hidden=true;image.style.transform='scale(1)';image.classList.remove('zoomed')};
+const close=()=>{viewer.hidden=true;image.style.transform='scale(1)';image.classList.remove('zoomed');image.removeAttribute('src')};
 viewer.querySelector('button').addEventListener('click',close);viewer.addEventListener('click',e=>{if(e.target===viewer)close()});
 image.addEventListener('dblclick',()=>{scale=scale>1?1:2.2;image.style.transform='scale('+scale+')';image.classList.toggle('zoomed',scale>1)});
 image.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(1,Math.min(5,scale+(e.deltaY<0?.25:-.25)));image.style.transform='scale('+scale+')';image.classList.toggle('zoomed',scale>1)},{passive:false});
 image.addEventListener('touchstart',e=>{if(e.touches.length===2){startDistance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);startScale=scale}},{passive:true});
 image.addEventListener('touchmove',e=>{if(e.touches.length===2&&startDistance){e.preventDefault();const distance=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(1,Math.min(5,startScale*distance/startDistance));image.style.transform='scale('+scale+')';image.classList.toggle('zoomed',scale>1)}},{passive:false});
 image.addEventListener('touchend',()=>{startDistance=0});
-feed.addEventListener('click',e=>{const img=e.target.closest('.postMedia');if(!img||img.tagName!=='IMG'||img.hidden)return;image.src=img.currentSrc||img.src;image.alt=img.alt||'Photographie institutionnelle';scale=1;image.style.transform='scale(1)';image.classList.remove('zoomed');viewer.hidden=false});
+feed.addEventListener('click',e=>{const img=e.target.closest('img.postMedia');if(!img||img.hidden)return;e.preventDefault();e.stopPropagation();image.src=img.currentSrc||img.src;image.alt=img.alt||'Photographie institutionnelle';scale=1;image.style.transform='scale(1)';image.classList.remove('zoomed');viewer.hidden=false},{capture:true});
 });
 })();
 </script>
