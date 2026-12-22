@@ -1955,16 +1955,8 @@ async function loadFeed(){
   {id:'619fd970-8c04-43aa-bc0b-bebb831861b1',slug:'igt-missions-terrain-sensibilisation-contrats-conditions-travail',title:'L’IGT renforce la sensibilisation sur le terrain pour de meilleures conditions de travail',excerpt:'Sur le terrain, l’Inspection Générale du Travail sensibilise employeurs et travailleurs au respect du contrat de travail, des droits professionnels et des règles de santé et de sécurité.',body:'L’Inspection Générale du Travail (IGT) mène des missions de terrain pour sensibiliser employeurs et travailleurs au respect de la législation du travail en République démocratique du Congo.\n\nCes actions rappellent l’importance du contrat de travail, du respect des droits et obligations de chaque partie, ainsi que de la prévention des conflits professionnels.\n\nLa sensibilisation porte également sur l’hygiène, la santé, la sécurité au travail et l’amélioration des conditions de travail, afin de promouvoir des milieux professionnels dignes, sûrs et conformes au Code du travail.',category:'Mission de terrain',media_path:'https://limengosocrate-del.github.io/igt-portail/assets/images/mission-terrain-sensibilisation-igt-rdc.jpg',media_type:'image',published_at:'2026-12-21T14:00:00Z'}
  ];
  let posts=localPosts;
- try{
-  if(!db)throw new Error('Connexion aux actualités momentanément indisponible');
-  const result=await db.from('igt_posts').select('id,slug,title,excerpt,body,category,media_path,media_type,published_at,created_at').eq('status','published').order('published_at',{ascending:false}).limit(20);
-  if(!result.error&&Array.isArray(result.data)&&result.data.length){
-   posts=result.data;
-   // Garantir le maintien des deux publications illustrées de référence si le flux distant est incomplet.
-   for(const fallback of localPosts){if(!posts.some(item=>item.id===fallback.id||item.slug===fallback.slug))posts.push(fallback)}
-  }else console.warn('Actualités Supabase : affichage de secours activé',result.error||'Aucune publication retournée');
- }catch(err){console.warn('Actualités Supabase indisponibles : affichage de secours activé',err)}
-  host.innerHTML=posts.map(p=>{
+ const renderPosts=(list)=>{
+  host.innerHTML=list.map(p=>{
   const mediaPath=String(p.media_path||'').trim();
   const imageName=p.slug==='communique-officiel-jours-feries-decembre-2026-janvier-2027'?'communique-officiel-jours-feries-2026-2027.jpg':p.slug==='igt-missions-terrain-sensibilisation-contrats-conditions-travail'?'mission-terrain-sensibilisation-igt-rdc.jpg':'';
   const fallbackImage=imageName?'./assets/images/'+imageName:'';
@@ -1974,6 +1966,7 @@ async function loadFeed(){
   const mediaHtml=media||fallbackImage?(p.media_type==='video'?'<video class="postMedia" controls playsinline src="'+esc(media)+'"></video>':p.media_type==='document'?'<a class="postDocument" href="'+esc(media)+'" target="_blank" rel="noopener">📄 Consulter le document officiel (PDF)</a>':'<img class="postMedia" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="'+esc(fallbackImage)+'" onerror="if(this.dataset.fallback && !this.dataset.fallbackTried){this.dataset.fallbackTried=\'1\';this.src=this.dataset.fallback}else{this.hidden=true;this.alt=\'Photo indisponible\'}" src="'+esc(imageSource)+'" alt="'+esc(p.title)+'">'):'';
   return '<article class="post" id="post-'+esc(p.id)+'"><div class="postHead"><div class="avatar">IGT</div><div><b>Inspection Générale du Travail</b><small>'+esc(p.category)+' · '+new Date(p.published_at||p.created_at||Date.now()).toLocaleDateString('fr-FR')+'</small></div></div><div class="postBody"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body||p.excerpt||'')+'</p></div>'+mediaHtml+'<div class="postSocialSummary"><span class="reactionSummary"><span aria-hidden="true">👍</span><b data-likes="'+esc(p.id)+'">0</b><span class="igt-reaction-separator"> · </span><span aria-hidden="true">👎</span><b data-dislikes="'+esc(p.id)+'">0</b></span><button type="button" class="summaryComments" data-open-comments="'+esc(p.id)+'"><span data-comments="'+esc(p.id)+'">0</span> commentaires</button></div><div class="postActions"><div class="igt-like-controls"><button type="button" class="igt-reaction-circle reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👍" aria-label="J’aime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 0 5-7c1.4 0 2.4 1.2 2.1 2.6L13 10h5.2a2 2 0 0 1 2 2.3l-1.5 7A2 2 0 0 1 16.8 21H7"/></svg><span data-likes="'+esc(p.id)+'">0</span></button><button type="button" class="igt-reaction-circle reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👎" aria-label="Je n’aime pas" title="Je n’aime pas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3h4v11h-4Zm0 0-5 7c-1.4 0-2.4-1.2-2.1-2.6L11 14H5.8a2 2 0 0 1-2-2.3l1.5-7A2 2 0 0 1 7.2 3H17"/></svg><span data-dislikes="'+esc(p.id)+'">0</span></button></div><button type="button" class="igt-post-action igt-icon-action" data-open-comments="'+esc(p.id)+'" aria-label="Commentaires"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 8.8 8.8 0 0 1-3.6-.8L4 20l1.3-3.7a8 8 0 1 1 14.7-4.8Z"/></svg><span data-comments="'+esc(p.id)+'">0</span></button><button type="button" class="igt-post-action igt-icon-action" data-share="'+esc(p.id)+'" aria-label="Partager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7v-4.5C8 14.5 5 16 3 20c0-7 3-11 11-11V5Z"/></svg><span data-shares="'+esc(p.id)+'">0</span></button></div><section class="comments" id="comments-panel-'+esc(p.id)+'" hidden><div class="commentList" id="comments-'+esc(p.id)+'"></div><form class="commentForm" id="comment-'+esc(p.id)+'"><input name="name" maxlength="80" placeholder="Votre nom" aria-label="Votre nom" required><textarea name="body" maxlength="1500" placeholder="Écrire un commentaire…" aria-label="Écrire un commentaire" required></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">Publier</button><span class="formmsg" aria-live="polite"></span></form></section></article>';
  }).join('');
+
  for(const p of posts){
   loadComments(p.id).catch(err=>console.warn('Commentaires momentanément indisponibles',err));loadPostEngagement(p.id).catch(err=>console.warn('Réactions momentanément indisponibles',err));
   document.getElementById('comment-'+p.id)?.addEventListener('submit',e=>sendComment(e,p.id));
@@ -1981,6 +1974,22 @@ async function loadFeed(){
   document.querySelector('[data-share="'+p.id+'"]')?.addEventListener('click',()=>sharePost(p.id,p.title));
   document.querySelectorAll('[data-open-comments="'+p.id+'"]').forEach(btn=>btn.addEventListener('click',()=>{const panel=document.getElementById('comments-panel-'+p.id);if(!panel)return;panel.hidden=false;const field=panel.querySelector('textarea');field?.focus({preventScroll:false});panel.scrollIntoView({behavior:'smooth',block:'nearest'})}));
  }
+ };
+ // Afficher immédiatement les deux publications locales : le visiteur ne dépend pas du délai Supabase.
+ renderPosts(localPosts);
+ try{
+  if(!db)throw new Error('Connexion aux actualités momentanément indisponible');
+  const result=await Promise.race([
+   db.from('igt_posts').select('id,slug,title,excerpt,body,category,media_path,media_type,published_at,created_at').eq('status','published').order('published_at',{ascending:false}).limit(20),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('Délai de récupération dépassé')),5000))
+  ]);
+  if(!result.error&&Array.isArray(result.data)&&result.data.length){
+   posts=result.data;
+   for(const fallback of localPosts){if(!posts.some(item=>item.id===fallback.id||item.slug===fallback.slug))posts.push(fallback)}
+   renderPosts(posts);
+  }else console.warn('Actualités Supabase : conservation des publications locales',result.error||'Aucune publication retournée');
+ }catch(err){console.warn('Actualités Supabase indisponibles : publications locales conservées',err)}
+
 }
 const igtSocialPending=window.igtSocialPending||(window.igtSocialPending={});
 function igtSetCount(selector,value){
@@ -4636,7 +4645,7 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 @media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
 </style>
 <script id="igt-image-cache-registration">
-(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=11',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
+(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=12',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
 </script>
 <style id="igt-presentation-video-style">
 /* Vidéo pleine largeur, collée à la signature institutionnelle, sans recadrage */
@@ -5478,5 +5487,14 @@ function load(){
 }
 if(document.readyState==='complete')load();else window.addEventListener('load',load,{once:true});
 })();
-</script></body>
+</script><style id="igt-actualites-force-visible-v12">
+#actualites #feed{display:grid!important;visibility:visible!important;opacity:1!important;min-height:1px;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;max-width:1080px;margin:28px auto 0}
+#actualites #feed .post{display:flex!important;visibility:visible!important;opacity:1!important;flex-direction:column!important;min-width:0!important;overflow:hidden;background:#fff;border:1px solid #dce4ee;border-radius:14px;box-shadow:0 8px 24px rgba(16,42,78,.08)}
+#actualites #feed .postMedia{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;min-height:160px;max-height:680px!important;object-fit:contain!important;background:#edf1f6!important}
+#actualites #feed .postActions{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap}
+#actualites #feed .postActions button{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;cursor:pointer!important}
+#actualites #feed .comments[hidden]{display:none!important}
+#actualites #feed .postSocialSummary{display:flex!important;visibility:visible!important;justify-content:space-between;align-items:center;padding:10px 18px}
+@media(max-width:650px){#actualites #feed{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}#actualites #feed .postMedia{max-height:none!important}}
+</style></body>
 </html>
