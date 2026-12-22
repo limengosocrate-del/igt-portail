@@ -1787,7 +1787,7 @@ header{background:#073b9a!important}
  restart();
 })();
 </script>
-<div class="igt-article-overlay" id="igt-article-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="igt-article-title"><article class="igt-article-panel"><button class="igt-article-close" type="button" aria-label="Fermer" onclick="closePortalArticle()">×</button><div id="igt-article-content"></div><button class="igt-article-back" type="button" onclick="closePortalArticle()">← Retour au portail</button></article></div><main><div class="wrap"><section class="igt-services-shortcuts" aria-labelledby="igt-services-title"><div class="igt-services-heading"><div class="kicker">SERVICES NUMÉRIQUES</div><h2 id="igt-services-title">Vos services IGT en un clic</h2><p>Des accès rapides pour les travailleurs, les employeurs et les agents de l’IGT.</p></div><div class="quick"><a href="#services" data-igt-request="plainte"><span class="quick-icon">📝</span><span class="quick-title">Dépôt de plainte en ligne</span><span class="quick-desc">Transmettre une plainte à l’IGT</span></a><a href="#services" data-igt-request="inspection"><span class="quick-icon">🔎</span><span class="quick-title">Demande d’une inspection</span><span class="quick-desc">Solliciter une visite de contrôle</span></a><a href="#services" data-igt-request="denonciation"><span class="quick-icon">📢</span><span class="quick-title">Dénonciation / Signalement</span><span class="quick-desc">Signaler des faits liés au travail</span></a><a href="#services" data-igt-request="authentification"><span class="quick-icon">📄</span><span class="quick-title">Vérification et authentification de document</span><span class="quick-desc">Soumettre un document à vérification</span></a><a href="./smig.html"><span class="quick-icon">💰</span><span class="quick-title">Application SMIG</span><span class="quick-desc">Ouvrir l’application SMIG</span></a><a href="./code-du-travail.html"><span class="quick-icon">⚖️</span><span class="quick-title">Code du travail</span><span class="quick-desc">Consulter les textes légaux</span></a></div></section>
+<div class="igt-article-overlay" id="igt-article-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="igt-article-title"><article class="igt-article-panel"><div id="igt-article-content"></div><button class="igt-article-back" type="button" onclick="closePortalArticle()">← Retour au portail</button></article></div><main><div class="wrap"><section class="igt-services-shortcuts" aria-labelledby="igt-services-title"><div class="igt-services-heading"><div class="kicker">SERVICES NUMÉRIQUES</div><h2 id="igt-services-title">Vos services IGT en un clic</h2><p>Des accès rapides pour les travailleurs, les employeurs et les agents de l’IGT.</p></div><div class="quick"><a href="#services" data-igt-request="plainte"><span class="quick-icon">📝</span><span class="quick-title">Dépôt de plainte en ligne</span><span class="quick-desc">Transmettre une plainte à l’IGT</span></a><a href="#services" data-igt-request="inspection"><span class="quick-icon">🔎</span><span class="quick-title">Demande d’une inspection</span><span class="quick-desc">Solliciter une visite de contrôle</span></a><a href="#services" data-igt-request="denonciation"><span class="quick-icon">📢</span><span class="quick-title">Dénonciation / Signalement</span><span class="quick-desc">Signaler des faits liés au travail</span></a><a href="#services" data-igt-request="authentification"><span class="quick-icon">📄</span><span class="quick-title">Vérification et authentification de document</span><span class="quick-desc">Soumettre un document à vérification</span></a><a href="./smig.html"><span class="quick-icon">💰</span><span class="quick-title">Application SMIG</span><span class="quick-desc">Ouvrir l’application SMIG</span></a><a href="./code-du-travail.html"><span class="quick-icon">⚖️</span><span class="quick-title">Code du travail</span><span class="quick-desc">Consulter les textes légaux</span></a></div></section>
 <section class="section soft" id="actualites"><div class="wrap"><div class="kicker">Communication institutionnelle</div><h2 class="heading">Actualités et publications</h2><p class="intro">Nouvelles lois · Annonces officielles · Activités de terrain · Sensibilisation · Communiqués.</p><div id="feed" class="feed" aria-live="polite"><div class="empty">Chargement des actualités institutionnelles…</div></div></div></section>
 
 <section class="section" id="institution"><div class="wrap"><div class="kicker">Institution</div><h2 class="heading">Une administration publique spécialisée au service du monde du travail</h2><p class="intro">L’Inspection Générale du Travail veille à l’application de la législation du travail et à la protection des travailleurs, en accompagnant également les employeurs dans la compréhension de leurs obligations.</p><div class="cols">
@@ -5600,5 +5600,37 @@ document.addEventListener('click',function(e){
 .igt-article-panel>.igt-article-close:focus-visible{outline:3px solid #e6c83b!important;outline-offset:3px!important}
 /* Le panneau est le conteneur de défilement : le bouton sticky reste ancré à sa partie visible. */
 .igt-article-panel{position:relative!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
-</style></body>
+</style>
+<style id="igt-article-back-only-and-refresh-message-cleanup-v7">
+/* Dans toutes les fiches « En savoir plus », seul le retour au portail est conservé. */
+.igt-article-panel>.igt-article-close{display:none!important;visibility:hidden!important}
+.igt-article-panel>.igt-article-back{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+/* Neutraliser les alertes résiduelles signalant une action indisponible au rechargement. */
+#igt-user-toast,#igt-admin-toast,[role="alert"],[aria-live="assertive"]{ }
+</style>
+<script id="igt-remove-unavailable-action-refresh-notice">
+(()=> {
+ const isUnavailableNotice=node=>{
+  if(!node||node.nodeType!==1)return false;
+  const text=(node.innerText||node.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
+  return text.length>0 && text.length<500 &&
+    /action\s+(?:est\s+)?(?:indisponible|non disponible)/i.test(text);
+ };
+ const clean=root=>{
+  if(!root)return;
+  if(isUnavailableNotice(root)){root.remove();return}
+  root.querySelectorAll?.('div,section,aside,p,span,[role="alert"],[aria-live="assertive"]').forEach(el=>{
+   if(isUnavailableNotice(el))el.remove();
+  });
+ };
+ clean(document.body);
+ const observer=new MutationObserver(records=>{
+  for(const record of records){
+   for(const node of record.addedNodes)clean(node);
+   if(record.type==='characterData')clean(record.target.parentElement);
+  }
+ });
+ observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script></body>
 </html>
