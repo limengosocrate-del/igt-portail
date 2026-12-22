@@ -1,4 +1,4 @@
-const CACHE_NAME='igt-portal-assets-v15';
+const CACHE_NAME='igt-portal-assets-v17';
 const SHELL_PATHS=new Set(['/igt-portail/','/igt-portail/index.html','/igt-portail']);
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>(k.startsWith('igt-portal-images-')||k.startsWith('igt-portal-assets-'))&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})())});
@@ -7,6 +7,7 @@ self.addEventListener('fetch',event=>{
  const url=new URL(req.url);
  const path=url.pathname.toLowerCase();
  const isImage=req.destination==='image'||/\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(path);
+ const isNewsImage=/\\/assets\\/images\\/(?:communique-officiel-jours-feries-2026-2027|mission-terrain-sensibilisation-igt-rdc)\\.jpg$/i.test(path);
  if(url.origin!==self.location.origin&&!isImage)return;
  const isShell=req.mode==='navigate'&&url.origin===self.location.origin&&SHELL_PATHS.has(path);
  const isVideo=path.endsWith('/assets/videos/presentation-igt.mp4');
@@ -16,7 +17,7 @@ self.addEventListener('fetch',event=>{
  if(!isShell&&!isImage&&!isVideo&&!isPdf&&!isMap&&!isStatic)return;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE_NAME);
-  const cacheUrl=isImage?new URL(url.origin+url.pathname):new URL(url.href);
+  const cacheUrl=isImage&&!isNewsImage?new URL(url.origin+url.pathname):new URL(url.href);
   const key=new Request(cacheUrl.href,{method:'GET'});
   const cached=await cache.match(key);
   const makePartial=(blob,headers,range)=>{
@@ -37,6 +38,16 @@ self.addEventListener('fetch',event=>{
     if(response.ok&&response.status===200){try{await cache.put(key,response.clone())}catch(error){console.warn('Cache document indisponible',error)}}
     if(!response.ok||!range)return response;
     return makePartial(await response.clone().blob(),response.headers,range);
+   }catch(error){return cached||Response.error()}
+  }
+  // Les deux images d’actualité sont toujours vérifiées sur le réseau avant d’utiliser une copie en cache.
+  if(isNewsImage){
+   try{
+    const response=await fetch(new Request(req,{cache:'no-store'}));
+    if((response.ok&&response.status===200)||response.type==='opaque'){
+     try{await cache.put(key,response.clone())}catch(error){console.warn('Cache image actualité indisponible',error)}
+    }
+    return response;
    }catch(error){return cached||Response.error()}
   }
   // La page HTML est toujours vérifiée sur le réseau : une ancienne version ne peut pas remplacer la dernière publication.
