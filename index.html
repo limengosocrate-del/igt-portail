@@ -5764,5 +5764,98 @@ if(document.readyState==='complete')load();else window.addEventListener('load',l
  #actualites #feed .postActions .igt-action-count{font-size:clamp(11px,3.2vw,14px)!important}
 }
 </style>
+
+<style id="igt-actualites-soft-outline-larger-icons-visible-social-counts-v27">
+#actualites #feed .postActions .igt-reaction-circle,
+#actualites #feed .postActions .igt-icon-action{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-width:0!important;
+  border:1px solid #e1e5eb!important;
+  background:#f7f8fa!important;
+  color:#46566b!important;
+  box-shadow:none!important;
+  border-radius:26px!important;
+  padding:0 10px!important;
+}
+#actualites #feed .postActions .igt-reaction-circle{
+  width:auto!important;
+  min-width:0!important;
+  height:52px!important;
+  min-height:52px!important;
+  flex:1 1 0!important;
+}
+#actualites #feed .postActions .igt-icon-action{
+  width:auto!important;
+  height:52px!important;
+  min-height:52px!important;
+  flex:1 1 0!important;
+}
+#actualites #feed .postActions .igt-reaction-circle svg,
+#actualites #feed .postActions .igt-icon-action svg{
+  display:block!important;
+  position:static!important;
+  flex:0 0 28px!important;
+  width:28px!important;
+  height:28px!important;
+  min-width:28px!important;
+  stroke:currentColor!important;
+  stroke-width:2!important;
+  fill:none!important;
+  opacity:1!important;
+}
+#actualites #feed .postActions .igt-action-count,
+#actualites #feed .postActions .igt-icon-action [data-comments],
+#actualites #feed .postActions .igt-icon-action [data-shares]{
+  display:inline-block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:static!important;
+  flex:0 1 auto!important;
+  min-width:1ch!important;
+  max-width:none!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding:0!important;
+  color:inherit!important;
+  font-size:clamp(13px,1.6vw,17px)!important;
+  font-weight:750!important;
+  line-height:1.2!important;
+  text-align:left!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#actualites #feed .postActions .igt-action-label{display:none!important}
+#actualites #feed .postActions .igt-reaction-circle.is-liked,
+#actualites #feed .postActions .igt-reaction-circle[aria-pressed="true"],
+#actualites #feed .postActions .igt-icon-action.is-shared{
+  background:#f1f6ff!important;
+  border-color:#c9dcfb!important;
+  color:#1877f2!important;
+}
+@media(max-width:520px){
+ #actualites #feed .postActions{gap:6px!important;padding:9px 6px!important}
+ #actualites #feed .postActions .igt-reaction-circle,
+ #actualites #feed .postActions .igt-icon-action{
+   gap:5px!important;
+   height:48px!important;
+   min-height:48px!important;
+   padding:0 4px!important;
+ }
+ #actualites #feed .postActions .igt-reaction-circle svg,
+ #actualites #feed .postActions .igt-icon-action svg{
+   flex-basis:24px!important;width:24px!important;height:24px!important;min-width:24px!important;
+ }
+ #actualites #feed .postActions .igt-action-count,
+ #actualites #feed .postActions .igt-icon-action [data-comments],
+ #actualites #feed .postActions .igt-icon-action [data-shares]{
+   font-size:clamp(12px,3.3vw,15px)!important;
+ }
+}
+</style>
 </body>
 </html>
