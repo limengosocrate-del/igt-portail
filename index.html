@@ -5722,5 +5722,47 @@ if(document.readyState==='complete')load();else window.addEventListener('load',l
 @media(max-width:520px){#actualites #feed .postActions{gap:5px!important;padding:9px 6px!important}#actualites #feed .postActions .igt-reaction-circle,#actualites #feed .postActions .igt-icon-action{gap:5px!important;height:47px!important;min-height:47px!important;padding:0 3px!important;border-radius:25px!important}#actualites #feed .postActions .igt-reaction-circle svg,#actualites #feed .postActions .igt-icon-action svg{flex-basis:20px!important;width:20px!important;height:20px!important;min-width:20px!important}#actualites #feed .postActions .igt-action-count{font-size:clamp(11px,3.2vw,14px)!important}}
 @media(max-width:360px){#actualites #feed .postActions{gap:3px!important;padding-left:4px!important;padding-right:4px!important}#actualites #feed .postActions .igt-reaction-circle,#actualites #feed .postActions .igt-icon-action{gap:3px!important;padding:0 2px!important}#actualites #feed .postActions .igt-reaction-circle svg,#actualites #feed .postActions .igt-icon-action svg{flex-basis:18px!important;width:18px!important;height:18px!important;min-width:18px!important}#actualites #feed .postActions .igt-action-count{font-size:11px!important}}
 </style>
+
+<style id="igt-actualites-transparent-actions-visible-counts-v26">
+#actualites #feed .postActions .igt-reaction-circle,
+#actualites #feed .postActions .igt-icon-action{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  color:inherit!important;
+}
+#actualites #feed .postActions .igt-action-count{
+  display:inline-block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:static!important;
+  flex:0 1 auto!important;
+  min-width:max-content!important;
+  margin:0!important;
+  padding:0!important;
+  color:inherit!important;
+  font-size:clamp(12px,1.5vw,17px)!important;
+  font-weight:750!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#actualites #feed .postActions .igt-icon-action{
+  gap:9px!important;
+}
+#actualites #feed .postActions .igt-icon-action svg{
+  flex:0 0 25px!important;
+}
+#actualites #feed .postActions .igt-reaction-circle.is-liked,
+#actualites #feed .postActions .igt-reaction-circle[aria-pressed="true"],
+#actualites #feed .postActions .igt-icon-action.is-shared{
+  background:transparent!important;
+  color:#1877f2!important;
+}
+@media(max-width:520px){
+ #actualites #feed .postActions .igt-icon-action{gap:5px!important}
+ #actualites #feed .postActions .igt-action-count{font-size:clamp(11px,3.2vw,14px)!important}
+}
+</style>
 </body>
 </html>
