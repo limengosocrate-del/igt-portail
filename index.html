@@ -1435,19 +1435,8 @@ main h3,.igt-admin-card h3{font-size:clamp(19px,2vw,24px)!important;line-height:
 .postActions .igt-post-action.is-liked{background:#e8f1ff;color:#1459a5;font-weight:800}
 @media(max-width:520px){.postActions .igt-post-action{font-size:11px;padding:9px 4px;min-width:0}}
 </style>
-<script id="igt-public-comments-always-visible-and-admin-disable">
+<script id="igt-public-comments-on-demand-and-admin-disable">
 (()=> {
- const keepCommentsVisible=()=>{
-  document.querySelectorAll('#actualites .igt-comments-always-visible').forEach(panel=>{
-   panel.hidden=false;panel.removeAttribute('hidden');
-   panel.style.setProperty('display','block','important');
-   panel.style.setProperty('visibility','visible','important');
-   panel.style.setProperty('opacity','1','important');
-  });
- };
- keepCommentsVisible();
- const observer=new MutationObserver(keepCommentsVisible);
- observer.observe(document.getElementById('actualites')||document.body,{childList:true,subtree:true});
  const adminOpen=document.getElementById('igt-admin-open-console');
  if(adminOpen){adminOpen.disabled=true;adminOpen.setAttribute('aria-hidden','true');adminOpen.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();return false}}
  const adminModal=document.getElementById('igt-admin-modal');if(adminModal)adminModal.hidden=true;
@@ -2065,7 +2054,7 @@ async function loadFeed(){
   const media=imageName?pageImage:(mediaPath?( /^https?:\/\//i.test(mediaPath)?mediaPath:db.storage.from('igt-publications').getPublicUrl(mediaPath).data.publicUrl):'');
   const mediaHtml=media||rawImage?(p.media_type==='video'?'<video class="postMedia" controls playsinline src="'+esc(media)+'"></video>':p.media_type==='document'?'<a class="postDocument" href="'+esc(media)+'" target="_blank" rel="noopener">📄 Consulter le document officiel (PDF)</a>':'<img class="postMedia" loading="eager" fetchpriority="high" decoding="async" data-fallback="'+esc(rawImage)+'" src="'+esc(imageName?pageImage:media)+'" alt="'+esc(p.title)+'">'):'';
 
-  return '<article class="post" id="post-'+esc(p.id)+'"><div class="postHead"><div class="avatar">IGT</div><div><b>Inspection Générale du Travail</b><small>'+esc(p.category)+' · '+new Date(p.published_at||p.created_at||Date.now()).toLocaleDateString('fr-FR')+'</small></div></div><div class="postBody"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body||p.excerpt||'')+'</p></div>'+mediaHtml+'<div class="postSocialSummary"><span class="reactionSummary"><span aria-hidden="true">👍</span><b data-likes="'+esc(p.id)+'">0</b><span class="igt-reaction-separator"> · </span><span aria-hidden="true">👎</span><b data-dislikes="'+esc(p.id)+'">0</b></span><button type="button" class="summaryComments" data-open-comments="'+esc(p.id)+'"><span data-comments="'+esc(p.id)+'">0</span> commentaires</button><span class="summaryShares" aria-label="Nombre de partages">↗ <b data-shares="'+esc(p.id)+'">0</b> partages</span></div><div class="postActions"><div class="igt-like-controls"><button type="button" class="igt-reaction-circle reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👍" aria-label="J’aime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 0 5-7c1.4 0 2.4 1.2 2.1 2.6L13 10h5.2a2 2 0 0 1 2 2.3l-1.5 7A2 2 0 0 1 16.8 21H7"/></svg><span class="igt-action-label">J’aime</span></button><button type="button" class="igt-reaction-circle reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👎" aria-label="Je n’aime pas" title="Je n’aime pas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3h4v11h-4Zm0 0-5 7c-1.4 0-2.4-1.2-2.1-2.6L11 14H5.8a2 2 0 0 1-2-2.3l1.5-7A2 2 0 0 1 7.2 3H17"/></svg><span class="igt-action-label">Je n’aime pas</span></button></div><button type="button" class="igt-post-action igt-icon-action" data-open-comments="'+esc(p.id)+'" aria-label="Commenter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 8.8 8.8 0 0 1-3.6-.8L4 20l1.3-3.7a8 8 0 1 1 14.7-4.8Z"/></svg><span class="igt-action-label">Commenter</span><span data-comments="'+esc(p.id)+'">0</span></button><button type="button" class="igt-post-action igt-icon-action" data-share="'+esc(p.id)+'" aria-label="Partager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7v-4.5C8 14.5 5 16 3 20c0-7 3-11 11-11V5Z"/></svg><span class="igt-action-label">Partager</span><span data-shares="'+esc(p.id)+'">0</span></button></div><section class="comments igt-comments-always-visible" id="comments-panel-'+esc(p.id)+'" style="display:block!important;visibility:visible!important;opacity:1!important" aria-label="Commentaires de la publication"><div class="igt-comments-heading"><span class="igt-comments-heading-icon" aria-hidden="true">💬</span><div><h4>Commentaires et échanges</h4><p>Partagez votre avis ou répondez aux autres participants.</p></div></div><div class="commentList" id="comments-'+esc(p.id)+'"></div><form class="commentForm" id="comment-'+esc(p.id)+'"><input name="name" maxlength="80" placeholder="Votre nom" aria-label="Votre nom" required><textarea name="body" maxlength="1500" placeholder="Écrire un commentaire…" aria-label="Écrire un commentaire" required></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">Publier</button><span class="formmsg" aria-live="polite"></span></form></section></article>';
+  return '<article class="post" id="post-'+esc(p.id)+'"><div class="postHead"><div class="avatar">IGT</div><div><b>Inspection Générale du Travail</b><small>'+esc(p.category)+' · '+new Date(p.published_at||p.created_at||Date.now()).toLocaleDateString('fr-FR')+'</small></div></div><div class="postBody"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body||p.excerpt||'')+'</p></div>'+mediaHtml+'<div class="postSocialSummary"><span class="reactionSummary" aria-label="Nombre de J’aime et Je n’aime pas"><b data-likes="'+esc(p.id)+'">0</b><span class="igt-reaction-separator"> · </span><b data-dislikes="'+esc(p.id)+'">0</b></span><button type="button" class="summaryComments" data-open-comments="'+esc(p.id)+'"><span data-comments="'+esc(p.id)+'">0</span> commentaires</button><span class="summaryShares" aria-label="Nombre de partages">↗ <b data-shares="'+esc(p.id)+'">0</b> partages</span></div><div class="postActions"><div class="igt-like-controls"><button type="button" class="igt-reaction-circle reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👍" aria-label="J’aime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 0 5-7c1.4 0 2.4 1.2 2.1 2.6L13 10h5.2a2 2 0 0 1 2 2.3l-1.5 7A2 2 0 0 1 16.8 21H7"/></svg><span class="igt-action-label">J’aime</span></button><button type="button" class="igt-reaction-circle reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👎" aria-label="Je n’aime pas" title="Je n’aime pas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3h4v11h-4Zm0 0-5 7c-1.4 0-2.4-1.2-2.1-2.6L11 14H5.8a2 2 0 0 1-2-2.3l1.5-7A2 2 0 0 1 7.2 3H17"/></svg><span class="igt-action-label">Je n’aime pas</span></button></div><button type="button" class="igt-post-action igt-icon-action" data-open-comments="'+esc(p.id)+'" aria-label="Commenter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 8.8 8.8 0 0 1-3.6-.8L4 20l1.3-3.7a8 8 0 1 1 14.7-4.8Z"/></svg><span class="igt-action-label">Commenter</span></button><button type="button" class="igt-post-action igt-icon-action" data-share="'+esc(p.id)+'" aria-label="Partager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7v-4.5C8 14.5 5 16 3 20c0-7 3-11 11-11V5Z"/></svg><span class="igt-action-label">Partager</span></button></div><section class="comments igt-comments-panel" id="comments-panel-'+esc(p.id)+'" hidden aria-label="Commentaires de la publication"><div class="igt-comments-heading"><span class="igt-comments-heading-icon" aria-hidden="true">💬</span><div><h4>Commentaires et échanges</h4><p>Partagez votre avis ou répondez aux autres participants.</p></div></div><div class="commentList" id="comments-'+esc(p.id)+'"></div><form class="commentForm" id="comment-'+esc(p.id)+'"><input name="name" maxlength="80" placeholder="Votre nom" aria-label="Votre nom" required><textarea name="body" maxlength="1500" placeholder="Écrire un commentaire…" aria-label="Écrire un commentaire" required></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">Publier</button><span class="formmsg" aria-live="polite"></span></form></section></article>';
  }).join('');
 
  for(const p of posts){
@@ -2073,7 +2062,7 @@ async function loadFeed(){
   document.getElementById('comment-'+p.id)?.addEventListener('submit',e=>sendComment(e,p.id));
   document.querySelectorAll('[data-reaction-toggle="'+p.id+'"]').forEach(btn=>btn.addEventListener('click',()=>togglePostReaction(p.id,btn.dataset.reaction)));
   document.querySelector('[data-share="'+p.id+'"]')?.addEventListener('click',()=>sharePost(p.id,p.title));
-  document.querySelectorAll('[data-open-comments="'+p.id+'"]').forEach(btn=>btn.addEventListener('click',()=>{const panel=document.getElementById('comments-panel-'+p.id);if(!panel)return;panel.hidden=false;const field=panel.querySelector('textarea');field?.focus({preventScroll:false});panel.scrollIntoView({behavior:'smooth',block:'nearest'})}));
+  document.querySelectorAll('[data-open-comments="'+p.id+'"]').forEach(btn=>btn.addEventListener('click',()=>{const panel=document.getElementById('comments-panel-'+p.id);if(!panel)return;const opening=panel.hidden;panel.hidden=!opening;if(opening){const field=panel.querySelector('textarea');panel.scrollIntoView({behavior:'smooth',block:'nearest'});field?.focus({preventScroll:true})}}));
  }
  };
  // Afficher immédiatement les deux publications locales : le visiteur ne dépend pas du délai Supabase.
@@ -2233,6 +2222,9 @@ function openReplyForm(postId,parent){
  const existing=host.querySelector('form');if(existing){existing.querySelector('textarea')?.focus();return;}
  host.innerHTML='<form class="igt-inline-reply-form"><input name="name" maxlength="80" required placeholder="Votre nom" aria-label="Votre nom"><textarea name="body" maxlength="1500" required placeholder="Écrire une réponse…" aria-label="Votre réponse"></textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="igt-honeypot"><div class="igt-reply-actions"><span class="igt-reply-message"></span><button type="button" class="igt-reply-cancel">Annuler</button><button type="submit">Répondre</button></div></form>';
  const form=host.querySelector('form');
+ const replyField=form.querySelector('textarea');
+ const mentionedName=String(parent.author_name||'').trim();
+ if(replyField&&mentionedName){replyField.value='@'+mentionedName+' ';replyField.dataset.replyMention='@'+mentionedName}
  form.querySelector('.igt-reply-cancel').addEventListener('click',()=>host.replaceChildren());
  form.addEventListener('submit',e=>sendReply(e,postId,parent.id));
  form.querySelector('textarea')?.focus();
@@ -5687,6 +5679,18 @@ if(document.readyState==='complete')load();else window.addEventListener('load',l
 #actualites #feed .postActions button.is-liked svg,#actualites #feed .postActions button.is-shared svg{stroke:#1877f2!important}
 #actualites #feed .comment-meta button.is-liked,#actualites #feed .comment-meta button[aria-pressed="true"]{color:#1877f2!important;font-weight:800!important}
 #actualites #feed .postActions button:disabled{opacity:.65!important;cursor:wait!important}
+</style>
+
+<style id="igt-actualites-counts-above-icons-comments-toggle-v18">
+#actualites #feed .postSocialSummary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:40px!important;padding:9px 14px!important}
+#actualites #feed .reactionSummary{display:inline-flex!important;align-items:center!important;gap:5px!important;font-size:13px!important;color:#52647a!important}
+#actualites #feed .reactionSummary>span[aria-hidden="true"]{display:none!important}
+#actualites #feed .postActions .igt-post-action [data-comments],#actualites #feed .postActions .igt-post-action [data-shares]{display:none!important}
+#actualites #feed .igt-comments-panel[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}
+#actualites #feed .igt-comments-panel:not([hidden]){display:block!important;visibility:visible!important;opacity:1!important}
+#actualites #feed .igt-comments-panel{scroll-margin-top:18px}
+#actualites #feed .igt-inline-reply-form textarea{min-height:76px}
+@media(max-width:520px){#actualites #feed .postSocialSummary{padding:8px 10px!important;font-size:12px!important}#actualites #feed .reactionSummary{font-size:12px!important}}
 </style>
 </body>
 </html>
