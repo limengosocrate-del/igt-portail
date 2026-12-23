@@ -1,4 +1,4 @@
-const CACHE_NAME='igt-portal-assets-v20'; // Cache persistant conservé lors des mises à jour du script.
+const CACHE_NAME='igt-portal-assets-v21'; // Cache persistant conservé lors des mises à jour du script.
 const SHELL_PATHS=new Set(['/igt-portail/','/igt-portail/index.html','/igt-portail']);
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>(k.startsWith('igt-portal-images-')||k.startsWith('igt-portal-assets-'))&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})())});
