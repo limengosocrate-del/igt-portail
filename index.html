@@ -2119,7 +2119,7 @@ async function loadPostEngagement(id){
   btn.setAttribute('aria-pressed',String(btn.dataset.reaction===data.reaction));
  });
  const state=igtSocialPending[id]||(igtSocialPending[id]={});
- state.reaction=data.reaction||null;state.likes=Number(data.likes||0);state.dislikes=Number(data.dislikes||0);state.shares=Number(data.shares||0);
+ state.reaction=data.reaction||null;state.likes=Number(data.likes||0);state.dislikes=Number(data.dislikes||0);state.shares=Number(data.shares||0);state.shared=!!data.shared;state.loaded=true;document.querySelectorAll('[data-share="'+id+'"]').forEach(btn=>{btn.classList.toggle('is-shared',state.shared);btn.setAttribute('aria-pressed',String(state.shared))});
 }
 function igtPaintReaction(id,state){
  igtSetCount('[data-likes="'+id+'"]',state.likes);
@@ -2133,7 +2133,7 @@ async function togglePostReaction(id,reaction){
  if(!['👍','👎'].includes(reaction))return;
  const state=igtSocialPending[id]||(igtSocialPending[id]={reaction:null,likes:igtCount('[data-likes="'+id+'"]'),dislikes:igtCount('[data-dislikes="'+id+'"]'),shares:igtCount('[data-shares="'+id+'"]')});
  const revision=state.revision=(state.revision||0)+1;
- const previous=state.reaction,next=previous===reaction?previous:reaction;
+ const previous=state.reaction,next=previous===reaction?null:reaction;
  if(previous!==next){
   if(previous==='👍')state.likes=Math.max(0,state.likes-1);
   if(previous==='👎')state.dislikes=Math.max(0,state.dislikes-1);
@@ -2164,26 +2164,34 @@ async function sharePost(id,title){
  const button=document.querySelector('[data-share="'+id+'"]');
  const url=new URL(location.href);url.hash='post-'+id;
  const shareData={title:title||'Actualités de l’IGT',text:title||'Publication de l’Inspection Générale du Travail',url:url.href};
- let action;
+ let completed=false;
  try{
-  if(navigator.share)action=navigator.share(shareData);
-  else if(navigator.clipboard?.writeText)action=navigator.clipboard.writeText(url.href).then(()=>toastUser('Lien de la publication copié. Vous pouvez le partager.'));
-  else{window.open('https://wa.me/?text='+encodeURIComponent(shareData.text+' '+url.href),'_blank','noopener,noreferrer');action=Promise.resolve();}
-  await action;
-  igtAnimate(button,'share');button?.classList.add('is-shared');
-  const state=igtSocialPending[id]||(igtSocialPending[id]={shares:igtCount('[data-shares="'+id+'"]')});
-  // Feedback immédiat, puis synchronisation avec le compteur IP côté serveur.
-  state.shares=Number(state.shares??igtCount('[data-shares="'+id+'"]'))+1;
-  igtSetCount('[data-shares="'+id+'"]',state.shares);
-  db.rpc('igt_register_post_share',{p_post_id:id,p_visitor_id:await igtVisitorId()}).then(({data,error})=>{
-   if(error)throw error;
-   state.shares=Number(data||0);igtSetCount('[data-shares="'+id+'"]',state.shares);
-  }).catch(err=>{console.warn('Comptage du partage en attente de synchronisation',err);loadPostEngagement(id).catch(()=>{});});
+  if(navigator.share){await navigator.share(shareData);completed=true;}
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url.href);toastUser('Lien de la publication copié. Vous pouvez le partager.');completed=true;}
+  else{
+   const opened=window.open('https://wa.me/?text='+encodeURIComponent(shareData.text+' '+url.href),'_blank','noopener,noreferrer');
+   if(!opened)throw new Error('Le partage a été bloqué par le navigateur.');
+   completed=true;
+  }
  }catch(err){
   if(err?.name==='AbortError')return;
-  console.error('Partage externe indisponible',err);
-  try{await navigator.clipboard.writeText(url.href);toastUser('Lien copié. Vous pouvez le partager.');igtAnimate(button,'share');button?.classList.add('is-shared');}
-  catch{alert('Copiez ce lien pour partager la publication : '+url.href)}
+  console.warn('Partage natif indisponible, tentative de copie du lien',err);
+  try{await navigator.clipboard.writeText(url.href);toastUser('Lien copié. Vous pouvez le partager.');completed=true;}
+  catch(copyError){alert('Impossible de lancer le partage automatiquement. Copiez ce lien : '+url.href);return;}
+ }
+ if(!completed)return;
+ const state=igtSocialPending[id]||(igtSocialPending[id]={shares:igtCount('[data-shares="'+id+'"]')});
+ try{
+  const {data,error}=await db.rpc('igt_register_post_share',{p_post_id:id,p_visitor_id:await igtVisitorId()});
+  if(error)throw error;
+  state.shares=Number(data||0);state.shared=true;
+  igtSetCount('[data-shares="'+id+'"]',state.shares);
+  button?.classList.add('is-shared');button?.setAttribute('aria-pressed','true');
+  igtAnimate(button,'share');
+ }catch(err){
+  console.error('Partage non enregistré dans Supabase',err);
+  toastUser('Le lien a été partagé, mais son comptage n’a pas pu être enregistré. Réessayez.');
+  loadPostEngagement(id).catch(()=>{});
  }
 }
 async function loadComments(id){
@@ -2237,7 +2245,6 @@ async function sendReply(e,postId,parentId){
   const newReply=document.getElementById('comment-item-'+data.id);newReply?.scrollIntoView({behavior:'smooth',block:'nearest'});
  }catch(err){msg.textContent=err.message||'Impossible de publier cette réponse.';btn.disabled=false}
 }
-async function loadCommentEngagement(id){
 async function loadCommentEngagement(id){
  const {data,error}=await db.rpc('igt_comment_engagement',{p_comment_id:id,p_visitor_id:await igtVisitorId()});if(error||!data)return;
  const count=document.querySelector('[data-comment-likes="'+id+'"]'),btn=document.querySelector('[data-comment-like="'+id+'"]');
@@ -5671,6 +5678,13 @@ if(document.readyState==='complete')load();else window.addEventListener('load',l
 #actualites #feed .comments{order:6!important}
 #actualites #feed .postActions button:focus-visible{outline:2px solid #1769c2!important;outline-offset:2px!important}
 @media(max-width:600px){#actualites #feed .postActions{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:8px 6px!important;min-height:54px!important}#actualites #feed .postActions button{min-height:42px!important;height:auto!important;min-height:42px!important;gap:3px!important;padding:5px 2px!important;border-radius:8px!important;flex-direction:column!important}#actualites #feed .postActions button svg{width:19px!important;height:19px!important;min-width:19px!important;flex-basis:19px!important}#actualites #feed .postActions button span{font-size:9px!important;text-align:center!important;white-space:normal!important}#actualites #feed .postActions .igt-action-label{display:inline-block!important}}
+</style>
+
+<style id="igt-actualites-facebook-active-states-v17">
+#actualites #feed .postActions button.is-liked,#actualites #feed .postActions button.is-shared,#actualites #feed .postActions button[aria-pressed="true"]{background:#e7f0ff!important;color:#1877f2!important;font-weight:700!important}
+#actualites #feed .postActions button.is-liked svg,#actualites #feed .postActions button.is-shared svg{stroke:#1877f2!important}
+#actualites #feed .comment-meta button.is-liked,#actualites #feed .comment-meta button[aria-pressed="true"]{color:#1877f2!important;font-weight:800!important}
+#actualites #feed .postActions button:disabled{opacity:.65!important;cursor:wait!important}
 </style>
 </body>
 </html>
