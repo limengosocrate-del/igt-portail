@@ -5953,21 +5953,25 @@ main,.main-content,.page-content{background-color:#eef3f8!important;background-i
 }
 </style>
 
-<style id="igt-nav-pill-and-province-label-colors-v30">
-/* Navigation principale : boutons bleu ciel translucides, contour bleu nuit, sans déplacer les éléments. */
-header .igt-main-nav>a{
+<style id="igt-nav-outline-and-province-label-colors-v31">
+/* Identité et navigation : contour bleu clair discret, fond ciel léger et texte en gras. */
+.igt-site-header .igt-identity-copy h1,
+.igt-site-header .igt-main-nav>a{
  box-sizing:border-box!important;
- border:1px solid #173765!important;
- border-radius:999px!important;
- background:rgba(173,213,246,.28)!important;
+ border:1px solid #b7d4ef!important;
+ border-radius:8px!important;
+ background:rgba(173,213,246,.22)!important;
  color:#102c5c!important;
+ font-weight:800!important;
  box-shadow:none!important;
 }
-header .igt-main-nav>a:hover,
-header .igt-main-nav>a:focus-visible,
-header .igt-main-nav>a[aria-current="page"]{
- background:rgba(173,213,246,.48)!important;
- border-color:#102c5c!important;
+.igt-site-header .igt-identity-copy h1{padding:5px 8px!important}
+.igt-site-header .igt-main-nav>a{padding:7px 9px!important}
+.igt-site-header .igt-main-nav>a:hover,
+.igt-site-header .igt-main-nav>a:focus-visible,
+.igt-site-header .igt-main-nav>a[aria-current="page"]{
+ background:rgba(173,213,246,.4)!important;
+ border-color:#b7d4ef!important;
  color:#102c5c!important;
 }
 /* Noms des provinces sur la carte, en bleu nuit foncé. */
