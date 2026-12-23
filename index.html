@@ -5895,5 +5895,62 @@ header:after{background:none!important}
 /* Désactiver l'ancien arrière-plan CSS du slide 4 : seule la photo HTML est utilisée. */
 .igt-hero-slide:nth-child(4){background-image:none!important}
 </style>
+
+<style id="igt-coverage-heading-and-sky-grey-background-v29">
+/* Identité cohérente des titres de Couverture territoriale et Services au public. */
+#couverture-territoriale .kicker{
+ color:#1d56a5!important;
+ font-family:'DM Sans',Arial,sans-serif!important;
+ font-size:11px!important;font-weight:800!important;
+ letter-spacing:2px!important;text-transform:uppercase!important;
+}
+#couverture-territoriale .heading{
+ color:#102c5c!important;
+ font-family:'Playfair Display',Georgia,serif!important;
+ font-size:clamp(27px,3vw,39px)!important;
+ font-weight:700!important;line-height:1.2!important;
+ margin:8px 0 12px!important;
+}
+#couverture-territoriale .intro{
+ color:#64748b!important;
+ font-family:'DM Sans',Arial,sans-serif!important;
+ font-size:16px!important;line-height:1.65!important;
+ max-width:700px!important;margin:0!important;
+}
+#couverture-territoriale .igt-coverage-lead{
+ color:#52627a!important;font-size:14px!important;line-height:1.65!important;
+ margin:10px 0 22px!important;
+}
+/* Fond général gris clair mêlé de bleu ciel, sans altérer les zones institutionnelles sombres. */
+html,body{background:#eef3f8!important}
+body{background-image:none!important}
+main,.main-content,.page-content{background-color:#eef3f8!important;background-image:none!important}
+.section:not(#contact):not(.igt-hero):not(.hero){
+ background-color:#eef3f8!important;
+ background-image:none!important;
+}
+.section.soft{background:#edf3f9!important}
+#couverture-territoriale.igt-coverage-section{
+ background:linear-gradient(180deg,#edf3f9 0%,#f2f6fa 100%)!important;
+}
+/* Carte : retirer toute photo décorative derrière la carte, garder le visuel cartographique lui-même. */
+#couverture-territoriale .igt-map-shell{
+ background:#f7f9fc!important;
+ background-image:none!important;
+}
+#couverture-territoriale .igt-map-heading,
+#couverture-territoriale .igt-map-canvas{
+ background:transparent!important;
+ background-image:none!important;
+}
+#couverture-territoriale .igt-map-canvas:before,
+#couverture-territoriale .igt-map-canvas:after{
+ content:none!important;display:none!important;background:none!important;
+}
+#couverture-territoriale .igt-map-canvas>img{
+ background:transparent!important;
+ box-shadow:none!important;
+}
+</style>
 </body>
 </html>
