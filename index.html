@@ -2131,7 +2131,9 @@ function igtPaintReaction(id,state){
 }
 async function togglePostReaction(id,reaction){
  if(!['👍','👎'].includes(reaction))return;
- const state=igtSocialPending[id]||(igtSocialPending[id]={reaction:null,likes:igtCount('[data-likes="'+id+'"]'),dislikes:igtCount('[data-dislikes="'+id+'"]'),shares:igtCount('[data-shares="'+id+'"]')});
+ let state=igtSocialPending[id]||(igtSocialPending[id]={reaction:null,likes:igtCount('[data-likes="'+id+'"]'),dislikes:igtCount('[data-dislikes="'+id+'"]'),shares:igtCount('[data-shares="'+id+'"]')});
+ if(!state.loaded){try{await loadPostEngagement(id)}catch(err){console.warn('État initial des réactions indisponible',err)}}
+ state=igtSocialPending[id]||(igtSocialPending[id]={reaction:null,likes:igtCount('[data-likes="'+id+'"]'),dislikes:igtCount('[data-dislikes="'+id+'"]'),shares:igtCount('[data-shares="'+id+'"]')});
  const revision=state.revision=(state.revision||0)+1;
  const previous=state.reaction,next=previous===reaction?null:reaction;
  if(previous!==next){
