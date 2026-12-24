@@ -1859,7 +1859,43 @@ body #couverture-territoriale{
  #services .service-tile{background:rgba(255,255,255,.36)!important}
 }
 </style>
-</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="" loading="lazy" decoding="async"><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Bienvenue sur le portail numérique de l’IGT</span></div></div>
+<style id="igt-centered-logo-contact-resources-glass-v1">
+/* Logo circulaire centré au-dessus du titre des services numériques */
+.igt-services-shortcuts .igt-services-heading:before{
+ content:""!important;display:block!important;width:clamp(76px,9vw,116px)!important;
+ aspect-ratio:1!important;height:auto!important;margin:0 auto 13px!important;
+ border-radius:50%!important;background:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png") center/contain no-repeat!important;
+ filter:drop-shadow(0 5px 12px rgba(16,44,92,.12))!important;
+}
+/* Aucun emblème en filigrane dans le bloc de contact */
+#contact{background-image:none!important}
+#contact:before,#contact:after,#contact::before,#contact::after{
+ content:none!important;display:none!important;background-image:none!important;
+}
+/* Même identité graphique vitrée pour les dossiers Ressources essentielles et Services au public */
+#igt-acces-rapide .cols>.tile,
+#services .cols>.service-tile{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ border:1px solid rgba(255,255,255,.82)!important;border-radius:22px!important;
+ background:rgba(255,255,255,.34)!important;
+ box-shadow:0 12px 30px rgba(16,44,92,.09),inset 0 1px 0 rgba(255,255,255,.78)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(130%)!important;
+ backdrop-filter:blur(16px) saturate(130%)!important;
+}
+#igt-acces-rapide .cols>.tile:before,
+#services .cols>.service-tile:before{
+ content:""!important;position:absolute!important;z-index:-1!important;pointer-events:none!important;
+ width:150px!important;aspect-ratio:1!important;height:auto!important;
+ right:-35px!important;bottom:-42px!important;border-radius:50%!important;
+ background:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png") center/contain no-repeat!important;opacity:.10!important;
+}
+#igt-acces-rapide .cols>.tile>*,
+#services .cols>.service-tile>*{position:relative;z-index:1}
+@media(max-width:700px){
+ .igt-services-shortcuts .igt-services-heading:before{width:78px!important;margin-bottom:10px!important}
+ #igt-acces-rapide .cols>.tile,#services .cols>.service-tile{background:rgba(255,255,255,.30)!important}
+}
+</style></head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="" loading="lazy" decoding="async"><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Bienvenue sur le portail numérique de l’IGT</span></div></div>
 <div class="flag"></div>
 
 <style id="igt-clean-top-navigation">.igt-site-header{position:relative;z-index:30;background:#f8f8f8;border-top:1px solid #e8dfc6;border-bottom:1px solid #eee;margin:0}.igt-header-inner{width:min(1440px,calc(100% - 48px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:center;gap:28px}.igt-main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);width:100%;flex:1;flex-wrap:wrap;position:relative;top:0}.igt-main-nav a{color:#C49A25;text-decoration:none;font-size:clamp(15px,1.55vw,22px);font-weight:600;white-space:nowrap;transition:color .2s ease}.igt-main-nav a:hover{color:#987313}@media(max-width:700px){.igt-header-inner{width:calc(100% - 24px);min-height:0;padding:12px 0;justify-content:center}.igt-main-nav{width:100%;gap:10px 18px;justify-content:center;top:0}.igt-main-nav a{font-size:15px}}@media(prefers-reduced-motion:reduce){.igt-main-nav a{transition:none}}.igt-site-header{height:230px;min-height:230px;position:relative;overflow:hidden;background:#123f9b}.igt-site-header:before{background-position:center center!important;background-size:cover!important;opacity:1!important}.igt-site-header:after{background:linear-gradient(90deg,rgba(4,24,58,.08),rgba(4,24,58,.02) 55%,rgba(4,24,58,.08))!important}.igt-country-title{position:absolute;top:28px;left:0;right:0;z-index:2;text-align:center;color:#d4a72c;font-size:clamp(20px,3.2vw,38px);font-weight:800;letter-spacing:.04em;line-height:1.2;text-shadow:0 2px 5px #001b50}.igt-header-inner{position:absolute;left:0;right:0;bottom:16px;width:100%;min-height:0;padding:0 20px;z-index:3}.igt-main-nav{justify-content:center;gap:clamp(18px,3vw,48px)}.igt-main-nav a{color:#fff!important;font-size:clamp(15px,1.7vw,22px);font-weight:700;text-shadow:0 2px 4px #001b50}@media(max-width:700px){.igt-site-header{height:190px;min-height:190px}.igt-country-title{top:22px;font-size:clamp(17px,4.5vw,25px)}.igt-header-inner{bottom:14px;padding:0 10px}.igt-main-nav{gap:10px 18px}.igt-main-nav a{font-size:14px}}
