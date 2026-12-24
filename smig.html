@@ -13,7 +13,7 @@
  z-index:0;
  pointer-events:none;
  border-radius:inherit;
- background-image:url('assets/images/igt-fond.png');
+ background-image:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png");
  background-position:center 42%;
  background-size:auto;
  background-repeat:no-repeat;
@@ -27,6 +27,20 @@ body.dark-theme .hero-card:before,body.dark-theme .current-card:before,
 body.dark-theme .panel:before,body.dark-theme .note:before,body.dark-theme .result-card:before{
  opacity:.16;
 }
+</style><style id="igt-smig-official-emblem-v1">
+html{background:#f5f8fd!important}
+body{background:linear-gradient(180deg,#eaf2fa,#f5f8fd 55%,#fff)!important}
+body:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;
+ width:min(76vw,700px)!important;height:auto!important;aspect-ratio:1!important;
+ top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;border-radius:50%!important;
+ background:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png") center/contain no-repeat!important;opacity:.13!important;
+}
+.hero-card:before,.current-card:before,.panel:before,.note:before,.result-card:before{
+ background:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png") center/contain no-repeat!important;opacity:.08!important;
+}
+@media(max-width:700px){body:before{width:94vw!important;opacity:.10!important}}
 </style></head><body><header class="top"><div><h1>💰 Simulateur SMIG — RDC</h1><p>Barème professionnel et estimation salariale</p></div><div><button class="close-smig" type="button" aria-label="Fermer le simulateur SMIG" title="Fermer" onclick="if(history.length>1){history.back()}else{location.href='./index.html'}">Fermer</button></div></header><main class="shell">
 <div class="note"><b>Référence :</b> Décret n° 25/22 du 30 mai 2025. Le montant de référence du manœuvre ordinaire est de 21 500 FC par jour à compter du 1er janvier 2026. Vérifiez le texte officiel et les dispositions applicables avant toute décision de paie.</div>
 <section class="intro"><article class="hero-card"><h2>Calculateur SMIG professionnel</h2><p>Consultez les classes professionnelles, recherchez une fonction et réalisez une estimation selon le barème intégré et le nombre d'enfants à charge.</p></article><aside class="current-card"><span class="label">SMIG journalier de référence</span><strong id="smig-actuel">— FC</strong><small>Décret n° 25/22 du 30 mai 2025 · Taux appliqué selon la date de référence</small></aside></section>
@@ -65,7 +79,7 @@ body{min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!impo
 <style id="smig-tree-readable-professional-v2">
 html{min-height:100%;background:#102b45!important}
 body{position:relative!important;isolation:isolate!important;min-height:100vh!important;background:transparent!important;color:#172b40!important}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('assets/images/igt-fond.png') center 42%/auto no-repeat;opacity:.38}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png") center 42%/auto no-repeat;opacity:.38}
 .top h1,.top p,.hero-card h2,.hero-card p,.current-card,.panel h2,.panel-head p,.field label,.note,.result-card,.smig-table th,.smig-table td,.calc-actions button,.back-main{font-weight:800!important;text-shadow:0 1px 3px rgba(5,28,55,.24)!important}
 .hero-card,.current-card,.panel,.note,.result-card,.table-wrap{box-shadow:0 10px 28px rgba(5,28,55,.22)!important}
 .hero-card,.current-card,.panel,.note,.result-card,.table-wrap{background-color:rgba(255,255,255,.88)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
