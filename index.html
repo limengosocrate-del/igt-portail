@@ -6328,5 +6328,35 @@ main,.main-content,.page-content{background-color:#eef3f8!important;background-i
  }
 }
 </style>
+<style id="igt-services-centered-emblem-clean-kicker-v3">
+/* Filigrane : centré dans la section, au-dessus du fond et derrière les contenus */
+.igt-services-shortcuts{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+.igt-services-shortcuts:before{
+ content:""!important;position:absolute!important;z-index:0!important;
+ top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ width:min(78vw,650px)!important;height:min(78vw,650px)!important;
+ transform:translate(-50%,-50%)!important;border-radius:50%!important;
+ background:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png") center center / contain no-repeat!important;
+ opacity:.18!important;pointer-events:none!important;display:block!important;
+}
+.igt-services-shortcuts:after{content:none!important;display:none!important}
+.igt-services-shortcuts > *{position:relative!important;z-index:1!important}
+/* Mention SERVICES NUMÉRIQUES : texte gras doré, sans pastille blanche */
+.igt-services-shortcuts .igt-services-heading .kicker{
+ display:block!important;width:max-content!important;max-width:100%!important;
+ margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#bd850b!important;font-weight:900!important;letter-spacing:2px!important;
+ text-shadow:none!important;
+}
+@media(max-width:700px){
+ .igt-services-shortcuts:before{
+  width:min(88vw,390px)!important;height:min(88vw,390px)!important;
+  opacity:.17!important;
+ }
+}
+</style>
 </body>
 </html>
