@@ -6302,5 +6302,31 @@ main,.main-content,.page-content{background-color:#eef3f8!important;background-i
 }
 @media(prefers-reduced-motion:reduce){.igt-services-shortcuts .quick a{transition:none!important}}
 </style>
+<style id="igt-services-heading-no-logo-centered-watermark-v2">
+.igt-services-shortcuts .igt-services-heading:before,
+.igt-services-shortcuts .igt-services-heading:after{
+ content:none!important;display:none!important;background:none!important;
+}
+.igt-services-shortcuts{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+.igt-services-shortcuts:before{
+ content:""!important;display:block!important;position:absolute!important;
+ inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background-image:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png")!important;
+ background-repeat:no-repeat!important;
+ background-position:50% 50%!important;
+ background-size:min(82vw,460px) min(82vw,460px)!important;
+ background-attachment:scroll!important;opacity:.17!important;
+}
+.igt-services-shortcuts:after{content:none!important;display:none!important}
+@media(max-width:700px){
+ .igt-services-shortcuts:before{
+  background-position:center center!important;
+  background-size:min(88vw,390px) min(88vw,390px)!important;
+  opacity:.15!important;
+ }
+}
+</style>
 </body>
 </html>
