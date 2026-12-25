@@ -70,7 +70,10 @@
   rec.onend=()=>button.textContent='🎙 Dictée';rec.start();
  });
  $('[data-ib-read]').addEventListener('click',()=>{readAloud=!readAloud;$('[data-ib-read]').textContent=readAloud?'🔊 Lecture : ON':'🔊 Lecture : OFF';if(!readAloud&&'speechSynthesis'in window)window.speechSynthesis.cancel();});
- const personnelQuery=q=>/\b(annuaire|matricule|liste des agents|nom complet d.{0,8}agent|coordonnees.*agent|personnel de l.?igt|recherche.*agent|agent.*igt)\b/i.test(String(q||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+ const personnelQuery=q=>{
+  const text=String(q||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  return /\b(annuaire|matricule|liste des agents|liste du personnel|personnel de l.?igt|recherche.*agent|agent.*igt|agents? affectes|coordonnees.*agent|nom complet.*agent|agent.*nom|telephone.*agent|adresse.*agent)\b/.test(text);
+ };
  const localAnswer=(q,history,documentContext)=>{
   if(personnelQuery(q))return 'Je ne peux pas consulter ni communiquer les informations individuelles des agents de l’IGT depuis cet assistant public. Ces données restent exclusivement dans InspecteurBot-2.0 et son annuaire numérique sécurisé.';
   const engine=window.InspecteurBotLocalAI;
