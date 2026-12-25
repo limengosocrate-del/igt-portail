@@ -6753,5 +6753,203 @@ footer,.contactBand{background:#174b7b!important}
 #igt-assistant-panel .igt-assistant-latest-focus{outline:3px solid #f3cd27!important;outline-offset:4px!important;transition:outline .2s ease}
 </style>
 
+
+<style id="igt-auto-receipt-pdf-v1">
+#igt-receipt-download{display:none;margin:18px 0 4px;padding:16px;border:1px solid #cbd9eb;border-radius:13px;background:#f5f8fd;box-shadow:0 6px 20px rgba(16,44,92,.08)}
+#igt-receipt-download.is-ready{display:block}
+#igt-receipt-download strong{display:block;color:#123b70;font-size:15px}
+#igt-receipt-download p{margin:6px 0 12px;color:#52627a;font-size:13px;line-height:1.55}
+#igt-receipt-download a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border:0;border-radius:9px;background:#123f78;color:#fff;font-weight:900;text-decoration:none;box-shadow:0 5px 14px rgba(18,63,120,.18)}
+#igt-receipt-download a:before{content:"↓";font-size:18px}
+#igt-receipt-download .igt-receipt-tricolor{height:4px;margin:-16px -16px 13px;border-radius:13px 13px 0 0;background:linear-gradient(90deg,#0072bc 0 33.333%,#ce1126 33.333% 66.666%,#f7d618 66.666% 100%)}
+#requestForm button[type="submit"]{border-top:3px solid transparent;border-image:linear-gradient(90deg,#0072bc 0 33.333%,#ce1126 33.333% 66.666%,#f7d618 66.666% 100%) 1}
+</style>
+<script id="igt-auto-receipt-pdf-v1">
+(()=>{
+ const form=document.getElementById('requestForm');
+ if(!form||form.dataset.igtReceiptPdfBound)return;
+ form.dataset.igtReceiptPdfBound='true';
+ const logoUrl='https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png';
+ const functionUrl=SUPABASE_URL+'/functions/v1/igt-service-request';
+ const clean=s=>String(s??'').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...');
+ function loadScript(src,globalName){
+  return new Promise((resolve,reject)=>{
+   if(window[globalName])return resolve();
+   const found=[...document.scripts].find(x=>x.src===src);
+   if(found){found.addEventListener('load',resolve,{once:true});found.addEventListener('error',reject,{once:true});return}
+   const script=document.createElement('script');script.src=src;script.async=true;
+   script.onload=resolve;script.onerror=()=>reject(new Error('Impossible de charger le module de génération PDF.'));
+   document.head.appendChild(script);
+  });
+ }
+ async function getImageData(url){
+  return new Promise((resolve,reject)=>{
+   const image=new Image();image.crossOrigin='anonymous';image.onload=()=>{
+    try{const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;c.getContext('2d').drawImage(image,0,0);resolve(c.toDataURL('image/png'))}catch(e){reject(e)}
+   };image.onerror=()=>reject(new Error('Logo indisponible'));image.src=url;
+  });
+ }
+ async function qrData(url){
+  const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:-10000px;width:200px;height:200px';document.body.appendChild(host);
+  try{
+   new QRCode(host,{text:url,width:200,height:200,correctLevel:QRCode.CorrectLevel.H});
+   await new Promise(resolve=>setTimeout(resolve,120));
+   const canvas=host.querySelector('canvas');
+   if(canvas)return canvas.toDataURL('image/png');
+   const img=host.querySelector('img');if(img)return img.src;
+   throw new Error('QR code non généré.');
+  }finally{host.remove()}
+ }
+ function addReceiptFooter(doc,pageCount){
+  const pages=doc.getNumberOfPages();
+  for(let p=1;p<=pages;p++){
+   doc.setPage(p);
+   const w=210;
+   doc.setFillColor(0,114,188);doc.rect(15,250,60,1.8,'F');
+   doc.setFillColor(206,17,38);doc.rect(75,250,60,1.8,'F');
+   doc.setFillColor(247,214,24);doc.rect(135,250,60,1.8,'F');
+   doc.setDrawColor(215,224,236);doc.setLineWidth(.25);doc.line(15,254,195,254);
+   doc.setFont('helvetica','bold');doc.setFontSize(7.2);doc.setTextColor(18,57,105);
+   doc.text('ADRESSE ADMINISTRATIVE',16,259);
+   doc.text('TÉLÉPHONE',112,259);
+   doc.setFont('helvetica','normal');doc.setFontSize(6.6);doc.setTextColor(45,58,78);
+   doc.text('Bâtiment administratif - Rez-de-chaussée',16,263);
+   doc.text('Immeuble Kimpoko, 95, Boulevard du 30 Juin',16,266.5);
+   doc.text('B.P. 8933 Kinshasa 1 (Gombe)',16,270);
+   doc.text('Référence : immeuble de la CNSS',16,273.5);
+   doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(18,57,105);
+   doc.text('+243 900050449',112,264);
+   doc.setDrawColor(226,232,240);doc.line(15,277,195,277);
+   doc.setFont('helvetica','bold');doc.setFontSize(7.2);doc.setTextColor(18,57,105);
+   doc.text("HEURES D'OUVERTURE",16,282);
+   doc.text('ADRESSE E-MAIL',112,282);
+   doc.setFont('helvetica','normal');doc.setFontSize(6.8);doc.setTextColor(45,58,78);
+   doc.text('Lundi au vendredi - 08h00 a 16h00',16,286);
+   doc.text('infoinsp.gt@gmail.com',112,286);
+   doc.setFontSize(6);doc.setTextColor(110,120,135);
+   doc.text('Inspection Generale du Travail - Republique Democratique du Congo',105,293,{align:'center'});
+   doc.text(pageCount?('Page '+p+' / '+pages):'',195,293,{align:'right'});
+  }
+ }
+ async function buildPdf(receipt){
+  await Promise.all([
+   loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js','jspdf'),
+   loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','QRCode')
+  ]);
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  const navy=[18,57,105],blue=[0,114,188],red=[206,17,38],yellow=[247,214,24],ink=[35,48,67],muted=[91,105,124];
+  const qr=await qrData(receipt.verify_url);
+  let logo=null;try{logo=await getImageData(logoUrl)}catch(e){console.warn('Logo IGT non intégré au PDF :',e)}
+  const pageW=210,left=16,right=194;
+  function top(){
+   doc.setFillColor(...blue);doc.rect(0,0,70,2.4,'F');doc.setFillColor(...red);doc.rect(70,0,70,2.4,'F');doc.setFillColor(...yellow);doc.rect(140,0,70,2.4,'F');
+   if(logo){try{doc.addImage(logo,'PNG',left,9,23,23,undefined,'FAST')}catch(e){}}
+   doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(9);
+   doc.text('REPUBLIQUE DEMOCRATIQUE DU CONGO',44,13);
+   doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text("MINISTERE DE L'EMPLOI ET DU TRAVAIL",44,18);
+   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text("INSPECTION GENERALE DU TRAVAIL",44,23);
+   doc.setDrawColor(...yellow);doc.setLineWidth(.8);doc.line(left,35,right,35);
+   doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(17);
+   doc.text('ACCUSE DE RECEPTION',105,45,{align:'center'});
+   doc.setFontSize(9);doc.setTextColor(...muted);doc.text('DE DEMANDE ADMINISTRATIVE',105,51,{align:'center'});
+   doc.setFillColor(241,246,252);doc.roundedRect(left,57,178,15,2,2,'F');
+   doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(...muted);doc.text('REFERENCE UNIQUE DU DOSSIER',left+5,63);
+   doc.setFontSize(12);doc.setTextColor(...navy);doc.text(clean(receipt.reference),left+5,68);
+   doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);
+   doc.text('Document genere automatiquement apres enregistrement de la demande',left,78);
+  }
+  let y=88;
+  function page(){doc.addPage();top();y=88}
+  function ensure(height){if(y+height>245)page()}
+  function heading(text){
+   ensure(12);doc.setFillColor(235,241,249);doc.roundedRect(left,y-5,178,8,1,1,'F');
+   doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);doc.text(clean(text).toUpperCase(),left+3,y);
+   y+=9;
+  }
+  function field(label,value){
+   if(!value)return;
+   const valueLines=doc.splitTextToSize(clean(value),170);
+   const height=Math.max(7,valueLines.length*4.2+3);ensure(height+2);
+   doc.setFont('helvetica','bold');doc.setFontSize(7.2);doc.setTextColor(...muted);doc.text(clean(label).toUpperCase(),left,y);
+   y+=4;
+   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...ink);doc.text(valueLines,left,y);
+   y+=valueLines.length*4.2+3;
+  }
+  top();
+  field('Nature de la démarche',receipt.request_type);
+  field('Date et heure de réception',new Date(receipt.issued_at).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Africa/Kinshasa'}));
+  field('Nom complet du demandeur',receipt.anonymous?'Dénonciation anonyme':receipt.full_name);
+  field('Adresse e-mail',receipt.email);
+  field('Téléphone',receipt.phone);
+  field('Entreprise / organisation',receipt.organization);
+  field('Objet de la demande',receipt.subject);
+  heading('Contenu de la demande');
+  const lines=doc.splitTextToSize(clean(receipt.message),174);
+  for(let i=0;i<lines.length;i+=38){
+   const chunk=lines.slice(i,i+38);ensure(chunk.length*4.4+6);
+   doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...ink);doc.text(chunk,left,y);
+   y+=chunk.length*4.4+5;
+  }
+  if(receipt.attachment_name)field('Pièce jointe transmise',receipt.attachment_name);
+  ensure(43);
+  doc.setDrawColor(220,228,238);doc.line(left,y,right,y);y+=7;
+  doc.setFont('helvetica','bold');doc.setFontSize(8.2);doc.setTextColor(...navy);
+  doc.text('VERIFICATION DE L’AUTHENTICITE',left,y);y+=5;
+  doc.addImage(qr,'PNG',left,y,31,31,undefined,'FAST');
+  doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...ink);
+  const verifyText=doc.splitTextToSize('Scannez ce QR code pour verifier la reference et l’authenticite du recu. Le code ne contient pas le nom du demandeur ni le texte de la demande.',142);
+  doc.text(verifyText,53,y+5);
+  if(!receipt.anonymous&&receipt.signature){
+   doc.setFont('helvetica','bold');doc.setTextColor(24,92,63);doc.setFontSize(7.5);
+   doc.text('SIGNATURE ELECTRONIQUE DU SYSTEME IGT',53,y+19);
+   doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(...muted);
+   doc.text('Empreinte HMAC-SHA-256 : '+receipt.signature.slice(0,24)+'...',53,y+23);
+  }else{
+   doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(7.5);
+   doc.text('DEPOT ANONYME - AUCUNE SIGNATURE IDENTIFIANTE',53,y+19);
+  }
+  y+=37;
+  ensure(8);
+  doc.setFont('helvetica','italic');doc.setFontSize(7);doc.setTextColor(...muted);
+  doc.text("Le present accuse confirme la reception de votre demande. Il ne vaut pas decision sur le fond.",left,y);
+  const pageCount=doc.getNumberOfPages();addReceiptFooter(doc,pageCount);
+  return doc.output('blob');
+ }
+ let box=document.getElementById('igt-receipt-download');
+ if(!box){box=document.createElement('div');box.id='igt-receipt-download';form.insertAdjacentElement('afterend',box)}
+ const submitHandler=async e=>{
+  // Le contrôleur existant envoie la demande ; on intercepte sa réponse réseau pour créer le PDF
+ };
+ const nativeFetch=window.fetch.bind(window);
+ window.fetch=async function(input,init){
+  const response=await nativeFetch(input,init);
+  try{
+   const target=typeof input==='string'?input:input?.url||'';
+   if(target.includes('/functions/v1/igt-service-request')&&init?.method==='POST'&&response.ok){
+    const payload=await response.clone().json();
+    if(payload?.ok&&payload.receipt){
+     const receipt=payload.receipt;
+     try{
+      box.classList.remove('is-ready');box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Préparation de votre accusé de réception…</strong><p>Votre demande est enregistrée. Le document officiel A4 et son QR code sont en cours de génération.</p>';
+      const blob=await buildPdf(receipt);
+      const objectUrl=URL.createObjectURL(blob);
+      const safe=String(receipt.reference).replace(/[^a-zA-Z0-9_-]/g,'_');
+      box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Accusé de réception généré avec succès</strong><p>Référence : <b>'+safe+'</b>. Conservez ce document PDF pour le suivi de votre démarche.</p><a href="'+objectUrl+'" download="Accuse-reception-'+safe+'.pdf">Télécharger l’accusé de réception (PDF)</a>';
+      box.classList.add('is-ready');
+      box.scrollIntoView({behavior:'smooth',block:'center'});
+     }catch(err){
+      console.error('Génération du récépissé PDF :',err);
+      box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Votre demande est enregistrée : '+String(receipt.reference)+'</strong><p>Le récépissé est bien créé dans le système, mais le PDF n’a pas pu être préparé sur cet appareil. Rechargez la page et contactez l’IGT en communiquant cette référence.</p>';
+      box.classList.add('is-ready');
+     }
+    }
+   }
+  }catch(err){console.warn('Réponse de récépissé non traitée',err)}
+  return response;
+ };
+ window.addEventListener('pagehide',()=>{const a=box?.querySelector('a');if(a?.href?.startsWith('blob:'))URL.revokeObjectURL(a.href)},{once:true});
+})();
+</script>
 </body>
 </html>
