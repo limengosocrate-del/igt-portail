@@ -6525,6 +6525,7 @@ if(main&&institution&&!document.getElementById('igt-institutional-rotator')){
  institution.parentNode.insertBefore(rotator,institution);
 }
 const services=[
+ {type:'correspondance',icon:'💬',title:'Demander une consultation',desc:'Obtenir une orientation sur une question de droit du travail'},
  {type:'plainte',icon:'📝',title:'Dépôt de plainte en ligne',desc:'Transmettre une plainte à l’IGT'},
  {type:'inspection',icon:'🔎',title:'Demande d’une inspection',desc:'Solliciter une visite de contrôle'},
  {type:'denonciation',icon:'📢',title:'Dénonciation / Signalement',desc:'Signaler des faits liés au travail'},
@@ -6710,11 +6711,11 @@ footer,.contactBand{background:#174b7b!important}
 #igt-acces-rapide .cols>.tile,#services .cols>.service-tile{background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.66)!important;box-shadow:0 14px 32px rgba(8,39,78,.17),inset 0 1px 0 rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important}
 #igt-acces-rapide .cols>.tile h3,#igt-acces-rapide .cols>.tile p,#services .cols>.service-tile h3,#services .cols>.service-tile p,#services .cols>.service-tile .service-note{color:#fff!important}
 #igt-acces-rapide .cols>.tile .btn,#services .cols>.service-tile .btn{background:#fff!important;color:#164b86!important;border:1px solid rgba(255,255,255,.85)!important}
-#igt-institutional-rotator:before{inset:0!important;background-position:center center!important;background-size:auto 100%!important;background-repeat:no-repeat!important;opacity:.22!important}
+#igt-institutional-rotator:before{inset:0!important;background-position:center center!important;background-size:contain!important;background-repeat:no-repeat!important;opacity:.22!important}
 #igt-institutional-rotator{min-height:clamp(300px,31vw,390px)!important}
 #igt-institutional-rotator .igt-rotator-track{min-height:clamp(175px,19vw,250px)!important}
 #igt-institutional-rotator .igt-rotator-card{background:rgba(255,255,255,.77)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
-@media(max-width:600px){#igt-institutional-rotator{min-height:300px!important}#igt-institutional-rotator:before{background-size:auto 100%!important;opacity:.18!important}}
+@media(max-width:600px){#igt-institutional-rotator{min-height:300px!important}#igt-institutional-rotator:before{background-size:contain!important;opacity:.18!important}}
 #actualites #feed .comments,#actualites #feed .commentList,#actualites #feed .commentForm,#actualites #feed [data-open-comments],#actualites #feed [data-close-comments],#actualites #feed [aria-label*="comment" i],#actualites #feed [title*="comment" i],#actualites #feed .postActions [data-comment],#actualites #feed .postActions [data-comments],#actualites #feed .postActions button[aria-label*="comment" i]{display:none!important}
 #actualites #feed .post{overflow:hidden!important}
 #igt-assistant-panel .igt-assistant-online{animation:igtAssistantOnlinePulse 1.8s ease-out infinite!important}
