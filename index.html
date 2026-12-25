@@ -2792,7 +2792,7 @@ body.igt-high-contrast .tile,body.igt-high-contrast .post,body.igt-high-contrast
  document.querySelectorAll('.igt-portal-tools').forEach(el=>el.remove());
  // Aucun sélecteur de langue ni outil de traduction dans le portail.
  document.querySelectorAll('.igt-language-wrap,.igt-language-toggle,.igt-language-menu,.igt-language-static').forEach(el=>el.remove());
- document.addEventListener('click',e=>{const link=e.target.closest?.('[data-igt-request]');if(!link)return;e.preventDefault();e.stopPropagation();if(typeof window.openRequest==='function')window.openRequest(link.dataset.igtRequest);},true);
+ document.addEventListener('click',e=>{const link=e.target.closest?.('[data-igt-request]');if(!link)return;const type=link.dataset.igtRequest;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if(typeof window.igtLaunchRequest==='function')window.igtLaunchRequest(type,e);else if(typeof window.openRequest==='function')window.openRequest(type);},true);
  const quick=document.querySelector('main .quick');
  if(!quick)return;
  // Référentiel documentaire placé immédiatement après les quatre raccourcis existants.
@@ -6941,7 +6941,7 @@ footer,.contactBand{background:#174b7b!important}
   const response=await nativeFetch(input,init);
   try{
    const target=typeof input==='string'?input:input?.url||'';
-   if(target.includes('/functions/v1/igt-service-request')&&init?.method==='POST'&&response.ok){
+   if(target.includes('/functions/v1/igt-service-request')&&String(init?.method||input?.method||'GET').toUpperCase()==='POST'&&response.ok){
     const payload=await response.clone().json();
     if(payload?.ok&&payload.receipt){
      const receipt=payload.receipt;
@@ -7034,6 +7034,43 @@ footer,.contactBand{background:#174b7b!important}
  box-shadow:none!important;
 }
 </style>
+
+
+<style id="igt-contact-match-footer-and-news-actions-v2">
+#contact.contactBand{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#152442!important;background-image:none!important;color:#fff!important}
+#contact.contactBand:before,#contact.contactBand:after{content:none!important;display:none!important;background:none!important;background-image:none!important}
+#contact.contactBand .contact-wrap{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#contact.contactBand .heading,#contact.contactBand h2,#contact.contactBand h3,#contact.contactBand .contact-intro,#contact.contactBand p,#contact.contactBand .contact-item,#contact.contactBand .contact-item strong,#contact.contactBand .contact-item a,#contact.contactBand .social-heading,#contact.contactBand .social-caption{color:#fff!important}
+#contact.contactBand .contact-item{background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:14px!important;box-shadow:0 8px 22px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.08)!important}
+#contact.contactBand .contact-icon{color:#f3cd27!important}
+#contact.contactBand .contact-item a{text-decoration-color:rgba(255,255,255,.45)!important}
+#actualites #feed [data-reaction="👎"],#actualites #feed [data-open-comments],#actualites #feed [data-comments],#actualites #feed .summaryComments,#actualites #feed .comments,#actualites #feed .igt-comments-panel,#actualites #feed .commentList,#actualites #feed .commentForm{display:none!important;visibility:hidden!important}
+#actualites #feed .postActions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:9px!important}
+#actualites #feed .igt-like-controls{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+#actualites #feed .igt-like-controls [data-reaction="👍"],#actualites #feed [data-share]{display:flex!important;visibility:visible!important}
+#actualites #feed .postSocialSummary [data-comments],#actualites #feed .postSocialSummary .summaryComments{display:none!important}
+</style>
+<script id="igt-assistant-services-direct-routing-v2">
+(()=>{
+ const panel=document.getElementById('igt-assistant-panel');
+ if(!panel||panel.dataset.igtDirectRouting==='v2')return;
+ panel.dataset.igtDirectRouting='v2';
+ panel.addEventListener('click',event=>{
+  const button=event.target.closest('[data-assistant-service]');
+  if(!button)return;
+  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+  const type=button.getAttribute('data-assistant-service');
+  if(typeof window.igtLaunchRequest==='function'){
+   panel.hidden=true;
+   document.getElementById('igt-assistant-launcher')?.setAttribute('aria-expanded','false');
+   window.igtLaunchRequest(type);
+  }else{
+   console.error('IGT Assistant : le routeur des formulaires n’est pas disponible.');
+   alert('Le formulaire est momentanément indisponible. Actualisez le portail puis réessayez.');
+  }
+ },true);
+})();
+</script>
 
 </body>
 </html>
