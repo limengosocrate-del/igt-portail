@@ -6844,11 +6844,11 @@ footer,.contactBand{background:#174b7b!important}
   const pageW=210,left=16,right=194;
   function top(){
    doc.setFillColor(...blue);doc.rect(0,0,70,2.4,'F');doc.setFillColor(...red);doc.rect(70,0,70,2.4,'F');doc.setFillColor(...yellow);doc.rect(140,0,70,2.4,'F');
-   if(logo){try{doc.addImage(logo,'PNG',left,9,23,23,undefined,'FAST')}catch(e){}}
+   if(logo){try{doc.addImage(logo,'PNG',left,8,25,25,undefined,'FAST')}catch(e){}}
    doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(9);
-   doc.text('REPUBLIQUE DEMOCRATIQUE DU CONGO',44,13);
-   doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text("MINISTERE DE L'EMPLOI ET DU TRAVAIL",44,18);
-   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text("INSPECTION GENERALE DU TRAVAIL",44,23);
+   doc.text('REPUBLIQUE DEMOCRATIQUE DU CONGO',46,13);
+   doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text("MINISTERE DE L'EMPLOI ET DU TRAVAIL",46,18);
+   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text("INSPECTION GENERALE DU TRAVAIL",46,23);
    doc.setDrawColor(...yellow);doc.setLineWidth(.8);doc.line(left,35,right,35);
    doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(17);
    doc.text('ACCUSE DE RECEPTION',105,45,{align:'center'});
@@ -6856,8 +6856,6 @@ footer,.contactBand{background:#174b7b!important}
    doc.setFillColor(241,246,252);doc.roundedRect(left,57,178,15,2,2,'F');
    doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(...muted);doc.text('REFERENCE UNIQUE DU DOSSIER',left+5,63);
    doc.setFontSize(12);doc.setTextColor(...navy);doc.text(clean(receipt.reference),left+5,68);
-   doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...muted);
-   doc.text('Document genere automatiquement apres enregistrement de la demande',left,78);
   }
   let y=88;
   function page(){doc.addPage();top();y=88}
@@ -6935,7 +6933,7 @@ footer,.contactBand{background:#174b7b!important}
       const blob=await buildPdf(receipt);
       const objectUrl=URL.createObjectURL(blob);
       const safe=String(receipt.reference).replace(/[^a-zA-Z0-9_-]/g,'_');
-      box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Votre accusé de réception officiel est prêt</strong><p>Référence : <b>'+safe+'</b>. Le document A4 ci-dessous reprend les informations transmises et comporte un QR code de vérification agrandi et centré.</p><div class="igt-pdf-actions"><a class="igt-pdf-open" href="'+objectUrl+'" target="_blank" rel="noopener">Afficher le PDF</a><a href="'+objectUrl+'" download="Accuse-reception-'+safe+'.pdf">Télécharger le PDF</a></div><p class="igt-pdf-hint">Sur téléphone, touchez « Afficher le PDF » pour ouvrir le lecteur PDF, ou « Télécharger le PDF » pour enregistrer le document.</p><iframe class="igt-pdf-preview" title="Aperçu PDF de l’accusé de réception" src="'+objectUrl+'"></iframe>';
+      box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Votre accusé de réception officiel est prêt</strong><p>Référence : <b>'+safe+'</b>. Le document A4 ci-dessous reprend les informations transmises et comporte un QR code de vérification agrandi et centré.</p><div class="igt-pdf-actions"><a class="igt-pdf-open" href="'+objectUrl+'" target="_blank" rel="noopener">Afficher le PDF</a><a href="'+objectUrl+'" download="Accuse-reception-'+safe+'.pdf">Télécharger le PDF</a></div><p class="igt-pdf-hint">Sur téléphone, touchez « Afficher le PDF » pour ouvrir le lecteur PDF, ou « Télécharger le PDF » pour enregistrer le document.</p>';
       box.classList.add('is-ready');
       box.scrollIntoView({behavior:'smooth',block:'center'});
      }catch(err){
