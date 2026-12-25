@@ -5512,11 +5512,29 @@ function restoreScroll(data){
  if(p)p.scrollTop=Math.max(0,Number(data.panelY)||0);
  if(c)c.scrollTop=Math.max(0,Number(data.contentY)||0);
 }
+let navigationRestored=false;
 function restoreNavigation(data){
- // Ne jamais rouvrir automatiquement le menu principal après actualisation.
- // La position de la page reste restaurée séparément par restoreScroll().
- restoring=false;
- return;
+ if(navigationRestored||!data)return;
+ if(!data.menuOpen||!data.pageId){navigationRestored=true;restoring=false;return;}
+ if(typeof window.igtShowMenu!=='function')return;
+ navigationRestored=true;
+ restoring=true;
+ const isRequest=!!(data.requestOpen&&data.requestType);
+ const isFolder=!!data.folder;
+ const title=isRequest?'Services au public':(isFolder?'Documents et références':(data.menuTitle||''));
+ window.igtShowMenu(data.pageId,title);
+ if(isRequest){
+  [250,500,850].forEach(ms=>setTimeout(()=>{
+   if(typeof window.igtLaunchRequest==='function')window.igtLaunchRequest(data.requestType);
+  },ms));
+ }else if(isFolder){
+  [300,650].forEach(ms=>setTimeout(()=>{
+   const host=document.getElementById('igt-menu-content');
+   const item=host&&Array.from(host.querySelectorAll('[data-doc-folder]')).find(el=>el.getAttribute('data-doc-folder')===data.folder);
+   if(item)item.click();
+  },ms));
+ }
+ setTimeout(()=>{restoring=false;save(true)},1000);
 }
 try{history.scrollRestoration='manual'}catch(e){}
 window.addEventListener('scroll',()=>save(),{passive:true});
@@ -6374,6 +6392,7 @@ const answerQuestion=q=>{
  });
  return paragraphs.join('');
 };
+window.igtAssistantLocalAnswer=answerQuestion;
 panel.querySelector('.igt-assistant-compose').addEventListener('submit',e=>{
  e.preventDefault();const q=input.value.trim();if(!q)return;
  addMessage('user',escapeHtml(q));input.value='';
@@ -6766,6 +6785,117 @@ footer,.contactBand{background:#174b7b!important}
   }
  });
  window.addEventListener('pagehide',()=>{if(activePdfUrl)URL.revokeObjectURL(activePdfUrl)},{once:true});
+
+})(); 
+</script>
+<script id="igt-assistant-neurojuris-worker-v2">
+(()=> {
+ 'use strict';
+ const panel=document.getElementById('igt-assistant-panel');
+ if(!panel||panel.dataset.igtNeuroJurisV2==='true')return;
+ panel.dataset.igtNeuroJurisV2='true';
+ const messages=panel.querySelector('.igt-assistant-messages');
+ const input=panel.querySelector('.igt-assistant-input');
+ const form=panel.querySelector('.igt-assistant-compose');
+ const scroll=panel.querySelector('.igt-assistant-scroll');
+ if(!messages||!input||!form)return;
+ const endpoint='https://inspecteurb-ia.limengosocrate.workers.dev';
+ const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const add=(kind,value)=>{
+  const node=document.createElement('div');
+  node.className='igt-assistant-message '+kind;
+  node.textContent=String(value||'');
+  node.style.whiteSpace='pre-wrap';
+  node.style.overflowWrap='anywhere';
+  messages.appendChild(node);
+  scroll.scrollTop=scroll.scrollHeight;
+  return node;
+ };
+ const plainLocal=q=>{
+  try{
+   const html=typeof window.igtAssistantLocalAnswer==='function'?window.igtAssistantLocalAnswer(q):'';
+   const holder=document.createElement('div');holder.innerHTML=html;
+   return (holder.innerText||holder.textContent||'').trim();
+  }catch(e){return '';}
+ };
+ document.addEventListener('submit',async event=>{
+  if(event.target!==form)return;
+  event.preventDefault();
+  event.stopPropagation();
+  event.stopImmediatePropagation();
+  const q=input.value.trim();
+  if(!q)return;
+  add('user',q);
+  input.value='';
+  const pending=add('assistant','IGT Assistant consulte ses ressources et prépare une réponse…');
+  const history=Array.from(messages.children).filter(n=>n!==pending).slice(-10).map(n=>n.textContent.trim()).join('\n\n').slice(-5000);
+  const localContext=plainLocal(q).slice(0,4200);
+  const prompt=[
+   'Tu es IGT Assistant, assistant institutionnel du portail public de l’Inspection Générale du Travail de la République démocratique du Congo.',
+   'Réponds en français clair, sauf si l’utilisateur écrit dans une autre langue. Comprends les formulations naturelles, les récits de situations et les questions de suivi en tenant compte de l’historique.',
+   'Utilise les informations institutionnelles et juridiques ci-dessous comme contexte. Distingue les faits établis, les éléments rapportés et les points à vérifier. Ne fabrique ni article de loi, ni sanction, ni procédure. Si une référence n’est pas certaine, dis-le et invite à consulter le texte officiel.',
+   'Confidentialité impérative : tu ne disposes pas de l’annuaire numérique du personnel. Ne recherche, ne révèle et ne déduis aucune identité, matricule, fonction individuelle, coordonnées ou dossier personnel d’un agent. Oriente les demandes de ce type vers les canaux administratifs autorisés.',
+   'Contexte local du portail :\n'+(localContext||'Aucun extrait local pertinent trouvé.'),
+   'Historique récent :\n'+(history||'Aucun échange antérieur.'),
+   'Question actuelle :\n'+q,
+   'Réponds directement, avec une explication structurée et des précautions utiles lorsque la situation est juridique.'
+  ].join('\n\n');
+  try{
+   const response=await fetch(endpoint,{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:prompt})});
+   if(!response.ok)throw new Error('Service IA indisponible ('+response.status+').');
+   const data=await response.json();
+   let answer=(Array.isArray(data)?data[0]?.generated_text:null)||data?.reponse||data?.answer||data?.generated_text||'';
+   answer=String(answer||'').trim();
+   if(answer.startsWith(prompt))answer=answer.slice(prompt.length).trim();
+   if(!answer)throw new Error(data?.error||'Le service IA n’a pas renvoyé de réponse.');
+   pending.remove();
+   add('assistant',answer);
+  }catch(error){
+   console.warn('IGT Assistant — moteur distant indisponible :',error);
+   pending.remove();
+   add('assistant',(localContext||'Je ne trouve pas de réponse suffisamment fiable dans les ressources actuellement disponibles du portail.')+'\n\nLe moteur conversationnel distant est momentanément indisponible. Réessayez dans un instant. Les réponses juridiques doivent être vérifiées à partir des textes officiels.');
+  }
+ },true);
+})();
+</script>
+
+<style id="igt-assistant-neurojuris-worker-v2-style">
+#igt-assistant-panel .igt-assistant-message{display:block;max-width:100%;margin:10px 0;padding:11px 13px;border-radius:13px;line-height:1.6;font-size:13px}
+#igt-assistant-panel .igt-assistant-message.user{margin-left:auto;background:#eaf1fb;color:#17345f}
+#igt-assistant-panel .igt-assistant-message.assistant{margin-right:auto;background:#f4f7fb;color:#1d2b40;border:1px solid #e0e7f0}
+#igt-assistant-panel .igt-assistant-message.assistant:first-letter{font-weight:700}
+</style>
+
+<style id="igt-pdf-action-fix-v2-style">
+#igt-receipt-download .igt-pdf-actions{display:flex;gap:10px;flex-wrap:wrap}
+#igt-receipt-download .igt-pdf-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;cursor:pointer;text-decoration:none}
+#igt-receipt-download .igt-pdf-actions a:focus-visible{outline:3px solid #f3cd27;outline-offset:3px}
+</style>
+<script id="igt-pdf-actions-reliable-v2">
+(()=> {
+ 'use strict';
+ document.addEventListener('click',event=>{
+  const openLink=event.target.closest('#igt-receipt-download a.igt-pdf-open');
+  const downloadLink=event.target.closest('#igt-receipt-download .igt-pdf-actions a[download]');
+  const link=openLink||downloadLink;
+  if(!link)return;
+  const url=link.getAttribute('href')||'';
+  if(!url||!/^blob:/.test(url))return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(openLink){
+   const tab=window.open(url,'_blank','noopener,noreferrer');
+   if(!tab){
+    const fallback=document.createElement('a');fallback.href=url;fallback.target='_blank';fallback.rel='noopener';document.body.appendChild(fallback);fallback.click();fallback.remove();
+   }
+  }else{
+   const fallback=document.createElement('a');
+   fallback.href=url;
+   fallback.download=link.getAttribute('download')||'Accuse-reception-IGT.pdf';
+   fallback.style.display='none';
+   document.body.appendChild(fallback);fallback.click();fallback.remove();
+  }
+ },true);
 })();
 </script>
 
