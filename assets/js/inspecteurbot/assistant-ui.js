@@ -117,6 +117,15 @@
  ];
  const list=$('.igt-assistant-service-list');
  if(list){list.replaceChildren();serviceOrder.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='igt-assistant-service';b.dataset.assistantService=s.type;b.innerHTML='<span class="service-emoji" aria-hidden="true">'+s.icon+'</span><span><strong>'+escape(s.title)+'</strong><small>'+escape(s.desc)+'</small></span><span class="service-arrow" aria-hidden="true">›</span>';list.appendChild(b);});}
+ const suggestions=document.createElement('div');suggestions.className='igt-assistant-suggestions';
+ const prompts=[
+  'Présente les principales missions de l’Inspection Générale du Travail en RDC.',
+  'Explique-moi l’article 187 du Code du travail.',
+  'Aide-moi à préparer un procès-verbal de contrôle du travail.',
+  'Comment vérifier le SMIG applicable à une période de paie ?'
+ ];
+ prompts.forEach(prompt=>{const b=document.createElement('button');b.type='button';b.textContent=prompt;b.addEventListener('click',()=>{input.value=prompt;void send();});suggestions.appendChild(b);});
+ messages.before(suggestions);
  const serviceCards=Array.from(document.querySelectorAll('#services .service-tile'));
  const order=['denonciation','plainte','inspection','authentification','correspondance'];
  const iconByType={denonciation:'📢',plainte:'📝',inspection:'🔎',authentification:'📄',correspondance:'💬'};
