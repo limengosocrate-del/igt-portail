@@ -6359,6 +6359,14 @@ const words=s=>normalize(s).split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
 const buildKnowledge=()=>{
  const rows=[];
  $('main h1,main h2,main h3,main h4,main h5,main p,main li,main .tile,main .igt-doc-item').forEach(el=>{
+  // Exclure strictement les blocs de l'annuaire et les informations individuelles du personnel.
+  let node=el,restricted=false;
+  while(node&&node!==main){
+   const meta=(node.id||'')+' '+(typeof node.className==='string'?node.className:'');
+   if(/annuaire|personnel|agents|directory/i.test(meta)||node.hasAttribute('data-personnel')||node.hasAttribute('data-agent-directory')){restricted=true;break;}
+   node=node.parentElement;
+  }
+  if(restricted)return;
   const text=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
   if(text.length>35)rows.push({title:el.closest('section')?.querySelector('h2')?.textContent?.trim()||el.closest('article')?.querySelector('h3')?.textContent?.trim()||'Portail IGT',text,source:el.closest('section')?.id||'Portail IGT'});
  });
@@ -6884,8 +6892,9 @@ footer,.contactBand{background:#174b7b!important}
   event.preventDefault();
   event.stopPropagation();
   if(openLink){
-   const tab=window.open(url,'_blank','noopener,noreferrer');
-   if(!tab){
+   const tab=window.open(url,'_blank');
+   if(tab){tab.opener=null;}
+   else{
     const fallback=document.createElement('a');fallback.href=url;fallback.target='_blank';fallback.rel='noopener';document.body.appendChild(fallback);fallback.click();fallback.remove();
    }
   }else{
