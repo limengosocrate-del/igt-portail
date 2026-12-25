@@ -6393,5 +6393,219 @@ main,.main-content,.page-content{background-color:#eef3f8!important;background-i
  box-shadow:none!important;
 }
 </style>
+
+<style id="igt-local-assistant-v1">
+/* Actualités : conserver J'aime et Partager, retirer commentaires et réactions négatives. */
+#actualites #feed .comments,
+#actualites #feed .commentForm,
+#actualites #feed [data-open-comments],
+#actualites #feed [data-reaction="👎"],
+#actualites #feed [aria-label*="commentaire" i],
+#actualites #feed [aria-label*="n’aime pas" i],
+#actualites #feed [aria-label*="n'aime pas" i]{display:none!important}
+#actualites #feed .postActions{display:flex!important;align-items:center!important}
+#actualites #feed .igt-like-controls{display:flex!important}
+#actualites #feed .igt-like-controls:has([data-reaction="👎"]){gap:0!important}
+#actualites #feed .igt-like-controls [data-reaction="👎"]{display:none!important}
+
+/* Bandeau institutionnel à quatre dossiers : apparition cyclique et disparition douce. */
+#igt-institutional-rotator{position:relative;isolation:isolate;display:grid;place-items:center;min-height:170px;margin:24px auto 12px;padding:14px 16px;overflow:hidden;border:1px solid #d9e5f2;border-radius:20px;background:linear-gradient(120deg,#f8fbff,#eaf2fb);box-shadow:0 12px 34px rgba(16,44,92,.08)}
+#igt-institutional-rotator:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 15%,rgba(243,205,39,.20),transparent 34%),radial-gradient(circle at 12% 90%,rgba(29,86,165,.12),transparent 38%)}
+#igt-institutional-rotator .igt-rotator-kicker{position:absolute;top:13px;left:18px;color:#9a7410;font-size:10px;font-weight:900;letter-spacing:1.6px}
+#igt-institutional-rotator .igt-rotator-track{position:relative;width:100%;min-height:120px}
+#igt-institutional-rotator .igt-rotator-card{position:absolute;inset:12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 18px;text-align:center;border:1px solid #dce6f1;border-radius:14px;background:rgba(255,255,255,.88);color:#102c5c;text-decoration:none;box-shadow:0 6px 18px rgba(16,44,92,.06);opacity:0;visibility:hidden;transform:translateX(32px);animation:igtRotatorCycle 20s infinite;transition:border-color .2s,box-shadow .2s}
+#igt-institutional-rotator .igt-rotator-card:nth-child(1){animation-delay:0s}
+#igt-institutional-rotator .igt-rotator-card:nth-child(2){animation-delay:5s}
+#igt-institutional-rotator .igt-rotator-card:nth-child(3){animation-delay:10s}
+#igt-institutional-rotator .igt-rotator-card:nth-child(4){animation-delay:15s}
+#igt-institutional-rotator .igt-rotator-card:hover{border-color:#e0bd32;box-shadow:0 12px 25px rgba(16,44,92,.13)}
+#igt-institutional-rotator .igt-rotator-icon{font-size:23px;line-height:1}
+#igt-institutional-rotator .igt-rotator-card strong{font-size:clamp(15px,2vw,19px);line-height:1.25}
+#igt-institutional-rotator .igt-rotator-card small{max-width:680px;color:#52627a;font-size:12px;line-height:1.45}
+#igt-institutional-rotator .igt-rotator-open{color:#174f96;font-size:11px;font-weight:900;letter-spacing:.06em}
+@keyframes igtRotatorCycle{0%,3%{opacity:0;visibility:hidden;transform:translateX(32px)}7%,21%{opacity:1;visibility:visible;transform:translateX(0)}25%,100%{opacity:0;visibility:hidden;transform:translateX(-32px)}}
+@media(prefers-reduced-motion:reduce){#igt-institutional-rotator .igt-rotator-card{animation:none;position:relative;inset:auto;display:none;opacity:1;visibility:visible;transform:none}#igt-institutional-rotator .igt-rotator-card:first-child{display:flex}}
+
+/* Assistant flottant, inspiré de la référence FP Assistant fournie. */
+#igt-assistant-launcher{position:fixed;right:22px;bottom:24px;z-index:2147482000;width:76px;height:76px;border:3px solid #f3cd27;border-radius:50%;display:grid;place-items:center;background:#102f68;color:#fff;box-shadow:0 9px 28px rgba(4,22,52,.32),0 0 0 7px rgba(243,205,39,.13);cursor:pointer;transition:transform .2s,box-shadow .2s}
+#igt-assistant-launcher:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 32px rgba(4,22,52,.38),0 0 0 10px rgba(243,205,39,.17)}
+#igt-assistant-launcher .igt-assistant-face{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#102f68;font-size:25px}
+#igt-assistant-launcher .igt-assistant-pulse{position:absolute;inset:-8px;border:2px solid rgba(29,86,165,.38);border-radius:50%;animation:igtAssistantPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes igtAssistantPulse{0%{transform:scale(.88);opacity:.8}100%{transform:scale(1.32);opacity:0}}
+#igt-assistant-panel{position:fixed;right:22px;bottom:112px;z-index:2147482001;display:flex;flex-direction:column;width:min(440px,calc(100vw - 28px));height:min(690px,calc(100dvh - 145px));overflow:hidden;border:1px solid #d9e3ef;border-radius:25px;background:#f6f8fc;box-shadow:0 22px 75px rgba(3,18,42,.30);font-family:'DM Sans',Arial,sans-serif}
+#igt-assistant-panel[hidden]{display:none!important}
+#igt-assistant-panel .igt-assistant-head{flex:0 0 auto;display:flex;align-items:center;gap:12px;min-height:84px;padding:13px 17px;background:#173b76;color:#fff;border-bottom:5px solid #f3cd27}
+#igt-assistant-panel .igt-assistant-avatar{position:relative;flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#173b76;font-size:29px}
+#igt-assistant-panel .igt-assistant-headcopy{min-width:0;flex:1}
+#igt-assistant-panel .igt-assistant-headcopy strong{display:block;font-size:19px;line-height:1.2}
+#igt-assistant-panel .igt-assistant-headcopy small{display:block;margin-top:5px;color:#d5e5fa;font-size:13px}
+#igt-assistant-panel .igt-assistant-online{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #ffffff18}
+#igt-assistant-panel .igt-assistant-close{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:29px;line-height:1;cursor:pointer}
+#igt-assistant-panel .igt-assistant-scroll{flex:1;min-height:0;overflow:auto;padding:15px 13px 18px;overscroll-behavior:contain}
+#igt-assistant-panel .igt-assistant-welcome{max-width:94%;padding:14px 15px;border:1px solid #e0e7ef;border-radius:18px 18px 18px 5px;background:#fff;color:#26364b;box-shadow:0 5px 16px rgba(20,45,75,.06);font-size:13px;line-height:1.6}
+#igt-assistant-panel .igt-assistant-welcome strong{color:#173b76}
+#igt-assistant-panel .igt-assistant-service-list{display:grid;gap:7px;margin-top:12px}
+#igt-assistant-panel .igt-assistant-service{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;border:1px solid #e1e6eb;border-radius:16px;background:#fff;color:#1c2939;text-align:left;cursor:pointer;box-shadow:0 2px 7px rgba(20,45,75,.025);transition:border-color .18s,transform .18s}
+#igt-assistant-panel .igt-assistant-service:hover{border-color:#b5c9e1;transform:translateX(2px)}
+#igt-assistant-panel .igt-assistant-service .service-emoji{flex:0 0 43px;width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#eef3fa;font-size:22px}
+#igt-assistant-panel .igt-assistant-service:nth-child(2) .service-emoji{background:#e7f2fb}
+#igt-assistant-panel .igt-assistant-service:nth-child(3) .service-emoji{background:#fbece8}
+#igt-assistant-panel .igt-assistant-service:nth-child(4) .service-emoji{background:#f0edf8}
+#igt-assistant-panel .igt-assistant-service strong{display:block;font-size:13px;line-height:1.3}
+#igt-assistant-panel .igt-assistant-service small{display:block;margin-top:3px;color:#68778a;font-size:11px;line-height:1.3}
+#igt-assistant-panel .igt-assistant-service .service-arrow{margin-left:auto;color:#a0aab5;font-size:23px}
+#igt-assistant-panel .igt-assistant-latest{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:12px;border:1px solid #dbe6f2;border-radius:15px;background:#eaf3fb;color:#173b76;text-align:left;cursor:pointer}
+#igt-assistant-panel .igt-assistant-latest strong{display:block;font-size:13px}
+#igt-assistant-panel .igt-assistant-latest small{display:block;margin-top:3px;color:#536b87;font-size:11px}
+#igt-assistant-panel .igt-assistant-messages{display:grid;gap:10px;margin-top:14px}
+#igt-assistant-panel .igt-assistant-message{max-width:95%;padding:11px 13px;border-radius:15px;background:#fff;border:1px solid #e0e7ef;color:#29384c;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#igt-assistant-panel .igt-assistant-message.user{justify-self:end;background:#e6effb;border-color:#cbdcf1;border-radius:15px 15px 5px 15px}
+#igt-assistant-panel .igt-assistant-message.assistant{justify-self:start;border-radius:15px 15px 15px 5px}
+#igt-assistant-panel .igt-assistant-message p{margin:0 0 7px}
+#igt-assistant-panel .igt-assistant-message p:last-child{margin-bottom:0}
+#igt-assistant-panel .igt-assistant-message ul{margin:6px 0;padding-left:18px}
+#igt-assistant-panel .igt-assistant-source{display:inline-block;margin-top:7px;color:#174f96;font-size:11px;font-weight:800}
+#igt-assistant-panel .igt-assistant-compose{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:12px 13px max(12px,env(safe-area-inset-bottom));border-top:1px solid #e1e7ef;background:#fff}
+#igt-assistant-panel .igt-assistant-input{min-width:0;flex:1;height:54px;padding:0 15px;border:1px solid #dce3eb;border-radius:30px;background:#fff;color:#1f2937;font:14px 'DM Sans',Arial,sans-serif;outline:none}
+#igt-assistant-panel .igt-assistant-input:focus{border-color:#6d94c4;box-shadow:0 0 0 3px #1d56a51b}
+#igt-assistant-panel .igt-assistant-send{flex:0 0 54px;width:54px;height:54px;border:0;border-radius:50%;background:#173b76;color:#fff;font-size:25px;font-weight:900;cursor:pointer}
+#igt-assistant-panel .igt-assistant-send:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){#igt-assistant-launcher{right:15px;bottom:17px;width:66px;height:66px}#igt-assistant-panel{right:10px;bottom:94px;width:calc(100vw - 20px);height:min(690px,calc(100dvh - 112px));border-radius:21px}#igt-assistant-panel .igt-assistant-head{min-height:76px;padding:10px 13px}#igt-assistant-panel .igt-assistant-avatar{width:48px;height:48px;flex-basis:48px}#igt-assistant-panel .igt-assistant-headcopy strong{font-size:17px}#igt-assistant-panel .igt-assistant-scroll{padding:12px 10px}#igt-assistant-panel .igt-assistant-service{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){#igt-assistant-launcher .igt-assistant-pulse{animation:none}#igt-assistant-launcher,#igt-assistant-panel *{transition:none!important}}
+</style>
+<script id="igt-local-assistant-v1">
+(()=> {
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const quick=document.querySelector('main .igt-services-shortcuts .quick');
+if(quick){
+ quick.querySelectorAll('a[href="./smig.html"],a[href="./code-du-travail.html"]').forEach(a=>a.remove());
+}
+const originalRender=window.igtRenderDocuments;
+if(typeof originalRender==='function'&&!originalRender.__igtLocalLinks){
+ const wrapped=function(host){
+  originalRender(host);
+  const grid=host?.querySelector('.igt-doc-grid');
+  if(!grid||grid.querySelector('[data-igt-local-document]'))return;
+  const entries=[
+   {href:'./code-du-travail.html',icon:'⚖️',title:'Code du travail',desc:'Consulter la législation du travail en RDC.'},
+   {href:'./smig.html',icon:'💰',title:'Application SMIG',desc:'Accéder à l’outil de calcul et de consultation du SMIG.'}
+  ];
+  entries.forEach(item=>{
+   const a=document.createElement('a');a.className='igt-doc-folder';a.href=item.href;a.dataset.igtLocalDocument='1';
+   a.innerHTML='<span aria-hidden="true" style="font-size:30px">'+item.icon+'</span><strong>'+item.title+'</strong><small>'+item.desc+'</small><span>OUVRIR LE DOCUMENT　›</span>';
+   grid.append(a);
+  });
+ };
+ wrapped.__igtLocalLinks=true;
+ window.igtRenderDocuments=wrapped;
+}
+const main=document.querySelector('main');
+const institution=document.getElementById('institution');
+if(main&&institution&&!document.getElementById('igt-institutional-rotator')){
+ const rotator=document.createElement('section');
+ rotator.id='igt-institutional-rotator';
+ rotator.setAttribute('aria-label','Accès rapides aux dossiers institutionnels');
+ rotator.innerHTML='<div class="igt-rotator-kicker">EXPLORER L’INSTITUTION</div><div class="igt-rotator-track">'+
+ '<a class="igt-rotator-card" href="#organisation-territoriale" data-igt-rotator="organisation-territoriale"><span class="igt-rotator-icon">🗺️</span><strong>Compétences et ressorts territoriaux</strong><small>Consultez les compétences des inspections selon leurs ressorts territoriaux.</small><span class="igt-rotator-open">OUVRIR LE DOSSIER　›</span></a>'+
+ '<a class="igt-rotator-card" href="#missions" data-igt-rotator="missions"><span class="igt-rotator-icon">⚖️</span><strong>Missions et attributions légales</strong><small>Découvrez les missions de contrôle, de conseil, de prévention et de conciliation.</small><span class="igt-rotator-open">OUVRIR LE DOSSIER　›</span></a>'+
+ '<a class="igt-rotator-card" href="#igt-provincial-full-details-v1" data-igt-rotator="igt-provincial-full-details-v1"><span class="igt-rotator-icon">📍</span><strong>Aperçu synthétique des 26 inspections provinciales</strong><small>Consultez les sièges provinciaux et les structures territoriales rattachées.</small><span class="igt-rotator-open">OUVRIR LE DOSSIER　›</span></a>'+
+ '<a class="igt-rotator-card" href="#organigramme-fonctionnement" data-igt-rotator="organigramme-fonctionnement"><span class="igt-rotator-icon">🏛️</span><strong>Organisation institutionnelle</strong><small>Informez-vous sur les missions, les structures et le cadre juridique de l’Inspection Générale du Travail.</small><span class="igt-rotator-open">DÉCOUVRIR L’IGT　›</span></a></div>';
+ institution.parentNode.insertBefore(rotator,institution);
+}
+const services=[
+ {type:'plainte',icon:'📝',title:'Dépôt de plainte en ligne',desc:'Transmettre une plainte à l’IGT'},
+ {type:'inspection',icon:'🔎',title:'Demande d’une inspection',desc:'Solliciter une visite de contrôle'},
+ {type:'denonciation',icon:'📢',title:'Dénonciation / Signalement',desc:'Signaler des faits liés au travail'},
+ {type:'authentification',icon:'📄',title:'Vérification et authentification de document',desc:'Soumettre un document à vérification'}
+];
+const launcher=document.createElement('button');
+launcher.type='button';launcher.id='igt-assistant-launcher';launcher.setAttribute('aria-label','Ouvrir FP Assistant');launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-expanded','false');
+launcher.innerHTML='<span class="igt-assistant-pulse" aria-hidden="true"></span><span class="igt-assistant-face" aria-hidden="true">🎧</span>';
+const panel=document.createElement('section');panel.id='igt-assistant-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-label','FP Assistant');
+panel.innerHTML='<header class="igt-assistant-head"><div class="igt-assistant-avatar" aria-hidden="true">🎧</div><div class="igt-assistant-headcopy"><strong>FP Assistant</strong><small><i class="igt-assistant-online"></i>en ligne · Assistant local IGT</small></div><button class="igt-assistant-close" type="button" aria-label="Fermer l’assistant">×</button></header><div class="igt-assistant-scroll"><div class="igt-assistant-welcome"><strong>Bienvenue sur l’assistant institutionnel de l’IGT.</strong><br>Je peux vous orienter dans les services, expliquer les informations publiées sur le portail et retrouver les passages utiles du cadre institutionnel et légal. Mes réponses sont fondées sur les contenus disponibles sur ce site.</div><div class="igt-assistant-service-list">'+services.map(s=>'<button type="button" class="igt-assistant-service" data-assistant-service="'+s.type+'"><span class="service-emoji">'+s.icon+'</span><span><strong>'+s.title+'</strong><small>'+s.desc+'</small></span><span class="service-arrow">›</span></button>').join('')+'</div><button type="button" class="igt-assistant-latest" data-assistant-latest><span style="font-size:24px">📣</span><span><strong>Dernière annonce</strong><small data-assistant-latest-title>Consulter la publication la plus récente</small></span><span style="margin-left:auto;font-size:20px">›</span></button><div class="igt-assistant-messages" aria-live="polite"></div></div><form class="igt-assistant-compose"><input class="igt-assistant-input" type="text" maxlength="600" autocomplete="off" placeholder="Écrivez votre question…" aria-label="Votre question"><button class="igt-assistant-send" type="submit" aria-label="Envoyer">➤</button></form>';
+document.body.append(launcher,panel);
+const scroll=$('.igt-assistant-scroll',panel),messages=$('.igt-assistant-messages',panel),input=$('.igt-assistant-input',panel);
+const open=()=>{panel.hidden=false;launcher.setAttribute('aria-expanded','true');input.focus({preventScroll:true});};
+const close=()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.focus({preventScroll:true});};
+launcher.addEventListener('click',()=>panel.hidden?open():close());
+$('.igt-assistant-close',panel).addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});
+const latest=()=>{
+ const post=$('#actualites #feed .post');
+ if(!post)return null;
+ const title=post.querySelector('.postBody h3')?.textContent?.trim()||post.querySelector('.postHead')?.innerText?.trim()||'Dernière publication';
+ const date=post.querySelector('.postHead small')?.textContent?.trim()||'Publication institutionnelle';
+ return {title,date};
+};
+const latestInfo=latest();if(latestInfo)$('[data-assistant-latest-title]',panel).textContent=latestInfo.title;
+$('[data-assistant-latest]',panel).addEventListener('click',()=>{close();document.getElementById('actualites')?.scrollIntoView({behavior:'smooth',block:'start'})});
+$('[data-assistant-service]',panel).forEach(btn=>btn.addEventListener('click',()=>{
+ const type=btn.dataset.assistantService;
+ close();
+ if(typeof window.igtLaunchRequest==='function'){window.igtLaunchRequest(type);return}
+ const fallback=$('[data-igt-request="'+type+'"]');
+ if(fallback)fallback.click();else alert('Le formulaire de cette démarche est momentanément indisponible.');
+}));
+const extraKnowledge=[
+ {title:'Décret n°12/002 du 19 janvier 2012',text:'Le Décret n°12/002 du 19 janvier 2012 crée et organise l’Inspection Générale du Travail comme un service public à caractère technique, doté de l’autonomie administrative et financière. L’IGT est placée sous l’autorité directe du ministre compétent. Son administration centrale a son siège à Kinshasa. Le décret traite notamment de l’organisation, de la direction générale, des directions centrales et provinciales, du budget, du contrôle hiérarchique et du fonctionnement de l’institution. Référence : articles 1 à 31.'},
+ {title:'Historique de l’IGT',text:'L’origine institutionnelle de l’Inspection Générale du Travail remonte au Décret-loi du 18 septembre 1965 portant création et organisation de l’Inspection Générale du Travail. Le Décret n°12/002 du 19 janvier 2012 a précisé son statut, son organisation, ses missions et son autonomie administrative et financière.'},
+ {title:'Missions légales de l’IGT',text:'L’article 187 du Code du travail fixe les missions fondamentales de l’Inspection du Travail. L’IGT veille à l’application de la législation du travail, contrôle les établissements assujettis, informe et conseille les employeurs et les travailleurs, prévient les risques professionnels et contribue au règlement des différends dans les limites des compétences prévues par la loi. Les articles 188 à 193 précisent l’organisation, la coordination et les compétences territoriales.'},
+ {title:'Compétences territoriales',text:'Les inspecteurs affectés dans une inspection urbaine ou locale exercent leur compétence sur toute l’étendue de la ville ou de la localité concernée. Les inspecteurs affectés dans une inspection provinciale exercent leur compétence sur toute l’étendue de la province. Les inspecteurs affectés à l’administration centrale exercent leur compétence sur toute l’étendue du territoire national.'},
+ {title:'Organisation provinciale',text:'L’organisation territoriale de l’IGT est décrite dans le portail au travers des 26 inspections provinciales et des structures territoriales rattachées. L’arrêté ministériel n°030 de 2018 et l’arrêté modificatif du 25 mai 2026 sont cités dans les références institutionnelles du site.'},
+ {title:'Ferdinand MASAMBA WA MASAMBA',text:'Ferdinand Massamba wa Massamba exerce les fonctions de Ministre de l’Emploi et du Travail au sein du Gouvernement Suminwa II, après sa nomination le 7 août 2025. Le portail indique qu’il est originaire du territoire de Nyunzu, dans la province du Tanganyika, et qu’il a auparavant exercé les fonctions de Vice-Gouverneur du Tanganyika et de député provincial. Les priorités publiques documentées comprennent la modernisation de la Commission Nationale de l’Emploi des Étrangers, l’assainissement du secteur des services privés de placement, la révision du SMIG et la lutte contre le travail forcé et le travail des enfants.'},
+ {title:'MUGALU MUTEBA Marie',text:'Madame Mugalu Muteba Marie a été désignée Inspectrice Générale du Travail ad intérim par l’arrêté ministériel n°039/CAB/MIN.ET/FMM/JTN/2026 du 13 février 2026. Le 16 février 2026, elle a été reçue par le Ministre de l’Emploi et du Travail, Ferdinand Massamba wa Massamba, pour une séance de travail consacrée à la responsabilité et à l’engagement attendus à la tête de l’institution. Le portail présente des axes de transformation : rigueur et exemplarité, proximité, qualité du contrôle, modernisation, valorisation des compétences, respect des droits sociaux et coordination nationale.'},
+ {title:'Services numériques',text:'Le portail propose quatre démarches principales : dépôt de plainte en ligne, demande d’une inspection, dénonciation ou signalement, et vérification ou authentification de document. Le dépôt d’une demande ne vaut pas automatiquement ordre de mission ni certification d’un document.'}
+];
+let knowledge=[];
+const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim();
+const stop=new Set('dans pour avec sans une des les aux du de la le et ou un est sont qui que quoi comment quel quelle quels quelles sur par au en a d l'.split(' '));
+const words=s=>normalize(s).split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
+const buildKnowledge=()=>{
+ const rows=[];
+ $('main h1,main h2,main h3,main h4,main h5,main p,main li,main .tile,main .igt-doc-item').forEach(el=>{
+  const text=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
+  if(text.length>35)rows.push({title:el.closest('section')?.querySelector('h2')?.textContent?.trim()||el.closest('article')?.querySelector('h3')?.textContent?.trim()||'Portail IGT',text,source:el.closest('section')?.id||'Portail IGT'});
+ });
+ extraKnowledge.forEach(x=>rows.push({...x,source:x.title}));
+ const seen=new Set();knowledge=rows.filter(x=>{const key=normalize(x.text).slice(0,220);if(seen.has(key))return false;seen.add(key);return true});
+};
+buildKnowledge();
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addMessage=(kind,html)=>{
+ const div=document.createElement('div');div.className='igt-assistant-message '+kind;div.innerHTML=html;messages.append(div);scroll.scrollTop=scroll.scrollHeight;
+};
+const answerQuestion=q=>{
+ const query=words(q);
+ if(!query.length)return 'Pouvez-vous préciser votre question ? Je peux vous renseigner sur l’IGT, ses missions, son organisation, les textes légaux et les services du portail.';
+ const nq=normalize(q);
+ if(/^(bonjour|bonsoir|salut|hello|coucou)$/.test(nq))return 'Bonjour et bienvenue. Posez-moi votre question sur l’Inspection Générale du Travail ou choisissez une démarche dans les raccourcis ci-dessus.';
+ if(nq.includes('derniere annonce')||nq.includes('derniere actualite')){const info=latest();return info?'Dernière publication repérée : « '+info.title+' » ('+info.date+'). Ouvrez la rubrique Actualités et publications pour lire le contenu complet.':'Aucune publication récente n’est actuellement disponible dans le fil des actualités.'}
+ const ranked=knowledge.map(item=>{
+  const hay=words(item.title+' '+item.text),set=new Set(hay);
+  let score=query.reduce((n,w)=>n+(set.has(w)?1:0),0);
+  const titleWords=words(item.title);score+=query.reduce((n,w)=>n+(titleWords.includes(w)?1.8:0),0);
+  if(nq.length>5&&normalize(item.text).includes(nq))score+=8;
+  return {...item,score};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
+ if(!ranked.length)return 'Je ne trouve pas de passage suffisamment pertinent dans les contenus actuellement indexés du portail. Essayez avec des termes plus précis (par exemple « article 187 », « Décret 12/002 », « compétences provinciales », « SMIG » ou « Ferdinand MASAMBA »). Pour une interprétation juridique officielle, référez-vous au texte intégral et au service compétent de l’IGT.';
+ const top=ranked.slice(0,3);
+ const paragraphs=top.map(item=>{
+  let text=item.text;
+  if(text.length>620)text=text.slice(0,617).replace(/\s+\S*$/,'')+'…';
+  return '<p><strong>'+escapeHtml(item.title)+'</strong><br>'+escapeHtml(text)+'</p><span class="igt-assistant-source">Source : '+escapeHtml(item.source)+'</span>';
+ });
+ return paragraphs.join('');
+};
+panel.querySelector('.igt-assistant-compose').addEventListener('submit',e=>{
+ e.preventDefault();const q=input.value.trim();if(!q)return;
+ addMessage('user',escapeHtml(q));input.value='';
+ const response=answerQuestion(q);
+ addMessage('assistant',response);
+});
+})();
+</script>
+
 </body>
 </html>
