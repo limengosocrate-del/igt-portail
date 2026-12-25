@@ -6626,9 +6626,12 @@ footer,.contactBand{background:#174b7b!important}
   const logo=await getImageData(logoUrl);
   const watermark=await makeWatermarkData(logo);
   const pageW=210,left=16,right=194;
-  function top(){
-   // Filigrane IGT à 35 % sur chaque page, dessiné avant les textes.
+  function watermarkOnly(){
+   // Filigrane IGT à 35 %, conservé sans répéter l'en-tête administratif.
    doc.addImage(watermark,'PNG',39,79,132,132,undefined,'FAST');
+  }
+  function top(){
+   watermarkOnly();
    doc.setFillColor(...blue);doc.rect(0,0,70,2.4,'F');doc.setFillColor(...red);doc.rect(70,0,70,2.4,'F');doc.setFillColor(...yellow);doc.rect(140,0,70,2.4,'F');
    doc.addImage(logo,'PNG',left,8,25,25,undefined,'FAST');
    doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(9);
@@ -6644,11 +6647,17 @@ footer,.contactBand{background:#174b7b!important}
    doc.setFontSize(12);doc.setTextColor(...navy);doc.text(clean(receipt.reference),left+5,68);
   }
   let y=88;
-  function page(){doc.addPage();top();y=88;return true}
-  function ensure(height,reserve=260){if(y+height<=reserve)return true;page();return y+height<=reserve}
+  // Le récépissé est limité à deux pages : les données restent sur la première,
+  // la seconde est réservée à la vérification QR et ne répète pas l'en-tête.
+  function ensure(height,reserve=260){return y+height<=reserve}
   function heading(text){
-   if(!ensure(12))return;doc.setFillColor(235,241,249);doc.roundedRect(left,y-5,178,8,1,1,'F');
-   doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);doc.text(clean(text).toUpperCase(),left+3,y);
+   if(!ensure(12))return;
+   const title=clean(text).toUpperCase();
+   doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);
+   doc.text(title,left,y);
+   const titleWidth=Math.min(doc.getTextWidth(title),right-left);
+   doc.setDrawColor(198,211,228);doc.setLineWidth(.25);
+   doc.line(left,y+1.6,left+titleWidth,y+1.6);
    y+=9;
   }
   function field(label,value){
@@ -6681,7 +6690,7 @@ footer,.contactBand{background:#174b7b!important}
   }
   if(receipt.attachment_name)field('Pièce jointe transmise',receipt.attachment_name);
   // Le contrôle du QR code est placé sur une page dédiée, dans la partie basse.
-  doc.addPage();top();
+  doc.addPage();watermarkOnly();
   y=197;
   doc.setDrawColor(220,228,238);doc.line(left,y,right,y);y+=7;
   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...navy);
@@ -7001,5 +7010,83 @@ main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
 .igt-service-documents>.heading{font-size:clamp(21px,2.5vw,28px)!important}
 </style>
 <style id="igt-hide-duplicate-digital-services-v2">#igt-acces-rapide{display:none!important}</style>
+
+<style id="igt-final-visual-refinements-2026-12-25">
+/* Navigation principale : quatre accès bleu ciel, plus lisibles et affirmés. */
+.igt-site-header .igt-main-nav>a{
+ background:#87CEEB!important;
+ color:#102f59!important;
+ border:1px solid #66b6dc!important;
+ border-radius:11px!important;
+ font-size:clamp(14px,1.45vw,18px)!important;
+ font-weight:800!important;
+ line-height:1.3!important;
+ padding:10px 16px!important;
+ box-shadow:0 3px 10px rgba(16,44,92,.10)!important;
+}
+.igt-site-header .igt-main-nav>a:hover,
+.igt-site-header .igt-main-nav>a:focus-visible{
+ background:#70bfe4!important;
+ color:#102c5c!important;
+}
+@media(max-width:700px){
+ .igt-site-header .igt-main-nav>a{
+  min-height:48px!important;
+  font-size:clamp(12px,3.25vw,15px)!important;
+  padding:9px 7px!important;
+  font-weight:800!important;
+ }
+}
+/* Cartes de démarches : surface vitrée bleu clair comme le modèle de référence.
+   Les fonds et couleurs des icônes/logos internes restent inchangés. */
+#services .cols{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:18px!important;
+}
+#services .cols>.service-tile{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ min-width:0!important;
+ border:2px solid rgba(255,255,255,.88)!important;
+ border-radius:25px!important;
+ background:linear-gradient(145deg,rgba(232,245,253,.84),rgba(206,230,246,.64))!important;
+ box-shadow:0 12px 28px rgba(16,44,92,.09),inset 0 1px 0 rgba(255,255,255,.85)!important;
+ -webkit-backdrop-filter:blur(13px) saturate(125%)!important;
+ backdrop-filter:blur(13px) saturate(125%)!important;
+ padding:clamp(18px,2.5vw,28px)!important;
+}
+#services .cols>.service-tile>*{position:relative;z-index:1}
+#services .cols>.service-tile h3{font-weight:800!important}
+#services .cols>.service-tile .ico,
+#services .cols>.service-tile img,
+#services .cols>.service-tile .service-icon{
+ /* Ne pas toucher au fond, à la forme ni à la couleur des logos internes. */
+ isolation:isolate;
+}
+#actualites #feed>.post{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ border:2px solid rgba(255,255,255,.88)!important;
+ border-radius:24px!important;
+ background:linear-gradient(145deg,rgba(232,245,253,.88),rgba(211,232,247,.72))!important;
+ box-shadow:0 12px 28px rgba(16,44,92,.09),inset 0 1px 0 rgba(255,255,255,.88)!important;
+ -webkit-backdrop-filter:blur(13px) saturate(125%)!important;
+ backdrop-filter:blur(13px) saturate(125%)!important;
+}
+#actualites #feed>.post .postHead,
+#actualites #feed>.post .postBody,
+#actualites #feed>.post .postActions{
+ position:relative;z-index:1;
+}
+@media(max-width:560px){
+ #services .cols{grid-template-columns:1fr!important;gap:14px!important}
+ #services .cols>.service-tile{border-radius:21px!important;padding:19px!important}
+ #actualites #feed>.post{border-radius:19px!important}
+}
+</style>
+
 </body>
 </html>
