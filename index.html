@@ -6614,5 +6614,84 @@ panel.querySelector('.igt-assistant-compose').addEventListener('submit',e=>{
 })();
 </script>
 
+
+<style id="igt-visual-unification-20261225">
+/* Fond bleu ciel foncé harmonisé sur l'ensemble du portail. */
+html,body{background:#4d91c5!important}
+body{background-image:linear-gradient(145deg,#66a9dc 0%,#4d91c5 48%,#3e82b8 100%)!important;background-attachment:fixed!important}
+main,.section,.section.soft,.soft-section,.soft,.page-section,.content-section{background-color:transparent!important}
+header,.site-header,.topbar,.navbar,.nav-wrap{background-color:#397eb5!important}
+main>.wrap,.section>.wrap,.soft-section>.wrap{background:transparent!important}
+footer,.contactBand{background:#174b7b!important}
+#actualites,#actualites>.wrap,#actualites .feed{background:transparent!important}
+
+/* Services numériques : seuls les intitulés des quatre démarches restent visibles. */
+.igt-services-shortcuts .quick a[data-igt-request] .quick-desc{display:none!important}
+.igt-services-shortcuts .quick a[data-igt-request] .quick-title{margin-top:7px!important}
+.igt-services-shortcuts .quick a[data-igt-request]{min-height:clamp(205px,17vw,255px)!important}
+
+/* Masquer les commentaires du public et leurs commandes dans les actualités. */
+#actualites #feed .comments,#actualites #feed .comment,#actualites #feed .commentList,
+#actualites #feed .commentForm,#actualites #feed [data-open-comments],
+#actualites #feed [data-comments],#actualites #feed [aria-label*="comment" i],
+#actualites #feed [title*="comment" i]{display:none!important}
+
+/* Même identité visuelle que SERVICES NUMÉRIQUES pour les dossiers institutionnels rotatifs. */
+#igt-institutional-rotator{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:grid!important;place-items:center!important;min-height:clamp(245px,25vw,330px)!important;
+ margin:24px auto 18px!important;padding:clamp(36px,4.8vw,62px) clamp(14px,3vw,34px)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background-color:#8fc9f3!important;
+ background-image:repeating-linear-gradient(128deg,rgba(255,255,255,.16) 0 42px,transparent 42px 112px),linear-gradient(125deg,#a9d8fa 0%,#80bff0 52%,#a7d9f8 100%)!important;
+}
+#igt-institutional-rotator:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+ background-image:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png")!important;
+ background-repeat:no-repeat!important;background-position:center 54%!important;
+ background-size:min(72vw,900px) auto!important;opacity:.19!important;pointer-events:none!important;
+}
+#igt-institutional-rotator .igt-rotator-kicker{
+ position:relative!important;top:auto!important;left:auto!important;z-index:1!important;
+ display:inline-block!important;width:max-content!important;max-width:100%!important;
+ margin:0 auto 25px!important;padding:9px 34px!important;border-radius:40px!important;
+ background:rgba(255,255,255,.82)!important;color:#bd850b!important;
+ font-size:clamp(13px,2vw,21px)!important;font-weight:950!important;letter-spacing:2px!important;text-align:center!important;
+}
+#igt-institutional-rotator .igt-rotator-track{position:relative!important;z-index:1!important;width:min(100%,1420px)!important;min-height:clamp(150px,17vw,220px)!important}
+#igt-institutional-rotator .igt-rotator-card{
+ inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:10px!important;padding:clamp(18px,3vw,30px)!important;text-align:center!important;
+ border:1.5px solid rgba(255,255,255,.9)!important;border-radius:clamp(24px,3vw,42px)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.72))!important;
+ -webkit-backdrop-filter:blur(14px) saturate(130%)!important;backdrop-filter:blur(14px) saturate(130%)!important;
+ color:#092b70!important;box-shadow:0 12px 25px rgba(24,74,119,.16),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+#igt-institutional-rotator .igt-rotator-icon{
+ display:grid!important;place-items:center!important;width:clamp(58px,7vw,88px)!important;height:clamp(58px,7vw,88px)!important;
+ margin:0 auto 3px!important;border-radius:22px!important;background:linear-gradient(145deg,#367fc2,#164b9a)!important;
+ color:#fff!important;font-size:clamp(27px,3vw,40px)!important;line-height:1!important;box-shadow:0 12px 23px rgba(22,75,154,.25)!important;
+}
+#igt-institutional-rotator .igt-rotator-card strong{display:block!important;max-width:100%!important;margin:0!important;color:#164b9a!important;font-size:clamp(18px,2vw,28px)!important;font-weight:900!important;line-height:1.18!important}
+#igt-institutional-rotator .igt-rotator-card small{display:block!important;max-width:900px!important;color:#102c55!important;font-size:clamp(13px,1.35vw,19px)!important;font-weight:600!important;line-height:1.35!important}
+#igt-institutional-rotator .igt-rotator-open{display:inline-block!important;margin-top:4px!important;padding:10px 22px!important;border-radius:28px!important;background:#164b9a!important;color:#fff!important;font-size:12px!important;font-weight:900!important;letter-spacing:.06em!important}
+#igt-institutional-rotator .igt-rotator-card:hover{border-color:#f3cd27!important;box-shadow:0 18px 34px rgba(24,54,88,.22),inset 0 1px 0 #fff!important}
+@media(max-width:560px){
+ #igt-institutional-rotator{min-height:260px!important;padding:30px 12px 38px!important}
+ #igt-institutional-rotator .igt-rotator-kicker{margin-bottom:20px!important;padding:7px 20px!important;letter-spacing:1.5px!important}
+ #igt-institutional-rotator .igt-rotator-track{min-height:170px!important}
+ #igt-institutional-rotator .igt-rotator-card{padding:16px 12px!important;border-radius:22px!important}
+ #igt-institutional-rotator .igt-rotator-icon{width:58px!important;height:58px!important;border-radius:18px!important;font-size:26px!important}
+ #igt-institutional-rotator .igt-rotator-card strong{font-size:15px!important}
+ #igt-institutional-rotator .igt-rotator-card small{font-size:11px!important}
+}
+@media(max-width:900px){#igt-institutional-rotator:before{background-size:min(92vw,680px) auto!important;opacity:.16!important}}
+@media(prefers-reduced-motion:reduce){
+ #igt-institutional-rotator .igt-rotator-card{animation:none!important;position:relative!important;inset:auto!important;display:none!important;opacity:1!important;visibility:visible!important;transform:none!important}
+ #igt-institutional-rotator .igt-rotator-card:first-child{display:flex!important}
+}
+/* Tous les textes de l'en-tête IGT Assistant en blanc. */
+#igt-assistant-panel .igt-assistant-headcopy strong,#igt-assistant-panel .igt-assistant-headcopy small{color:#fff!important}
+</style>
+
 </body>
 </html>
