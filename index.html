@@ -6739,7 +6739,17 @@ footer,.contactBand{background:#174b7b!important}
    box.classList.remove('is-ready');
    box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Préparation de votre accusé de réception…</strong><p>Votre demande est enregistrée. Le document officiel A4 et son QR code sont en cours de génération.</p>';
    box.classList.add('is-ready');
-   const blob=receipt.pdf_base64?receiptBase64ToBlob(receipt.pdf_base64):await buildPdf(receipt);
+   let blob=null;
+   // Le PDF Supabase corrigé est prioritaire. En cas de réponse vide ou invalide,
+   // le navigateur régénère immédiatement le reçu avec le même modèle A4.
+   if(receipt.pdf_base64){
+    try{
+     const serverBlob=receiptBase64ToBlob(receipt.pdf_base64);
+     if(serverBlob.type==='application/pdf'&&serverBlob.size>=1000)blob=serverBlob;
+     else throw new Error('Le PDF renvoyé par le serveur est invalide.');
+    }catch(serverPdfError){console.warn('PDF serveur indisponible, génération locale utilisée :',serverPdfError)}
+   }
+   if(!blob)blob=await buildPdf(receipt);
    if(!blob || blob.type!=='application/pdf' || blob.size<1000)throw new Error('Le fichier PDF reçu est vide ou invalide.');
    if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);
    activePdfUrl=URL.createObjectURL(blob);
