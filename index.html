@@ -6700,26 +6700,42 @@ footer,.contactBand{background:#174b7b!important}
 
 
 <style id="igt-coverage-glass-consultation-20261225">
-#couverture-territoriale,#igt-acces-rapide,#services{background:linear-gradient(145deg,#4d91c5 0%,#3f83b8 52%,#3476ad 100%)!important;color:#fff!important}
-#couverture-territoriale .kicker,#igt-acces-rapide .kicker,#services .kicker,#couverture-territoriale .heading,#igt-acces-rapide .heading,#services .heading,#couverture-territoriale .intro,#igt-acces-rapide .intro,#services .intro,#couverture-territoriale .igt-coverage-lead{color:#fff!important}
-#couverture-territoriale .igt-map-shell{background:rgba(255,255,255,.24)!important;border:1px solid rgba(255,255,255,.62)!important;border-radius:24px!important;box-shadow:0 15px 38px rgba(8,39,78,.16),inset 0 1px 0 rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(18px) saturate(135%)!important;backdrop-filter:blur(18px) saturate(135%)!important}
-#couverture-territoriale .igt-map-heading{border-color:rgba(255,255,255,.38)!important}
-#couverture-territoriale .igt-map-hint,#couverture-territoriale .igt-province-pin{color:#fff!important}
-#couverture-territoriale .igt-map-chip{background:rgba(255,255,255,.82)!important;color:#164b86!important}
-#couverture-territoriale .igt-province-detail{background:rgba(255,255,255,.24)!important;border:1px solid rgba(255,255,255,.6)!important;border-radius:22px!important;color:#fff!important;box-shadow:0 12px 28px rgba(8,39,78,.12)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
-#couverture-territoriale .igt-province-detail strong,#couverture-territoriale .igt-province-detail p{color:#fff!important}
-#igt-acces-rapide .cols>.tile,#services .cols>.service-tile{background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.66)!important;box-shadow:0 14px 32px rgba(8,39,78,.17),inset 0 1px 0 rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important}
-#igt-acces-rapide .cols>.tile h3,#igt-acces-rapide .cols>.tile p,#services .cols>.service-tile h3,#services .cols>.service-tile p,#services .cols>.service-tile .service-note{color:#fff!important}
-#igt-acces-rapide .cols>.tile .btn,#services .cols>.service-tile .btn{background:#fff!important;color:#164b86!important;border:1px solid rgba(255,255,255,.85)!important}
-#igt-institutional-rotator:before{inset:0!important;background-position:center center!important;background-size:contain!important;background-repeat:no-repeat!important;opacity:.22!important}
-#igt-institutional-rotator{min-height:clamp(300px,31vw,390px)!important}
-#igt-institutional-rotator .igt-rotator-track{min-height:clamp(175px,19vw,250px)!important}
-#igt-institutional-rotator .igt-rotator-card{background:rgba(255,255,255,.77)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
-@media(max-width:600px){#igt-institutional-rotator{min-height:300px!important}#igt-institutional-rotator:before{background-size:contain!important;opacity:.18!important}}
-#actualites #feed .comments,#actualites #feed .commentList,#actualites #feed .commentForm,#actualites #feed [data-open-comments],#actualites #feed [data-close-comments],#actualites #feed [aria-label*="comment" i],#actualites #feed [title*="comment" i],#actualites #feed .postActions [data-comment],#actualites #feed .postActions [data-comments],#actualites #feed .postActions button[aria-label*="comment" i]{display:none!important}
-#actualites #feed .post{overflow:hidden!important}
-#igt-assistant-panel .igt-assistant-online{animation:igtAssistantOnlinePulse 1.8s ease-out infinite!important}
-@media(prefers-reduced-motion:reduce){#igt-assistant-panel .igt-assistant-online{animation:none!important}}
+/* Explorer l'institution : un fond blanc unique, sans bandes bleues superposées. */
+#igt-institutional-rotator{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:#fff!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#igt-institutional-rotator:before{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ width:clamp(230px,42vw,410px)!important;height:clamp(230px,42vw,410px)!important;
+ inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;
+ border-radius:50%!important;border:1px solid rgba(22,75,154,.16)!important;
+ background-color:#fff!important;
+ background-image:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png")!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:92% 92%!important;
+ box-shadow:0 0 0 12px rgba(22,75,154,.025)!important;opacity:.17!important;pointer-events:none!important;
+}
+#igt-institutional-rotator .igt-rotator-card{
+ background:rgba(255,255,255,.96)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+@media(max-width:600px){
+ #igt-institutional-rotator:before{width:clamp(210px,70vw,300px)!important;height:clamp(210px,70vw,300px)!important}
+}
+/* Les trois sections retrouvent leurs cartes d'origine : seul leur fond devient bleu ciel foncé. */
+#couverture-territoriale,#igt-acces-rapide,#services{
+ background:linear-gradient(145deg,#4d91c5 0%,#3f83b8 52%,#3476ad 100%)!important;
+ color:#fff!important;
+}
+#couverture-territoriale>.wrap>.kicker,#couverture-territoriale>.wrap>.heading,
+#couverture-territoriale>.wrap>.intro,#couverture-territoriale .igt-coverage-lead,
+#igt-acces-rapide>.wrap>.kicker,#igt-acces-rapide>.wrap>.heading,#igt-acces-rapide>.wrap>.intro,
+#services>.wrap>.kicker,#services>.wrap>.heading,#services>.wrap>.intro{color:#fff!important}
+#couverture-territoriale .igt-map-shell,#couverture-territoriale .igt-province-detail,
+#igt-acces-rapide .cols>.tile,#services .cols>.service-tile{
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
 </style>
 
 </body>
