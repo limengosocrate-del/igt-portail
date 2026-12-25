@@ -6477,7 +6477,7 @@ main,.main-content,.page-content{background-color:#eef3f8!important;background-i
 (()=> {
 'use strict';
 const $=(s,r=document)=>r.querySelector(s);
-const $=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const qsa=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const quick=document.querySelector('main .igt-services-shortcuts .quick');
 if(quick){
  quick.querySelectorAll('a[href="./smig.html"],a[href="./code-du-travail.html"]').forEach(a=>a.remove());
