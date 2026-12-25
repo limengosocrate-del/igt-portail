@@ -2185,7 +2185,7 @@ header{background:#073b9a!important}
    <button type="button" class="igt-folder-card" data-igt-folder="organigramme-fonctionnement" data-igt-folder-title="Organisation interne — directions et attributions"><span class="igt-folder-icon" aria-hidden="true">🏛️</span><strong>Organisation interne</strong><small>Découvrez les directions, les structures administratives et leurs attributions respectives.</small><span class="igt-folder-open">OUVRIR LE DOSSIER　›</span></button>
    <button type="button" class="igt-folder-card" data-igt-folder="missions" data-igt-folder-title="Nos missions"><span class="igt-folder-icon" aria-hidden="true">⚖️</span><strong>Nos missions</strong><small>Consultez les missions de contrôle, de conseil, de prévention et de conciliation de l’IGT.</small><span class="igt-folder-open">OUVRIR LE DOSSIER　›</span></button>
    <button type="button" class="igt-folder-card" data-igt-folder="organisation-territoriale" data-igt-folder-title="Rôles et attributions"><span class="igt-folder-icon" aria-hidden="true">🧭</span><strong>Rôles et attributions</strong><small>Retrouvez les compétences et responsabilités des structures dans leurs ressorts territoriaux.</small><span class="igt-folder-open">OUVRIR LE DOSSIER　›</span></button>
-   <button type="button" class="igt-folder-card" data-igt-folder="organigramme-fonctionnement" data-igt-folder-title="Présentation de l’Inspection, missions et textes mères"><span class="igt-folder-icon" aria-hidden="true">📚</span><strong>Présentation de l’Inspection et textes mères</strong><small>Consultez la présentation institutionnelle, les missions et les principaux textes juridiques de référence.</small><span class="igt-folder-open">DÉCOUVRIR L’IGT　›</span></button>
+   <button type="button" class="igt-folder-card" data-igt-folder="institution" data-igt-folder-title="Présentation de l’Inspection, de ses missions et des textes mères"><span class="igt-folder-icon" aria-hidden="true">📚</span><strong>Présentation de l’Inspection et textes mères</strong><small>Découvrez la présentation institutionnelle, les missions fondamentales et les textes juridiques qui fondent l’action de l’IGT.</small><span class="igt-folder-open">DÉCOUVRIR L’IGT　›</span></button>
   </div>
  </div>
 </section>
@@ -2324,7 +2324,16 @@ function openNode(id,push=true,titleOverride=''){
  if(push&&stack.length)stack.push({id,title:title.textContent});else if(!stack.length)stack=[{id,title:labels[id]||'Portail IGT'}];
  title.textContent=titleOverride||folderTitles[id]||labels[id]||src.querySelector('h2,h3')?.textContent||'Portail IGT';
  content.replaceChildren();
- if(id==='institution'){showFolders()}
+ if(id==='institution'&&!titleOverride){showFolders()}
+ else if(id==='institution'){
+  const institutionSource=sourceNode('institution');
+  if(institutionSource){
+   const institutionClone=institutionSource.cloneNode(true);
+   institutionClone.removeAttribute('id');
+   institutionClone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+   content.append(institutionClone);
+  }
+ }
  else if(id==='documents'){if(window.igtRenderDocuments)window.igtRenderDocuments(content);else content.textContent='Les documents sont momentanément indisponibles.'}
  else if(id==='services'){
   const digital=sourceNode('igt-acces-rapide'),publicServices=sourceNode('services');
