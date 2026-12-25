@@ -6305,7 +6305,7 @@ const launcher=document.createElement('button');
 launcher.type='button';launcher.id='igt-assistant-launcher';launcher.setAttribute('aria-label','Ouvrir IGT Assistant');launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-expanded','false');
 launcher.innerHTML='<span class="igt-assistant-pulse" aria-hidden="true"></span><img class="igt-assistant-logo" src="./assets/igt-assistant-logo.svg" alt="Logo IGT Assistant">';
 const panel=document.createElement('section');panel.id='igt-assistant-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-label','IGT Assistant');
-panel.innerHTML='<header class="igt-assistant-head"><div class="igt-assistant-avatar"><img src="./assets/igt-assistant-logo.svg" alt="Logo IGT Assistant"></div><div class="igt-assistant-headcopy"><strong>IGT Assistant</strong><small><i class="igt-assistant-online"></i>en ligne</small></div><button class="igt-assistant-close" type="button" aria-label="Fermer l’assistant">×</button></header><div class="igt-assistant-scroll"><div class="igt-assistant-welcome"><strong>Bienvenue sur l’assistant institutionnel de l’IGT.</strong><br>Je peux vous orienter dans les services, expliquer les informations publiées sur le portail et retrouver les passages utiles du cadre institutionnel et légal. Mes réponses sont fondées sur les contenus disponibles sur ce site.</div><div class="igt-assistant-service-list">'+services.map(s=>'<button type="button" class="igt-assistant-service" data-assistant-service="'+s.type+'"><span class="service-emoji">'+s.icon+'</span><span><strong>'+s.title+'</strong><small>'+s.desc+'</small></span><span class="service-arrow">›</span></button>').join('')+'</div><button type="button" class="igt-assistant-latest" data-assistant-latest><span style="font-size:24px">📣</span><span><strong>Dernière annonce</strong><small data-assistant-latest-title>Consulter la publication la plus récente</small></span><span style="margin-left:auto;font-size:20px">›</span></button><div class="igt-assistant-messages" aria-live="polite"></div></div><form class="igt-assistant-compose"><input class="igt-assistant-input" type="text" maxlength="600" autocomplete="off" placeholder="Écrivez votre question…" aria-label="Votre question"><button class="igt-assistant-send" type="submit" aria-label="Envoyer">➤</button></form>';
+panel.innerHTML='<header class="igt-assistant-head"><div class="igt-assistant-avatar"><img src="./assets/igt-assistant-logo.svg" alt="Logo IGT Assistant"></div><div class="igt-assistant-headcopy"><strong>IGT Assistant</strong><small><i class="igt-assistant-online"></i>en ligne</small></div><button class="igt-assistant-close" type="button" aria-label="Fermer l’assistant">×</button></header><div class="igt-assistant-scroll"><div class="igt-assistant-welcome"><strong>Bonjour 👋 Je suis IGT Assistant.</strong><br>Votre assistant dédié au Code du travail de la République démocratique du Congo, aux explications des articles, aux questions fréquentes et aux notions élémentaires du droit du travail.</div><div class="igt-assistant-service-list">'+services.map(s=>'<button type="button" class="igt-assistant-service" data-assistant-service="'+s.type+'"><span class="service-emoji">'+s.icon+'</span><span><strong>'+s.title+'</strong><small>'+s.desc+'</small></span><span class="service-arrow">›</span></button>').join('')+'</div><button type="button" class="igt-assistant-latest" data-assistant-latest><span style="font-size:24px">📣</span><span><strong>Dernière annonce</strong><small data-assistant-latest-title>Consulter la publication la plus récente</small></span><span style="margin-left:auto;font-size:20px">›</span></button><div class="igt-assistant-messages" aria-live="polite"></div></div><form class="igt-assistant-compose"><input class="igt-assistant-input" type="text" maxlength="600" autocomplete="off" placeholder="Écrivez votre question…" aria-label="Votre question"><button class="igt-assistant-send" type="submit" aria-label="Envoyer">➤</button></form>';
 document.body.append(launcher,panel);
 const scroll=$('.igt-assistant-scroll',panel),messages=$('.igt-assistant-messages',panel),input=$('.igt-assistant-input',panel);
 const open=()=>{panel.hidden=false;launcher.setAttribute('aria-expanded','true');input.focus({preventScroll:true});};
@@ -7191,28 +7191,22 @@ main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
 #igt-assistant-panel .igt-assistant-suggestions button:hover{background:#edf4fb;border-color:#9fb9d7}
 </style>
 
-<script id="igt-assistant-inspecteurbot-v3-loader">
+<script id="igt-assistant-inspecteurbot-v4-loader">
 (()=> {
+ 'use strict';
  const scripts=[
-  './assets/js/inspecteurbot/smig-data.js',
-  './assets/js/inspecteurbot/ai-knowledge.js',
-  './assets/js/inspecteurbot/ai-nlp.js',
-  './assets/js/inspecteurbot/ai-core.js',
   './assets/js/inspecteurbot/code-travail-database.js',
-  './assets/js/ai-offline.js',
   './assets/js/inspecteurbot/ai-local-bridge.js'
  ];
  const load=src=>new Promise((resolve,reject)=>{
-  const tag=document.createElement('script');tag.src=src+'?v=20261225-igt-ai-v3';tag.onload=resolve;tag.onerror=()=>reject(new Error('Chargement impossible : '+src));document.head.appendChild(tag);
+  const tag=document.createElement('script');tag.src=src+'?v=20261225-igt-legal-v4';tag.onload=resolve;tag.onerror=()=>reject(new Error('Chargement impossible : '+src));document.head.appendChild(tag);
  });
  (async()=>{
   try{
-   if(!window.pdfjsLib)await load('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
-   if(!window.mammoth)await load('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');
    for(const src of scripts)await load(src);
-   await load('./assets/js/inspecteurbot/assistant-ui.js?v=20261225-igt-ai-v3');
-   console.info('IGT Assistant : moteur InspecteurBot-2.0 prêt.');
-  }catch(error){console.error('IGT Assistant : intégration du moteur incomplète.',error);}
+   await load('./assets/js/inspecteurbot/assistant-ui.js?v=20261225-igt-legal-v4');
+   console.info('IGT Assistant : assistant juridique du Code du travail prêt.');
+  }catch(error){console.error('IGT Assistant : chargement incomplet.',error);}
  })();
 })();
 </script>
