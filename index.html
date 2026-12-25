@@ -1904,7 +1904,17 @@ body #couverture-territoriale{
  .igt-services-shortcuts .igt-services-heading:before{width:78px!important;margin-bottom:10px!important}
  #igt-acces-rapide .cols>.tile,#services .cols>.service-tile{background:rgba(255,255,255,.30)!important}
 }
-</style></head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="" loading="lazy" decoding="async"><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Bienvenue sur le portail numérique de l’IGT</span></div></div>
+</style>
+<style id="igt-user-refinements-dec-2026">
+/* Navigation secondaire : contour discret et fond gris, sans bandes tricolores. */
+.igt-main-nav a{background:#f1f3f6!important;border:1px solid #dce1e8!important;border-radius:10px!important;padding:9px 15px!important;color:#173b70!important;box-shadow:none!important;position:relative!important;}
+.igt-main-nav a:before,.igt-main-nav a:after{content:none!important;display:none!important;background:none!important;border:0!important;}
+.igt-main-nav a:hover{background:#e9edf2!important;border-color:#cbd3de!important;color:#102c5c!important;}
+/* Dossiers extérieurs des services : mélange gris, rose doux et bleu ciel soutenu. */
+#services .cols>.service-tile{background:linear-gradient(135deg,rgba(232,235,239,.97) 0%,rgba(247,229,237,.94) 48%,rgba(190,218,239,.96) 100%)!important;border:1px solid #d5dce5!important;box-shadow:0 10px 26px rgba(24,45,75,.10),inset 0 1px 0 rgba(255,255,255,.8)!important;}
+#services .cols>.service-tile:before{opacity:.07!important;}
+</style>
+</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="" loading="lazy" decoding="async"><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Bienvenue sur le portail numérique de l’IGT</span></div></div>
 <div class="flag"></div>
 
 <style id="igt-clean-top-navigation">.igt-site-header{position:relative;z-index:30;background:#f8f8f8;border-top:1px solid #e8dfc6;border-bottom:1px solid #eee;margin:0}.igt-header-inner{width:min(1440px,calc(100% - 48px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:center;gap:28px}.igt-main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);width:100%;flex:1;flex-wrap:wrap;position:relative;top:0}.igt-main-nav a{color:#C49A25;text-decoration:none;font-size:clamp(15px,1.55vw,22px);font-weight:600;white-space:nowrap;transition:color .2s ease}.igt-main-nav a:hover{color:#987313}@media(max-width:700px){.igt-header-inner{width:calc(100% - 24px);min-height:0;padding:12px 0;justify-content:center}.igt-main-nav{width:100%;gap:10px 18px;justify-content:center;top:0}.igt-main-nav a{font-size:15px}}@media(prefers-reduced-motion:reduce){.igt-main-nav a{transition:none}}.igt-site-header{height:230px;min-height:230px;position:relative;overflow:hidden;background:#123f9b}.igt-site-header:before{background-position:center center!important;background-size:cover!important;opacity:1!important}.igt-site-header:after{background:linear-gradient(90deg,rgba(4,24,58,.08),rgba(4,24,58,.02) 55%,rgba(4,24,58,.08))!important}.igt-country-title{position:absolute;top:28px;left:0;right:0;z-index:2;text-align:center;color:#d4a72c;font-size:clamp(20px,3.2vw,38px);font-weight:800;letter-spacing:.04em;line-height:1.2;text-shadow:0 2px 5px #001b50}.igt-header-inner{position:absolute;left:0;right:0;bottom:16px;width:100%;min-height:0;padding:0 20px;z-index:3}.igt-main-nav{justify-content:center;gap:clamp(18px,3vw,48px)}.igt-main-nav a{color:#fff!important;font-size:clamp(15px,1.7vw,22px);font-weight:700;text-shadow:0 2px 4px #001b50}@media(max-width:700px){.igt-site-header{height:190px;min-height:190px}.igt-country-title{top:22px;font-size:clamp(17px,4.5vw,25px)}.igt-header-inner{bottom:14px;padding:0 10px}.igt-main-nav{gap:10px 18px}.igt-main-nav a{font-size:14px}}
@@ -5503,25 +5513,10 @@ function restoreScroll(data){
  if(c)c.scrollTop=Math.max(0,Number(data.contentY)||0);
 }
 function restoreNavigation(data){
- if(!data||!data.menuOpen||!data.pageId||typeof window.igtShowMenu!=='function')return;
- restoring=true;
- try{
-  window.igtShowMenu(data.pageId,data.requestOpen?'Services':(data.menuTitle||''));
-  if(data.requestOpen){
-   const requestTitle=document.getElementById('requestTitle'),requestType=document.getElementById('requestType');
-   if(requestTitle&&data.requestTitle)requestTitle.textContent=data.requestTitle;
-   if(requestType&&data.requestType)requestType.value=data.requestType;
-   window.igtOpenRequestPanel?.();
-  }
-  if(data.folder){
-   const host=menuContent();
-   const folderButton=host&&host.querySelector('[data-doc-folder="'+data.folder+'"]');
-   if(folderButton)folderButton.click();
-  }
-  const m=menu();if(m)m.hidden=false;
-  document.body.style.overflow='hidden';
-  requestAnimationFrame(()=>{restoreScroll(data);requestAnimationFrame(()=>{restoreScroll(data);restoring=false})});
- }catch(e){restoring=false}
+ // Ne jamais rouvrir automatiquement le menu principal après actualisation.
+ // La position de la page reste restaurée séparément par restoreScroll().
+ restoring=false;
+ return;
 }
 try{history.scrollRestoration='manual'}catch(e){}
 window.addEventListener('scroll',()=>save(),{passive:true});
@@ -6649,8 +6644,8 @@ footer,.contactBand{background:#174b7b!important}
    doc.setFontSize(12);doc.setTextColor(...navy);doc.text(clean(receipt.reference),left+5,68);
   }
   let y=88;
-  function page(){if(doc.getNumberOfPages()>=2)return false;doc.addPage();top();y=88;return true}
-  function ensure(height,reserve=245){if(y+height<=reserve)return true;if(doc.getNumberOfPages()<2){page();return y+height<=reserve}return false}
+  function page(){doc.addPage();top();y=88;return true}
+  function ensure(height,reserve=260){if(y+height<=reserve)return true;page();return y+height<=reserve}
   function heading(text){
    if(!ensure(12))return;doc.setFillColor(235,241,249);doc.roundedRect(left,y-5,178,8,1,1,'F');
    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);doc.text(clean(text).toUpperCase(),left+3,y);
@@ -6679,19 +6674,19 @@ footer,.contactBand{background:#174b7b!important}
   let contentTruncated=false;
   for(let i=0;i<lines.length;i+=24){
    const chunk=lines.slice(i,i+24);
-   const reserve=doc.getNumberOfPages()===1?245:112;
+   const reserve=260;
    if(!ensure(chunk.length*3.4+5,reserve)){contentTruncated=true;break;}
    doc.setFont('helvetica','normal');doc.setFontSize(7.2);doc.setTextColor(...ink);doc.text(chunk,left,y);
    y+=chunk.length*3.4+4;
   }
-  if(contentTruncated&&doc.getNumberOfPages()<2)page();
   if(receipt.attachment_name)field('Pièce jointe transmise',receipt.attachment_name);
-  if(doc.getNumberOfPages()<2)page();
-  y=112;
+  // Le contrôle du QR code est placé sur une page dédiée, dans la partie basse.
+  doc.addPage();top();
+  y=204;
   doc.setDrawColor(220,228,238);doc.line(left,y,right,y);y+=7;
   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...navy);
   doc.text('VERIFICATION DE L’AUTHENTICITE',105,y,{align:'center'});y+=5;
-  const qrSize=54,qrX=(pageW-qrSize)/2;
+  const qrSize=48,qrX=(pageW-qrSize)/2;
   doc.addImage(qr,'PNG',qrX,y,qrSize,qrSize,undefined,'FAST');
   y+=qrSize+5;
   doc.setFont('helvetica','normal');doc.setFontSize(7.2);doc.setTextColor(...muted);
@@ -6738,7 +6733,7 @@ footer,.contactBand{background:#174b7b!important}
    if(activePdfUrl)URL.revokeObjectURL(activePdfUrl);
    activePdfUrl=URL.createObjectURL(blob);
    const safe=String(receipt.reference||receipt.id||'IGT').replace(/[^a-zA-Z0-9_-]/g,'_');
-   box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Votre accusé de réception officiel est prêt</strong><p>Référence : <b>'+safe+'</b>. Le document A4 ci-dessous reprend les informations transmises et comporte un QR code de vérification agrandi et centré.</p><div class="igt-pdf-actions"><a class="igt-pdf-open" href="'+activePdfUrl+'" target="_blank" rel="noopener" type="application/pdf">Afficher le PDF</a><a href="'+activePdfUrl+'" download="Accuse-reception-'+safe+'.pdf" type="application/pdf">Télécharger le PDF</a></div><iframe class="igt-pdf-preview" title="Aperçu de l’accusé de réception au format A4" src="'+activePdfUrl+'" loading="eager"></iframe><p class="igt-pdf-hint">Sur téléphone, touchez « Afficher le PDF » pour ouvrir le lecteur PDF, ou « Télécharger le PDF » pour enregistrer le document.</p>';
+   box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Votre accusé de réception officiel est prêt</strong><p>Référence : <b>'+safe+'</b>. Le document A4 ci-dessous reprend les informations transmises et comporte un QR code de vérification agrandi et centré.</p><div class="igt-pdf-actions"><a class="igt-pdf-open" href="'+activePdfUrl+'" target="_blank" rel="noopener" type="application/pdf">Afficher le PDF</a><a href="'+activePdfUrl+'" download="Accuse-reception-'+safe+'.pdf" type="application/pdf">Télécharger le PDF</a></div>';
    box.classList.add('is-ready');
    box.scrollIntoView({behavior:'smooth',block:'center'});
   }catch(err){
