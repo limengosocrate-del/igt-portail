@@ -136,7 +136,7 @@
     }
 
     const nq = norm(q);
-    if (/\b(annuaire|matricule|nom complet|recherche.*agent|agent.*igt|liste des agents|personnel de l.?igt|coordonnees.*agent)\b/.test(nq)) {
+    if (/\b(annuaire|matricule|nom complet|recherche.*agent|agent.*igt|liste des agents|liste du personnel|personnel de l.?igt|agents? affectes|coordonnees.*agent|telephone.*agent|adresse.*agent)\b/.test(nq)) {
       return { text: "Je ne peux pas consulter ni communiquer les informations individuelles des agents de l’IGT depuis cet assistant public. Ces données restent exclusivement dans l’application InspecteurBot-2.0 et son annuaire numérique sécurisé.", confidence: 1, source: "protection des données" };
     }
     const legalTopic = legalTopicAnswer(q);
