@@ -6847,7 +6847,7 @@ document.addEventListener('click',event=>{
  }
  window.igtRefreshPublicSocialCounts=refresh;
  let scheduled=false;
- const observer=new MutationObserver(()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;refresh()})});
+ const observer=new MutationObserver(records=>{const addedPost=records.some(record=>[...record.addedNodes].some(node=>node.nodeType===1&&(node.matches?.('.post')||node.querySelector?.('.post'))));if(!addedPost||scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;refresh()})});
  observer.observe(feed,{childList:true,subtree:true});
  refresh();
  document.addEventListener('click',async event=>{
