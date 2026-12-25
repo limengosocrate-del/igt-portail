@@ -5,6 +5,9 @@
 window.SUPABASE_URL='https://icymfsvbuandgvrhwmaw.supabase.co';
 window.SUPABASE_PUBLISHABLE_KEY='sb_publishable_ehMQbO5ac2-9RSdiOmxKJw_yPw2ES7z';
 window.SUPABASE_ANON_KEY=window.SUPABASE_PUBLISHABLE_KEY;
+/* Compatibilité avec les anciens modules qui attendent les noms globaux sans window. */
+var SUPABASE_URL=window.SUPABASE_URL;
+var SUPABASE_ANON_KEY=window.SUPABASE_ANON_KEY;
 </script>
 <!-- Polices système : aucun appel externe nécessaire au premier affichage. -->
 <style>
@@ -2071,7 +2074,7 @@ header{background:#073b9a!important}
 .igt-menu-panel{position:relative!important}
 .igt-menu-close{position:sticky!important;top:0!important;z-index:10!important;float:right!important}
 @media(max-width:700px){.igt-site-header{padding-top:9px!important}.igt-identity{min-height:70px!important;width:calc(100% - 20px)!important;gap:12px!important}.igt-official-logo{width:70px!important;height:70px!important;max-width:70px!important;flex-basis:70px!important}.igt-country-title{font-size:10px!important}.igt-identity-copy h1{font-size:clamp(16px,4vw,21px)!important}.igt-header-inner{padding:5px 8px 8px!important}}
-</style><header class="igt-site-header"><div class="igt-identity"><img class="igt-official-logo" src="https://raw.githubusercontent.com/limengosocrate-del/inspecteurbot-rdc-igt/main/logo-igt.jpg" alt="Logo officiel de l’Inspection Générale du Travail"/ loading="lazy" decoding="async"><div class="igt-identity-copy"><div class="igt-country-title">République démocratique du Congo</div><p class="igt-ministry-line">Ministère de l’emploi et du travail</p><h1>Inspection générale du Travail</h1></div></div><div class="igt-header-inner"><nav class="igt-main-nav" aria-label="Navigation principale"><a href="#organigramme-fonctionnement">Organisation interne</a><a href="#missions">Nos missions</a><a href="#attributions">Rôles et attributions</a><a href="#institution">Présentation de l’IGT et textes mères</a></nav></div></header><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide active"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-1-digitalisation.jpg" data-fallback="./assets/images/hero-1-digitalisation.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de la digitalisation de l’Inspection Générale du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>La réforme et la digitalisation de l’Inspection Générale du Travail</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-2-ministre.jpg" data-fallback="./assets/images/hero-2-ministre.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie du ministre de l’Emploi et du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-3-inspecteur.jpg" data-fallback="./assets/images/hero-3-inspecteur.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’Inspecteur Général du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-4-inspection-travail.jpg?v=20261223-2" data-fallback="./assets/images/hero-4-inspection-travail.jpg?v=20261223-2" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’inspection du travail en RDC" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button></div></section>
+</style><header class="igt-site-header"><div class="igt-identity"><img class="igt-official-logo" src="https://raw.githubusercontent.com/limengosocrate-del/inspecteurbot-rdc-igt/main/logo-igt.jpg" alt="Logo officiel de l’Inspection Générale du Travail"/ loading="lazy" decoding="async"><div class="igt-identity-copy"><div class="igt-country-title">République démocratique du Congo</div><p class="igt-ministry-line">Ministère de l’emploi et du travail</p><h1>Inspection générale du Travail</h1></div></div><div class="igt-header-inner"><nav class="igt-main-nav" aria-label="Navigation principale"><a href="#organigramme-fonctionnement" data-igt-history="true">Historique</a><a href="#organigramme-fonctionnement">Organisation (fonctionnement)</a><a href="#services">Services</a><a href="#actualites">Actualités</a></nav></div></header><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide active"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-1-digitalisation.jpg" data-fallback="./assets/images/hero-1-digitalisation.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de la digitalisation de l’Inspection Générale du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>La réforme et la digitalisation de l’Inspection Générale du Travail</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-2-ministre.jpg" data-fallback="./assets/images/hero-2-ministre.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie du ministre de l’Emploi et du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-3-inspecteur.jpg" data-fallback="./assets/images/hero-3-inspecteur.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’Inspecteur Général du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-4-inspection-travail.jpg?v=20261223-2" data-fallback="./assets/images/hero-4-inspection-travail.jpg?v=20261223-2" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’inspection du travail en RDC" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button></div></section>
 <script id="igt-hero-carousel-runtime-v2">
 (()=> {
  const hero=document.getElementById('hero');
@@ -2326,6 +2329,15 @@ function openNode(id,push=true,titleOverride=''){
  else if(id==='services'){
   const digital=sourceNode('igt-acces-rapide'),publicServices=sourceNode('services');
   [digital,publicServices].filter(Boolean).forEach(section=>{const clone=section.cloneNode(true);clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));content.append(clone)});
+  const docsBlock=document.createElement('section');
+  docsBlock.className='igt-service-documents';
+  docsBlock.innerHTML='<div class="kicker">DOCUMENTS ET RÉFÉRENCES</div><h3 class="heading">Textes et ressources documentaires</h3>';
+  if(typeof window.igtRenderDocuments==='function') window.igtRenderDocuments(docsBlock);
+  else {
+   const docsSource=sourceNode('documents');
+   if(docsSource){const docsClone=docsSource.cloneNode(true);docsClone.hidden=false;docsClone.removeAttribute('id');docsBlock.append(docsClone);}
+  }
+  content.append(docsBlock);
  }
  else{
   let clone=menuNodeCache.get(id);
@@ -4445,15 +4457,24 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
      data.full_name='Anonyme';data.email='';data.phone='';data.organization='';
     }
     if(attachment)data.file=attachment;
-    const publicApiKey=window.SUPABASE_ANON_KEY;if(!publicApiKey)throw Error('Configuration de connexion indisponible. Rechargez le portail et réessayez.');const headers={'Content-Type':'application/json','apikey':publicApiKey};
-    try{if(typeof db!=='undefined'){const session=await db.auth.getSession();const token=session.data?.session?.access_token;if(token)headers.Authorization='Bearer '+token;}}catch(sessionError){console.warn('Session utilisateur non récupérée : envoi public utilisé.',sessionError);}
-    const response=await fetch(window.SUPABASE_URL+'/functions/v1/igt-service-request',{method:'POST',headers,body:JSON.stringify(data)});
+    const apiUrl=window.SUPABASE_URL||'https://icymfsvbuandgvrhwmaw.supabase.co';
+    const publicApiKey=window.SUPABASE_ANON_KEY||window.SUPABASE_PUBLISHABLE_KEY||(typeof SUPABASE_ANON_KEY!=='undefined'?SUPABASE_ANON_KEY:'');
+    if(!publicApiKey)throw Error('La clé publique Supabase n’est pas initialisée. Actualisez le portail puis réessayez.');
+    const headers={'Content-Type':'application/json','apikey':publicApiKey};
+    try{if(typeof db!=='undefined'&&db?.auth?.getSession){const session=await db.auth.getSession();const token=session.data?.session?.access_token;if(token)headers.Authorization='Bearer '+token;}}catch(sessionError){console.warn('Session utilisateur non récupérée : envoi public utilisé.',sessionError);}
+    const response=await fetch(apiUrl+'/functions/v1/igt-service-request',{method:'POST',mode:'cors',cache:'no-store',headers,body:JSON.stringify(data)});
     let result={};try{result=await response.json()}catch(_){}
     if(!response.ok||!result.ok)throw Error(result.error||'Le serveur n’a pas confirmé le dépôt. Réessayez.');
     if(result.receipt)window.dispatchEvent(new CustomEvent('igt-service-request-received',{detail:{receipt:result.receipt}}));
     msg.dataset.state='success';msg.textContent='Votre demande a bien été transmise à l’Inspection générale du Travail. Votre accusé de réception officiel au format A4 est disponible ci-dessous.';
     form.reset();document.getElementById('requestType').value=data.request_type;
-   }catch(err){msg.dataset.state='error';msg.textContent=err.message||'Une erreur est survenue. Votre demande n’a pas été confirmée.';}
+   }catch(err){
+    msg.dataset.state='error';
+    const rawError=String(err?.message||'');
+    msg.textContent=/failed to fetch|networkerror|load failed/i.test(rawError)
+      ?'La connexion au serveur a été interrompue avant la confirmation. Vérifiez votre connexion. Si vous avez déjà reçu une référence IGT, ne renvoyez pas la demande une seconde fois.'
+      :(rawError||'Une erreur est survenue. Votre demande n’a pas été confirmée.');
+   }
    finally{if(btn)btn.disabled=false;}
   });
  }
@@ -6619,17 +6640,17 @@ footer,.contactBand{background:#174b7b!important}
    doc.setFontSize(12);doc.setTextColor(...navy);doc.text(clean(receipt.reference),left+5,68);
   }
   let y=88;
-  function page(){doc.addPage();top();y=88}
-  function ensure(height){if(y+height>245)page()}
+  function page(){if(doc.getNumberOfPages()>=2)return false;doc.addPage();top();y=88;return true}
+  function ensure(height,reserve=245){if(y+height<=reserve)return true;if(doc.getNumberOfPages()<2){page();return y+height<=reserve}return false}
   function heading(text){
-   ensure(12);doc.setFillColor(235,241,249);doc.roundedRect(left,y-5,178,8,1,1,'F');
+   if(!ensure(12))return;doc.setFillColor(235,241,249);doc.roundedRect(left,y-5,178,8,1,1,'F');
    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);doc.text(clean(text).toUpperCase(),left+3,y);
    y+=9;
   }
   function field(label,value){
    if(!value)return;
    const valueLines=doc.splitTextToSize(clean(value),170);
-   const height=Math.max(7,valueLines.length*4.2+3);ensure(height+2);
+   const height=Math.max(7,valueLines.length*4.2+3);if(!ensure(height+2))return;
    doc.setFont('helvetica','bold');doc.setFontSize(7.2);doc.setTextColor(...muted);doc.text(clean(label).toUpperCase(),left,y);
    y+=4;
    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...ink);doc.text(valueLines,left,y);
@@ -6644,18 +6665,24 @@ footer,.contactBand{background:#174b7b!important}
   field('Entreprise / organisation',receipt.organization);
   field('Objet de la demande',receipt.subject);
   heading('Contenu de la demande');
+  doc.setFont('helvetica','normal');doc.setFontSize(7.2);
   const lines=doc.splitTextToSize(clean(receipt.message),174);
-  for(let i=0;i<lines.length;i+=38){
-   const chunk=lines.slice(i,i+38);ensure(chunk.length*4.4+6);
-   doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...ink);doc.text(chunk,left,y);
-   y+=chunk.length*4.4+5;
+  let contentTruncated=false;
+  for(let i=0;i<lines.length;i+=24){
+   const chunk=lines.slice(i,i+24);
+   const reserve=doc.getNumberOfPages()===1?245:112;
+   if(!ensure(chunk.length*3.4+5,reserve)){contentTruncated=true;break;}
+   doc.setFont('helvetica','normal');doc.setFontSize(7.2);doc.setTextColor(...ink);doc.text(chunk,left,y);
+   y+=chunk.length*3.4+4;
   }
+  if(contentTruncated&&doc.getNumberOfPages()<2)page();
   if(receipt.attachment_name)field('Pièce jointe transmise',receipt.attachment_name);
-  ensure(76);
+  if(doc.getNumberOfPages()<2)page();
+  y=112;
   doc.setDrawColor(220,228,238);doc.line(left,y,right,y);y+=7;
   doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...navy);
   doc.text('VERIFICATION DE L’AUTHENTICITE',105,y,{align:'center'});y+=5;
-  const qrSize=48,qrX=(pageW-qrSize)/2;
+  const qrSize=54,qrX=(pageW-qrSize)/2;
   doc.addImage(qr,'PNG',qrX,y,qrSize,qrSize,undefined,'FAST');
   y+=qrSize+5;
   doc.setFont('helvetica','normal');doc.setFontSize(7.2);doc.setTextColor(...muted);
@@ -6948,3 +6975,24 @@ document.addEventListener('click',event=>{
 
 </body>
 </html>
+<style id="igt-navigation-services-home-v2">
+main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
+#igt-menu-content #igt-acces-rapide,#igt-menu-content .igt-services-shortcuts{display:block!important}
+.igt-main-nav{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:7px 20px!important;width:100%!important;overflow:visible!important}
+.igt-main-nav a{font-size:clamp(12px,1.25vw,15px)!important;line-height:1.35!important;white-space:normal!important;text-align:center!important;padding:7px 2px!important}
+@media(max-width:700px){
+ .igt-main-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px 8px!important;padding:5px 4px!important}
+ .igt-main-nav a{font-size:12px!important;min-width:0!important;padding:8px 4px!important;border:1px solid #e4eaf2!important;border-radius:8px!important;background:#f7f9fc!important}
+}
+#igt-institution-folders-home .igt-institution-folders{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#igt-institution-folders-home .igt-folder-card{min-height:190px!important;padding:16px!important}
+#igt-institution-folders-home .igt-folder-card strong{font-size:15px!important}
+#igt-institution-folders-home .igt-folder-card small{font-size:12px!important}
+@media(max-width:380px){
+ #igt-institution-folders-home .igt-folder-card{min-height:180px!important;padding:12px!important}
+ #igt-institution-folders-home .igt-folder-card strong{font-size:13px!important}
+ #igt-institution-folders-home .igt-folder-card small{font-size:11px!important}
+}
+.igt-service-documents{margin-top:24px;padding-top:22px;border-top:2px solid #e7edf5}
+.igt-service-documents>.heading{font-size:clamp(21px,2.5vw,28px)!important}
+</style>
