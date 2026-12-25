@@ -5439,14 +5439,18 @@ const menu=()=>document.getElementById('igt-menu-overlay');
 const title=()=>document.getElementById('igt-menu-title');
 const menuContent=()=>document.getElementById('igt-menu-content');
 const menuPanel=()=>document.querySelector('#igt-menu-overlay .igt-menu-panel');
+const requestPanel=()=>document.getElementById('requestPanel');
 function getState(){
  const y=window.scrollY||window.pageYOffset||0;
  const m=menu(),t=title(),p=menuPanel(),c=menuContent();
  const isOpen=!!(m&&!m.hidden);
  const label=isOpen&&t?t.textContent.trim():'';
- return {version:3,x:window.scrollX||0,y,hash:location.hash||'',menuOpen:isOpen,
-  pageId:titleToPage[label]||null,menuTitle:label,
-  folder:titleToFolder[label]||null,
+ const request=requestPanel(),requestOpen=!!(isOpen&&request&&c&&c.contains(request));
+ return {version:4,x:window.scrollX||0,y,hash:location.hash||'',menuOpen:isOpen,
+  pageId:titleToPage[label]||(requestOpen?'services':null),menuTitle:label,
+  folder:titleToFolder[label]||null,requestOpen,
+  requestTitle:requestOpen?(document.getElementById('requestTitle')?.textContent||label):'',
+  requestType:requestOpen?(document.getElementById('requestType')?.value||''):'',
   panelY:p?p.scrollTop:0,contentY:c?c.scrollTop:0,
   savedAt:Date.now()};
 }
@@ -5466,7 +5470,13 @@ function restoreNavigation(data){
  if(!data||!data.menuOpen||!data.pageId||typeof window.igtShowMenu!=='function')return;
  restoring=true;
  try{
-  window.igtShowMenu(data.pageId,data.menuTitle||'');
+  window.igtShowMenu(data.pageId,data.requestOpen?'Services':(data.menuTitle||''));
+  if(data.requestOpen){
+   const requestTitle=document.getElementById('requestTitle'),requestType=document.getElementById('requestType');
+   if(requestTitle&&data.requestTitle)requestTitle.textContent=data.requestTitle;
+   if(requestType&&data.requestType)requestType.value=data.requestType;
+   window.igtOpenRequestPanel?.();
+  }
   if(data.folder){
    const host=menuContent();
    const folderButton=host&&host.querySelector('[data-doc-folder="'+data.folder+'"]');
