@@ -2300,7 +2300,7 @@ async function loadFeed(){
 </style>
 <script id="igt-menu-panels">
 (()=>{const overlay=document.getElementById('igt-menu-overlay'),title=document.getElementById('igt-menu-title'),content=document.getElementById('igt-menu-content'),panel=document.getElementById('requestPanel');if(!overlay||!content||!title)return;
-const labels={services:'Services au public',documents:'Documents et références',actualites:'Actualités et publications',contact:'Contact institutionnel',administration:'Administration et couverture territoriale','igt-acces-rapide':'Services numériques',institution:'Institution','organigramme-fonctionnement':'Institution',missions:'Missions et attributions légales','organisation-territoriale':'Compétences et ressorts territoriaux','igt-provincial-full-details-v1':'Les 26 inspections provinciales','igt-coverage-map':'Couverture territoriale de l’IGT',apropos:'À propos de l’IGT'};
+const labels={services:'Services et ressources',documents:'Documents et références',actualites:'Actualités et publications',contact:'Contact institutionnel',administration:'Administration et couverture territoriale','igt-acces-rapide':'Services numériques',institution:'Institution','organigramme-fonctionnement':'Institution',missions:'Missions et attributions légales','organisation-territoriale':'Compétences et ressorts territoriaux','igt-provincial-full-details-v1':'Les 26 inspections provinciales','igt-coverage-map':'Couverture territoriale de l’IGT',apropos:'À propos de l’IGT'};
 const folderTitles={'organigramme-fonctionnement':'Organisation interne','organisation-territoriale':'Rôles et attributions',missions:'Nos missions',documents:'Références et ressources administratives','igt-provincial-full-details-v1':'Aperçu synthétique des 26 inspections provinciales'};
 const folders=[{id:'organigramme-fonctionnement',icon:'🏛️',name:'Organisation interne',desc:'Directions, structures administratives et attributions.'},{id:'missions',icon:'⚖️',name:'Nos missions',desc:'Contrôle, conseil, prévention et conciliation.'},{id:'organisation-territoriale',icon:'🧭',name:'Rôles et attributions',desc:'Compétences et responsabilités territoriales.'},{id:'organigramme-fonctionnement',icon:'📚',name:'Présentation de l’Inspection et textes mères',desc:'Présentation institutionnelle, missions et principaux textes juridiques.'}];
 let marker=null,stack=[];
@@ -2317,6 +2317,10 @@ function openNode(id,push=true,titleOverride=''){
  content.replaceChildren();
  if(id==='institution'){showFolders()}
  else if(id==='documents'){if(window.igtRenderDocuments)window.igtRenderDocuments(content);else content.textContent='Les documents sont momentanément indisponibles.'}
+ else if(id==='services'){
+  const digital=sourceNode('igt-acces-rapide'),publicServices=sourceNode('services');
+  [digital,publicServices].filter(Boolean).forEach(section=>{const clone=section.cloneNode(true);clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));content.append(clone)});
+ }
  else{
   let clone=menuNodeCache.get(id);
   if(!clone){clone=src.cloneNode(true);clone.removeAttribute('id');clone.querySelector('#requestPanel')?.remove();
@@ -5421,7 +5425,7 @@ window.igtRenderDocuments=render;
 'use strict';
 const KEY='igt_portal_navigation_state_v3';
 const titleToPage={
- 'Services au public':'services','Service':'services','Documents et références':'documents','Documents officiels':'documents',
+ 'Services au public':'services','Services et ressources':'services','Services':'services','Service':'services','Documents et références':'documents','Documents officiels':'documents',
  'Actualités et publications':'actualites','Actualité':'actualites','Historique':'organigramme-fonctionnement','Organisation (fonctionnement)':'organigramme-fonctionnement','Contact institutionnel':'contact',
  'Institution':'institution','Organisation institutionnelle':'organigramme-fonctionnement','Organisation interne':'organigramme-fonctionnement','Organisation interne — directions et attributions':'organigramme-fonctionnement','Présentation de l’Inspection, missions et textes mères':'organigramme-fonctionnement','Nos missions':'missions','Rôles et attributions':'organisation-territoriale',
  'Compétences et ressorts territoriaux':'organisation-territoriale',
@@ -6881,5 +6885,6 @@ document.addEventListener('click',event=>{
  },true);
 })();
 </script>
+<style id="igt-services-menu-only-v1">#igt-acces-rapide{display:none!important}</style>
 </body>
 </html>
