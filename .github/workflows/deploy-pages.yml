@@ -39,6 +39,8 @@ jobs:
           test -s "${RUNNER_TEMP}/pages-site/code-du-travail.html"
           test -s "${RUNNER_TEMP}/pages-site/smig.html"
           test -s "${RUNNER_TEMP}/pages-site/assets/igt-assistant-logo.svg"
+          test -s "${RUNNER_TEMP}/pages-site/assets/images/logo-igt.png"
+          test -s "${RUNNER_TEMP}/pages-site/verifier-recu.html"
           echo "Contenu prêt pour GitHub Pages :"
           du -sh "${RUNNER_TEMP}/pages-site"
 
