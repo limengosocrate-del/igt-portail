@@ -26,6 +26,13 @@
   return node;
  };
  const speakText=text=>{if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text));u.lang='fr-FR';window.speechSynthesis.speak(u);};
+ const setStatus=(label,online)=>{
+  const small=$('.igt-assistant-headcopy small');
+  if(!small)return;
+  small.innerHTML='<i class="igt-assistant-online"></i>'+label;
+  const dot=small.querySelector('.igt-assistant-online');
+  if(dot)dot.style.background=online?'#22c55e':'#e0a52b';
+ };
  const showWelcome=()=>{conversation.forEach(m=>add(m.role,m.text,m.ts,false));};
  const toolsBar=document.createElement('div');toolsBar.className='igt-assistant-toolbar';
  toolsBar.innerHTML='<button type="button" data-ib-new>＋ Nouvelle conversation</button><button type="button" data-ib-export>⇩ Exporter</button><button type="button" data-ib-attach>📎 Joindre</button><button type="button" data-ib-voice>🎙 Dictée</button><button type="button" data-ib-read>🔊 Lecture : OFF</button><input type="file" data-ib-file hidden accept=".txt,.md,.csv,.json,.html,.htm,.xml,.log,.yaml,.yml,.pdf,.docx">';
@@ -100,8 +107,8 @@
   add('user',userText+(doc?'\n📎 Document joint : '+doc.name:'')); 
   const pending=add('assistant','InspecteurBot IA analyse votre demande…',Date.now(),false);
   let answer='';const prior=conversation.slice(-12);
-  try{answer=await callCloud(userText,prior,doc);}
-  catch(error){console.info('Réponse distante indisponible ; utilisation du moteur local InspecteurBot.',error);answer=localAnswer(userText,prior,doc)+'\n\nℹ️ Réponse produite par le moteur local InspecteurBot-2.0. Vérifiez les références juridiques dans les textes officiels avant toute décision.';}
+  try{answer=await callCloud(userText,prior,doc);setStatus('en ligne',true);}
+  catch(error){console.info('Réponse distante indisponible ; utilisation du moteur local InspecteurBot.',error);setStatus('mode local',false);answer=localAnswer(userText,prior,doc)+'\n\nℹ️ Réponse produite par le moteur local InspecteurBot-2.0. Vérifiez les références juridiques dans les textes officiels avant toute décision.';}
   pending.remove();add('assistant',answer);attached=null;$('[data-ib-attachment]')?.remove();
   if(readAloud)speakText(answer);
   busy=false;input.disabled=false;$('[type=submit]',form).disabled=false;input.focus();
