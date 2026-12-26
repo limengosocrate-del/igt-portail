@@ -6722,17 +6722,12 @@ footer,.contactBand{background:#174b7b!important}
   const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
   const navy=[18,57,105],blue=[0,114,188],red=[206,17,38],yellow=[247,214,24],ink=[35,48,67],muted=[91,105,124];
   const qr=await qrData(receipt.verify_url);
-  // Le logo est indispensable à l'identité officielle du récépissé : ne pas générer un PDF sans lui.
   const logo=await getImageData(logoUrl);
   const watermark=await makeWatermarkData(logo);
-  const pageW=210,left=16,right=194;
-  function watermarkOnly(){
-   // Filigrane IGT à 35 %, conservé sans répéter l'en-tête administratif.
-   doc.addImage(watermark,'PNG',39,79,132,132,undefined,'FAST');
-  }
+  const left=16,right=194,BODY=13.5,LABEL=13.5,LINE=6.1,BOTTOM=246;
+  function watermarkOnly(){doc.addImage(watermark,'PNG',39,79,132,132,undefined,'FAST');}
   function top(){
    watermarkOnly();
-   // Bande tricolore supérieure retirée; en-tête institutionnel conservé.
    doc.addImage(logo,'PNG',left,8,25,25,undefined,'FAST');
    doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(9);
    doc.text('REPUBLIQUE DEMOCRATIQUE DU CONGO',46,13);
@@ -6742,77 +6737,99 @@ footer,.contactBand{background:#174b7b!important}
    doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(17);
    doc.text('ACCUSE DE RECEPTION',105,45,{align:'center'});
    doc.setFontSize(9);doc.setTextColor(...muted);doc.text('DE DEMANDE ADMINISTRATIVE',105,51,{align:'center'});
-   doc.setFillColor(241,246,252);doc.roundedRect(left,57,178,15,2,2,'F');
-   doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(...muted);doc.text('REFERENCE UNIQUE DU DOSSIER',left+5,63);
-   doc.setFontSize(12);doc.setTextColor(...navy);doc.text(clean(receipt.reference),left+5,68);
+   doc.setFillColor(241,246,252);doc.roundedRect(left,56,178,23,2,2,'F');
+   doc.setFont('helvetica','bold');doc.setFontSize(LABEL);doc.setTextColor(...navy);
+   doc.text('REFERENCE UNIQUE DU DOSSIER',left+5,64);
+   doc.setFontSize(15);doc.text(clean(receipt.reference),left+5,74);
   }
-  let y=88;
-  // Le récépissé est limité à deux pages : les données restent sur la première,
-  // la seconde est réservée à la vérification QR et ne répète pas l'en-tête.
-  function ensure(height,reserve=260){return y+height<=reserve}
-  function heading(text){
-   if(!ensure(12))return;
-   const title=clean(text).toUpperCase();
-   doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...navy);
-   doc.text(title,left,y);
-   const titleWidth=Math.min(doc.getTextWidth(title),right-left);
-   doc.setDrawColor(198,211,228);doc.setLineWidth(.25);
-   doc.line(left,y+1.6,left+titleWidth,y+1.6);
-   y+=9;
+  const contentPages=[];
+  let y=0;
+  function addContentPage(first=false){
+   if(contentPages.length>=2)return false;
+   if(!first)doc.addPage();
+   contentPages.push(doc.getNumberOfPages());
+   if(first){top();y=91;}else{watermarkOnly();y=24;}
+   return true;
   }
-  function field(label,value){
-   if(!value)return;
-   const valueLines=doc.splitTextToSize(clean(value),170);
-   const height=Math.max(7,valueLines.length*4.2+3);if(!ensure(height+2))return;
-   doc.setFont('helvetica','bold');doc.setFontSize(7.2);doc.setTextColor(...muted);doc.text(clean(label).toUpperCase(),left,y);
-   y+=4;
-   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...ink);doc.text(valueLines,left,y);
-   y+=valueLines.length*4.2+3;
+  function ensure(height){
+   if(y+height<=BOTTOM)return true;
+   if(addContentPage(false))return y+height<=BOTTOM;
+   return false;
   }
-  top();
-  field('Nature de la démarche',receipt.request_type);
-  field('Date et heure de réception',new Date(receipt.issued_at).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Africa/Kinshasa'}));
-  field('Nom complet du demandeur',receipt.anonymous?'Dénonciation anonyme':receipt.full_name);
-  field('Adresse e-mail',receipt.email);
-  field('Téléphone',receipt.phone);
-  field('Entreprise / organisation',receipt.organization);
-  field('Objet de la demande',receipt.subject);
-  heading('Contenu de la demande');
-  doc.setFont('helvetica','normal');doc.setFontSize(7.2);
-  const lines=doc.splitTextToSize(clean(receipt.message),174);
-  let contentTruncated=false;
-  for(let i=0;i<lines.length;i+=24){
-   const chunk=lines.slice(i,i+24);
-   const reserve=260;
-   if(!ensure(chunk.length*3.4+5,reserve)){contentTruncated=true;break;}
-   doc.setFont('helvetica','normal');doc.setFontSize(7.2);doc.setTextColor(...ink);doc.text(chunk,left,y);
-   y+=chunk.length*3.4+4;
+  function drawField(label,value){
+   if(value===undefined||value===null||String(value).trim()==='')return true;
+   const lines=doc.splitTextToSize(clean(value),right-left-2);
+   if(!ensure(LINE*2+5))return false;
+   doc.setFont('helvetica','bold');doc.setFontSize(LABEL);doc.setTextColor(...navy);
+   doc.text(clean(label).toUpperCase(),left,y);
+   y+=LINE;
+   doc.setFont('helvetica','normal');doc.setFontSize(BODY);doc.setTextColor(...ink);
+   for(const line of lines){
+    if(!ensure(LINE))return false;
+    doc.text(line,left,y);y+=LINE;
+   }
+   y+=3.5;
+   return true;
   }
-  if(receipt.attachment_name)field('Pièce jointe transmise',receipt.attachment_name);
-  // Le contrôle du QR code est placé sur une page dédiée, dans la partie basse.
+  function drawSection(label){
+   if(!ensure(LINE+5))return false;
+   doc.setFont('helvetica','bold');doc.setFontSize(LABEL);doc.setTextColor(...navy);
+   const title=clean(label).toUpperCase();doc.text(title,left,y);
+   const width=Math.min(doc.getTextWidth(title),right-left);
+   doc.setDrawColor(198,211,228);doc.setLineWidth(.25);doc.line(left,y+1.8,left+width,y+1.8);
+   y+=LINE+3;
+   return true;
+  }
+  addContentPage(true);
+  const fields=[
+   ['Nature de la démarche',receipt.request_type],
+   ['Date et heure de réception',new Date(receipt.issued_at||Date.now()).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short',timeZone:'Africa/Kinshasa'})],
+   ['Nom complet du demandeur',receipt.anonymous?'Dénonciation anonyme':receipt.full_name],
+   ['Adresse e-mail',receipt.email],
+   ['Téléphone',receipt.phone],
+   ['Entreprise / organisation',receipt.organization],
+   ['Objet de la demande',receipt.subject]
+  ];
+  let truncated=false;
+  for(const [label,value] of fields){if(!drawField(label,value)){truncated=true;break;}}
+  if(!truncated&&!drawSection('Contenu de la demande'))truncated=true;
+  if(!truncated){
+   doc.setFont('helvetica','normal');doc.setFontSize(BODY);doc.setTextColor(...ink);
+   const lines=doc.splitTextToSize(clean(receipt.message||''),right-left-4);
+   for(const line of lines){
+    if(!ensure(LINE)){truncated=true;break;}
+    if(line)doc.text(line,left+2,y);
+    y+=LINE;
+   }
+  }
+  if(!truncated&&receipt.attachment_name&&!drawField('Pièce jointe transmise',receipt.attachment_name))truncated=true;
+  if(truncated&&contentPages.length===2&&y+LINE<=BOTTOM){
+   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...muted);
+   doc.text('Le contenu complémentaire est conservé dans le dossier administratif de l’IGT.',left,y);
+  }
+  // La page de vérification vient après les pages de contenu : le reçu compte
+  // deux pages pour un contenu court et trois pages si une continuation est requise.
   doc.addPage();watermarkOnly();
   y=188;
-  doc.setDrawColor(220,228,238);doc.line(left,y,right,y);y+=7;
-  doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...navy);
-  doc.text('VERIFICATION DE L’AUTHENTICITE',105,y,{align:'center'});y+=5;
-  const qrSize=44,qrX=(pageW-qrSize)/2;
-  doc.addImage(qr,'PNG',qrX,y,qrSize,qrSize,undefined,'FAST');
-  y+=qrSize+5;
-  doc.setFont('helvetica','normal');doc.setFontSize(7.2);doc.setTextColor(...muted);
-  doc.text('Scannez ce QR code pour verifier ce recu aupres de l’IGT.',105,y,{align:'center'});y+=6;
+  doc.setDrawColor(220,228,238);doc.setLineWidth(.25);doc.line(left,y,right,y);y+=7;
+  doc.setFont('helvetica','bold');doc.setFontSize(13.5);doc.setTextColor(...navy);
+  doc.text("VERIFICATION DE L'AUTHENTICITE",105,y,{align:'center'});y+=7;
+  const qrSize=50,qrX=(210-qrSize)/2;
+  doc.addImage(qr,'PNG',qrX,y,qrSize,qrSize,undefined,'FAST');y+=qrSize+7;
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...muted);
+  doc.text("Scannez ce QR code pour verifier ce recu aupres de l'IGT.",105,y,{align:'center'});y+=8;
   if(!receipt.anonymous&&receipt.signature){
-   doc.setFont('helvetica','bold');doc.setTextColor(24,92,63);doc.setFontSize(7.2);
-   doc.text('SIGNATURE ELECTRONIQUE DU SYSTEME IGT',105,y,{align:'center'});y+=4;
-   doc.setFont('helvetica','normal');doc.setFontSize(6.2);doc.setTextColor(...muted);
-   doc.text('Empreinte HMAC-SHA-256 : '+receipt.signature.slice(0,24)+'...',105,y,{align:'center'});
+   doc.setFont('helvetica','bold');doc.setTextColor(24,92,63);doc.setFontSize(10);
+   doc.text('SIGNATURE ELECTRONIQUE DU SYSTEME IGT',105,y,{align:'center'});y+=5;
+   doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...muted);
+   doc.text('Empreinte HMAC-SHA-256 : '+String(receipt.signature).slice(0,24)+'...',105,y,{align:'center'});
   }else{
-   doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(7.2);
+   doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(10);
    doc.text('DEPOT ANONYME - AUCUNE SIGNATURE IDENTIFIANTE',105,y,{align:'center'});
   }
-  y+=8;
-  doc.setFont('helvetica','italic');doc.setFontSize(7);doc.setTextColor(...muted);
+  y+=9;doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(...muted);
   doc.text("Le present accuse confirme la reception de votre demande. Il ne vaut pas decision sur le fond.",105,y,{align:'center'});
-  const pageCount=doc.getNumberOfPages();addReceiptFooter(doc,pageCount);
+  addReceiptFooter(doc,true);
   return doc.output('blob');
  }
  let box=document.getElementById('igt-receipt-download');
