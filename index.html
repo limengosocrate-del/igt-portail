@@ -4480,30 +4480,69 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
  },true);
  window.igtLaunchRequest=(type,event)=>{
   if(event){event.preventDefault();event.stopPropagation();}
-  const cfg=TYPES[type],panel=document.getElementById('requestPanel'),form=document.getElementById('requestForm');
+  const cfg=TYPES[type];
+  const find=(id)=>document.getElementById(id)||document.querySelector('[id="'+id+'"]');
+  let panel=find('requestPanel'),form=find('requestForm');
+  // Auto-réparation du panneau : certains navigateurs mobiles peuvent déclencher
+  // le clic pendant que le menu est en cours de montage ou de restauration.
+  const overlay=find('igt-menu-overlay'),content=find('igt-menu-content'),menuTitle=find('igt-menu-title');
+  if(typeof window.igtOpenRequestPanel!=='function'&&overlay&&content&&panel){
+   let marker=null;
+   window.igtOpenRequestPanel=function(){
+    const current=find('requestPanel');
+    if(!current)return false;
+    if(!current.isConnected)return false;
+    if(current.parentElement!==content){
+     if(!marker){marker=document.createComment('igt-request-panel-home');current.parentNode?.insertBefore(marker,current);}
+     content.replaceChildren();content.append(current);
+    }
+    current.style.display='block';
+    if(menuTitle)menuTitle.textContent=find('requestTitle')?.textContent||'Nouvelle demande';
+    overlay.hidden=false;overlay.style.display='flex';document.body.style.overflow='hidden';
+    return true;
+   };
+   window.igtCloseRequestPanel=window.igtCloseRequestPanel||function(){
+    const current=find('requestPanel');
+    if(marker?.parentNode&&current){marker.parentNode.insertBefore(current,marker);marker.remove();marker=null;}
+    if(current)current.style.display='none';
+    overlay.hidden=true;overlay.style.display='none';document.body.style.overflow='';
+   };
+  }
   if(!cfg||!panel||!form||typeof window.igtOpenRequestPanel!=='function'){
-   console.error('Portail IGT : formulaire ou navigation indisponible',type);
-   alert('Le formulaire ne peut pas être ouvert actuellement. Rechargez la page et réessayez.');
+   console.error('Portail IGT : formulaire indisponible', {type,hasConfig:!!cfg,hasPanel:!!panel,hasForm:!!form,hasNavigation:typeof window.igtOpenRequestPanel});
+   // Une seconde tentative après la fin du cycle de rendu évite l'échec transitoire.
+   if(cfg&&!window.__igtFormRetry){
+    window.__igtFormRetry=true;
+    window.setTimeout(()=>{window.__igtFormRetry=false;window.igtLaunchRequest(type);},180);
+    return false;
+   }
+   alert('Ce formulaire rencontre un problème temporaire. Veuillez réessayer dans quelques secondes.');
    return false;
   }
-  document.getElementById('requestTitle').textContent=cfg.title;
-  document.getElementById('requestGuidance').textContent=cfg.guidance;
-  document.getElementById('requestType').value=type;
-  document.getElementById('requestMessage').textContent='';
-  document.getElementById('requestMessage').removeAttribute('data-state');
+  const title=find('requestTitle'),guidance=find('requestGuidance'),requestType=find('requestType'),message=find('requestMessage'),fields=find('requestSpecificFields');
+  if(!title||!guidance||!requestType||!message||!fields){
+   console.error('Portail IGT : éléments du formulaire incomplets',type);
+   alert('Le formulaire est momentanément indisponible. Veuillez réessayer.');
+   return false;
+  }
+  title.textContent=cfg.title;
+  guidance.textContent=cfg.guidance;
+  requestType.value=type;
+  message.textContent='';
+  message.removeAttribute('data-state');
   form.reset();
-  document.getElementById('requestType').value=type;
-  const subject=form.elements.namedItem('subject');subject.placeholder=cfg.subject+'…';
+  requestType.value=type;
+  const subject=form.elements.namedItem('subject');
+  if(subject)subject.placeholder=cfg.subject+'…';
   const anonymous=type==='denonciation';
   ['full_name','email','phone','organization'].forEach(name=>{
    const control=form.elements.namedItem(name);
    if(!control)return;
-   const hide=anonymous;
    const wrapper=control.closest('p')||control.closest('label');
-   if(wrapper)wrapper.hidden=hide;
-   control.disabled=hide;
-   if(hide)control.value='';
-   if(name==='full_name')control.required=!hide;
+   if(wrapper)wrapper.hidden=anonymous;
+   control.disabled=anonymous;
+   if(anonymous)control.value='';
+   if(name==='full_name')control.required=!anonymous;
   });
   const genericMessage=form.elements.namedItem('message');
   if(genericMessage){
@@ -4514,16 +4553,21 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
    genericMessage.required=!hideGeneric;
    if(hideGeneric)genericMessage.value='';
   }
-  if(anonymous)document.getElementById('requestGuidance').textContent='Ce signalement est anonyme : aucun nom, e-mail, téléphone ou organisme ne vous sera demandé. Décrivez les faits et les éléments vérifiables.';
-  const fields=document.getElementById('requestSpecificFields');fields.replaceChildren();
+  if(anonymous)guidance.textContent='Ce signalement est anonyme : aucun nom, e-mail, téléphone ou organisme ne vous sera demandé. Décrivez les faits et les éléments vérifiables.';
+  fields.replaceChildren();
   const label=document.createElement('label');label.textContent=cfg.label;
   const area=document.createElement('textarea');area.id='requestSpecificDetail';area.name='specific_detail';area.required=true;area.rows=4;area.placeholder=cfg.placeholder;
   area.style.cssText='display:block;width:100%;min-height:110px;margin-top:7px;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;color:#17243a;background:#fff;';
   label.append(area);fields.append(label);
-  window.igtOpenRequestPanel();
-  setTimeout(()=>area.focus(),100);
+  const opened=window.igtOpenRequestPanel();
+  if(opened===false){
+   console.error('Portail IGT : le panneau de formulaire n’a pas pu être affiché',type);
+   alert('Le formulaire ne peut pas être affiché pour le moment. Veuillez réessayer.');
+   return false;
+  }
+  window.setTimeout(()=>{if(area.isConnected)area.focus();},120);
   return false;
- };
+ }
  window.igtCloseRequest=()=>{
   if(typeof window.igtCloseMenu==='function')window.igtCloseMenu();
   else if(typeof window.igtCloseRequestPanel==='function')window.igtCloseRequestPanel();
