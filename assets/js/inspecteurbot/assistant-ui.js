@@ -1,9 +1,9 @@
-/* IGT Assistant — interface et conversation temporaire. */
+/* IGT Assistant — interface et conversation. */
 (()=> {
  'use strict';
  const panel=document.getElementById('igt-assistant-panel');
- if(!panel||panel.dataset.igtLegalAssistant==='v4')return;
- panel.dataset.igtLegalAssistant='v4';
+ if(!panel||panel.dataset.igtLegalAssistant==='v5')return;
+ panel.dataset.igtLegalAssistant='v5';
  const $=(s,r=panel)=>r.querySelector(s);
  const scroll=$('.igt-assistant-scroll'),messages=$('.igt-assistant-messages'),input=$('.igt-assistant-input'),form=$('.igt-assistant-compose');
  if(!scroll||!messages||!input||!form)return;
@@ -14,19 +14,11 @@
  const add=(role,text,persist=true)=>{
   const node=document.createElement('div');node.className='igt-assistant-message '+(role==='user'?'user':'assistant');
   const body=document.createElement('div');body.className='igt-assistant-message-body';body.innerHTML=format(text);node.appendChild(body);messages.appendChild(node);
-  scroll.scrollTop=scroll.scrollHeight;
-  if(persist)conversation.push({role,text:String(text)});
-  return node;
+  scroll.scrollTop=scroll.scrollHeight;if(persist)conversation.push({role,text:String(text)});return node;
  };
- const setStatus=()=>{
-  const small=$('.igt-assistant-headcopy small');
-  if(small)small.textContent='Base juridique locale — Code du travail RDC';
- };
+ const setStatus=()=>{const small=$('.igt-assistant-headcopy small');if(small)small.innerHTML='<i class="igt-assistant-online"></i>en ligne';};
  const clearConversation=()=>{
-  requestVersion++;
-  conversation=[];busy=false;
-  messages.replaceChildren();
-  input.value='';input.disabled=false;
+  requestVersion++;conversation=[];busy=false;messages.replaceChildren();input.value='';input.disabled=false;
   const sendButton=$('[type=submit]',form);if(sendButton)sendButton.disabled=false;
   if('speechSynthesis'in window)window.speechSynthesis.cancel();
   try{localStorage.removeItem('igt_public_assistant_conversation_v3');}catch(_){}
@@ -36,35 +28,26 @@
  launcher?.addEventListener('click',()=>{if(!panel.hidden)clearConversation();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)clearConversation();});
  new MutationObserver(closeIfHidden).observe(panel,{attributes:true,attributeFilter:['hidden']});
- const prompts=[
-  'À quoi sert le Code du travail en RDC ?',
-  'Explique-moi simplement le contrat de travail.',
-  'Que prévoit l’article 187 sur l’Inspection du travail ?',
-  'Quelle est la différence entre le Code du travail et une convention collective ?'
- ];
+ const prompts=['Que prévoit l’article 196 du Code du travail ?','Explique-moi simplement le contrat de travail.','Que faire en cas de salaire impayé ?','Quels documents préparer pour une inspection du travail ?'];
  const suggestions=document.createElement('div');suggestions.className='igt-assistant-suggestions';
  prompts.forEach(prompt=>{const b=document.createElement('button');b.type='button';b.textContent=prompt;b.addEventListener('click',()=>{input.value=prompt;void send();});suggestions.appendChild(b);});
  messages.before(suggestions);
  const send=async()=>{
   const q=input.value.trim();if(!q||busy)return;
-  const version=requestVersion;
-  input.value='';busy=true;input.disabled=true;
+  const version=requestVersion;input.value='';busy=true;input.disabled=true;
   const sendButton=$('[type=submit]',form);if(sendButton)sendButton.disabled=true;
-  add('user',q);
-  const pending=add('assistant','IGT Assistant prépare une réponse à partir du Code du travail…',false);
-  await Promise.resolve();
-  let answer;
+  add('user',q);const pending=add('assistant','IGT Assistant prépare une réponse…',false);
   try{
    const engine=window.IGTAssistantLegalAI;
-   answer=engine&&typeof engine.answer==='function'?engine.answer(q).text:'La base du Code du travail est momentanément indisponible.';
-  }catch(error){console.warn('IGT Assistant : erreur de recherche juridique.',error);answer='Je n’ai pas pu retrouver une réponse dans la base locale du Code du travail. Reformulez votre question ou indiquez le numéro de l’article.';}
-  if(version!==requestVersion||panel.hidden){pending.remove();return;}
-  pending.remove();add('assistant',answer);
+   const result=engine&&typeof engine.answer==='function'?await Promise.resolve(engine.answer(q)):{text:'La base de connaissances de l’IGT Assistant est momentanément indisponible.'};
+   if(version!==requestVersion||panel.hidden){pending.remove();return;}
+   pending.remove();add('assistant',result?.text||'Je ne dispose pas d’une réponse suffisamment fiable pour cette question.');
+  }catch(error){console.warn('IGT Assistant : erreur de recherche.',error);if(version===requestVersion&&!panel.hidden){pending.remove();add('assistant','Je n’ai pas pu traiter cette question. Réessayez ou indiquez le numéro de l’article concerné.');}}
+  if(version!==requestVersion)return;
   busy=false;input.disabled=false;if(sendButton)sendButton.disabled=false;input.focus();
  };
  form.addEventListener('submit',event=>{event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();void send();},true);
- messages.replaceChildren();conversation=[];
- setStatus();
+ messages.replaceChildren();conversation=[];setStatus();
  const serviceOrder=[
   {type:'denonciation',icon:'📢',title:'Dénonciation / Signalement',desc:'Signalez de bonne foi des faits précis portant atteinte aux droits, à la santé ou à la sécurité des travailleurs.'},
   {type:'plainte',icon:'📝',title:'Dépôt de plainte en ligne',desc:'Transmettez une plainte relative à une situation de travail ou à une atteinte présumée aux droits professionnels.'},
@@ -78,9 +61,19 @@
  const order=['denonciation','plainte','inspection','authentification','correspondance'];
  const iconByType={denonciation:'📢',plainte:'📝',inspection:'🔎',authentification:'📄',correspondance:'💬'};
  const parent=serviceCards[0]?.parentElement;
- if(parent&&serviceCards.length){
-  serviceCards.sort((a,b)=>order.indexOf(a.querySelector('[data-igt-request]')?.dataset.igtRequest)-order.indexOf(b.querySelector('[data-igt-request]')?.dataset.igtRequest));
-  serviceCards.forEach(card=>{const type=card.querySelector('[data-igt-request]')?.dataset.igtRequest;if(type&&!card.querySelector('.igt-service-symbol')){const icon=document.createElement('div');icon.className='igt-service-symbol';icon.setAttribute('aria-hidden','true');icon.textContent=iconByType[type]||'📌';card.prepend(icon);}parent.appendChild(card);});
- }
+ if(parent&&serviceCards.length){serviceCards.sort((a,b)=>order.indexOf(a.querySelector('[data-igt-request]')?.dataset.igtRequest)-order.indexOf(b.querySelector('[data-igt-request]')?.dataset.igtRequest));serviceCards.forEach(card=>{const type=card.querySelector('[data-igt-request]')?.dataset.igtRequest;if(type&&!card.querySelector('.igt-service-symbol')){const icon=document.createElement('div');icon.className='igt-service-symbol';icon.setAttribute('aria-hidden','true');icon.textContent=iconByType[type]||'📌';card.prepend(icon);}parent.appendChild(card);});}
  const announce=$('[data-assistant-latest-title]');if(announce){const post=document.querySelector('#actualites #feed .post');const title=post?.querySelector('.postBody h3')?.textContent?.trim();if(title)announce.textContent=title;}
+ const style=document.createElement('style');style.id='igt-assistant-reference-fp-style-v5';style.textContent=`
+ #igt-assistant-panel .igt-assistant-welcome{font-size:16px!important;line-height:1.55!important;padding:18px 18px!important;max-width:96%!important}
+ #igt-assistant-panel .igt-assistant-service{min-height:70px!important;padding:12px 14px!important;border-radius:17px!important;gap:13px!important}
+ #igt-assistant-panel .igt-assistant-service .service-emoji{width:50px!important;height:50px!important;flex-basis:50px!important;font-size:25px!important}
+ #igt-assistant-panel .igt-assistant-service strong{font-size:16px!important;line-height:1.35!important}
+ #igt-assistant-panel .igt-assistant-service small{font-size:13px!important;line-height:1.4!important}
+ #igt-assistant-panel .igt-assistant-input{font-size:16px!important}
+ #igt-assistant-panel .igt-assistant-headcopy strong{font-size:21px!important}
+ #igt-assistant-panel .igt-assistant-headcopy small{font-size:15px!important}
+ #igt-assistant-panel .igt-assistant-online{background:#22c55e!important;animation:igtAssistantOnlinePulse 1.5s ease-out infinite!important}
+ @media(max-width:520px){#igt-assistant-panel .igt-assistant-service{min-height:68px!important;padding:10px 11px!important}#igt-assistant-panel .igt-assistant-service strong{font-size:15px!important}#igt-assistant-panel .igt-assistant-service small{font-size:12px!important}}
+ `;
+ document.head.appendChild(style);
 })();
