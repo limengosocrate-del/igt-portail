@@ -7813,3 +7813,19 @@ body:has(#igt-header-menu[open]) #igt-assistant-panel{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
+
+
+<!-- Palette officielle du drapeau de la RDC pour le bouton flottant IGT Assistant -->
+<style id="igt-assistant-drc-flag-colors-v1">
+#igt-assistant-launcher{
+  background-color:#007FFF!important; /* bleu du drapeau de la RDC */
+}
+#igt-assistant-launcher::before{
+  background:conic-gradient(
+    from -90deg,
+    #F7D618 0deg 120deg, /* jaune */
+    #CE1021 120deg 240deg, /* rouge */
+    #007FFF 240deg 360deg /* bleu */
+  )!important;
+}
+</style>
