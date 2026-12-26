@@ -6982,6 +6982,7 @@ document.addEventListener('click',event=>{
  const link=event.target.closest('a[data-igt-history]');
  if(!link)return;
  event.preventDefault();event.stopImmediatePropagation();
+ const headerMenu=document.getElementById('igt-header-menu');if(headerMenu)headerMenu.open=false;
  window.igtShowMenu?.('organigramme-fonctionnement','Historique');
  requestAnimationFrame(()=>{
   const host=document.getElementById('igt-menu-content');
