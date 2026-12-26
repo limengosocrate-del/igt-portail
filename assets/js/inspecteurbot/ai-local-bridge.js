@@ -106,6 +106,18 @@
  ['preuve harcèlement','Conservez les messages, courriels, dates, comptes rendus et noms de témoins éventuels. Notez les faits de façon objective et utilisez un canal de signalement sûr.'],
  ['saisir igt','Pour saisir l’IGT, utilisez le formulaire approprié du portail, décrivez clairement les faits et joignez les pièces utiles. Gardez la référence de dépôt pour le suivi de la demande.']
 
+
+ ['temps partiel','Le travail à temps partiel doit être examiné selon le contrat et les dispositions légales applicables. Vérifiez les heures convenues, la rémunération, les repos et les conditions de modification.'],
+ ['contrat suspendu','La suspension du contrat interrompt temporairement certaines obligations sans nécessairement mettre fin à la relation de travail. Le motif et les effets doivent être vérifiés dans les textes applicables.'],
+ ['force majeure','La force majeure suppose une appréciation stricte des circonstances et de ses effets sur l’exécution du contrat. Ne concluez pas automatiquement à une rupture sans examiner les conditions légales.'],
+ ['décès travailleur','En cas de décès d’un travailleur, les sommes restant dues et les formalités sont traitées selon les dispositions légales et sociales applicables. Les ayants droit doivent se rapprocher des services compétents.'],
+ ['retraite','Le départ à la retraite doit être examiné selon l’âge, la carrière, le régime de sécurité sociale et les dispositions en vigueur. Vérifiez les documents de carrière et les droits auprès de l’organisme compétent.'],
+ ['travail dangereux','Les travaux dangereux peuvent faire l’objet d’interdictions, de restrictions ou de protections particulières. Identifiez le risque et consultez les textes applicables au secteur et au poste.'],
+ ['inspection inopinée','Les modalités d’une visite inopinée relèvent des pouvoirs légaux de l’Inspection du travail. Les agents doivent agir dans le respect de leur compétence et des procédures institutionnelles.'],
+ ['procès verbal','Un procès-verbal doit rapporter des faits personnellement constatés ou des déclarations clairement attribuées, avec dates, lieux et pièces examinées. Le fondement légal et les suites doivent être vérifiés par l’agent habilité.'],
+ ['mise en demeure','Une mise en demeure doit être fondée sur un texte applicable, identifier les manquements constatés et respecter les exigences de compétence et de procédure. Elle doit être vérifiée par le service habilité avant notification.'],
+ ['version code travail','La version du Code du travail doit être identifiée avec ses modifications et textes d’application. Pour une décision, vérifiez toujours la publication officielle la plus récente et la date d’entrée en vigueur.']
+
  ];
  const stop=new Set(['avec','dans','pour','quoi','comment','quelle','quelles','quel','quels','est','sont','des','les','une','aux','sur','par','que','qui','du','de','la','le','un','et','en','au','ce','cette','mon','ma','mes','vous','moi','expliquer','explique','donne','donner','parle','parler']);
  function findFAQ(q){
