@@ -7397,5 +7397,87 @@ main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
  });
 })();
 </script>
+
+<style id="igt-map-interaction-repair-v1">
+#couverture-territoriale .igt-province-pin{z-index:8!important;pointer-events:auto!important;touch-action:manipulation!important}
+#couverture-territoriale .igt-map-canvas>img{pointer-events:none!important}
+#couverture-territoriale .igt-province-detail{display:block!important;min-height:110px}
+#couverture-territoriale .igt-province-detail .igt-map-source-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+#couverture-territoriale .igt-province-detail .igt-map-source-table th,
+#couverture-territoriale .igt-province-detail .igt-map-source-table td{padding:10px;border:1px solid #dce5f1;text-align:left;vertical-align:top}
+#couverture-territoriale .igt-province-detail .igt-map-source-table th{background:#edf3fb;color:#102c5c}
+#couverture-territoriale .igt-province-detail .igt-map-no-data{padding:13px;border-radius:10px;background:#fff7df;color:#614b08}
+</style>
+<script id="igt-map-interaction-repair-v1">
+(()=> {
+ 'use strict';
+ const mapSection=document.getElementById('couverture-territoriale');
+ if(!mapSection||mapSection.dataset.interactionRepair==='ready')return;
+ mapSection.dataset.interactionRepair='ready';
+ const detail=mapSection.querySelector('#igt-province-detail');
+ const source=document.getElementById('igt-provincial-full-details-v1');
+ if(!detail||!source)return;
+ const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[’']/g,"'").replace(/[-–—]/g,' ').replace(/\s+/g,' ').trim();
+ const cleanName=value=>String(value||'').replace(/^Province de\s+/i,'').trim();
+ function findProvinceCard(name){
+  const wanted=normalize(name);
+  return [...source.querySelectorAll('details.igt-province-card')].find(card=>{
+   const summary=card.querySelector('summary');
+   if(!summary)return false;
+   const label=summary.querySelector('span')?.textContent||summary.textContent||'';
+   const match=label.match(/Article\s*\d+\s*[·—-]\s*(.+)$/i);
+   return normalize(cleanName(match?match[1]:label))===wanted;
+  })||null;
+ }
+ function reset(){
+  mapSection.querySelectorAll('.igt-province-pin').forEach(pin=>{pin.classList.remove('is-active');pin.setAttribute('aria-pressed','false')});
+  detail.innerHTML='<div class="igt-detail-placeholder"><span class="igt-detail-icon">⌖</span><div><strong>Explorez la couverture territoriale de l’IGT</strong><p>Choisissez l’une des 26 provinces sur la carte pour consulter sa fiche territoriale.</p></div></div>';
+ }
+ function show(name,pin){
+  const card=findProvinceCard(name);
+  mapSection.querySelectorAll('.igt-province-pin').forEach(button=>{
+   const active=normalize(button.dataset.province)===normalize(name);
+   button.classList.toggle('is-active',active);
+   button.setAttribute('aria-pressed',active?'true':'false');
+  });
+  const label=card?.querySelector('summary')?.cloneNode(true);
+  const body=card?.querySelector('.igt-province-table-wrap')?.cloneNode(true);
+  const title=document.createElement('div');
+  title.className='igt-detail-head';
+  title.innerHTML='<div><span class="igt-detail-tag">COUVERTURE TERRITORIALE · RDC</span><h3>Province de '+name.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</h3></div><span class="igt-detail-tag">Inspection provinciale</span><button type="button" class="igt-detail-close" aria-label="Fermer les informations de la province" title="Fermer">×</button>';
+  const note=document.createElement('p');
+  note.className='igt-detail-note';
+  note.textContent='Informations territoriales et structures de l’Inspection du travail pour la province sélectionnée, selon le tableau de référence publié sur ce portail.';
+  detail.replaceChildren(title,note);
+  if(label){
+   label.removeAttribute('open');
+   label.style.cssText='display:block;margin:12px 0;color:#173b70;font-weight:800';
+   detail.append(label);
+  }
+  if(body){
+   body.querySelectorAll('table').forEach(table=>table.classList.add('igt-map-source-table'));
+   detail.append(body);
+  }else{
+   const msg=document.createElement('p');msg.className='igt-map-no-data';msg.textContent='La fiche détaillée de cette province n’est pas encore disponible dans le tableau de référence.';
+   detail.append(msg);
+  }
+  detail.querySelector('.igt-detail-close')?.addEventListener('click',reset);
+  detail.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ mapSection.addEventListener('click',event=>{
+  const pin=event.target.closest('.igt-province-pin');
+  if(!pin||!mapSection.contains(pin))return;
+  event.preventDefault();
+  show(pin.dataset.province||pin.getAttribute('aria-label')?.replace(/^Afficher les informations de la province\s*/i,''),pin);
+ },true);
+ mapSection.querySelectorAll('.igt-province-pin').forEach(pin=>{
+  pin.setAttribute('aria-pressed','false');
+  pin.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();show(pin.dataset.province,pin)}
+  });
+ });
+})();
+</script>
+
 </body>
 </html>
