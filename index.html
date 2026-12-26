@@ -1994,6 +1994,56 @@ body #couverture-territoriale{
  }
 }
 </style>
+
+<style id="igt-assistant-tricolor-ring">
+/* Anneau lumineux institutionnel : contour vert de base + circulation tricolore. */
+#igt-assistant-launcher{
+  position:fixed;
+  isolation:isolate;
+}
+#igt-assistant-launcher::before,
+#igt-assistant-launcher::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  z-index:-1;
+  border:3px solid transparent;
+  border-radius:50%;
+  pointer-events:none;
+  background:
+    linear-gradient(transparent,transparent) padding-box,
+    conic-gradient(from 0deg,
+      #20a65a 0deg 48deg,
+      #f3cd27 48deg 145deg,
+      #1d56a5 145deg 242deg,
+      #d62828 242deg 332deg,
+      #20a65a 332deg 360deg) border-box;
+  animation:igtAssistantTricolor 6s linear infinite,igtAssistantGlow 2.8s ease-in-out infinite;
+}
+#igt-assistant-launcher::after{
+  inset:-7px;
+  border-width:2px;
+  opacity:.34;
+  filter:blur(5px);
+  animation:igtAssistantTricolor 6s linear infinite reverse,igtAssistantGlow 2.8s ease-in-out infinite;
+}
+#igt-assistant-launcher .igt-assistant-logo{
+  position:relative;
+  z-index:1;
+}
+@keyframes igtAssistantTricolor{
+  to{transform:rotate(360deg)}
+}
+@keyframes igtAssistantGlow{
+  0%,100%{filter:brightness(1);opacity:.78}
+  50%{filter:brightness(1.12);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  #igt-assistant-launcher::before,
+  #igt-assistant-launcher::after{animation:none}
+}
+</style>
+
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-live="polite"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png" alt="" loading="lazy" decoding="async"><span class="igt-startup-spinner" aria-hidden="true"></span><span class="igt-startup-label">Bienvenue sur le portail numérique de l’IGT</span></div></div>
 <div class="flag"></div>
 
