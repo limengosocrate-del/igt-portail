@@ -6841,9 +6841,23 @@ footer,.contactBand{background:#174b7b!important}
   }
   return new Blob(parts,{type:mime});
  }
+ function formatIgtReceiptReference(receipt){
+  const sourceDate=receipt.created_at||receipt.createdAt||receipt.received_at||receipt.date_reception||new Date().toISOString();
+  const parsed=new Date(sourceDate);
+  const date=Number.isNaN(parsed.getTime())?new Date():parsed;
+  const parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Kinshasa',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
+  const part=t=>parts.find(p=>p.type===t)?.value||'';
+  const month=part('month').toLocaleUpperCase('fr-FR');
+  const sequenceMatch=String(receipt.reference||'').match(/(\\d{6,})$/);
+  const idDigits=String(receipt.id||'').replace(/\\D/g,'');
+  const sequence=sequenceMatch?.[1]||idDigits.slice(-8).padStart(8,'0')||'00000001';
+  return 'IGT-'+month+'-'+part('year')+'-'+part('hour')+'H'+part('minute')+'-'+sequence.padStart(8,'0');
+ }
  window.addEventListener('igt-service-request-received',async event=>{
   const receipt=event.detail?.receipt;
   if(!receipt)return;
+  // Référence datée et individualisée, reprise dans le PDF et son QR code.
+  receipt.reference=formatIgtReceiptReference(receipt);
   try{
    box.classList.remove('is-ready');
    box.innerHTML='<div class="igt-receipt-tricolor"></div><strong>Préparation de votre accusé de réception…</strong><p>Votre demande est enregistrée. Le document officiel A4 et son QR code sont en cours de génération.</p>';
