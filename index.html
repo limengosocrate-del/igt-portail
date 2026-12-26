@@ -7604,5 +7604,64 @@ main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
  .igt-hero-copy h2{font-size:20px!important}
 }
 </style>
+
+<style id="igt-single-centered-logo-on-all-forms-v1">
+/* Formulaires IGT : un seul emblème en filigrane, centré dans chaque panneau. */
+:root{--igt-form-emblem:url("https://raw.githubusercontent.com/limengosocrate-del/InspecteurBot-2.0/main/assets/images/logo-igt.png")}
+#igt-menu-content #requestPanel,
+#igt-auth-gate .igt-auth-gate-card,
+#igt-user-auth-modal .igt-user-card,
+.igt-admin-panel,
+#igt-user-inbox .igt-user-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background-image:
+  linear-gradient(115deg,rgba(255,255,255,.84),rgba(245,249,255,.78)),
+  var(--igt-form-emblem)!important;
+ background-position:center center,center center!important;
+ background-size:cover,min(68vw,340px) auto!important;
+ background-repeat:no-repeat,no-repeat!important;
+ background-attachment:scroll!important;
+}
+#igt-auth-gate{
+ background-image:linear-gradient(140deg,rgba(7,27,57,.96),rgba(18,61,112,.94))!important;
+}
+#igt-auth-gate .igt-auth-gate-card,
+#igt-user-auth-modal .igt-user-card,
+.igt-admin-panel,
+#igt-user-inbox .igt-user-card{
+ background-image:
+  linear-gradient(115deg,rgba(5,29,61,.42),rgba(10,61,99,.32)),
+  var(--igt-form-emblem)!important;
+}
+#igt-menu-content #requestPanel:before,
+#igt-menu-content #requestPanel:after,
+#igt-auth-gate .igt-auth-gate-card:before,
+#igt-auth-gate .igt-auth-gate-card:after,
+#igt-user-auth-modal .igt-user-card:before,
+#igt-user-auth-modal .igt-user-card:after,
+.igt-admin-panel:before,
+.igt-admin-panel:after,
+#igt-user-inbox .igt-user-card:before,
+#igt-user-inbox .igt-user-card:after{
+ content:none!important;display:none!important;background-image:none!important;
+}
+#igt-menu-content #requestPanel>*,
+#igt-auth-gate .igt-auth-gate-card>*,
+#igt-user-auth-modal .igt-user-card>*,
+.igt-admin-panel>*,
+#igt-user-inbox .igt-user-card>*{
+ position:relative!important;z-index:1!important;
+}
+@media(max-width:600px){
+ #igt-menu-content #requestPanel,
+ #igt-auth-gate .igt-auth-gate-card,
+ #igt-user-auth-modal .igt-user-card,
+ .igt-admin-panel,
+ #igt-user-inbox .igt-user-card{
+  background-size:cover,min(78vw,280px) auto!important;
+  background-position:center center,center center!important;
+ }
+}
+</style>
 </body>
 </html>
