@@ -3,7 +3,7 @@
  'use strict';
  const panel=document.getElementById('igt-assistant-panel');
  if(!panel||panel.dataset.igtLegalAssistant==='v5')return;
- panel.dataset.igtLegalAssistant='v5';
+ panel.dataset.igtLegalAssistant='v6';
  const $=(s,r=panel)=>r.querySelector(s);
  const scroll=$('.igt-assistant-scroll'),messages=$('.igt-assistant-messages'),input=$('.igt-assistant-input'),form=$('.igt-assistant-compose');
  if(!scroll||!messages||!input||!form)return;
@@ -39,9 +39,29 @@
   add('user',q);const pending=add('assistant','IGT Assistant prépare une réponse…',false);
   try{
    const engine=window.IGTAssistantLegalAI;
-   const result=engine&&typeof engine.answer==='function'?await Promise.resolve(engine.answer(q)):{text:'La base de connaissances de l’IGT Assistant est momentanément indisponible.'};
+   const local=engine&&typeof engine.answer==='function'?await Promise.resolve(engine.answer(q)):{text:'Je suis spécialisé dans le Code du travail en RDC et les notions élémentaires du droit du travail.',confidence:0};
+   let answer=local?.text||'Je ne dispose pas d’une réponse suffisamment fiable pour cette question.';
+   const isConversationReply=local?.source==='conversation';
+   const isExactArticle=/(?:article|art\\.?)[ \\t]*\\d{1,3}/i.test(q);
+   if(!isConversationReply&&!isExactArticle){
+    const db=Array.isArray(window.CODE_TRAVAIL_DB)?window.CODE_TRAVAIL_DB:[];
+    const normalize=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+    const words=normalize(q).split(/[^a-z0-9]+/).filter(w=>w.length>3);
+    const relevant=db.map(a=>{const body=String(a.titre||'')+' '+String(a.titreSection||'')+' '+String(a.contenu||a.texte||'');const n=normalize(body);return {a,score:words.reduce((v,w)=>v+(n.includes(w)?1:0),0)};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
+    const knowledge=relevant.map(x=>'Article '+(x.a.numero||'')+' — '+(x.a.titreSection||x.a.titre||'Code du travail')+'\\n'+String(x.a.contenu||x.a.texte||'')).join('\\n\\n').slice(0,12000);
+    const history=conversation.slice(-8).map(m=>({role:m.role,content:m.text}));
+    const response=await fetch('https://icymfsvbuandgvrhwmaw.supabase.co/functions/v1/igt-public-assistant',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','apikey':'sb_publishable_ehMQbO5ac2-9RSdiOmxKJw_yPw2ES7z'},
+     body:JSON.stringify({question:q,history,knowledge_context:knowledge}),
+     signal:AbortSignal.timeout(75000)
+    });
+    const payload=await response.json().catch(()=>({}));
+    if(response.ok&&typeof payload.answer==='string'&&payload.answer.trim())answer=payload.answer.trim();
+    else if(payload.error)console.warn('IGT Assistant IA : relais local activé.',payload.code||response.status);
+   }
    if(version!==requestVersion||panel.hidden){pending.remove();return;}
-   pending.remove();add('assistant',result?.text||'Je ne dispose pas d’une réponse suffisamment fiable pour cette question.');
+   pending.remove();add('assistant',answer);
   }catch(error){console.warn('IGT Assistant : erreur de recherche.',error);if(version===requestVersion&&!panel.hidden){pending.remove();add('assistant','Je n’ai pas pu traiter cette question. Réessayez ou indiquez le numéro de l’article concerné.');}}
   if(version!==requestVersion)return;
   busy=false;input.disabled=false;if(sendButton)sendButton.disabled=false;input.focus();
@@ -63,7 +83,7 @@
  const parent=serviceCards[0]?.parentElement;
  if(parent&&serviceCards.length){serviceCards.sort((a,b)=>order.indexOf(a.querySelector('[data-igt-request]')?.dataset.igtRequest)-order.indexOf(b.querySelector('[data-igt-request]')?.dataset.igtRequest));serviceCards.forEach(card=>{const type=card.querySelector('[data-igt-request]')?.dataset.igtRequest;if(type&&!card.querySelector('.igt-service-symbol')){const icon=document.createElement('div');icon.className='igt-service-symbol';icon.setAttribute('aria-hidden','true');icon.textContent=iconByType[type]||'📌';card.prepend(icon);}parent.appendChild(card);});}
  const announce=$('[data-assistant-latest-title]');if(announce){const post=document.querySelector('#actualites #feed .post');const title=post?.querySelector('.postBody h3')?.textContent?.trim();if(title)announce.textContent=title;}
- const style=document.createElement('style');style.id='igt-assistant-reference-fp-style-v5';style.textContent=`
+ const style=document.createElement('style');style.id='igt-assistant-reference-fp-style-v6';style.textContent=`
  #igt-assistant-panel .igt-assistant-welcome{font-size:16px!important;line-height:1.55!important;padding:18px 18px!important;max-width:96%!important}
  #igt-assistant-panel .igt-assistant-service{min-height:70px!important;padding:12px 14px!important;border-radius:17px!important;gap:13px!important}
  #igt-assistant-panel .igt-assistant-service .service-emoji{width:50px!important;height:50px!important;flex-basis:50px!important;font-size:25px!important}
