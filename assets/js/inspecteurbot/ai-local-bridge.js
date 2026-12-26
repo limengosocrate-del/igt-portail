@@ -73,6 +73,39 @@
  ['merci','Avec plaisir ! 😊 N’hésitez pas à poser une autre question sur le droit du travail en RDC.'],
  ['au revoir','Au revoir et excellente journée ! IGT Assistant reste disponible pour vos questions relatives au droit du travail en RDC.'],
  ['aide','Vous pouvez demander : « Que prévoit l’article 196 ? », « Comment fonctionne le préavis ? », « Quels documents préparer pour une inspection ? », « Que faire en cas de salaire impayé ? » ou « Quelle est la différence entre un CDD et un CDI ? ».']
+
+ ['abandon poste','Une absence prolongée ou un départ non expliqué ne doit pas être qualifié automatiquement. L’employeur doit établir les faits et appliquer la procédure prévue par les textes et les règles internes licites.'],
+ ['absence injustifiée','Conservez les justificatifs et informez rapidement l’employeur de la raison de l’absence. Les conséquences dépendent des circonstances, des preuves et des dispositions applicables.'],
+ ['retard travail','Les retards doivent être appréciés au regard des horaires communiqués, des circonstances et du règlement licite de l’entreprise. Conservez les relevés et demandez un décompte précis si une sanction est envisagée.'],
+ ['sanction disciplinaire','Une sanction disciplinaire doit respecter les règles légales et les garanties de procédure applicables. Demandez la notification écrite et conservez votre réponse ainsi que les pièces justificatives.'],
+ ['mutation','Une mutation doit être appréciée selon le contrat, les fonctions, le lieu de travail et les limites du pouvoir de direction de l’employeur. Demandez les motifs et les conditions par écrit.'],
+ ['transfert entreprise','En cas de transfert ou changement d’employeur, les effets sur les contrats et les droits des travailleurs dépendent des conditions prévues par la législation. Il faut examiner les actes et la situation réelle.'],
+ ['fermeture entreprise','En cas de fermeture, les droits des travailleurs dépendent du motif, de la procédure et de la situation juridique de l’entreprise. Rassemblez les notifications et documents de paie.'],
+ ['faillite employeur','Si l’employeur cesse ses activités ou devient insolvable, conservez les preuves des sommes dues et renseignez-vous auprès des autorités et organismes compétents sur les démarches possibles.'],
+ ['salaire impayé','Établissez les mois concernés, les montants attendus et les paiements reçus. Adressez une demande écrite à l’employeur et conservez contrat, bulletins et preuves bancaires. Vous pouvez demander une orientation à l’IGT.'],
+ ['prime','Une prime peut découler du contrat, d’une convention collective, d’un texte ou d’un usage applicable. Vérifiez ses conditions d’attribution, sa périodicité et les preuves de paiement antérieures.'],
+ ['gratification','La gratification dépend de sa base juridique et des conditions prévues. Vérifiez le contrat, la convention collective, les décisions internes et les pratiques constantes de l’entreprise.'],
+ ['indemnité','Une indemnité doit être identifiée selon sa nature et son fondement : loi, règlement, contrat ou convention collective. Demandez le détail du calcul et les pièces de référence.'],
+ ['protection grossesse','Une travailleuse enceinte bénéficie de protections prévues par la législation. Les mesures applicables dépendent notamment de la santé, du poste et des dispositions légales relatives à la maternité.'],
+ ['allaitement','Les droits liés à l’allaitement et aux pauses correspondantes doivent être vérifiés dans les dispositions du Code du travail et les textes d’application en vigueur.'],
+ ['repos journalier','Les périodes de repos journalier et les pauses sont régies par les règles sur le temps de travail et les dispositions particulières applicables au secteur. Vérifiez les horaires réellement pratiqués.'],
+ ['travail dimanche','Le travail dominical peut être soumis à des conditions et compensations particulières. Vérifiez le régime de l’établissement, les autorisations éventuelles et les dispositions applicables.'],
+ ['lieu travail','Le lieu de travail et ses éventuelles modifications doivent être examinés à partir du contrat, des fonctions et des règles légales. Demandez une notification écrite en cas de changement important.'],
+ ['formation professionnelle','La formation professionnelle peut être organisée par l’employeur ou des organismes spécialisés. Précisez l’objectif, le bénéficiaire, les coûts et les engagements éventuels avant de signer.'],
+ ['apprentissage contrat','Le contrat d’apprentissage doit préciser le cadre de formation et respecter les exigences légales de protection. Vérifiez l’identité du maître d’apprentissage, la durée et les objectifs.'],
+ ['sous traitance','La sous-traitance ne dispense pas les entreprises de respecter les obligations légales envers les travailleurs. Il faut identifier l’employeur réel, les contrats et les responsabilités prévues par les textes.'],
+ ['entreprise privée','Les entreprises privées sont assujetties aux dispositions du droit du travail applicables à leur activité. Les obligations précises dépendent notamment de l’effectif, du secteur et des textes spéciaux.'],
+ ['établissement public','Les règles applicables au personnel d’un établissement public peuvent dépendre du statut de l’agent et de la nature de la relation. Il faut distinguer le régime du travail salarié et le statut public.'],
+ ['travail domestique','Le travail domestique peut relever de dispositions spécifiques du droit du travail. Formalisez les conditions d’emploi, la rémunération, le repos et les tâches confiées.'],
+ ['travail temporaire','Le recours au travail temporaire ou à un service privé de placement doit respecter les conditions légales et les autorisations applicables. Vérifiez les contrats et les responsabilités des intervenants.'],
+ ['accident trajet','Un accident survenu pendant un trajet peut relever d’un régime particulier selon les circonstances et les textes applicables. Déclarez rapidement les faits et conservez les preuves du trajet et les documents médicaux.'],
+ ['maladie professionnelle','Une maladie professionnelle nécessite une évaluation médicale et administrative selon les règles de sécurité sociale et de santé au travail. Conservez les certificats et les éléments sur l’exposition professionnelle.'],
+ ['équipement protection','Les équipements de protection doivent être adaptés aux risques et aux tâches. L’employeur doit organiser la prévention et les travailleurs doivent suivre les consignes de sécurité.'],
+ ['comité sécurité','Les structures de prévention et de sécurité au travail doivent fonctionner conformément aux textes applicables. Vérifiez leur existence, leurs missions, les procès-verbaux et le suivi des recommandations.'],
+ ['médecine travail','La médecine du travail contribue à la prévention et à la surveillance de la santé des travailleurs. Les modalités de suivi dépendent des textes, des risques et de l’organisation de l’entreprise.'],
+ ['preuve harcèlement','Conservez les messages, courriels, dates, comptes rendus et noms de témoins éventuels. Notez les faits de façon objective et utilisez un canal de signalement sûr.'],
+ ['saisir igt','Pour saisir l’IGT, utilisez le formulaire approprié du portail, décrivez clairement les faits et joignez les pièces utiles. Gardez la référence de dépôt pour le suivi de la demande.']
+
  ];
  const stop=new Set(['avec','dans','pour','quoi','comment','quelle','quelles','quel','quels','est','sont','des','les','une','aux','sur','par','que','qui','du','de','la','le','un','et','en','au','ce','cette','mon','ma','mes','vous','moi','expliquer','explique','donne','donner','parle','parler']);
  function findFAQ(q){
