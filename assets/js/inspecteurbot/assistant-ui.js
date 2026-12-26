@@ -62,7 +62,7 @@
    }
    if(version!==requestVersion||panel.hidden){pending.remove();return;}
    pending.remove();add('assistant',answer);
-  }catch(error){console.warn('IGT Assistant : erreur de recherche.',error);if(version===requestVersion&&!panel.hidden){pending.remove();add('assistant','Je n’ai pas pu traiter cette question. Réessayez ou indiquez le numéro de l’article concerné.');}}
+  }catch(error){console.warn('IGT Assistant : erreur de recherche.',error);if(version===requestVersion&&!panel.hidden){pending.remove();add('assistant',window.IGTAssistantLegalAI?.answer(q)?.text||'Je suis spécialisé dans le Code du travail en RDC et les notions élémentaires du droit du travail.');}}
   if(version!==requestVersion)return;
   busy=false;input.disabled=false;if(sendButton)sendButton.disabled=false;input.focus();
  };
