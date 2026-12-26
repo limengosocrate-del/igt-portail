@@ -72,7 +72,6 @@
   {type:'denonciation',icon:'📢',title:'Dénonciation / Signalement',desc:'Signalez de bonne foi des faits précis portant atteinte aux droits, à la santé ou à la sécurité des travailleurs.'},
   {type:'plainte',icon:'📝',title:'Dépôt de plainte en ligne',desc:'Transmettez une plainte relative à une situation de travail ou à une atteinte présumée aux droits professionnels.'},
   {type:'inspection',icon:'🔎',title:'Demande d’une inspection',desc:'Sollicitez une visite de contrôle des conditions de travail, d’hygiène ou de sécurité.'},
-  {type:'authentification',icon:'📄',title:'Vérification et authentification de document',desc:'Soumettez un document lié au travail pour examen par le service habilité.'},
   {type:'correspondance',icon:'💬',title:'Demander une consultation',desc:'Obtenez une orientation sur le droit du travail, les relations professionnelles ou les obligations sociales.'}
  ];
  const list=$('.igt-assistant-service-list');
