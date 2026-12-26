@@ -7669,18 +7669,23 @@ main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
 
 
 
+
+
 <style id="igt-assistant-tricolor-final">
-/* Halo tricolore du bouton flottant : rotation depuis le sommet + pulsation douce. */
+/* Anneau tricolore net : aucune diffusion floue, rotation et pulsation discrète. */
 #igt-assistant-launcher{position:fixed;isolation:isolate!important;overflow:visible!important}
-#igt-assistant-launcher::before,#igt-assistant-launcher::after{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;z-index:0}
-#igt-assistant-launcher::before{padding:3px;background:conic-gradient(from -90deg,#ffd400 0deg 120deg,#ed1726 120deg 240deg,#071d49 240deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:igtAssistantRingTurn 5.5s linear infinite,igtAssistantRingPulse 2.2s ease-in-out infinite}
-#igt-assistant-launcher::after{inset:-9px;background:conic-gradient(from -90deg,rgba(255,212,0,.78) 0deg 120deg,rgba(237,23,38,.72) 120deg 240deg,rgba(7,29,73,.78) 240deg 360deg);filter:blur(8px);opacity:.55;z-index:-1;animation:igtAssistantRingTurn 5.5s linear infinite,igtAssistantHaloPulse 2.2s ease-in-out infinite}
+#igt-assistant-launcher::before{content:"";position:absolute;inset:-5px;padding:3px;border-radius:50%;pointer-events:none;z-index:1;background:conic-gradient(from -90deg,#ffd400 0deg 120deg,#ed1726 120deg 240deg,#071d49 240deg 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:igtAssistantRingTurn 5.5s linear infinite,igtAssistantRingPulse 2.2s ease-in-out infinite}
+#igt-assistant-launcher::after{content:none!important;display:none!important}
 #igt-assistant-launcher .igt-assistant-logo{position:relative;z-index:2}
 #igt-assistant-launcher .igt-assistant-pulse{z-index:1}
 @keyframes igtAssistantRingTurn{to{transform:rotate(360deg)}}
-@keyframes igtAssistantRingPulse{0%,100%{filter:brightness(1);opacity:.88}50%{filter:brightness(1.32);opacity:1}}
-@keyframes igtAssistantHaloPulse{0%,100%{opacity:.32;filter:blur(7px)}50%{opacity:.72;filter:blur(11px)}}
-@media(prefers-reduced-motion:reduce){#igt-assistant-launcher::before,#igt-assistant-launcher::after{animation:none}}
+@keyframes igtAssistantRingPulse{0%,100%{filter:brightness(1);opacity:.9}50%{filter:brightness(1.25);opacity:1}}
+@media(prefers-reduced-motion:reduce){#igt-assistant-launcher::before{animation:none}}
+/* Le bouton et sa fenêtre restent réservés à la page d'accueil. */
+body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-launcher,
+body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-panel,
+body:has(.igt-header-menu[open]) #igt-assistant-launcher,
+body:has(.igt-header-menu[open]) #igt-assistant-panel{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
 </body>
 </html>
