@@ -7498,23 +7498,69 @@ main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
 
 
 <style id="igt-question-box-styles-v1">
-#contact .igt-question-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.05fr);gap:22px 34px;align-items:center;margin:34px auto 0;padding:clamp(22px,4vw,38px);max-width:940px;text-align:left;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:linear-gradient(135deg,#fff 0%,#f3f7fc 100%);color:#102c5c;box-shadow:0 14px 38px rgba(0,0,0,.14)}
-#contact .igt-question-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#e5effb;color:#14539a;font-size:25px;grid-column:1}
-#contact .igt-question-copy{grid-column:1;grid-row:2}
-#contact .igt-question-kicker{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#1764aa}
-#contact .igt-question-copy h3{margin:8px 0;color:#102c5c!important;font-size:clamp(21px,3vw,28px)}
-#contact .igt-question-copy p{color:#4b5d74!important;margin:0;line-height:1.65}
-#contact .igt-question-form{grid-column:2;grid-row:1/span 2;display:grid;gap:9px}
-#contact .igt-question-form label{font-size:13px;font-weight:750;color:#18345d}
-#contact .igt-question-form input,#contact .igt-question-form textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid #cbd7e5!important;border-radius:9px;background:#fff!important;color:#15253b!important;font:inherit;outline-offset:2px}
-#contact .igt-question-form input{min-height:48px}
-#contact .igt-question-form textarea{min-height:132px;resize:vertical}
-#contact .igt-question-form button{justify-self:start;margin-top:5px;padding:12px 19px;border:0;border-radius:9px;background:#14539a;color:#fff;font-weight:750;font:inherit;cursor:pointer}
-#contact .igt-question-form button:disabled{opacity:.65;cursor:wait}
-#contact .igt-question-status{min-height:20px;margin:2px 0 0;color:#334155!important;font-size:13px}
-#contact .igt-question-status[data-state=success]{color:#087443!important;font-weight:700}
-#contact .igt-question-status[data-state=error]{color:#b42318!important}
-@media(max-width:680px){#contact .igt-question-box{grid-template-columns:1fr;gap:14px;padding:22px 18px}#contact .igt-question-mark,#contact .igt-question-copy,#contact .igt-question-form{grid-column:1;grid-row:auto}#contact .igt-question-form button{width:100%}}
+/* Boîte à questions — présentation inspirée du bloc Newsletter de référence */
+#contact .igt-question-box{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:18px;
+ margin:34px auto 0;padding:clamp(24px,4vw,42px);
+ max-width:1040px;text-align:left;border:0;border-radius:0;
+ background:#087ca5;color:#fff;
+ box-shadow:0 12px 30px rgba(8,35,75,.16);
+}
+#contact .igt-question-mark{display:none}
+#contact .igt-question-copy{
+ grid-column:1;grid-row:1;position:relative;
+ padding-left:22px;border-left:5px solid #fff;
+}
+#contact .igt-question-kicker{
+ display:block;margin:0 0 8px;color:#fff;
+ font-size:12px;font-weight:800;letter-spacing:1.6px;
+}
+#contact .igt-question-copy h3{
+ margin:0 0 10px;color:#fff!important;
+ font:700 clamp(25px,3.5vw,34px) 'DM Sans',Arial,sans-serif;
+}
+#contact .igt-question-copy p{
+ margin:0;color:rgba(255,255,255,.94)!important;
+ font-size:clamp(14px,1.7vw,18px);line-height:1.55;
+}
+#contact .igt-question-form{
+ grid-column:1;grid-row:2;display:grid;
+ grid-template-columns:minmax(0,1fr);gap:9px;
+ width:100%;max-width:100%;
+}
+#contact .igt-question-form label{
+ margin-top:3px;color:#fff;font-size:13px;font-weight:700;
+}
+#contact .igt-question-form input,
+#contact .igt-question-form textarea{
+ width:100%;min-width:0;box-sizing:border-box;
+ padding:14px 16px;border:1px solid rgba(255,255,255,.8)!important;
+ border-radius:0 0 0 14px;background:#fff!important;
+ color:#253247!important;font:500 15px 'DM Sans',Arial,sans-serif;
+ outline-offset:3px;
+}
+#contact .igt-question-form input{min-height:54px}
+#contact .igt-question-form textarea{min-height:112px;resize:vertical}
+#contact .igt-question-form button{
+ justify-self:start;min-height:50px;margin-top:5px;padding:0 25px;
+ border:0;border-radius:0 0 18px 0;background:#194783;
+ color:#fff;font:800 15px 'DM Sans',Arial,sans-serif;
+ cursor:pointer;transition:background .2s ease,transform .2s ease;
+}
+#contact .igt-question-form button:hover{background:#12376d;transform:translateY(-1px)}
+#contact .igt-question-form button:disabled{opacity:.65;cursor:wait;transform:none}
+#contact .igt-question-status{
+ min-height:20px;margin:2px 0 0;color:#fff!important;
+ font-size:13px;line-height:1.5;
+}
+#contact .igt-question-status[data-state=success]{color:#fff!important;font-weight:700}
+#contact .igt-question-status[data-state=error]{color:#ffe1df!important}
+@media(max-width:600px){
+ #contact .igt-question-box{gap:16px;margin-top:26px;padding:23px 18px}
+ #contact .igt-question-copy{padding-left:15px;border-left-width:4px}
+ #contact .igt-question-copy h3{font-size:24px}
+ #contact .igt-question-form button{width:100%}
+}
 </style>
 <script id="igt-question-box-submit-v1">
 (()=>{
