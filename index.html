@@ -6737,10 +6737,12 @@ footer,.contactBand{background:#174b7b!important}
    doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(17);
    doc.text('ACCUSE DE RECEPTION',105,45,{align:'center'});
    doc.setFontSize(9);doc.setTextColor(...muted);doc.text('DE DEMANDE ADMINISTRATIVE',105,51,{align:'center'});
-   doc.setFillColor(241,246,252);doc.roundedRect(left,56,178,23,2,2,'F');
-   doc.setFont('helvetica','bold');doc.setFontSize(LABEL);doc.setTextColor(...navy);
-   doc.text('REFERENCE UNIQUE DU DOSSIER',left+5,64);
-   doc.setFontSize(15);doc.text(clean(receipt.reference),left+5,74);
+   // Bandeau discret et translucide : référence à gauche, QR de vérification à droite.
+   doc.setFillColor(231,239,249);doc.setGState(new doc.GState({opacity:0.78}));doc.roundedRect(left,56,178,27,2,2,'F');doc.setGState(new doc.GState({opacity:1}));
+   doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...navy);
+   doc.text('REFERENCE UNIQUE DU DOSSIER',left+4,64);
+   doc.setFontSize(12.5);doc.text(clean(receipt.reference),left+4,75);
+   doc.addImage(qr,'PNG',170,59,21,21,undefined,'FAST');
   }
   const contentPages=[];
   let y=0;
@@ -6760,9 +6762,10 @@ footer,.contactBand{background:#174b7b!important}
    if(value===undefined||value===null||String(value).trim()==='')return true;
    const lines=doc.splitTextToSize(clean(value),right-left-2);
    if(!ensure(LINE*2+5))return false;
+   doc.setFillColor(231,239,249);doc.setGState(new doc.GState({opacity:0.72}));doc.roundedRect(left,y-4,right-left,7,1,1,'F');doc.setGState(new doc.GState({opacity:1}));
    doc.setFont('helvetica','bold');doc.setFontSize(LABEL);doc.setTextColor(...navy);
-   doc.text(clean(label).toUpperCase(),left,y);
-   y+=LINE;
+   doc.text(clean(label).toUpperCase(),left+2,y);
+   y+=LINE+1;
    doc.setFont('helvetica','normal');doc.setFontSize(BODY);doc.setTextColor(...ink);
    for(const line of lines){
     if(!ensure(LINE))return false;
@@ -6773,11 +6776,10 @@ footer,.contactBand{background:#174b7b!important}
   }
   function drawSection(label){
    if(!ensure(LINE+5))return false;
+   doc.setFillColor(231,239,249);doc.setGState(new doc.GState({opacity:0.72}));doc.roundedRect(left,y-4,right-left,8,1,1,'F');doc.setGState(new doc.GState({opacity:1}));
    doc.setFont('helvetica','bold');doc.setFontSize(LABEL);doc.setTextColor(...navy);
-   const title=clean(label).toUpperCase();doc.text(title,left,y);
-   const width=Math.min(doc.getTextWidth(title),right-left);
-   doc.setDrawColor(198,211,228);doc.setLineWidth(.25);doc.line(left,y+1.8,left+width,y+1.8);
-   y+=LINE+3;
+   const title=clean(label).toUpperCase();doc.text(title,left+2,y);
+   y+=LINE+5;
    return true;
   }
   addContentPage(true);
@@ -6800,27 +6802,7 @@ footer,.contactBand{background:#174b7b!important}
    y+=LINE;
   }
   if(receipt.attachment_name)drawField('Pièce jointe transmise',receipt.attachment_name);
-  // La page de vérification est ajoutée après toutes les pages de contenu.
-  doc.addPage();watermarkOnly();
-  y=188;
-  doc.setDrawColor(220,228,238);doc.setLineWidth(.25);doc.line(left,y,right,y);y+=7;
-  doc.setFont('helvetica','bold');doc.setFontSize(13.5);doc.setTextColor(...navy);
-  doc.text("VERIFICATION DE L'AUTHENTICITE",105,y,{align:'center'});y+=7;
-  const qrSize=50,qrX=(210-qrSize)/2;
-  doc.addImage(qr,'PNG',qrX,y,qrSize,qrSize,undefined,'FAST');y+=qrSize+7;
-  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...muted);
-  doc.text("Scannez ce QR code pour verifier ce recu aupres de l'IGT.",105,y,{align:'center'});y+=8;
-  if(!receipt.anonymous&&receipt.signature){
-   doc.setFont('helvetica','bold');doc.setTextColor(24,92,63);doc.setFontSize(10);
-   doc.text('SIGNATURE ELECTRONIQUE DU SYSTEME IGT',105,y,{align:'center'});y+=5;
-   doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...muted);
-   doc.text('Empreinte HMAC-SHA-256 : '+String(receipt.signature).slice(0,24)+'...',105,y,{align:'center'});
-  }else{
-   doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(10);
-   doc.text('DEPOT ANONYME - AUCUNE SIGNATURE IDENTIFIANTE',105,y,{align:'center'});
-  }
-  y+=9;doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(...muted);
-  doc.text("Le present accuse confirme la reception de votre demande. Il ne vaut pas decision sur le fond.",105,y,{align:'center'});
+  // Le QR est déjà intégré au bandeau de référence : aucune page QR supplémentaire.
   addReceiptFooter(doc,true);
   return doc.output('blob');
  }
@@ -6842,16 +6824,26 @@ footer,.contactBand{background:#174b7b!important}
   return new Blob(parts,{type:mime});
  }
  function formatIgtReceiptReference(receipt){
-  const sourceDate=receipt.created_at||receipt.createdAt||receipt.received_at||receipt.date_reception||new Date().toISOString();
+  const sourceDate=receipt.created_at||receipt.createdAt||receipt.received_at||receipt.date_reception||receipt.issued_at||new Date().toISOString();
   const parsed=new Date(sourceDate);
   const date=Number.isNaN(parsed.getTime())?new Date():parsed;
-  const parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Kinshasa',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
-  const part=t=>parts.find(p=>p.type===t)?.value||'';
-  const month=part('month').toLocaleUpperCase('fr-FR');
-  const sequenceMatch=String(receipt.reference||'').match(/(\\d{6,})$/);
-  const idDigits=String(receipt.id||'').replace(/\\D/g,'');
-  const sequence=sequenceMatch?.[1]||idDigits.slice(-8).padStart(8,'0')||'00000001';
-  return 'IGT-'+month+'-'+part('year')+'-'+part('hour')+'H'+part('minute')+'-'+sequence.padStart(8,'0');
+  const parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Kinshasa',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
+  const part=t=>parts.find(p=>p.type===t)?.value||'00';
+  // Le numéro séquentiel fourni par le serveur reste prioritaire.
+  const candidates=[receipt.reference,receipt.numero,receipt.sequence,receipt.reference_number,receipt.id];
+  let sequence='';
+  for(const candidate of candidates){
+   const match=String(candidate||'').match(/(\d{1,})$/);
+   if(match){sequence=match[1];break;}
+  }
+  // À défaut de séquence serveur, réserver un compteur local pour ne jamais afficher zéro.
+  if(!sequence){
+   const key='igt_receipt_sequence_'+part('year');
+   let next=1;
+   try{next=Math.max(1,Number(localStorage.getItem(key)||0)+1);localStorage.setItem(key,String(next));}catch(_){}
+   sequence=String(next);
+  }
+  return 'IGT-'+part('month')+'-'+part('year')+'-'+part('hour')+'-'+part('minute')+'-'+sequence.padStart(10,'0');
  }
  window.addEventListener('igt-service-request-received',async event=>{
   const receipt=event.detail?.receipt;
