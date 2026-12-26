@@ -42,13 +42,13 @@
    const local=engine&&typeof engine.answer==='function'?await Promise.resolve(engine.answer(q)):{text:'Je suis spécialisé dans le Code du travail en RDC et les notions élémentaires du droit du travail.',confidence:0};
    let answer=local?.text||'Je ne dispose pas d’une réponse suffisamment fiable pour cette question.';
    const isConversationReply=local?.source==='conversation';
-   const isExactArticle=/(?:article|art\\.?)[ \\t]*\\d{1,3}/i.test(q);
+   const isExactArticle=/(?:article|art\.?)[ \t]*\d{1,3}/i.test(q);
    if(!isConversationReply&&!isExactArticle){
     const db=Array.isArray(window.CODE_TRAVAIL_DB)?window.CODE_TRAVAIL_DB:[];
-    const normalize=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+    const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     const words=normalize(q).split(/[^a-z0-9]+/).filter(w=>w.length>3);
     const relevant=db.map(a=>{const body=String(a.titre||'')+' '+String(a.titreSection||'')+' '+String(a.contenu||a.texte||'');const n=normalize(body);return {a,score:words.reduce((v,w)=>v+(n.includes(w)?1:0),0)};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
-    const knowledge=relevant.map(x=>'Article '+(x.a.numero||'')+' — '+(x.a.titreSection||x.a.titre||'Code du travail')+'\\n'+String(x.a.contenu||x.a.texte||'')).join('\\n\\n').slice(0,12000);
+    const knowledge=relevant.map(x=>'Article '+(x.a.numero||'')+' — '+(x.a.titreSection||x.a.titre||'Code du travail')+'\n'+String(x.a.contenu||x.a.texte||'')).join('\n\n').slice(0,12000);
     const history=conversation.slice(-8).map(m=>({role:m.role,content:m.text}));
     const response=await fetch('https://icymfsvbuandgvrhwmaw.supabase.co/functions/v1/igt-public-assistant',{
      method:'POST',
