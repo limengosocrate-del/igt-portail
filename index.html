@@ -7689,3 +7689,57 @@ body:has(.igt-header-menu[open]) #igt-assistant-panel{display:none!important;vis
 </style>
 </body>
 </html>
+
+<!-- Correctif final IGT Assistant : anneau net et affichage limité à l'accueil -->
+<style id="igt-assistant-home-only-crisp-v1">
+/* Supprimer l'ancien halo pulsant flou : conserver uniquement l'anneau tricolore net. */
+#igt-assistant-launcher .igt-assistant-pulse{
+  display:none!important;
+  animation:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+#igt-assistant-launcher{
+  box-shadow:none!important;
+  filter:none!important;
+}
+#igt-assistant-launcher::before{
+  filter:none!important;
+  box-shadow:none!important;
+}
+/* Masquage immédiat dès qu'un panneau de menu est ouvert. */
+body.igt-assistant-menu-open #igt-assistant-launcher,
+body.igt-assistant-menu-open #igt-assistant-panel,
+body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-launcher,
+body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-panel,
+body:has(.igt-header-menu[open]) #igt-assistant-launcher,
+body:has(.igt-header-menu[open]) #igt-assistant-panel{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+</style>
+<script id="igt-assistant-home-only-controller-v1">
+(()=>{
+  'use strict';
+  const menu=document.getElementById('igt-menu-overlay');
+  const launcher=document.getElementById('igt-assistant-launcher');
+  const panel=document.getElementById('igt-assistant-panel');
+  if(!menu||!launcher)return;
+  const sync=()=>{
+    const menuOpen=!menu.hidden || menu.getAttribute('aria-hidden')==='false' ||
+      document.querySelector('.igt-header-menu[open]')!==null;
+    document.body.classList.toggle('igt-assistant-menu-open',menuOpen);
+    if(menuOpen && panel && !panel.hidden){
+      panel.hidden=true;
+      launcher.setAttribute('aria-expanded','false');
+    }
+  };
+  sync();
+  new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['hidden','aria-hidden','class']});
+  const headerMenu=document.querySelector('.igt-header-menu');
+  if(headerMenu)new MutationObserver(sync).observe(headerMenu,{attributes:true,attributeFilter:['open','class','aria-expanded']});
+  document.addEventListener('click',()=>requestAnimationFrame(sync),true);
+})();
+</script>
