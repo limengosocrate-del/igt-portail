@@ -7285,5 +7285,31 @@ main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
  if(document.readyState==='complete')restore();else window.addEventListener('load',restore,{once:true});
 })();
 </script>
+
+<script id="igt-header-menu-actions-v1">
+document.addEventListener('click',function(event){
+ const action=event.target.closest('[data-igt-menu-action]');
+ if(action){
+  event.preventDefault();
+  const menu=document.getElementById('igt-header-menu');
+  if(menu)menu.open=false;
+  const id=action.getAttribute('data-igt-menu-action');
+  const title=action.getAttribute('data-igt-menu-title')||'';
+  if(id&&typeof window.igtShowMenu==='function')window.igtShowMenu(id,title);
+  return;
+ }
+ const menuLink=event.target.closest('#igt-header-menu a');
+ if(menuLink){
+  const menu=document.getElementById('igt-header-menu');
+  if(menu)menu.open=false;
+ }
+},true);
+document.addEventListener('keydown',function(event){
+ if(event.key==='Escape'){
+  const menu=document.getElementById('igt-header-menu');
+  if(menu)menu.open=false;
+ }
+});
+</script>
 </body>
 </html>
