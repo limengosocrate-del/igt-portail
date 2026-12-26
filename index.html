@@ -2464,15 +2464,15 @@ function openNode(id,push=true,titleOverride=''){
  overlay.hidden=false;document.body.style.overflow='hidden';return true
 }
 function close(){
- // La fermeture d'un contenu ou d'un formulaire revient toujours au menu de navigation.
+ // Fermer une rubrique ou un formulaire ferme complètement le panneau et retourne à la page d'accueil.
  restoreRequest();
  stack=[];
- title.textContent='Menu de navigation';
- showFolders();
+ content.replaceChildren();
  content.scrollTop=0;
+ title.textContent='';
  const menuPanel=overlay.querySelector('.igt-menu-panel');if(menuPanel)menuPanel.scrollTop=0;
- overlay.hidden=false;
- document.body.style.overflow='hidden';
+ overlay.hidden=true;
+ document.body.style.overflow='';
 }
 function back(){
  restoreRequest();
@@ -2490,7 +2490,7 @@ window.igtOpenRequestPanel=openRequestPanel;window.igtCloseRequestPanel=back;win
 content.addEventListener('click',e=>{const card=e.target.closest('[data-igt-folder]');if(!card)return;const id=card.getAttribute('data-igt-folder');if(id)openNode(id,true,card.getAttribute('data-igt-folder-title')||'')});
 document.getElementById('igt-institution-folders-home')?.addEventListener('click',e=>{const card=e.target.closest('[data-igt-folder]');if(!card)return;const id=card.getAttribute('data-igt-folder');if(id)openNode(id,false,card.getAttribute('data-igt-folder-title')||'')});
 document.addEventListener('click',e=>{const closeBtn=e.target.closest('.igt-menu-close');if(closeBtn){e.preventDefault();close();return}const backBtn=e.target.closest('.igt-menu-back');if(backBtn){e.preventDefault();back();return}const link=e.target.closest('a[href^="#"]');if(!link||link.matches('[data-igt-request]'))return;const id=decodeURIComponent(link.getAttribute('href').slice(1));if(!id)return;const target=sourceNode(id);if(!target)return;e.preventDefault();if(link.closest('#igt-menu-content'))openNode(id,true);else{stack=[];openNode(id,false)}});
-overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)back()});
+overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
 document.querySelectorAll('.igt-main-nav [data-igt-panel]').forEach(link=>link.removeAttribute('data-igt-panel'));
 // Conserver le menu actif pendant les transitions de page et le BFCache.
  // La restauration de l'écran et de sa position est assurée par igt-page-position-persistence-v3.
