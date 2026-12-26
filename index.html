@@ -7743,3 +7743,73 @@ body:has(.igt-header-menu[open]) #igt-assistant-panel{
   document.addEventListener('click',()=>requestAnimationFrame(sync),true);
 })();
 </script>
+
+
+<style id="igt-assistant-clean-launcher-v1">
+/* Bouton flottant net : anneau tricolore sans halo ni flou. */
+#igt-assistant-launcher{
+  isolation:isolate!important;
+  overflow:visible!important;
+  filter:none!important;
+  box-shadow:0 4px 12px rgba(4,22,52,.22)!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#igt-assistant-launcher::before{
+  content:""!important;
+  position:absolute!important;
+  inset:-4px!important;
+  padding:3px!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  z-index:3!important;
+  background:conic-gradient(from -90deg,#ffd400 0deg 120deg,#ed1726 120deg 240deg,#071d49 240deg 360deg)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;
+  mask-composite:exclude!important;
+  filter:none!important;
+  animation:igtAssistantCleanTurn 5.5s linear infinite,igtAssistantCleanPulse 2.4s ease-in-out infinite!important;
+}
+#igt-assistant-launcher::after{content:none!important;display:none!important;filter:none!important}
+#igt-assistant-launcher .igt-assistant-pulse{display:none!important;animation:none!important;filter:none!important}
+#igt-assistant-launcher .igt-assistant-logo{position:relative!important;z-index:2!important;filter:none!important}
+@keyframes igtAssistantCleanTurn{to{transform:rotate(360deg)}}
+@keyframes igtAssistantCleanPulse{0%,100%{opacity:.88}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#igt-assistant-launcher::before{animation:none!important}}
+/* IGT Assistant est visible sur l'accueil uniquement, jamais au-dessus d'un menu. */
+body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-launcher,
+body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-panel,
+body:has(#igt-header-menu[open]) #igt-assistant-launcher,
+body:has(#igt-header-menu[open]) #igt-assistant-panel{
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+</style>
+<script id="igt-assistant-home-only-guard-v1">
+(()=>{
+ 'use strict';
+ const sync=()=>{
+  const launcher=document.getElementById('igt-assistant-launcher');
+  const panel=document.getElementById('igt-assistant-panel');
+  if(!launcher)return;
+  const overlay=document.getElementById('igt-menu-overlay');
+  const headerMenu=document.getElementById('igt-header-menu');
+  const inMenu=!!((overlay&&!overlay.hidden)||(headerMenu&&headerMenu.hasAttribute('open')));
+  launcher.hidden=inMenu;
+  launcher.setAttribute('aria-hidden',String(inMenu));
+  launcher.style.setProperty('display',inMenu?'none':'grid','important');
+  launcher.style.setProperty('pointer-events',inMenu?'none':'auto','important');
+  if(inMenu&&panel&&!panel.hidden){
+   panel.hidden=true;
+   launcher.setAttribute('aria-expanded','false');
+  }
+ };
+ const start=()=>{
+  sync();
+  const observer=new MutationObserver(sync);
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','class','style']});
+  document.addEventListener('click',()=>requestAnimationFrame(sync),true);
+  window.addEventListener('hashchange',sync);
+  window.addEventListener('pageshow',sync);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
