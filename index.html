@@ -2353,55 +2353,8 @@ function closePortalArticle(){const modal=document.getElementById('igt-article-o
 document.getElementById('igt-article-overlay').addEventListener('click',e=>{if(e.target.id==='igt-article-overlay')closePortalArticle()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePortalArticle()});
 </script>
-<script>
-window.SUPABASE_URL='https://icymfsvbuandgvrhwmaw.supabase.co';window.SUPABASE_ANON_KEY='sb_publishable_ehMQbO5ac2-9RSdiOmxKJw_yPw2ES7z';var db=window.supabase?.createClient?window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;window.igtSupabaseClient=db;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let igtFallbackVisitorId=null,igtResolvedVisitorId=null;async function igtVisitorId(){if(igtResolvedVisitorId)return igtResolvedVisitorId;try{if(db?.auth?.getUser){const {data,error}=await db.auth.getUser();if(!error&&data?.user?.id){igtResolvedVisitorId=data.user.id;return igtResolvedVisitorId}}}catch(e){}try{let id=localStorage.getItem('igt_public_visitor_id');if(!id){id=crypto.randomUUID();localStorage.setItem('igt_public_visitor_id',id)}igtResolvedVisitorId=id;return id}catch(e){if(!igtFallbackVisitorId)igtFallbackVisitorId=crypto.randomUUID();igtResolvedVisitorId=igtFallbackVisitorId;return igtResolvedVisitorId}}
-async function loadFeed(){
- const host=document.getElementById('feed');
- if(!host)return;
- const localPosts=[
-  {id:'d3c72d1f-3e1f-44af-997d-765346110d30',slug:'communique-officiel-jours-feries-decembre-2026-janvier-2027',title:'COMMUNIQUÉ OFFICIEL — Jours fériés des 25 décembre 2026, 1er et 4 janvier 2027',excerpt:'Le Ministère de l’Emploi et du Travail rappelle que les 25 décembre 2026, 1er et 4 janvier 2027 sont déclarés chômés et payés sur toute l’étendue de la RDC.',body:'Le Ministère de l’Emploi et du Travail informe les employeurs et les travailleurs que les 25 décembre 2026 (Noël), 1er janvier 2027 (Nouvel An) et 4 janvier 2027 (Martyrs de l’Indépendance) sont déclarés chômés et payés sur toute l’étendue de la République démocratique du Congo, conformément à l’Ordonnance n° 23/042 du 30 mars 2023. Référence : Communiqué officiel n° 027/CAB/MIN.ET/FMM/RK/12/2026 du 16 décembre 2026.',category:'Communiqué officiel',media_path:'https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/communique-officiel-jours-feries-2026-2027.jpg',media_type:'image',published_at:'2026-12-21T15:00:00Z'},
-  {id:'619fd970-8c04-43aa-bc0b-bebb831861b1',slug:'igt-missions-terrain-sensibilisation-contrats-conditions-travail',title:'L’IGT renforce la sensibilisation sur le terrain pour de meilleures conditions de travail',excerpt:'Sur le terrain, l’Inspection Générale du Travail sensibilise employeurs et travailleurs au respect du contrat de travail, des droits professionnels et des règles de santé et de sécurité.',body:'L’Inspection Générale du Travail (IGT) mène des missions de terrain pour sensibiliser employeurs et travailleurs au respect de la législation du travail en République démocratique du Congo.\n\nCes actions rappellent l’importance du contrat de travail, du respect des droits et obligations de chaque partie, ainsi que de la prévention des conflits professionnels.\n\nLa sensibilisation porte également sur l’hygiène, la santé, la sécurité au travail et l’amélioration des conditions de travail, afin de promouvoir des milieux professionnels dignes, sûrs et conformes au Code du travail.',category:'Mission de terrain',media_path:'https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/mission-terrain-sensibilisation-igt-rdc.jpg',media_type:'image',published_at:'2026-12-21T14:00:00Z'}
- ];
- let posts=localPosts;
- const renderPosts=(list)=>{
-  host.innerHTML=list.map(p=>{
-  const mediaPath=String(p.media_path||'').trim();
-  const imageName=p.id==='d3c72d1f-3e1f-44af-997d-765346110d30'||p.slug==='communique-officiel-jours-feries-decembre-2026-janvier-2027'?'communique-officiel-jours-feries-2026-2027.jpg':p.id==='619fd970-8c04-43aa-bc0b-bebb831861b1'||p.slug==='igt-missions-terrain-sensibilisation-contrats-conditions-travail'?'mission-terrain-sensibilisation-igt-rdc.jpg':'';
-  const imageVersion=imageName==='communique-officiel-jours-feries-2026-2027.jpg'?'f676fee13d8141909db37b7d454dafbca47a3299':'721e2fa432170c4496a9fc3d61c1637201a1d8a1';
-  const pageImage=imageName?'https://limengosocrate-del.github.io/igt-portail/assets/images/'+imageName+'?v='+imageVersion:'';
-  const rawImage=imageName?'https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/'+imageName+'?v='+imageVersion:'';
-  // Les deux communiqués utilisent explicitement les fichiers du dépôt GitHub, sans dépendre des chemins Storage de Supabase.
-  const media=imageName?pageImage:(mediaPath?( /^https?:\/\//i.test(mediaPath)?mediaPath:db.storage.from('igt-publications').getPublicUrl(mediaPath).data.publicUrl):'');
-  const mediaHtml=media||rawImage?(p.media_type==='video'?'<video class="postMedia" controls playsinline src="'+esc(media)+'"></video>':p.media_type==='document'?'<a class="postDocument" href="'+esc(media)+'" target="_blank" rel="noopener">📄 Consulter le document officiel (PDF)</a>':'<img class="postMedia" loading="eager" fetchpriority="high" decoding="async" data-fallback="'+esc(rawImage)+'" src="'+esc(imageName?pageImage:media)+'" alt="'+esc(p.title)+'">'):'';
+<!-- Ancien script de fil d’actualités/cartographie incomplet retiré : le contenu statique et le contrôleur cartographique dédié restent actifs. -->
 
-  return '<article class="post" id="post-'+esc(p.id)+'"><div class="postHead"><div class="avatar">IGT</div><div><b>Inspection Générale du Travail</b><small>'+esc(p.category)+' · '+new Date(p.published_at||p.created_at||Date.now()).toLocaleDateString('fr-FR')+'</small></div></div><div class="postBody"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body||p.excerpt||'')+'</p></div>'+mediaHtml+'<div class="postActions"><div class="igt-like-controls"><button type="button" class="igt-reaction-circle reactionMain" data-reaction-toggle="'+esc(p.id)+'" data-reaction="👍" aria-label="J’aime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 0 5-7c1.4 0 2.4 1.2 2.1 2.6L13 10h5.2a2 2 0 0 1 2 2.3l-1.5 7A2 2 0 0 1 16.8 21H7"/></svg><span class="igt-action-count" data-likes="'+esc(p.id)+'">0</span></button></div><button type="button" class="igt-post-action igt-icon-action" data-share="'+esc(p.id)+'" aria-label="Partager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7v-4.5C8 14.5 5 16 3 20c0-7 3-11 11-11V5Z"/></svg><span class="igt-action-count" data-shares="'+esc(p.id)+'">0</span></button></div>';
-  if(name==='Kinshasa'){
-    const admin=leaders.filter(a=>['Inspecteur Général du Travail','Inspecteur Général du Travail-Adjoint'].includes(a.role)&&String(a.grade||'').startsWith('110'));
-    const cells=leaders.filter(a=>a.role==='Responsable des cellules et contentieux');
-    const adminOther=leaders.filter(a=>['Inspecteur Général du Travail','Inspecteur Général du Travail-Adjoint'].includes(a.role)&&!String(a.grade||'').startsWith('110'));
-    const director=leaders.filter(a=>a.role==='Directeur Provincial');
-    const antenna=leaders.filter(a=>a.role==='Chef d’Antenne');
-    const services=leaders.filter(a=>a.role==='Chef de Service');
-    return '<section class="igt-leaders"><h4>Responsables de la province</h4>'+group('Autorités de l’Administration Centrale',admin)+group('Responsables des cellules et contentieux',cells)+group('Secrétariat de l’Inspection Générale',adminOther)+group('Direction Provinciale',director)+group('Chefs d’Antenne',antenna)+group('Chefs de Service',services)+'</section>';
-  }
-  const head=leaders.filter(a=>a.role==='Responsable de la province');
-  const antenna=leaders.filter(a=>a.role==='Chef d’Antenne');
-  const services=leaders.filter(a=>a.role==='Chef de Service'||a.role==='Directeur Provincial');
-  const other=leaders.filter(a=>!['Responsable de la province','Chef d’Antenne','Chef de Service','Directeur Provincial'].includes(a.role));
-  return '<section class="igt-leaders"><h4>Responsables de la province</h4>'+group('Direction provinciale',head)+group('Chefs d’Antenne',antenna)+group('Chefs de Service',services)+group('Autres responsables',other)+'</section>';
-}
- function showProvince(name){
-  if(!provinceNames.includes(name))return;
-  host.querySelectorAll('.igt-province-pin').forEach(b=>{const active=b.dataset.province===name;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',active?'true':'false')});
-    detail.innerHTML='<div class="igt-detail-head"><div><span class="igt-detail-tag">COUVERTURE TERRITORIALE · RDC</span><h3>Province de '+esc(name)+'</h3></div><span class="igt-detail-tag">Inspection provinciale</span><button type="button" class="igt-detail-close" aria-label="Fermer les informations de la province" title="Fermer">×</button></div><p class="igt-detail-note"><b>Bureau provincial IGT :</b> '+esc(name==='Kinshasa'?'Direction Provinciale de Kinshasa':'Direction Provinciale de '+name)+'<br><b>Ressort territorial :</b> Province de '+esc(name)+' — conformément à l’Arrêté ministériel relatif à l’organisation territoriale des services de l’IGT.</p>'+renderProvinceLeaders(name);
-  const closeButton=detail.querySelector('.igt-detail-close');if(closeButton)closeButton.addEventListener('click',()=>{host.querySelectorAll('.igt-province-pin').forEach(pin=>{pin.classList.remove('is-active');pin.setAttribute('aria-pressed','false')});detail.innerHTML='<div class="igt-detail-placeholder"><span class="igt-detail-icon">⌖</span><div><strong>Explorez la couverture territoriale de l’IGT</strong><p>Choisissez l’une des 26 provinces sur la carte pour consulter sa fiche territoriale.</p></div></div>'});
-  detail.scrollIntoView({behavior:'smooth',block:'start'});
-}
- host.querySelectorAll('.igt-province-pin').forEach(b=>b.addEventListener('click',()=>showProvince(b.dataset.province)));
-})();
-</script>
 
 
 
@@ -7687,145 +7640,57 @@ body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-panel,
 body:has(.igt-header-menu[open]) #igt-assistant-launcher,
 body:has(.igt-header-menu[open]) #igt-assistant-panel{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
-</body>
-</html>
 
-<!-- Correctif final IGT Assistant : anneau net et affichage limité à l'accueil -->
-<style id="igt-assistant-home-only-crisp-v1">
-/* Supprimer l'ancien halo pulsant flou : conserver uniquement l'anneau tricolore net. */
-#igt-assistant-launcher .igt-assistant-pulse{
-  display:none!important;
-  animation:none!important;
-  filter:none!important;
-  box-shadow:none!important;
-}
+<!-- Correctif de stabilité : IGT Assistant reste accessible dans tous les menus du portail. -->
+<style id="igt-assistant-global-visibility-v2">
 #igt-assistant-launcher{
-  box-shadow:none!important;
-  filter:none!important;
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;position:fixed!important;z-index:2147483647!important;
+  background-color:#007FFF!important;
 }
-#igt-assistant-launcher::before{
-  filter:none!important;
-  box-shadow:none!important;
-}
-/* Masquage immédiat dès qu'un panneau de menu est ouvert. */
-body.igt-assistant-menu-open #igt-assistant-launcher,
-body.igt-assistant-menu-open #igt-assistant-panel,
 body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-launcher,
-body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-panel,
 body:has(.igt-header-menu[open]) #igt-assistant-launcher,
-body:has(.igt-header-menu[open]) #igt-assistant-panel{
-  display:none!important;
-  visibility:hidden!important;
-  opacity:0!important;
-  pointer-events:none!important;
+body:has(#igt-header-menu[open]) #igt-assistant-launcher,
+body.igt-assistant-menu-open #igt-assistant-launcher{
+  display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
 }
-</style>
-<script id="igt-assistant-home-only-controller-v1">
-(()=>{
-  'use strict';
-  const menu=document.getElementById('igt-menu-overlay');
-  const launcher=document.getElementById('igt-assistant-launcher');
-  const panel=document.getElementById('igt-assistant-panel');
-  if(!menu||!launcher)return;
-  const sync=()=>{
-    const menuOpen=!menu.hidden || menu.getAttribute('aria-hidden')==='false' ||
-      document.querySelector('.igt-header-menu[open]')!==null;
-    document.body.classList.toggle('igt-assistant-menu-open',menuOpen);
-    if(menuOpen && panel && !panel.hidden){
-      panel.hidden=true;
-      launcher.setAttribute('aria-expanded','false');
-    }
-  };
-  sync();
-  new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['hidden','aria-hidden','class']});
-  const headerMenu=document.querySelector('.igt-header-menu');
-  if(headerMenu)new MutationObserver(sync).observe(headerMenu,{attributes:true,attributeFilter:['open','class','aria-expanded']});
-  document.addEventListener('click',()=>requestAnimationFrame(sync),true);
-})();
-</script>
-
-
-<style id="igt-assistant-clean-launcher-v1">
-/* Bouton flottant net : anneau tricolore sans halo ni flou. */
-#igt-assistant-launcher{
-  isolation:isolate!important;
-  overflow:visible!important;
-  filter:none!important;
-  box-shadow:0 4px 12px rgba(4,22,52,.22)!important;
-  -webkit-tap-highlight-color:transparent;
+#igt-assistant-panel{z-index:2147483646!important}
+body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-panel:not([hidden]),
+body:has(.igt-header-menu[open]) #igt-assistant-panel:not([hidden]),
+body:has(#igt-header-menu[open]) #igt-assistant-panel:not([hidden]),
+body.igt-assistant-menu-open #igt-assistant-panel:not([hidden]){
+  display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
 }
 #igt-assistant-launcher::before{
-  content:""!important;
-  position:absolute!important;
-  inset:-4px!important;
-  padding:3px!important;
-  border-radius:50%!important;
-  pointer-events:none!important;
-  z-index:3!important;
-  background:conic-gradient(from -90deg,#ffd400 0deg 120deg,#ed1726 120deg 240deg,#071d49 240deg 360deg)!important;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
-  -webkit-mask-composite:xor!important;
-  mask-composite:exclude!important;
+  background:conic-gradient(from -90deg,#F7D618 0deg 120deg,#CE1021 120deg 240deg,#007FFF 240deg 360deg)!important;
   filter:none!important;
-  animation:igtAssistantCleanTurn 5.5s linear infinite,igtAssistantCleanPulse 2.4s ease-in-out infinite!important;
 }
-#igt-assistant-launcher::after{content:none!important;display:none!important;filter:none!important}
-#igt-assistant-launcher .igt-assistant-pulse{display:none!important;animation:none!important;filter:none!important}
-#igt-assistant-launcher .igt-assistant-logo{position:relative!important;z-index:2!important;filter:none!important}
-@keyframes igtAssistantCleanTurn{to{transform:rotate(360deg)}}
-@keyframes igtAssistantCleanPulse{0%,100%{opacity:.88}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){#igt-assistant-launcher::before{animation:none!important}}
-/* IGT Assistant est visible sur l'accueil uniquement, jamais au-dessus d'un menu. */
-body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-launcher,
-body:has(#igt-menu-overlay:not([hidden])) #igt-assistant-panel,
-body:has(#igt-header-menu[open]) #igt-assistant-launcher,
-body:has(#igt-header-menu[open]) #igt-assistant-panel{
-  display:none!important;visibility:hidden!important;pointer-events:none!important;
+#igt-assistant-launcher .igt-assistant-pulse{display:none!important;animation:none!important}
+@media(max-width:520px){
+  #igt-assistant-launcher{right:15px!important;bottom:17px!important;width:66px!important;height:66px!important}
 }
 </style>
-<script id="igt-assistant-home-only-guard-v1">
-(()=>{
+<script id="igt-assistant-global-visibility-v2-script">
+(()=> {
  'use strict';
- const sync=()=>{
+ const ensureVisible=()=>{
   const launcher=document.getElementById('igt-assistant-launcher');
-  const panel=document.getElementById('igt-assistant-panel');
   if(!launcher)return;
-  const overlay=document.getElementById('igt-menu-overlay');
-  const headerMenu=document.getElementById('igt-header-menu');
-  const inMenu=!!((overlay&&!overlay.hidden)||(headerMenu&&headerMenu.hasAttribute('open')));
-  launcher.hidden=inMenu;
-  launcher.setAttribute('aria-hidden',String(inMenu));
-  launcher.style.setProperty('display',inMenu?'none':'grid','important');
-  launcher.style.setProperty('pointer-events',inMenu?'none':'auto','important');
-  if(inMenu&&panel&&!panel.hidden){
-   panel.hidden=true;
-   launcher.setAttribute('aria-expanded','false');
-  }
+  if(launcher.hidden)launcher.hidden=false;
+  if(launcher.getAttribute('aria-hidden')==='true')launcher.setAttribute('aria-hidden','false');
+  if(launcher.style.display==='none')launcher.style.removeProperty('display');
  };
  const start=()=>{
-  sync();
-  const observer=new MutationObserver(sync);
-  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','class','style']});
-  document.addEventListener('click',()=>requestAnimationFrame(sync),true);
-  window.addEventListener('hashchange',sync);
-  window.addEventListener('pageshow',sync);
+  ensureVisible();
+  if(!document.body)return;
+  const observer=new MutationObserver(ensureVisible);
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-hidden','style']});
+  window.addEventListener('pageshow',ensureVisible);
+  window.addEventListener('hashchange',ensureVisible);
  };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+ else start();
 })();
 </script>
-
-
-<!-- Palette officielle du drapeau de la RDC pour le bouton flottant IGT Assistant -->
-<style id="igt-assistant-drc-flag-colors-v1">
-#igt-assistant-launcher{
-  background-color:#007FFF!important; /* bleu du drapeau de la RDC */
-}
-#igt-assistant-launcher::before{
-  background:conic-gradient(
-    from -90deg,
-    #F7D618 0deg 120deg, /* jaune */
-    #CE1021 120deg 240deg, /* rouge */
-    #007FFF 240deg 360deg /* bleu */
-  )!important;
-}
-</style>
+</body>
+</html>
