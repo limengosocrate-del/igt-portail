@@ -7199,12 +7199,12 @@ main #igt-acces-rapide,main .igt-services-shortcuts{display:none!important}
   './assets/js/inspecteurbot/ai-local-bridge.js'
  ];
  const load=src=>new Promise((resolve,reject)=>{
-  const tag=document.createElement('script');tag.src=src+'?v=20261226-igt-assistant-v6';tag.onload=resolve;tag.onerror=()=>reject(new Error('Chargement impossible : '+src));document.head.appendChild(tag);
+  const tag=document.createElement('script');tag.src=src+'?v=20261226-igt-assistant-v7';tag.onload=resolve;tag.onerror=()=>reject(new Error('Chargement impossible : '+src));document.head.appendChild(tag);
  });
  (async()=>{
   try{
    for(const src of scripts)await load(src);
-   await load('./assets/js/inspecteurbot/assistant-ui.js?v=20261226-igt-assistant-v6');
+   await load('./assets/js/inspecteurbot/assistant-ui.js?v=20261226-igt-assistant-v7');
    console.info('IGT Assistant : assistant juridique du Code du travail prêt.');
   }catch(error){console.error('IGT Assistant : chargement incomplet.',error);}
  })();
