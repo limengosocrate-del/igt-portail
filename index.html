@@ -6830,11 +6830,11 @@ footer,.contactBand{background:#174b7b!important}
   const parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Kinshasa',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
   const part=t=>parts.find(p=>p.type===t)?.value||'00';
   // Le numéro séquentiel fourni par le serveur reste prioritaire.
-  const candidates=[receipt.reference,receipt.numero,receipt.sequence,receipt.reference_number,receipt.id];
+  const candidates=[receipt.reference,receipt.numero,receipt.sequence,receipt.reference_number,/^\d+$/.test(String(receipt.id||''))?receipt.id:null];
   let sequence='';
   for(const candidate of candidates){
    const match=String(candidate||'').match(/(\d{1,})$/);
-   if(match){sequence=match[1];break;}
+   if(match&&Number(match[1])>0){sequence=String(Number(match[1]));break;}
   }
   // À défaut de séquence serveur, réserver un compteur local pour ne jamais afficher zéro.
   if(!sequence){
