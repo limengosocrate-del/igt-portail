@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c5c"><meta name="description" content="Portail institutionnel de l'Inspection Générale du Travail de la République démocratique du Congo."><title>Inspection Générale du Travail | RDC</title>
 <style id="igt-splash-frame-host">
 #igt-splash-frame-host{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#08143a;display:block;}
+html.igt-splash-active #igt-assistant-launcher{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
 </style>
 <script id="igt-splash-frame-loader">
 (function(){
@@ -9,7 +10,11 @@
  frame.id='igt-splash-frame-host';frame.title='Chargement du portail IGT';
  frame.setAttribute('aria-label','Chargement du portail IGT');
  frame.src='./loading/index.html?v=20261231-24';
- function removeFrame(){if(frame&&frame.parentNode)frame.parentNode.removeChild(frame);}
+ document.documentElement.classList.add('igt-splash-active');
+ function removeFrame(){
+  if(frame&&frame.parentNode)frame.parentNode.removeChild(frame);
+  document.documentElement.classList.remove('igt-splash-active');
+ }
  frame.addEventListener('load',function(){window.setTimeout(removeFrame,3250);},{once:true});
  document.documentElement.appendChild(frame);
 })();
