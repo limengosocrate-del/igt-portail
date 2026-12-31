@@ -452,19 +452,20 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
-<style id="igt-startup-clean-render-v5">
-/* Splash IGT : image-logo complète fixe ; unique anneau animé collé au sceau de gauche. */
+<style id="igt-startup-clean-render-v6">
+/* Splash IGT : un SVG circulaire unique autour du logo complet. */
 html.igt-booting,body.igt-booting{background:#08143a!important}
 body.igt-booting>*:not(#igt-startup-screen){visibility:hidden!important}
-#igt-startup-screen{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:#08143a;color:#fff;text-align:center;overflow:hidden}
+#igt-startup-screen{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:#08143a;color:#fff;overflow:hidden}
 #igt-startup-screen[hidden]{display:none!important}
-.igt-startup-inner{display:grid;place-items:center;width:min(76vw,360px);max-width:360px}
-.igt-startup-ring{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border:0;border-radius:0;background:transparent;isolation:isolate}
-.igt-startup-emblem{position:relative;z-index:1;display:block;width:76%;height:76%;object-fit:contain;padding:0;margin:0;border:0;border-radius:0;background:transparent;clip-path:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.16))}
-.igt-startup-ring:before{content:"";position:absolute;left:25.5%;top:34.5%;width:24%;height:24%;box-sizing:border-box;z-index:2;border:4px solid transparent;border-radius:50%;background:conic-gradient(from 0deg,#ff4500 0deg 180deg,#4a5a7a 180deg 360deg) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:igt-start-orbit 2.1s linear infinite;transform-origin:50% 50%;will-change:transform;pointer-events:none}
+.igt-startup-inner{position:relative;display:grid;place-items:center;width:min(88vw,460px);aspect-ratio:1;max-width:460px}
+.igt-startup-ring{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.igt-startup-ring .igt-ring-rotor{transform-box:view-box;transform-origin:500px 500px;animation:igt-splash-spin 3s linear infinite;will-change:transform}
+.igt-startup-emblem{position:relative;z-index:1;display:block;width:78%;height:78%;object-fit:contain;padding:0;margin:0;border:0;border-radius:0;background:transparent;clip-path:none}
 .igt-startup-spinner,.igt-startup-label,#igt-startup-screen .igt-startup-label,#igt-startup-screen .igt-startup-spinner{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;margin:0!important;padding:0!important}
-@keyframes igt-start-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media(max-width:480px){#igt-startup-screen{padding:18px}.igt-startup-inner{width:min(76vw,360px)}.igt-startup-ring:before{border-width:3px}}
+@keyframes igt-splash-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:480px){#igt-startup-screen{padding:16px}.igt-startup-inner{width:min(88vw,460px)}}
+@media(prefers-reduced-motion:reduce){.igt-startup-ring .igt-ring-rotor{animation-duration:3s}}
 </style>
 <script id="igt-startup-clean-render-script">
 document.documentElement.classList.add('igt-booting');
@@ -2003,7 +2004,7 @@ body #couverture-territoriale{
 
 
 
-</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT"><div class="igt-startup-inner"><div class="igt-startup-ring" aria-hidden="true"><img class="igt-startup-emblem" src="./images/logo-new.png?v=20261231-7" alt="Logo de l’Inspection Générale du Travail" fetchpriority="high" decoding="async"></div></div></div>
+</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="./images/logo-new.png?v=20261231-8" alt="Logo de l’Inspection Générale du Travail" fetchpriority="high" decoding="async"><svg class="igt-startup-ring" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><linearGradient id="igt-splash-ring-gradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ff4500"/><stop offset="49.9%" stop-color="#ff4500"/><stop offset="50.1%" stop-color="#4a5a7a"/><stop offset="100%" stop-color="#4a5a7a"/></linearGradient></defs><g class="igt-ring-rotor"><circle cx="500" cy="500" r="420" fill="none" stroke="url(#igt-splash-ring-gradient)" stroke-width="25" stroke-linecap="butt"/></g></svg></div></div>
 <div class="flag"></div>
 
 
