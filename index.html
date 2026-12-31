@@ -452,19 +452,19 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
-<style id="igt-startup-clean-render-v4">
-/* Écran splash IGT : fond uni et une seule image-logo au centre. */
+<style id="igt-startup-clean-render-v5">
+/* Splash IGT : image-logo complète fixe ; unique anneau animé collé au sceau de gauche. */
 html.igt-booting,body.igt-booting{background:#08143a!important}
 body.igt-booting>*:not(#igt-startup-screen){visibility:hidden!important}
 #igt-startup-screen{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:#08143a;color:#fff;text-align:center;overflow:hidden}
 #igt-startup-screen[hidden]{display:none!important}
 .igt-startup-inner{display:grid;place-items:center;width:min(76vw,360px);max-width:360px}
-.igt-startup-ring{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border:0;border-radius:50%;background:transparent;isolation:isolate}
-.igt-startup-ring:before{content:"";position:absolute;inset:0;z-index:0;border-radius:50%;background:conic-gradient(from 0deg,#ff4500 0deg 180deg,#4a5a7a 180deg 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:igt-start-orbit 2.1s linear infinite;transform-origin:50% 50%;will-change:transform;pointer-events:none}
+.igt-startup-ring{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border:0;border-radius:0;background:transparent;isolation:isolate}
 .igt-startup-emblem{position:relative;z-index:1;display:block;width:76%;height:76%;object-fit:contain;padding:0;margin:0;border:0;border-radius:0;background:transparent;clip-path:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.16))}
+.igt-startup-ring:before{content:"";position:absolute;left:25.5%;top:34.5%;width:24%;height:24%;box-sizing:border-box;z-index:2;border:4px solid transparent;border-radius:50%;background:conic-gradient(from 0deg,#ff4500 0deg 180deg,#4a5a7a 180deg 360deg) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:igt-start-orbit 2.1s linear infinite;transform-origin:50% 50%;will-change:transform;pointer-events:none}
 .igt-startup-spinner,.igt-startup-label,#igt-startup-screen .igt-startup-label,#igt-startup-screen .igt-startup-spinner{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;margin:0!important;padding:0!important}
 @keyframes igt-start-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media(max-width:480px){#igt-startup-screen{padding:18px}.igt-startup-inner{width:min(76vw,360px)}.igt-startup-ring:before{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}.igt-startup-emblem{width:76%;height:76%}}
+@media(max-width:480px){#igt-startup-screen{padding:18px}.igt-startup-inner{width:min(76vw,360px)}.igt-startup-ring:before{border-width:3px}}
 </style>
 <script id="igt-startup-clean-render-script">
 document.documentElement.classList.add('igt-booting');
@@ -2003,7 +2003,7 @@ body #couverture-territoriale{
 
 
 
-</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT"><div class="igt-startup-inner"><div class="igt-startup-ring" aria-hidden="true"><img class="igt-startup-emblem" src="./images/logo-new.png?v=20261231-6" alt="Logo de l’Inspection Générale du Travail" fetchpriority="high" decoding="async"></div></div></div>
+</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT"><div class="igt-startup-inner"><div class="igt-startup-ring" aria-hidden="true"><img class="igt-startup-emblem" src="./images/logo-new.png?v=20261231-7" alt="Logo de l’Inspection Générale du Travail" fetchpriority="high" decoding="async"></div></div></div>
 <div class="flag"></div>
 
 
