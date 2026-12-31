@@ -452,8 +452,8 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
-<style id="igt-startup-clean-render-v9">
-/* Splash IGT : logo visible + anneau orange animé superposé sur le cercle existant */
+<style id="igt-startup-clean-render-v10">
+/* Splash IGT synchronisé 3 secondes : logo + anneau animé visibles ensemble */
 html.igt-booting, body.igt-booting {
   background: #08143a !important;
 }
@@ -470,6 +470,8 @@ body.igt-booting > *:not(#igt-startup-screen) {
   padding: 24px;
   background: #08143a;
   overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.25s ease;
 }
 #igt-startup-screen[hidden] {
   display: none !important;
@@ -482,13 +484,17 @@ body.igt-booting > *:not(#igt-startup-screen) {
   max-width: 460px;
   aspect-ratio: 1 / 1;
   line-height: 0;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
-/* L'image du logo reste bien visible au-dessus du fond */
+/* Le logo reste TOUJOURS visible au-dessus du fond pendant les 3 secondes */
 .igt-startup-emblem {
   position: relative;
-  z-index: 1;
-  display: block;
+  z-index: 2;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -498,16 +504,18 @@ body.igt-booting > *:not(#igt-startup-screen) {
   background: transparent;
 }
 
-/* L'anneau SVG est au-dessus de l'image uniquement pour la partie orange animée */
+/* L'anneau SVG est superposé par-dessus pour la moitié orange animée */
 .igt-startup-ring {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   overflow: visible;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 /* Rotation continue centrée sur le cercle du logo (500, 485) */
@@ -518,7 +526,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
   will-change: transform;
 }
 
-/* Masquer les anciens éléments parasites */
+/* Masquer les éventuels anciens éléments parasites */
 .igt-startup-spinner,
 .igt-startup-label,
 #igt-startup-screen .igt-startup-label,
@@ -542,16 +550,45 @@ body.igt-booting > *:not(#igt-startup-screen) {
   .igt-startup-inner { width: min(88vw, 460px); }
 }
 </style>
-<script id="igt-startup-clean-render-script">
-document.documentElement.classList.add('igt-booting');
-/* L'écran est affiché à chaque chargement/rechargement et ne disparaît jamais avant 3 secondes. */
-window.igtBootStartedAt=performance.now();
-window.igtBootFinishTimer=null;
-window.igtCleanStartup=function(){const screen=document.getElementById('igt-startup-screen');const inner=screen?.querySelector('.igt-startup-inner');const ring=inner?.querySelector('.igt-startup-ring');if(inner&&ring){inner.replaceChildren(ring);ring.querySelectorAll('.igt-startup-label,.igt-startup-spinner').forEach(node=>node.remove());}};
-window.igtCleanStartup();
-document.addEventListener('DOMContentLoaded',window.igtCleanStartup,{once:true});
-window.igtFinishBoot=function(){const elapsed=performance.now()-(window.igtBootStartedAt||0);const remaining=Math.max(0,3000-elapsed);if(remaining>0){if(window.igtBootFinishTimer)clearTimeout(window.igtBootFinishTimer);window.igtBootFinishTimer=setTimeout(window.igtFinishBoot,remaining);return;}document.documentElement.classList.remove('igt-booting');document.body?.classList.remove('igt-booting');const screen=document.getElementById('igt-startup-screen');if(screen)screen.hidden=true;};
-window.setTimeout(()=>window.igtFinishBoot?.(),3000);
+<script id="igt-startup-sync-v10">
+(function () {
+  const SPLASH_DURATION = 3000; // 3 secondes exactes pour logo + anneau
+  const screen = document.getElementById('igt-startup-screen');
+  const img = document.querySelector('.igt-startup-emblem');
+
+  if (!screen) return;
+
+  // Empêche toute disparition prématurée de l'image ou du splash avant 3s
+  const startTime = Date.now();
+  const originalRemove = screen.remove.bind(screen);
+  const originalSetAttribute = screen.setAttribute.bind(screen);
+
+  // Verrouille toute tentative de masquage/cachage avant 3 secondes
+  screen.remove = function () {
+    if (Date.now() - startTime < SPLASH_DURATION) return;
+    originalRemove();
+  };
+  screen.setAttribute = function (name, value) {
+    if (name === 'hidden' && Date.now() - startTime < SPLASH_DURATION) return;
+    originalSetAttribute(name, value);
+  };
+
+  // Force l'image à rester visible
+  if (img) {
+    img.style.display = 'block';
+    img.style.visibility = 'visible';
+    img.style.opacity = '1';
+  }
+
+  // Masquage propre exactement après 3 secondes
+  window.setTimeout(function () {
+    document.documentElement.classList.remove('igt-booting');
+    document.body.classList.remove('igt-booting');
+    screen.setAttribute('hidden', '');
+    screen.style.display = 'none';
+    screen.remove();
+  }, SPLASH_DURATION);
+})();
 </script>
 <style id="igt-post-engagement-style">.postActions{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #e8edf4}.igt-post-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:#52627a;font:700 13px inherit;text-decoration:none;cursor:pointer;flex:1;min-width:100px}.igt-post-action:hover,.igt-post-action.is-liked{background:#e7f0ff;color:#1455a0}.igt-post-action span{font-variant-numeric:tabular-nums;font-weight:800}.igt-post-action:disabled{opacity:.55;cursor:wait}.comments{padding:12px 14px;background:#fff;border-top:1px solid #e8edf4}.comments[hidden]{display:none}.commentList{display:grid;gap:10px;max-height:360px;overflow-y:auto}.comment{display:flex;gap:9px;align-items:flex-start;border:0;padding:0}.comment-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#e8eef7;color:#193b6c;font-weight:800}.comment-content{min-width:0}.comment-bubble{background:#f0f2f5;border-radius:16px;padding:9px 12px;max-width:100%}.comment-bubble b{font-size:13px;color:#172b4d}.comment-bubble p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#26364d;font-size:14px}.comment-meta{display:flex;gap:14px;align-items:center;padding:3px 10px;color:#748096;font-size:11px}.comment-like{border:0;background:none;color:#56657b;font-weight:700;font-size:11px;cursor:pointer;padding:2px}.comment-like.is-liked,.comment-like[aria-pressed=true]{color:#1769c2}.commentForm{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px;align-items:end}.commentForm input{grid-column:1/-1;width:100%;border:1px solid #d8e0eb;border-radius:18px;padding:10px 14px;font:inherit}.commentForm textarea{grid-column:1/-1;width:100%;min-height:44px;max-height:120px;resize:vertical;border:1px solid #d8e0eb;border-radius:18px;padding:11px 14px;font:inherit}.commentForm button{grid-column:2;justify-self:end;border-radius:18px;padding:9px 18px}.formmsg{grid-column:1/-1;font-size:12px;color:#64748b}.comments-empty{padding:10px 2px;color:#77849a;font-size:13px}.postBody{padding-bottom:14px}.postBody p{line-height:1.65}.postMedia{margin-top:0}@media(max-width:520px){.postActions{gap:2px;padding:8px 5px}.igt-post-action{font-size:12px;padding:9px 5px;min-width:0}.commentForm{grid-template-columns:1fr}.commentForm button{grid-column:1}.commentForm input,.commentForm textarea{grid-column:1}}.postSocialSummary{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;color:#68778c;font-size:13px;border-top:1px solid #edf0f4}.reactionSummary{display:flex;align-items:center;gap:4px;font-size:17px}.reactionSummary b{font-size:13px;font-weight:500;margin-left:4px}.summaryComments{border:0;background:transparent;color:#68778c;font:inherit;cursor:pointer}.postActions{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:nowrap;padding:8px 10px;border-top:1px solid #edf0f4}.igt-post-action{background:#f0f2f5;border-radius:24px;min-width:0;flex:1;padding:11px 8px;color:#44546a;font-size:13px}.reactionWrap{position:relative;display:flex;flex:1;min-width:0}.reactionWrap>.igt-post-action{width:100%}.reactionPicker{position:absolute;z-index:20;bottom:calc(100% + 8px);left:0;display:flex;gap:5px;padding:8px 10px;background:#fff;border-radius:30px;box-shadow:0 5px 24px #15223835;border:1px solid #e6eaf0;white-space:nowrap}.reactionPicker[hidden]{display:none}.reactionPicker button{border:0;background:transparent;border-radius:50%;font-size:24px;padding:3px;cursor:pointer;transition:transform .15s}.reactionPicker button:hover{transform:scale(1.3)}.reactionMain.is-liked{color:#1769c2;background:#e7f0ff}@media(max-width:520px){.postActions{gap:5px;padding:8px 6px}.igt-post-action{font-size:12px;padding:10px 4px}.reactionPicker{left:0;gap:2px;padding:7px 8px}.reactionPicker button{font-size:22px;padding:2px}}</style>
 <style id="igt-auth-institutional-identity-v4">
@@ -2082,7 +2119,7 @@ body #couverture-territoriale{
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT">
   <div class="igt-startup-inner">
 
-    <!-- 1. Le logo complet avec son fond bleu et son cercle bleu-gris -->
+    <!-- Logo toujours visible pendant tout le splash -->
     <img
       class="igt-startup-emblem"
       src="./images/logo-new.png?v=20261231-11"
@@ -2091,14 +2128,13 @@ body #couverture-territoriale{
       decoding="async"
     >
 
-    <!-- 2. Uniquement la moitié orange qui tourne par-dessus le cercle existant -->
+    <!-- Moitié orange animée par-dessus le cercle bleu-gris du logo -->
     <svg class="igt-startup-ring"
          viewBox="0 0 1000 1000"
          aria-hidden="true"
          focusable="false">
 
       <g class="igt-ring-rotor">
-        <!-- Moitié orange (50% du périmètre) calée sur le cercle bleu-gris de l'image -->
         <circle
           cx="500"
           cy="485"
