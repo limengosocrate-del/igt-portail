@@ -1980,25 +1980,33 @@ body #couverture-territoriale{
 
 
 
-<style id="igt-startup-final-v21">
+<style id="igt-startup-final-v22">
 /* ============================================================
-   SPLASH IGT V21 - DÉFINITIF
+   SPLASH IGT V22 - DÉFINITIF
+   - Fond identique au bleu exact de logo-new.png (#071537)
+   - Rectangle de l'image invisible (fondu parfait)
+   - UN SEUL anneau animé orange / gris-bleu
+   - Logo entier non coupé, sans cercle blanc
    ============================================================ */
+
 :root {
-  --igt-bg: #0a1635;
+  --igt-bg: #071537;
   --igt-orange: #ff5a1f;
   --igt-slate: #4d5d73;
 }
+
 html.igt-booting,
 body.igt-booting {
   background: var(--igt-bg) !important;
   overflow: hidden !important;
 }
+
 body.igt-booting > *:not(#igt-startup-screen) {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
 #igt-startup-screen {
   position: fixed;
   inset: 0;
@@ -2011,7 +2019,11 @@ body.igt-booting > *:not(#igt-startup-screen) {
   visibility: visible !important;
   opacity: 1 !important;
 }
-#igt-startup-screen[hidden] { display: none !important; }
+
+#igt-startup-screen[hidden] {
+  display: none !important;
+}
+
 .igt-startup-inner {
   position: relative;
   width: min(72vw, 320px);
@@ -2026,26 +2038,28 @@ body.igt-booting > *:not(#igt-startup-screen) {
   opacity: 0;
   animation: igt-zoom-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+/* Logo entier + fondu du fond de l'image dans le fond de la page */
 .igt-startup-emblem {
-  position: relative !important;
-  z-index: 1 !important;
+  position: relative;
+  z-index: 1;
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  width: 72% !important;
-  height: 72% !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  margin: auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  clip-path: none !important;
-  transform: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+  transform: none;
+  background: transparent;
   mix-blend-mode: lighten;
 }
+
+/* Anneau UNIQUE par-dessus */
 .igt-startup-ring {
   position: absolute;
   inset: 0;
@@ -2058,26 +2072,34 @@ body.igt-booting > *:not(#igt-startup-screen) {
   pointer-events: none;
   z-index: 2;
 }
+
 .igt-startup-ring .igt-ring-rotor {
   transform-box: view-box;
   transform-origin: 500px 500px;
   animation: igt-splash-spin 2.6s linear infinite;
   will-change: transform;
 }
+
 .igt-startup-spinner,
-.igt-startup-label { display: none !important; }
-@keyframes igt-zoom-in {
-  0% { transform: scale(0.9); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+.igt-startup-label {
+  display: none !important;
 }
+
+@keyframes igt-zoom-in {
+  0%   { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
 @keyframes igt-splash-spin {
   from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  to   { transform: rotate(360deg); }
 }
+
 #igt-startup-screen.igt-fade-out {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
+
 @media (max-width: 480px) {
   #igt-startup-screen { padding: 16px; }
   .igt-startup-inner { width: min(76vw, 300px); }
@@ -2087,13 +2109,15 @@ body.igt-booting > *:not(#igt-startup-screen) {
 <div id="igt-startup-screen" role="status"
      aria-label="Chargement du portail IGT">
   <div class="igt-startup-inner">
+
     <img
       class="igt-startup-emblem"
-      src="./images/logo-new.png?v=20261231-21"
+      src="./images/logo-new.png?v=20261231-22"
       alt="Logo de l'Inspection Générale du Travail"
       fetchpriority="high"
       decoding="async"
     >
+
     <!-- UN SEUL ANNEAU : moitié gris-bleu + moitié orange -->
     <svg class="igt-startup-ring"
          viewBox="0 0 1000 1000"
@@ -2103,6 +2127,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
           fill="none"
           stroke="#4d5d73"
           stroke-width="24" />
+
         <circle cx="500" cy="500" r="440"
           fill="none"
           stroke="#ff5a1f"
@@ -2111,10 +2136,11 @@ body.igt-booting > *:not(#igt-startup-screen) {
           stroke-linecap="butt" />
       </g>
     </svg>
+
   </div>
 </div>
 
-<script id="igt-startup-script-v21">
+<script id="igt-startup-script-v22">
 (function () {
   var DURATION = 3000;
   var FADE_OUT = 250;
@@ -2131,7 +2157,9 @@ body.igt-booting > *:not(#igt-startup-screen) {
     if (finished) return;
     finished = true;
 
-    if (screen) screen.classList.add('igt-fade-out');
+    if (screen) {
+      screen.classList.add('igt-fade-out');
+    }
 
     setTimeout(function () {
       root.classList.remove('igt-booting');
@@ -2145,7 +2173,9 @@ body.igt-booting > *:not(#igt-startup-screen) {
         }
       });
 
-      if (screen && screen.parentNode) screen.remove();
+      if (screen && screen.parentNode) {
+        screen.remove();
+      }
     }, FADE_OUT);
   }
 
