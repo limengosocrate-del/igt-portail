@@ -452,9 +452,9 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
-<style id="igt-startup-final-v15">
+<style id="igt-startup-final-v17">
 /* ============================================================
-   SPLASH IGT FINAL V15 - 1 SEUL ANNEAU - 3000ms
+   SPLASH IGT V17 - logo-new.png + 1 SEUL ANNEAU CENTRÉ - 3000ms
    ============================================================ */
 
 html.igt-booting,
@@ -487,6 +487,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
   display: none !important;
 }
 
+/* Conteneur carré centré */
 .igt-startup-inner {
   position: relative;
   width: min(86vw, 440px);
@@ -499,7 +500,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
   isolation: isolate;
 }
 
-/* Logo propre au centre */
+/* Logo centré, sans rognage excessif, toujours visible */
 .igt-startup-emblem {
   position: relative;
   z-index: 1;
@@ -515,7 +516,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
   background: transparent;
 }
 
-/* Anneau unique centré */
+/* Anneau unique centré par-dessus */
 .igt-startup-ring {
   position: absolute;
   inset: 0;
@@ -2079,33 +2080,29 @@ body #couverture-territoriale{
 
 
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT">
-  <div class="igt-startup-inner">
+  <div class="igt-startup-inner">  <img
+  class="igt-startup-emblem"
+  src="./images/logo-new.png?v=20261231-17"
+  alt="Logo de l’Inspection Générale du Travail"
+  fetchpriority="high"
+  decoding="async"
+>
 
-    <!-- Image de référence : logo-new.png -->
-    <img
-      class="igt-startup-emblem"
-      src="./images/logo-new.png?v=20261231-15"
-      alt="Logo de l’Inspection Générale du Travail"
-      fetchpriority="high"
-      decoding="async"
-    >
-
-    <!-- UN SEUL ANNEAU : 50% gris-bleu + 50% orange -->
-    <svg class="igt-startup-ring" viewBox="0 0 1000 1000" aria-hidden="true">
-      <g class="igt-ring-rotor">
-        <circle cx="500" cy="500" r="430" fill="none"
-                stroke="#4a5a7a" stroke-width="24" />
-        <circle cx="500" cy="500" r="430" fill="none"
-                stroke="#ff4500" stroke-width="24"
-                stroke-linecap="butt"
-                stroke-dasharray="1350.88 1350.88" />
-      </g>
-    </svg>
+<!-- UN SEUL ANNEAU : gris-bleu complet + moitié orange -->
+<svg class="igt-startup-ring" viewBox="0 0 1000 1000" aria-hidden="true">
+  <g class="igt-ring-rotor">
+    <circle cx="500" cy="500" r="430" fill="none"
+            stroke="#4a5a7a" stroke-width="24" />
+    <circle cx="500" cy="500" r="430" fill="none"
+            stroke="#ff4500" stroke-width="24"
+            stroke-linecap="butt"
+            stroke-dasharray="1350.88 1350.88" />
+  </g>
+</svg>
 
   </div>
 </div>
-
-<script id="igt-startup-script-v15">
+<script id="igt-startup-script-v17">
 (function () {
   var DURATION = 3000;
   var root = document.documentElement;
