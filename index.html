@@ -15,7 +15,7 @@ html.igt-splash-active #igt-assistant-launcher{visibility:hidden!important;opaci
   if(frame&&frame.parentNode)frame.parentNode.removeChild(frame);
   document.documentElement.classList.remove('igt-splash-active');
  }
- frame.addEventListener('load',function(){window.setTimeout(removeFrame,3250);},{once:true});
+ frame.addEventListener('load',function(){window.setTimeout(removeFrame,4000);},{once:true});
  document.documentElement.appendChild(frame);
 })();
 </script>
