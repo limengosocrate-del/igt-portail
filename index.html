@@ -2006,9 +2006,36 @@ body #couverture-territoriale{
 
 
 
-</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT"><div class="igt-startup-inner"><div class="igt-startup-ring" aria-hidden="true"><img class="igt-startup-emblem" src="./images/logo-new.png?v=20261231-3" alt="Logo de l’Inspection Générale du Travail" fetchpriority="high" decoding="async"></div></div></div>
+</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT"><div class="igt-startup-inner"><div class="igt-startup-ring" aria-hidden="true"><img class="igt-startup-emblem" src="./images/logo-new.png?v=20261231-4" alt="Logo de l’Inspection Générale du Travail" fetchpriority="high" decoding="async"></div></div></div>
 <div class="flag"></div>
 
+<style id="igt-startup-logo-shape-fix">
+/* Le logo de chargement doit rester l'image complète : ne jamais le recadrer en disque.
+   L'animation est uniquement un reflet doré sur le contour circulaire déjà imprimé
+   dans le sceau IGT à gauche de logo-new.png. */
+#igt-startup-screen .igt-startup-emblem{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  border:0!important;border-radius:0!important;
+  clip-path:none!important;overflow:visible!important;
+  box-shadow:none!important;
+}
+#igt-startup-screen .igt-startup-ring{
+  border:0!important;border-radius:0!important;
+  background:transparent!important;overflow:visible!important;
+}
+#igt-startup-screen .igt-startup-ring:before{
+  left:36%!important;top:50%!important;width:34%!important;
+  border-radius:50%!important;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))!important;
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))!important;
+  animation:igt-start-orbit 2.1s linear infinite!important;
+}
+@media(max-width:480px){
+  #igt-startup-screen .igt-startup-ring:before{left:36%!important;top:50%!important;width:34%!important}
+}
+</style>
 <style id="igt-clean-top-navigation">.igt-site-header{position:relative;z-index:30;background:#f8f8f8;border-top:1px solid #e8dfc6;border-bottom:1px solid #eee;margin:0}.igt-header-inner{width:min(1440px,calc(100% - 48px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:center;gap:28px}.igt-main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);width:100%;flex:1;flex-wrap:wrap;position:relative;top:0}.igt-main-nav a{color:#C49A25;text-decoration:none;font-size:clamp(15px,1.55vw,22px);font-weight:600;white-space:nowrap;transition:color .2s ease}.igt-main-nav a:hover{color:#987313}@media(max-width:700px){.igt-header-inner{width:calc(100% - 24px);min-height:0;padding:12px 0;justify-content:center}.igt-main-nav{width:100%;gap:10px 18px;justify-content:center;top:0}.igt-main-nav a{font-size:15px}}@media(prefers-reduced-motion:reduce){.igt-main-nav a{transition:none}}.igt-site-header{height:230px;min-height:230px;position:relative;overflow:hidden;background:#123f9b}.igt-site-header:before{background-position:center center!important;background-size:cover!important;opacity:1!important}.igt-site-header:after{background:linear-gradient(90deg,rgba(4,24,58,.08),rgba(4,24,58,.02) 55%,rgba(4,24,58,.08))!important}.igt-country-title{position:absolute;top:28px;left:0;right:0;z-index:2;text-align:center;color:#d4a72c;font-size:clamp(20px,3.2vw,38px);font-weight:800;letter-spacing:.04em;line-height:1.2;text-shadow:0 2px 5px #001b50}.igt-header-inner{position:absolute;left:0;right:0;bottom:16px;width:100%;min-height:0;padding:0 20px;z-index:3}.igt-main-nav{justify-content:center;gap:clamp(18px,3vw,48px)}.igt-main-nav a{color:#fff!important;font-size:clamp(15px,1.7vw,22px);font-weight:700;text-shadow:0 2px 4px #001b50}@media(max-width:700px){.igt-site-header{height:190px;min-height:190px}.igt-country-title{top:22px;font-size:clamp(17px,4.5vw,25px)}.igt-header-inner{bottom:14px;padding:0 10px}.igt-main-nav{gap:10px 18px}.igt-main-nav a{font-size:14px}}
 /* Mise à jour bannière : logo transparent fourni dans assets/images/igt-header.png + drapeau RDC en filigrane */
 header:before{background-image:none!important;opacity:0!important}
