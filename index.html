@@ -1,5 +1,20 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c5c"><meta name="description" content="Portail institutionnel de l'Inspection Générale du Travail de la République démocratique du Congo."><title>Inspection Générale du Travail | RDC</title>
+<style id="igt-splash-frame-host">
+#igt-splash-frame-host{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#08143a;display:block;}
+</style>
+<script id="igt-splash-frame-loader">
+(function(){
+ var frame=document.createElement('iframe');
+ frame.id='igt-splash-frame-host';frame.title='Chargement du portail IGT';
+ frame.setAttribute('aria-label','Chargement du portail IGT');
+ frame.src='./loading/index.html?v=20261231-24';
+ function removeFrame(){if(frame&&frame.parentNode)frame.parentNode.removeChild(frame);}
+ frame.addEventListener('load',function(){window.setTimeout(removeFrame,3250);},{once:true});
+ document.documentElement.appendChild(frame);
+})();
+</script>
+
 <script>
 /* Configuration publique Supabase initialisée avant tout script du portail. */
 window.SUPABASE_URL='https://icymfsvbuandgvrhwmaw.supabase.co';
@@ -1980,221 +1995,7 @@ body #couverture-territoriale{
 
 
 
-<style id="igt-startup-final-v24">
-/* ============================================================
-   SPLASH IGT V24 - DÉFINITIF (CONFORME À L'IMAGE DE RÉFÉRENCE)
-   - Fond exact #08143a (identique au fond du logo)
-   - UN SEUL anneau orange (#ff5a1f) / gris-bleu (#4d5d73)
-   - Logo entier centré, sans cercle blanc, sans coupure
-   - Durée 3000 ms, page d'accueil masquée puis révélée
-   ============================================================ */
-
-:root {
-  --igt-bg: #08143a;
-  --igt-orange: #ff5a1f;
-  --igt-slate: #4d5d73;
-}
-
-html.igt-booting,
-body.igt-booting {
-  background: var(--igt-bg) !important;
-  overflow: hidden !important;
-}
-
-body.igt-booting > *:not(#igt-startup-screen) {
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-#igt-startup-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: var(--igt-bg);
-  overflow: hidden;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-#igt-startup-screen[hidden] {
-  display: none !important;
-}
-
-.igt-startup-inner {
-  position: relative;
-  width: min(72vw, 320px);
-  max-width: 320px;
-  aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 0;
-  isolation: isolate;
-  transform: scale(0.9);
-  opacity: 0;
-  animation: igt-zoom-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.igt-startup-emblem {
-  position: relative;
-  z-index: 1;
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: 72%;
-  height: 72%;
-  object-fit: contain;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  clip-path: none;
-  transform: none;
-  background: transparent;
-}
-
-.igt-startup-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.igt-startup-ring .igt-ring-rotor {
-  transform-box: view-box;
-  transform-origin: 500px 500px;
-  animation: igt-splash-spin 2.6s linear infinite;
-  will-change: transform;
-}
-
-.igt-startup-spinner,
-.igt-startup-label {
-  display: none !important;
-}
-
-@keyframes igt-zoom-in {
-  0%   { transform: scale(0.9); opacity: 0; }
-  100% { transform: scale(1);   opacity: 1; }
-}
-
-@keyframes igt-splash-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-#igt-startup-screen.igt-fade-out {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-@media (max-width: 480px) {
-  #igt-startup-screen { padding: 16px; }
-  .igt-startup-inner { width: min(76vw, 300px); }
-}
-</style>
-
-<div id="igt-startup-screen"
-     role="status"
-     aria-label="Chargement du portail IGT">
-
-  <div class="igt-startup-inner">
-
-    <img
-      class="igt-startup-emblem"
-      src="./images/logo-new.png?v=20261231-24"
-      alt="Logo de l'Inspection Générale du Travail"
-      fetchpriority="high"
-      decoding="async"
-    >
-
-    <!-- UN SEUL ANNEAU : moitié gris-bleu + moitié orange -->
-    <svg class="igt-startup-ring"
-         viewBox="0 0 1000 1000"
-         aria-hidden="true">
-
-      <g class="igt-ring-rotor">
-
-        <circle cx="500" cy="500" r="440"
-          fill="none"
-          stroke="#4d5d73"
-          stroke-width="24" />
-
-        <circle cx="500" cy="500" r="440"
-          fill="none"
-          stroke="#ff5a1f"
-          stroke-width="24"
-          stroke-dasharray="1382.30 1382.30"
-          stroke-linecap="butt" />
-
-      </g>
-    </svg>
-
-  </div>
-</div>
-
-<script id="igt-startup-script-v24">
-(function () {
-
-  var DURATION = 3000;
-  var FADE_OUT = 250;
-
-  var root = document.documentElement;
-  var body = document.body;
-  var screen = document.getElementById('igt-startup-screen');
-
-  root.classList.add('igt-booting');
-  body.classList.add('igt-booting');
-
-  var finished = false;
-
-  function finishSplash() {
-
-    if (finished) return;
-    finished = true;
-
-    if (screen) {
-      screen.classList.add('igt-fade-out');
-    }
-
-    setTimeout(function () {
-
-      root.classList.remove('igt-booting');
-      body.classList.remove('igt-booting');
-
-      Array.prototype.forEach.call(
-        body.children,
-        function (el) {
-
-          if (el.id !== 'igt-startup-screen') {
-            el.style.visibility = 'visible';
-            el.style.opacity = '1';
-            el.style.pointerEvents = 'auto';
-          }
-
-        }
-      );
-
-      if (screen && screen.parentNode) {
-        screen.remove();
-      }
-
-    }, FADE_OUT);
-  }
-
-  setTimeout(finishSplash, DURATION);
-
-})();
-</script><div class="igt-header-inner"><div class="igt-header-actions"><details class="igt-header-menu" id="igt-header-menu"><summary aria-label="Ouvrir le menu de navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary><div class="igt-header-menu-panel"><div class="igt-header-menu-panel-top"><span class="igt-header-menu-panel-heading">Menu de navigation</span><button type="button" class="igt-header-menu-close" aria-label="Fermer le menu">✕ <span>Fermer</span></button></div><p class="igt-header-menu-title">Navigation du portail</p><a href="#organigramme-fonctionnement" data-igt-history="true">📜 Historique</a><a href="#organigramme-fonctionnement">🏛️ Organisation (fonctionnement)</a><a href="#services">🧾 Services offerts</a><a href="#actualites">📰 Actualités</a><div class="igt-header-menu-divider"></div><p class="igt-header-menu-title">Découvrir l’Inspection Générale du Travail</p><button type="button" data-igt-menu-action="organigramme-fonctionnement" data-igt-menu-title="Organisation interne">🏢 Organisation interne</button><button type="button" data-igt-menu-action="missions" data-igt-menu-title="Nos missions">⚖️ Nos missions</button><button type="button" data-igt-menu-action="organisation-territoriale" data-igt-menu-title="Rôles et attributions">🧭 Rôles et attributions</button><button type="button" data-igt-menu-action="institution" data-igt-menu-title="Présentation de l’Inspection et textes mères">📚 Présentation de l’Inspection et textes mères</button></div></details><button type="button" class="igt-header-denunciation" data-igt-request="denonciation"><span class="igt-denunciation-emoji" aria-hidden="true">📢</span><span>Dénonciation</span></button></div></div></header><div class="igt-decree-ticker" role="marquee" aria-label="Décret portant création et organisation de l’Inspection Générale du Travail"><div class="igt-decree-ticker-track"><span>Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span><span aria-hidden="true">Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span></div></div><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide active"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-1-digitalisation.jpg" data-fallback="./assets/images/hero-1-digitalisation.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de la digitalisation de l’Inspection Générale du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>La réforme et la digitalisation de l’Inspection Générale du Travail</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-2-ministre.jpg" data-fallback="./assets/images/hero-2-ministre.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie du ministre de l’Emploi et du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-3-inspecteur.jpg" data-fallback="./assets/images/hero-3-inspecteur.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’Inspecteur Général du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-4-inspection-travail.jpg?v=20261223-2" data-fallback="./assets/images/hero-4-inspection-travail.jpg?v=20261223-2" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’inspection du travail en RDC" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button></div></section>
+<div class="igt-header-inner"><div class="igt-header-actions"><details class="igt-header-menu" id="igt-header-menu"><summary aria-label="Ouvrir le menu de navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary><div class="igt-header-menu-panel"><div class="igt-header-menu-panel-top"><span class="igt-header-menu-panel-heading">Menu de navigation</span><button type="button" class="igt-header-menu-close" aria-label="Fermer le menu">✕ <span>Fermer</span></button></div><p class="igt-header-menu-title">Navigation du portail</p><a href="#organigramme-fonctionnement" data-igt-history="true">📜 Historique</a><a href="#organigramme-fonctionnement">🏛️ Organisation (fonctionnement)</a><a href="#services">🧾 Services offerts</a><a href="#actualites">📰 Actualités</a><div class="igt-header-menu-divider"></div><p class="igt-header-menu-title">Découvrir l’Inspection Générale du Travail</p><button type="button" data-igt-menu-action="organigramme-fonctionnement" data-igt-menu-title="Organisation interne">🏢 Organisation interne</button><button type="button" data-igt-menu-action="missions" data-igt-menu-title="Nos missions">⚖️ Nos missions</button><button type="button" data-igt-menu-action="organisation-territoriale" data-igt-menu-title="Rôles et attributions">🧭 Rôles et attributions</button><button type="button" data-igt-menu-action="institution" data-igt-menu-title="Présentation de l’Inspection et textes mères">📚 Présentation de l’Inspection et textes mères</button></div></details><button type="button" class="igt-header-denunciation" data-igt-request="denonciation"><span class="igt-denunciation-emoji" aria-hidden="true">📢</span><span>Dénonciation</span></button></div></div></header><div class="igt-decree-ticker" role="marquee" aria-label="Décret portant création et organisation de l’Inspection Générale du Travail"><div class="igt-decree-ticker-track"><span>Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span><span aria-hidden="true">Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span></div></div><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide active"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-1-digitalisation.jpg" data-fallback="./assets/images/hero-1-digitalisation.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de la digitalisation de l’Inspection Générale du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>La réforme et la digitalisation de l’Inspection Générale du Travail</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-2-ministre.jpg" data-fallback="./assets/images/hero-2-ministre.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie du ministre de l’Emploi et du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-3-inspecteur.jpg" data-fallback="./assets/images/hero-3-inspecteur.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’Inspecteur Général du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-4-inspection-travail.jpg?v=20261223-2" data-fallback="./assets/images/hero-4-inspection-travail.jpg?v=20261223-2" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’inspection du travail en RDC" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button></div></section>
 <script id="igt-hero-carousel-runtime-v2">
 (()=> {
  const hero=document.getElementById('hero');
