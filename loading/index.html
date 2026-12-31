@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08143a">
+<meta name="theme-color" content="#040e4a">
 <title>Chargement — Portail IGT</title>
 </head>
 <body style="margin:0">
-<style id="igt-startup-final-v24">
+<style id="igt-startup-final-v25">
 /* ============================================================
-   SPLASH IGT V24 - DÉFINITIF (CONFORME À L'IMAGE DE RÉFÉRENCE)
-   - Fond exact #08143a (identique au fond du logo)
+   SPLASH IGT V25 - DÉFINITIF
+   - Fond exact #040e4a (identique au fond réel du PNG logo-new.png)
+   - Rectangle du logo totalement invisible
    - UN SEUL anneau orange (#ff5a1f) / gris-bleu (#4d5d73)
    - Logo entier centré, sans cercle blanc, sans coupure
    - Durée 3000 ms, page d'accueil masquée puis révélée
    ============================================================ */
 
 :root {
-  --igt-bg: #08143a;
+  --igt-bg: #040e4a;
   --igt-orange: #ff5a1f;
   --igt-slate: #4d5d73;
 }
@@ -66,6 +67,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
   animation: igt-zoom-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Logo centré, sans bordure, fondu dans le fond */
 .igt-startup-emblem {
   position: relative;
   z-index: 1;
@@ -82,8 +84,10 @@ body.igt-booting > *:not(#igt-startup-screen) {
   clip-path: none;
   transform: none;
   background: transparent;
+  mix-blend-mode: lighten;
 }
 
+/* Anneau UNIQUE par-dessus */
 .igt-startup-ring {
   position: absolute;
   inset: 0;
@@ -138,7 +142,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
 
     <img
       class="igt-startup-emblem"
-      src="../images/logo-new.png?v=20261231-24"
+      src="../images/logo-new.png?v=20261231-25"
       alt="Logo de l'Inspection Générale du Travail"
       fetchpriority="high"
       decoding="async"
@@ -169,7 +173,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
   </div>
 </div>
 
-<script id="igt-startup-script-v24">
+<script id="igt-startup-script-v25">
 (function () {
 
   var DURATION = 3000;
