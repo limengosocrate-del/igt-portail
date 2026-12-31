@@ -453,99 +453,104 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
 }
 </style>
 <style id="igt-startup-final-v18">
-/* SPLASH IGT V18 — logo nettoyé par masque + anneau unique — 3000 ms */
-html.igt-booting,
-body.igt-booting {
-  background: #08143a !important;
-  overflow: hidden !important;
-}
+  /* ============================================================
+     SPLASH IGT V18 - UN SEUL ANNEAU - 3000ms - PAGE MASQUÉE
+     ============================================================ */
 
-body.igt-booting > *:not(#igt-startup-screen) {
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
+  html.igt-booting,
+  body.igt-booting {
+    background: #08143a !important;
+    overflow: hidden !important;
+  }
 
-#igt-startup-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: #08143a;
-  overflow: hidden;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
+  /* Masque tous les autres enfants de body pendant les 3 secondes */
+  body.igt-booting > *:not(#igt-startup-screen) {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
 
-#igt-startup-screen[hidden] {
-  display: none !important;
-}
+  #igt-startup-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #08143a;
+    overflow: hidden;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
 
-.igt-startup-inner {
-  position: relative;
-  width: min(86vw, 440px);
-  max-width: 440px;
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-items: center;
-  line-height: 0;
-  isolation: isolate;
-}
+  #igt-startup-screen[hidden] {
+    display: none !important;
+  }
 
-.igt-startup-emblem {
-  position: relative;
-  z-index: 1;
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: 80%;
-  height: 80%;
-  object-fit: cover;
-  clip-path: circle(34% at 50% 50%);
-  transform: scale(1.55);
-  transform-origin: center center;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
+  /* Conteneur carré centré */
+  .igt-startup-inner {
+    position: relative;
+    width: min(86vw, 440px);
+    max-width: 440px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    isolation: isolate;
+  }
 
-.igt-startup-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 2;
-}
+  /* Logo centré — on garde le logo entier (emblème + texte) */
+  .igt-startup-emblem {
+    position: relative;
+    z-index: 1;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
 
-.igt-startup-ring .igt-ring-rotor {
-  transform-box: view-box;
-  transform-origin: 500px 500px;
-  animation: spin 3s linear infinite;
-  will-change: transform;
-}
+  /* Anneau unique par-dessus */
+  .igt-startup-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+  }
 
-.igt-startup-spinner,
-.igt-startup-label {
-  display: none !important;
-}
+  .igt-startup-ring .igt-ring-rotor {
+    transform-box: view-box;
+    transform-origin: 500px 500px;
+    animation: igt-splash-spin 3s linear infinite;
+    will-change: transform;
+  }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
+  .igt-startup-spinner,
+  .igt-startup-label {
+    display: none !important;
+  }
 
-@media (max-width: 480px) {
-  #igt-startup-screen { padding: 16px; }
-  .igt-startup-inner { width: min(88vw, 400px); }
-}
+  @keyframes igt-splash-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 480px) {
+    #igt-startup-screen { padding: 16px; }
+    .igt-startup-inner { width: min(88vw, 400px); }
+  }
 </style>
 
 <style id="igt-post-engagement-style">.postActions{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #e8edf4}.igt-post-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:#52627a;font:700 13px inherit;text-decoration:none;cursor:pointer;flex:1;min-width:100px}.igt-post-action:hover,.igt-post-action.is-liked{background:#e7f0ff;color:#1455a0}.igt-post-action span{font-variant-numeric:tabular-nums;font-weight:800}.igt-post-action:disabled{opacity:.55;cursor:wait}.comments{padding:12px 14px;background:#fff;border-top:1px solid #e8edf4}.comments[hidden]{display:none}.commentList{display:grid;gap:10px;max-height:360px;overflow-y:auto}.comment{display:flex;gap:9px;align-items:flex-start;border:0;padding:0}.comment-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#e8eef7;color:#193b6c;font-weight:800}.comment-content{min-width:0}.comment-bubble{background:#f0f2f5;border-radius:16px;padding:9px 12px;max-width:100%}.comment-bubble b{font-size:13px;color:#172b4d}.comment-bubble p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#26364d;font-size:14px}.comment-meta{display:flex;gap:14px;align-items:center;padding:3px 10px;color:#748096;font-size:11px}.comment-like{border:0;background:none;color:#56657b;font-weight:700;font-size:11px;cursor:pointer;padding:2px}.comment-like.is-liked,.comment-like[aria-pressed=true]{color:#1769c2}.commentForm{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px;align-items:end}.commentForm input{grid-column:1/-1;width:100%;border:1px solid #d8e0eb;border-radius:18px;padding:10px 14px;font:inherit}.commentForm textarea{grid-column:1/-1;width:100%;min-height:44px;max-height:120px;resize:vertical;border:1px solid #d8e0eb;border-radius:18px;padding:11px 14px;font:inherit}.commentForm button{grid-column:2;justify-self:end;border-radius:18px;padding:9px 18px}.formmsg{grid-column:1/-1;font-size:12px;color:#64748b}.comments-empty{padding:10px 2px;color:#77849a;font-size:13px}.postBody{padding-bottom:14px}.postBody p{line-height:1.65}.postMedia{margin-top:0}@media(max-width:520px){.postActions{gap:2px;padding:8px 5px}.igt-post-action{font-size:12px;padding:9px 5px;min-width:0}.commentForm{grid-template-columns:1fr}.commentForm button{grid-column:1}.commentForm input,.commentForm textarea{grid-column:1}}.postSocialSummary{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;color:#68778c;font-size:13px;border-top:1px solid #edf0f4}.reactionSummary{display:flex;align-items:center;gap:4px;font-size:17px}.reactionSummary b{font-size:13px;font-weight:500;margin-left:4px}.summaryComments{border:0;background:transparent;color:#68778c;font:inherit;cursor:pointer}.postActions{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:nowrap;padding:8px 10px;border-top:1px solid #edf0f4}.igt-post-action{background:#f0f2f5;border-radius:24px;min-width:0;flex:1;padding:11px 8px;color:#44546a;font-size:13px}.reactionWrap{position:relative;display:flex;flex:1;min-width:0}.reactionWrap>.igt-post-action{width:100%}.reactionPicker{position:absolute;z-index:20;bottom:calc(100% + 8px);left:0;display:flex;gap:5px;padding:8px 10px;background:#fff;border-radius:30px;box-shadow:0 5px 24px #15223835;border:1px solid #e6eaf0;white-space:nowrap}.reactionPicker[hidden]{display:none}.reactionPicker button{border:0;background:transparent;border-radius:50%;font-size:24px;padding:3px;cursor:pointer;transition:transform .15s}.reactionPicker button:hover{transform:scale(1.3)}.reactionMain.is-liked{color:#1769c2;background:#e7f0ff}@media(max-width:520px){.postActions{gap:5px;padding:8px 6px}.igt-post-action{font-size:12px;padding:10px 4px}.reactionPicker{left:0;gap:2px;padding:7px 8px}.reactionPicker button{font-size:22px;padding:2px}}</style>
@@ -2074,28 +2079,42 @@ body #couverture-territoriale{
 
 
 
-</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT">
+</head><body class="igt-booting">
+<div id="igt-startup-screen" role="status"
+     aria-label="Chargement du portail IGT">
   <div class="igt-startup-inner">
+
     <img
       class="igt-startup-emblem"
       src="./images/logo-new.png?v=20261231-18"
-      alt="Logo de l’Inspection Générale du Travail"
+      alt="Logo de l'Inspection Générale du Travail"
       fetchpriority="high"
       decoding="async"
     >
-    <svg class="igt-startup-ring" viewBox="0 0 1000 1000" aria-hidden="true">
+
+    <!-- UN SEUL ANNEAU : moitié gris-bleu + moitié orange -->
+    <svg class="igt-startup-ring"
+         viewBox="0 0 1000 1000"
+         aria-hidden="true">
       <g class="igt-ring-rotor">
-        <circle cx="500" cy="500" r="430" fill="none"
-                stroke="#4a5a7a" stroke-width="24" />
-        <circle cx="500" cy="500" r="430" fill="none"
-                stroke="#ff4500" stroke-width="24"
-                stroke-dasharray="1350.88 1350.88"
-                stroke-linecap="butt" />
+        <circle cx="500" cy="500" r="430"
+          fill="none"
+          stroke="#4a5a7a"
+          stroke-width="24" />
+
+        <circle cx="500" cy="500" r="430"
+          fill="none"
+          stroke="#ff4500"
+          stroke-width="24"
+          stroke-dasharray="1350.88 1350.88"
+          stroke-linecap="butt" />
       </g>
     </svg>
+
   </div>
 </div>
-<script id="igt-startup-script-v18">
+
+<script>
 (function () {
   var root = document.documentElement;
   var body = document.body;
@@ -2105,6 +2124,7 @@ body #couverture-territoriale{
   body.classList.add('igt-booting');
 
   var finished = false;
+
   function finishSplash() {
     if (finished) return;
     finished = true;
@@ -2121,9 +2141,7 @@ body #couverture-territoriale{
     });
 
     if (screen && screen.parentNode) {
-      screen.setAttribute('hidden', '');
-      screen.style.display = 'none';
-      screen.parentNode.removeChild(screen);
+      screen.remove();
     }
   }
 
@@ -4792,7 +4810,7 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 @media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
 </style>
 <script id="igt-image-cache-registration">
-(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=20',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
+(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=21',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
 </script>
 <style id="igt-presentation-video-style">
 /* Vidéo pleine largeur, collée à la signature institutionnelle, sans recadrage */
