@@ -465,9 +465,9 @@ body.igt-booting>*:not(#igt-startup-screen){visibility:hidden!important}
 .igt-startup-ring:before{content:"";position:absolute;left:36%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:2;pointer-events:none;background:conic-gradient(from 0deg,#34445e 0deg 220deg,#b58b16 250deg,#ffe36a 285deg,#f3c623 320deg,#34445e 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:igt-start-orbit 2.1s linear infinite;will-change:transform}
 .igt-startup-emblem{display:block;width:100%;height:100%;object-fit:contain;padding:0;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.16))}
 .igt-startup-spinner,.igt-startup-label,#igt-startup-screen .igt-startup-label,#igt-startup-screen .igt-startup-spinner{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;margin:0!important;padding:0!important}
-@keyframes igt-start-orbit{to{transform:rotate(360deg)}}
+@keyframes igt-start-orbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(max-width:480px){.igt-startup-inner{width:min(72vw,240px)}.igt-startup-ring:before{width:34%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}}
-@media(prefers-reduced-motion:reduce){.igt-startup-ring:before{animation:none;transform:rotate(315deg)}}
+@media(prefers-reduced-motion:reduce){.igt-startup-ring:before{animation:none;transform:translate(-50%,-50%) rotate(315deg)}}
 </style>
 <script id="igt-startup-clean-render-script">
 document.documentElement.classList.add('igt-booting');
