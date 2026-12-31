@@ -1980,17 +1980,17 @@ body #couverture-territoriale{
 
 
 
-<style id="igt-startup-final-v22">
+<style id="igt-startup-final-v23">
 /* ============================================================
-   SPLASH IGT V22 - DÉFINITIF
-   - Fond identique au bleu exact de logo-new.png (#071537)
-   - Rectangle de l'image invisible (fondu parfait)
-   - UN SEUL anneau animé orange / gris-bleu
-   - Logo entier non coupé, sans cercle blanc
+   SPLASH IGT V23 - DÉFINITIF
+   - Fond identique au bleu exact de logo-new.png (#081744)
+   - UN SEUL anneau orange/gris-bleu animé
+   - Logo entier, sans cercle blanc, sans coupure
+   - Page d'accueil masquée 3s puis révélée
    ============================================================ */
 
 :root {
-  --igt-bg: #071537;
+  --igt-bg: #081744;
   --igt-orange: #ff5a1f;
   --igt-slate: #4d5d73;
 }
@@ -2039,7 +2039,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
   animation: igt-zoom-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Logo entier + fondu du fond de l'image dans le fond de la page */
+/* Logo entier, sans rognage */
 .igt-startup-emblem {
   position: relative;
   z-index: 1;
@@ -2105,14 +2105,14 @@ body.igt-booting > *:not(#igt-startup-screen) {
   .igt-startup-inner { width: min(76vw, 300px); }
 }
 </style>
-</head><body class="igt-booting">
+
 <div id="igt-startup-screen" role="status"
      aria-label="Chargement du portail IGT">
   <div class="igt-startup-inner">
 
     <img
       class="igt-startup-emblem"
-      src="./images/logo-new.png?v=20261231-22"
+      src="./images/logo-new.png?v=20261231-23"
       alt="Logo de l'Inspection Générale du Travail"
       fetchpriority="high"
       decoding="async"
@@ -2140,7 +2140,7 @@ body.igt-booting > *:not(#igt-startup-screen) {
   </div>
 </div>
 
-<script id="igt-startup-script-v22">
+<script id="igt-startup-script-v23">
 (function () {
   var DURATION = 3000;
   var FADE_OUT = 250;
@@ -4844,7 +4844,7 @@ function toastUser(msg){let el=document.getElementById('igt-user-toast');if(!el)
 @media(prefers-reduced-motion:reduce){.igt-post-action{transition:none!important}}
 </style>
 <script id="igt-image-cache-registration">
-(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=23',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
+(()=>{if(!('serviceWorker' in navigator))return;window.addEventListener('load',()=>navigator.serviceWorker.register('./igt-image-cache-sw.js?v=24',{scope:'./',updateViaCache:'none'}).catch(e=>console.warn('Cache images non disponible',e)));})();
 </script>
 <style id="igt-presentation-video-style">
 /* Vidéo pleine largeur, collée à la signature institutionnelle, sans recadrage */
