@@ -460,7 +460,7 @@ body.igt-booting>*:not(#igt-startup-screen){visibility:hidden!important}
 #igt-startup-screen[hidden]{display:none!important}
 .igt-startup-inner{position:relative;display:block;width:min(88vw,460px);max-width:460px;height:auto;line-height:0}
 .igt-startup-emblem{position:relative;z-index:1;display:block;width:100%;height:auto;object-fit:contain;padding:0;margin:0;border:0;border-radius:0;background:transparent;clip-path:none}
-.igt-startup-ring{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1/1;display:block;overflow:visible;pointer-events:none;transform:translateY(-50%);z-index:2}
+.igt-startup-ring{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1/1;display:block;overflow:visible;pointer-events:none;transform:translateY(-50%);z-index:0}
 .igt-startup-ring .igt-ring-rotor{transform-box:view-box;transform-origin:280px 500px;animation:igt-splash-spin 3s linear infinite;will-change:transform}
 .igt-startup-spinner,.igt-startup-label,#igt-startup-screen .igt-startup-label,#igt-startup-screen .igt-startup-spinner{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;margin:0!important;padding:0!important}
 @keyframes igt-splash-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
