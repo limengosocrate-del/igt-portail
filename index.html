@@ -452,105 +452,136 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
-<style id="igt-startup-final-v18">
-  /* ============================================================
-     SPLASH IGT V18 - UN SEUL ANNEAU - 3000ms - PAGE MASQUÉE
-     ============================================================ */
+<style id="igt-startup-final-v19">
+/* ============================================================
+   SPLASH IGT V19 - STYLE IGF.GOUV.CD + ZOOM PROFESSIONNEL
+   ============================================================ */
 
-  html.igt-booting,
-  body.igt-booting {
-    background: #08143a !important;
-    overflow: hidden !important;
-  }
+:root {
+  --igt-bg: #162640;
+  --igt-orange: #ff5a1f;
+  --igt-slate: #4d5d73;
+}
 
-  /* Masque tous les autres enfants de body pendant les 3 secondes */
-  body.igt-booting > *:not(#igt-startup-screen) {
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
+html.igt-booting,
+body.igt-booting {
+  background: var(--igt-bg) !important;
+  overflow: hidden !important;
+}
 
-  #igt-startup-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 2147483000;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    background: #08143a;
-    overflow: hidden;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
+/* Masque tous les autres enfants de body pendant le chargement */
+body.igt-booting > *:not(#igt-startup-screen) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 
-  #igt-startup-screen[hidden] {
-    display: none !important;
-  }
+#igt-startup-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--igt-bg);
+  overflow: hidden;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
 
-  /* Conteneur carré centré */
-  .igt-startup-inner {
-    position: relative;
-    width: min(86vw, 440px);
-    max-width: 440px;
-    aspect-ratio: 1 / 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 0;
-    isolation: isolate;
-  }
+#igt-startup-screen[hidden] {
+  display: none !important;
+}
 
-  /* Logo centré — on garde le logo entier (emblème + texte) */
-  .igt-startup-emblem {
-    position: relative;
-    z-index: 1;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: 78%;
-    height: 78%;
-    object-fit: contain;
-    margin: auto;
-    padding: 0;
-    border: 0;
-    background: transparent;
-  }
+/* Conteneur carré centré avec zoom d'apparition pro */
+.igt-startup-inner {
+  position: relative;
+  width: min(58vw, 260px);
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  isolation: isolate;
+  transform: scale(0.88);
+  opacity: 0;
+  animation: igt-zoom-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 
-  /* Anneau unique par-dessus */
-  .igt-startup-ring {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    overflow: visible;
-    pointer-events: none;
-    z-index: 2;
-  }
+/* Le logo au centre, bien proportionné */
+.igt-startup-emblem {
+  position: relative;
+  z-index: 1;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translateZ(0);
+}
 
-  .igt-startup-ring .igt-ring-rotor {
-    transform-box: view-box;
-    transform-origin: 500px 500px;
-    animation: igt-splash-spin 3s linear infinite;
-    will-change: transform;
-  }
+/* Anneau unique */
+.igt-startup-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
 
-  .igt-startup-spinner,
-  .igt-startup-label {
-    display: none !important;
-  }
+/* Rotation fluide de l'anneau autour du centre exact */
+.igt-startup-ring .igt-ring-rotor {
+  transform-box: view-box;
+  transform-origin: 500px 500px;
+  animation: igt-splash-spin 2.6s linear infinite;
+  will-change: transform;
+}
 
-  @keyframes igt-splash-spin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
+/* Masquer les éventuels anciens éléments */
+.igt-startup-spinner,
+.igt-startup-label {
+  display: none !important;
+}
 
-  @media (max-width: 480px) {
-    #igt-startup-screen { padding: 16px; }
-    .igt-startup-inner { width: min(88vw, 400px); }
+/* Zoom professionnel d'apparition */
+@keyframes igt-zoom-in {
+  0% {
+    transform: scale(0.88);
+    opacity: 0;
   }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Rotation continue */
+@keyframes igt-splash-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Sortie douce du splash (géré en JS) */
+#igt-startup-screen.igt-fade-out {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+@media (max-width: 480px) {
+  #igt-startup-screen { padding: 16px; }
+  .igt-startup-inner { width: min(64vw, 240px); }
+}
 </style>
 
 <style id="igt-post-engagement-style">.postActions{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #e8edf4}.igt-post-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:#52627a;font:700 13px inherit;text-decoration:none;cursor:pointer;flex:1;min-width:100px}.igt-post-action:hover,.igt-post-action.is-liked{background:#e7f0ff;color:#1455a0}.igt-post-action span{font-variant-numeric:tabular-nums;font-weight:800}.igt-post-action:disabled{opacity:.55;cursor:wait}.comments{padding:12px 14px;background:#fff;border-top:1px solid #e8edf4}.comments[hidden]{display:none}.commentList{display:grid;gap:10px;max-height:360px;overflow-y:auto}.comment{display:flex;gap:9px;align-items:flex-start;border:0;padding:0}.comment-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#e8eef7;color:#193b6c;font-weight:800}.comment-content{min-width:0}.comment-bubble{background:#f0f2f5;border-radius:16px;padding:9px 12px;max-width:100%}.comment-bubble b{font-size:13px;color:#172b4d}.comment-bubble p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#26364d;font-size:14px}.comment-meta{display:flex;gap:14px;align-items:center;padding:3px 10px;color:#748096;font-size:11px}.comment-like{border:0;background:none;color:#56657b;font-weight:700;font-size:11px;cursor:pointer;padding:2px}.comment-like.is-liked,.comment-like[aria-pressed=true]{color:#1769c2}.commentForm{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px;align-items:end}.commentForm input{grid-column:1/-1;width:100%;border:1px solid #d8e0eb;border-radius:18px;padding:10px 14px;font:inherit}.commentForm textarea{grid-column:1/-1;width:100%;min-height:44px;max-height:120px;resize:vertical;border:1px solid #d8e0eb;border-radius:18px;padding:11px 14px;font:inherit}.commentForm button{grid-column:2;justify-self:end;border-radius:18px;padding:9px 18px}.formmsg{grid-column:1/-1;font-size:12px;color:#64748b}.comments-empty{padding:10px 2px;color:#77849a;font-size:13px}.postBody{padding-bottom:14px}.postBody p{line-height:1.65}.postMedia{margin-top:0}@media(max-width:520px){.postActions{gap:2px;padding:8px 5px}.igt-post-action{font-size:12px;padding:9px 5px;min-width:0}.commentForm{grid-template-columns:1fr}.commentForm button{grid-column:1}.commentForm input,.commentForm textarea{grid-column:1}}.postSocialSummary{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;color:#68778c;font-size:13px;border-top:1px solid #edf0f4}.reactionSummary{display:flex;align-items:center;gap:4px;font-size:17px}.reactionSummary b{font-size:13px;font-weight:500;margin-left:4px}.summaryComments{border:0;background:transparent;color:#68778c;font:inherit;cursor:pointer}.postActions{display:flex;align-items:center;justify-content:space-around;gap:8px;flex-wrap:nowrap;padding:8px 10px;border-top:1px solid #edf0f4}.igt-post-action{background:#f0f2f5;border-radius:24px;min-width:0;flex:1;padding:11px 8px;color:#44546a;font-size:13px}.reactionWrap{position:relative;display:flex;flex:1;min-width:0}.reactionWrap>.igt-post-action{width:100%}.reactionPicker{position:absolute;z-index:20;bottom:calc(100% + 8px);left:0;display:flex;gap:5px;padding:8px 10px;background:#fff;border-radius:30px;box-shadow:0 5px 24px #15223835;border:1px solid #e6eaf0;white-space:nowrap}.reactionPicker[hidden]{display:none}.reactionPicker button{border:0;background:transparent;border-radius:50%;font-size:24px;padding:3px;cursor:pointer;transition:transform .15s}.reactionPicker button:hover{transform:scale(1.3)}.reactionMain.is-liked{color:#1769c2;background:#e7f0ff}@media(max-width:520px){.postActions{gap:5px;padding:8px 6px}.igt-post-action{font-size:12px;padding:10px 4px}.reactionPicker{left:0;gap:2px;padding:7px 8px}.reactionPicker button{font-size:22px;padding:2px}}</style>
@@ -2086,7 +2117,7 @@ body #couverture-territoriale{
 
     <img
       class="igt-startup-emblem"
-      src="./images/logo-new.png?v=20261231-18"
+      src="./images/logo-new.png?v=20261231-19"
       alt="Logo de l'Inspection Générale du Travail"
       fetchpriority="high"
       decoding="async"
@@ -2097,25 +2128,31 @@ body #couverture-territoriale{
          viewBox="0 0 1000 1000"
          aria-hidden="true">
       <g class="igt-ring-rotor">
-        <circle cx="500" cy="500" r="430"
-          fill="none"
-          stroke="#4a5a7a"
-          stroke-width="24" />
 
+        <!-- Moitié gris-bleu (base complète) -->
         <circle cx="500" cy="500" r="430"
           fill="none"
-          stroke="#ff4500"
-          stroke-width="24"
+          stroke="#4d5d73"
+          stroke-width="26" />
+
+        <!-- Moitié orange (50% du périmètre) -->
+        <circle cx="500" cy="500" r="430"
+          fill="none"
+          stroke="#ff5a1f"
+          stroke-width="26"
           stroke-dasharray="1350.88 1350.88"
           stroke-linecap="butt" />
+
       </g>
     </svg>
 
   </div>
 </div>
 
-<script>
+<script id="igt-startup-script-v19">
 (function () {
+  var DURATION = 3000; // 3 secondes exactes
+  var FADE_OUT = 250;  // Sortie douce
   var root = document.documentElement;
   var body = document.body;
   var screen = document.getElementById('igt-startup-screen');
@@ -2129,23 +2166,30 @@ body #couverture-territoriale{
     if (finished) return;
     finished = true;
 
-    root.classList.remove('igt-booting');
-    body.classList.remove('igt-booting');
-
-    Array.prototype.forEach.call(body.children, function (el) {
-      if (el.id !== 'igt-startup-screen') {
-        el.style.visibility = 'visible';
-        el.style.opacity = '1';
-        el.style.pointerEvents = 'auto';
-      }
-    });
-
-    if (screen && screen.parentNode) {
-      screen.remove();
+    // Fondu de sortie doux
+    if (screen) {
+      screen.classList.add('igt-fade-out');
     }
+
+    setTimeout(function () {
+      root.classList.remove('igt-booting');
+      body.classList.remove('igt-booting');
+
+      Array.prototype.forEach.call(body.children, function (el) {
+        if (el.id !== 'igt-startup-screen') {
+          el.style.visibility = 'visible';
+          el.style.opacity = '1';
+          el.style.pointerEvents = 'auto';
+        }
+      });
+
+      if (screen && screen.parentNode) {
+        screen.remove();
+      }
+    }, FADE_OUT);
   }
 
-  setTimeout(finishSplash, 3000);
+  setTimeout(finishSplash, DURATION);
 })();
 </script><div class="igt-header-inner"><div class="igt-header-actions"><details class="igt-header-menu" id="igt-header-menu"><summary aria-label="Ouvrir le menu de navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary><div class="igt-header-menu-panel"><div class="igt-header-menu-panel-top"><span class="igt-header-menu-panel-heading">Menu de navigation</span><button type="button" class="igt-header-menu-close" aria-label="Fermer le menu">✕ <span>Fermer</span></button></div><p class="igt-header-menu-title">Navigation du portail</p><a href="#organigramme-fonctionnement" data-igt-history="true">📜 Historique</a><a href="#organigramme-fonctionnement">🏛️ Organisation (fonctionnement)</a><a href="#services">🧾 Services offerts</a><a href="#actualites">📰 Actualités</a><div class="igt-header-menu-divider"></div><p class="igt-header-menu-title">Découvrir l’Inspection Générale du Travail</p><button type="button" data-igt-menu-action="organigramme-fonctionnement" data-igt-menu-title="Organisation interne">🏢 Organisation interne</button><button type="button" data-igt-menu-action="missions" data-igt-menu-title="Nos missions">⚖️ Nos missions</button><button type="button" data-igt-menu-action="organisation-territoriale" data-igt-menu-title="Rôles et attributions">🧭 Rôles et attributions</button><button type="button" data-igt-menu-action="institution" data-igt-menu-title="Présentation de l’Inspection et textes mères">📚 Présentation de l’Inspection et textes mères</button></div></details><button type="button" class="igt-header-denunciation" data-igt-request="denonciation"><span class="igt-denunciation-emoji" aria-hidden="true">📢</span><span>Dénonciation</span></button></div></div></header><div class="igt-decree-ticker" role="marquee" aria-label="Décret portant création et organisation de l’Inspection Générale du Travail"><div class="igt-decree-ticker-track"><span>Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span><span aria-hidden="true">Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span></div></div><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide active"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-1-digitalisation.jpg" data-fallback="./assets/images/hero-1-digitalisation.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de la digitalisation de l’Inspection Générale du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>La réforme et la digitalisation de l’Inspection Générale du Travail</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-2-ministre.jpg" data-fallback="./assets/images/hero-2-ministre.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie du ministre de l’Emploi et du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-3-inspecteur.jpg" data-fallback="./assets/images/hero-3-inspecteur.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’Inspecteur Général du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-4-inspection-travail.jpg?v=20261223-2" data-fallback="./assets/images/hero-4-inspection-travail.jpg?v=20261223-2" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’inspection du travail en RDC" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button></div></section>
 <script id="igt-hero-carousel-runtime-v2">
