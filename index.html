@@ -452,91 +452,94 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
-<style id="igt-startup-clean-render-v8">
-/* Splash IGT : anneau unique superposé exactement sur le cercle bleu-gris de logo-new.png */
-html.igt-booting,body.igt-booting{background:#08143a!important}
-body.igt-booting>*:not(#igt-startup-screen){visibility:hidden!important}
-
-#igt-startup-screen{
-  position:fixed;
-  inset:0;
-  z-index:2147483000;
-  display:grid;
-  place-items:center;
-  padding:24px;
-  background:#08143a;
-  color:#fff;
-  overflow:hidden;
+<style id="igt-startup-clean-render-v9">
+/* Splash IGT : logo visible + anneau orange animé superposé sur le cercle existant */
+html.igt-booting, body.igt-booting {
+  background: #08143a !important;
 }
-#igt-startup-screen[hidden]{display:none!important}
-
-.igt-startup-inner{
-  position:relative;
-  display:block;
-  width:min(88vw,460px);
-  max-width:460px;
-  aspect-ratio:1 / 1; /* Force un carré pour aligner le SVG sur l'image carrée */
-  line-height:0;
+body.igt-booting > *:not(#igt-startup-screen) {
+  visibility: hidden !important;
 }
 
-/* L'image carrée remplit exactement le conteneur */
-.igt-startup-emblem{
-  position:relative;
-  z-index:1;
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:0;
-  margin:0;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  clip-path:none;
+#igt-startup-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #08143a;
+  overflow: hidden;
+}
+#igt-startup-screen[hidden] {
+  display: none !important;
 }
 
-/* Le SVG recouvre exactement l'image (même viewBox 0 0 1000 1000) */
-.igt-startup-ring{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  display:block;
-  overflow:visible;
-  pointer-events:none;
-  z-index:2;
+.igt-startup-inner {
+  position: relative;
+  display: block;
+  width: min(88vw, 460px);
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+  line-height: 0;
 }
 
-/* Rotation autour du centre exact du cercle bleu-gris de l'image : cx=500, cy=485 */
-.igt-startup-ring .igt-ring-rotor{
-  transform-box:view-box;
-  transform-origin:500px 485px;
-  animation:igt-splash-spin 2.8s linear infinite;
-  will-change:transform;
+/* L'image du logo reste bien visible au-dessus du fond */
+.igt-startup-emblem {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* L'anneau SVG est au-dessus de l'image uniquement pour la partie orange animée */
+.igt-startup-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Rotation continue centrée sur le cercle du logo (500, 485) */
+.igt-startup-ring .igt-ring-rotor {
+  transform-box: view-box;
+  transform-origin: 500px 485px;
+  animation: igt-splash-spin 2.8s linear infinite;
+  will-change: transform;
 }
 
 /* Masquer les anciens éléments parasites */
 .igt-startup-spinner,
 .igt-startup-label,
 #igt-startup-screen .igt-startup-label,
-#igt-startup-screen .igt-startup-spinner{
-  display:none!important;
-  visibility:hidden!important;
-  opacity:0!important;
-  width:0!important;
-  height:0!important;
-  margin:0!important;
-  padding:0!important;
+#igt-startup-screen .igt-startup-spinner {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-@keyframes igt-splash-spin{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(360deg)}
+@keyframes igt-splash-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-@media(max-width:480px){
-  #igt-startup-screen{padding:16px}
-  .igt-startup-inner{width:min(88vw,460px)}
+@media (max-width: 480px) {
+  #igt-startup-screen { padding: 16px; }
+  .igt-startup-inner { width: min(88vw, 460px); }
 }
 </style>
 <script id="igt-startup-clean-render-script">
@@ -2079,44 +2082,23 @@ body #couverture-territoriale{
 </head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT">
   <div class="igt-startup-inner">
 
+    <!-- 1. Le logo complet avec son fond bleu et son cercle bleu-gris -->
     <img
       class="igt-startup-emblem"
-      src="./images/logo-new.png?v=20261231-10"
+      src="./images/logo-new.png?v=20261231-11"
       alt="Logo de l’Inspection Générale du Travail"
       fetchpriority="high"
       decoding="async"
     >
 
+    <!-- 2. Uniquement la moitié orange qui tourne par-dessus le cercle existant -->
     <svg class="igt-startup-ring"
          viewBox="0 0 1000 1000"
          aria-hidden="true"
          focusable="false">
 
-      <!-- 1) Masque le cercle bleu-gris existant de l'image avec la couleur de fond -->
-      <circle
-        cx="500"
-        cy="485"
-        r="364"
-        fill="none"
-        stroke="#08143a"
-        stroke-width="34"
-      />
-
-      <!-- 2) Dessine l'anneau définitif : base bleu-gris + moitié orange qui tourne -->
       <g class="igt-ring-rotor">
-        <!-- Base bleu-gris (50% du cercle) -->
-        <circle
-          cx="500"
-          cy="485"
-          r="364"
-          fill="none"
-          stroke="#4a5a7a"
-          stroke-width="28"
-          stroke-linecap="butt"
-          stroke-dasharray="1143.54 1143.54"
-          stroke-dashoffset="0"
-        />
-        <!-- Moitié orange (50% opposé) -->
+        <!-- Moitié orange (50% du périmètre) calée sur le cercle bleu-gris de l'image -->
         <circle
           cx="500"
           cy="485"
@@ -2126,184 +2108,13 @@ body #couverture-territoriale{
           stroke-width="28"
           stroke-linecap="butt"
           stroke-dasharray="1143.54 1143.54"
-          stroke-dashoffset="-1143.54"
+          stroke-dashoffset="0"
         />
       </g>
 
     </svg>
   </div>
-</div>>
-<div class="flag"></div>
-
-
-<style id="igt-clean-top-navigation">.igt-site-header{position:relative;z-index:30;background:#f8f8f8;border-top:1px solid #e8dfc6;border-bottom:1px solid #eee;margin:0}.igt-header-inner{width:min(1440px,calc(100% - 48px));min-height:68px;margin:auto;display:flex;align-items:center;justify-content:center;gap:28px}.igt-main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,48px);width:100%;flex:1;flex-wrap:wrap;position:relative;top:0}.igt-main-nav a{color:#C49A25;text-decoration:none;font-size:clamp(15px,1.55vw,22px);font-weight:600;white-space:nowrap;transition:color .2s ease}.igt-main-nav a:hover{color:#987313}@media(max-width:700px){.igt-header-inner{width:calc(100% - 24px);min-height:0;padding:12px 0;justify-content:center}.igt-main-nav{width:100%;gap:10px 18px;justify-content:center;top:0}.igt-main-nav a{font-size:15px}}@media(prefers-reduced-motion:reduce){.igt-main-nav a{transition:none}}.igt-site-header{height:230px;min-height:230px;position:relative;overflow:hidden;background:#123f9b}.igt-site-header:before{background-position:center center!important;background-size:cover!important;opacity:1!important}.igt-site-header:after{background:linear-gradient(90deg,rgba(4,24,58,.08),rgba(4,24,58,.02) 55%,rgba(4,24,58,.08))!important}.igt-country-title{position:absolute;top:28px;left:0;right:0;z-index:2;text-align:center;color:#d4a72c;font-size:clamp(20px,3.2vw,38px);font-weight:800;letter-spacing:.04em;line-height:1.2;text-shadow:0 2px 5px #001b50}.igt-header-inner{position:absolute;left:0;right:0;bottom:16px;width:100%;min-height:0;padding:0 20px;z-index:3}.igt-main-nav{justify-content:center;gap:clamp(18px,3vw,48px)}.igt-main-nav a{color:#fff!important;font-size:clamp(15px,1.7vw,22px);font-weight:700;text-shadow:0 2px 4px #001b50}@media(max-width:700px){.igt-site-header{height:190px;min-height:190px}.igt-country-title{top:22px;font-size:clamp(17px,4.5vw,25px)}.igt-header-inner{bottom:14px;padding:0 10px}.igt-main-nav{gap:10px 18px}.igt-main-nav a{font-size:14px}}
-/* Mise à jour bannière : logo transparent fourni dans assets/images/igt-header.png + drapeau RDC en filigrane */
-header:before{background-image:none!important;opacity:0!important}
-header{background:#073b9a!important}
-.igt-site-header{height:230px;min-height:230px;position:relative;overflow:hidden;background:#073b9a!important}
-.igt-site-header:before{content:"";position:absolute;inset:0;z-index:0;opacity:.4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Crect width='1200' height='600' fill='%2300a3e0'/%3E%3Cpath d='M-80 520L1020 -30h210L130 630z' fill='%23f7d618'/%3E%3Cpath d='M-35 565L1065 15h210L175 675z' fill='%23ce1021'/%3E%3Cpath d='M-80 520L1020 -30h210L130 630z' fill='none' stroke='%23f7d618' stroke-width='20'/%3E%3Cpath d='M180 75l20 60 64 0-52 38 20 61-52-38-52 38 20-61-52-38h64z' fill='%23f7d618'/%3E%3C/svg%3E");background-position:center;background-size:cover;background-repeat:no-repeat;pointer-events:none}
-.igt-site-header:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(255,255,255,.48),rgba(255,255,255,.48)),linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.28) 55%,rgba(255,255,255,.12));pointer-events:none}
-.igt-country-title{position:absolute;top:10px;left:0;right:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:#fff;font-size:clamp(14px,2vw,22px);font-weight:800;letter-spacing:.035em;line-height:1.15;text-shadow:0 2px 5px #001b50}
-.igt-official-logo{display:block;width:auto;height:clamp(72px,10vw,112px);max-width:min(54vw,440px);object-fit:contain;object-position:center}
-.igt-header-inner{position:absolute;left:0;right:0;bottom:16px;width:100%;min-height:0;padding:0 20px;z-index:3}
-.igt-main-nav{justify-content:center;gap:clamp(18px,3vw,48px)}
-.igt-main-nav a{color:#fff!important;font-size:clamp(15px,1.7vw,22px);font-weight:700;text-shadow:0 2px 4px #001b50}
-@media(max-width:700px){.igt-site-header{height:190px;min-height:190px}.igt-country-title{top:8px;font-size:clamp(12px,3.5vw,17px)}.igt-official-logo{height:76px;max-width:58vw}.igt-header-inner{bottom:12px;padding:0 10px}.igt-main-nav{gap:10px 18px}.igt-main-nav a{font-size:14px}}
-
-/* Bannière institutionnelle IGT — disposition inspirée du modèle fourni */
-.igt-site-header{height:auto!important;min-height:0!important;padding:0 0 12px!important;background:#172747!important;display:flex;flex-direction:column;align-items:stretch;isolation:isolate}
-.igt-site-header:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 700'%3E%3Crect width='1600' height='700' fill='%2300a3e0'/%3E%3Cpath d='M-100 650L1250 -30h360L260 700z' fill='%23f7d618'/%3E%3Cpath d='M-70 700L1280 20h360L310 700z' fill='%23ce1021'/%3E%3Cpath d='M-100 650L1250 -30' stroke='%23f7d618' stroke-width='24'/%3E%3Cpath d='M180 70l28 82h86l-70 51 27 82-71-51-70 51 27-82-70-51h86z' fill='%23f7d618'/%3E%3C/svg%3E");background-position:center;background-size:cover;background-repeat:no-repeat;pointer-events:none}
-.igt-site-header:after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.58);pointer-events:none}
-.igt-country-title{position:relative!important;inset:auto!important;z-index:2!important;margin:15px 16px 8px!important;text-align:center;color:#172747!important;font-size:clamp(14px,1.7vw,21px)!important;font-weight:800!important;letter-spacing:.12em!important;line-height:1.3!important;text-shadow:none!important}
-.igt-identity{position:relative;z-index:2;width:min(1320px,calc(100% - 48px));margin:4px auto 12px;display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,76px);min-height:190px}
-.igt-official-logo{display:block;flex:0 0 auto;width:clamp(150px,21vw,270px)!important;height:clamp(150px,21vw,270px)!important;max-width:30vw!important;object-fit:contain;object-position:center;border-radius:50%;background:#fff;box-shadow:0 5px 20px rgba(10,25,55,.16)}
-.igt-identity-copy{flex:1;min-width:0;text-align:left;color:#172747}
-.igt-identity-copy h1{margin:0 0 16px;font-size:clamp(27px,4.3vw,58px);line-height:1.08;letter-spacing:.015em;font-weight:850;color:#172747;text-transform:uppercase}
-.igt-identity-copy p{margin:0;max-width:850px;font-family:Georgia,serif;font-size:clamp(19px,2.6vw,34px);font-weight:600;line-height:1.35;color:#243a60}
-.igt-header-inner{position:relative!important;inset:auto!important;z-index:3!important;width:100%!important;min-height:0!important;padding:8px 16px 0!important;margin:0!important}
-.igt-main-nav{justify-content:center!important;gap:clamp(22px,4vw,56px)!important}
-.igt-main-nav a{color:#172747!important;font-size:clamp(15px,1.5vw,20px)!important;font-weight:800!important;text-shadow:none!important}
-.igt-main-nav a:hover{color:#a77b12!important}
-@media(max-width:700px){
-.igt-site-header{padding-bottom:10px!important}
-.igt-country-title{margin:12px 10px 6px!important;font-size:12px!important;letter-spacing:.08em!important}
-.igt-identity{width:calc(100% - 28px);min-height:0;margin:8px auto 12px;gap:14px;align-items:center}
-.igt-official-logo{width:clamp(88px,27vw,132px)!important;height:clamp(88px,27vw,132px)!important;max-width:32vw!important}
-.igt-identity-copy h1{font-size:clamp(19px,5vw,29px);line-height:1.12;margin-bottom:8px}
-.igt-desktop-break{display:none}
-.igt-identity-copy p{font-size:clamp(14px,3.5vw,18px);line-height:1.3}
-.igt-header-inner{padding:6px 8px 0!important}
-.igt-main-nav{gap:9px 18px!important}
-.igt-main-nav a{font-size:13px!important}
-}
-
-/* Ajustement typographique et réduction du logo : priorité à la lisibilité */
-.igt-identity{width:min(1320px,calc(100% - 48px));gap:clamp(30px,5vw,72px);min-height:170px}
-.igt-official-logo{width:clamp(112px,14vw,180px)!important;height:clamp(112px,14vw,180px)!important;max-width:20vw!important;box-shadow:0 3px 12px rgba(10,25,55,.12)}
-.igt-identity-copy h1{font-size:clamp(32px,4.1vw,60px)!important;line-height:1.12!important;font-weight:900!important;letter-spacing:.01em!important;color:#102448!important;text-shadow:0 1px 0 rgba(255,255,255,.9)!important;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
-.igt-identity-copy p{font-size:clamp(21px,2.5vw,34px)!important;line-height:1.4!important;font-weight:700!important;color:#102448!important;text-shadow:0 1px 0 rgba(255,255,255,.95)!important}
-.igt-country-title{font-size:clamp(15px,1.7vw,21px)!important;color:#102448!important;text-shadow:0 1px 0 rgba(255,255,255,.95)!important}
-@media(max-width:700px){
-.igt-identity{width:calc(100% - 28px);gap:14px;min-height:0}
-.igt-official-logo{width:clamp(78px,21vw,112px)!important;height:clamp(78px,21vw,112px)!important;max-width:25vw!important}
-.igt-identity-copy h1{font-size:clamp(20px,5.2vw,30px)!important;line-height:1.16!important}
-.igt-identity-copy p{font-size:clamp(14px,3.7vw,19px)!important;line-height:1.35!important}
-}
-
-/* Bannière institutionnelle épurée : suppression du drapeau en arrière-plan */
-.igt-site-header{background:#172747!important}
-.igt-site-header:before{content:none!important;display:none!important;background-image:none!important;opacity:0!important}
-.igt-site-header:after{content:none!important;display:none!important}
-.igt-identity{width:min(1120px,calc(100% - 40px));min-height:0;margin:8px auto 10px;gap:clamp(18px,3vw,42px)}
-.igt-official-logo{width:clamp(105px,13vw,165px)!important;height:clamp(105px,13vw,165px)!important;max-width:22vw!important;box-shadow:none!important}
-.igt-country-title{font-size:clamp(12px,1.25vw,16px)!important;margin:10px 12px 5px!important;color:#fff!important;letter-spacing:.1em!important}
-.igt-identity-copy h1{font-size:clamp(23px,3vw,39px)!important;line-height:1.12!important;margin:0 0 8px!important;color:#fff!important;font-weight:800!important}
-.igt-identity-copy p{font-size:clamp(15px,1.7vw,22px)!important;line-height:1.3!important;color:#f1f4fa!important;font-weight:500!important}
-.igt-main-nav{gap:clamp(14px,2.5vw,34px)!important;flex-wrap:wrap}
-.igt-main-nav a{font-size:clamp(13px,1.15vw,16px)!important;color:#fff!important;font-weight:700!important;letter-spacing:.01em}
-@media(max-width:700px){
-.igt-identity{width:calc(100% - 28px);gap:12px;margin:8px auto}
-.igt-official-logo{width:clamp(76px,21vw,108px)!important;height:clamp(76px,21vw,108px)!important;max-width:25vw!important}
-.igt-identity-copy h1{font-size:clamp(18px,4.4vw,25px)!important;margin-bottom:6px!important}
-.igt-identity-copy p{font-size:clamp(12px,3.1vw,15px)!important;line-height:1.25!important}
-.igt-country-title{font-size:11px!important;letter-spacing:.07em!important}
-.igt-main-nav{gap:8px 14px!important}
-.igt-main-nav a{font-size:12px!important}
-}
-
-/* Bannière IGT : identité compacte et drapeau RDC en filigrane */
-.igt-site-header{position:relative;isolation:isolate;overflow:hidden;background:#172747!important;padding:8px 0 10px!important}
-.igt-site-header:before{content:"";display:block!important;position:absolute;inset:0;z-index:-2;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 700'%3E%3Crect width='1600' height='700' fill='%2300a3e0'/%3E%3Cpath d='M-120 700L1230 -30h390L270 700z' fill='%23f7d618'/%3E%3Cpath d='M-80 700L1270 0h350L320 700z' fill='%23ce1021'/%3E%3Cpath d='M-120 700L1230 -30' stroke='%23f7d618' stroke-width='24'/%3E%3Cpath d='M180 70l28 82h86l-70 51 27 82-71-51-70 51 27-82-70-51h86z' fill='%23f7d618'/%3E%3C/svg%3E");background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none}
-.igt-site-header:after{content:"";display:block!important;position:absolute;inset:0;z-index:-1;background:rgba(12,28,54,.30);pointer-events:none}
-.igt-identity{position:relative;z-index:1;width:min(1040px,calc(100% - 36px));min-height:0;margin:5px auto 8px;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,30px)}
-.igt-official-logo{display:block;flex:0 0 auto;width:clamp(82px,10vw,125px)!important;height:clamp(82px,10vw,125px)!important;max-width:18vw!important;object-fit:contain;object-position:center;border-radius:50%;background:#fff;box-shadow:0 2px 9px rgba(0,0,0,.16)!important}
-.igt-identity-copy{flex:1;min-width:0;text-align:left;color:#fff}
-.igt-country-title{position:static!important;margin:0 0 3px!important;color:#fff!important;font-size:clamp(10px,1vw,13px)!important;font-weight:700!important;letter-spacing:.10em!important;line-height:1.2!important;text-shadow:0 1px 3px rgba(0,0,0,.6)!important}
-.igt-identity-copy h1{margin:0 0 5px!important;font-size:clamp(20px,2.65vw,33px)!important;line-height:1.12!important;letter-spacing:.01em!important;font-weight:800!important;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-.igt-identity-copy p{margin:0!important;font-size:clamp(13px,1.45vw,18px)!important;line-height:1.25!important;font-weight:700!important;color:#ffd84d!important;text-shadow:0 1px 3px rgba(0,0,0,.75)}
-.igt-header-inner{position:relative!important;inset:auto!important;z-index:2!important;width:100%!important;min-height:0!important;padding:5px 12px 0!important;margin:0!important}
-.igt-main-nav{justify-content:center!important;gap:clamp(12px,2.3vw,30px)!important;flex-wrap:wrap}
-.igt-main-nav a{font-size:clamp(12px,1.05vw,15px)!important;color:#fff!important;font-weight:700!important;text-shadow:0 1px 3px rgba(0,0,0,.65)!important}
-@media(max-width:700px){
-.igt-site-header{padding:7px 0 9px!important}
-.igt-identity{width:calc(100% - 24px);gap:10px;margin:4px auto 7px}
-.igt-official-logo{width:clamp(66px,18vw,90px)!important;height:clamp(66px,18vw,90px)!important;max-width:22vw!important}
-.igt-country-title{font-size:9px!important;letter-spacing:.06em!important;margin-bottom:3px!important}
-.igt-identity-copy h1{font-size:clamp(16px,4.2vw,22px)!important;line-height:1.1!important;margin-bottom:4px!important}
-.igt-identity-copy p{font-size:clamp(11px,2.8vw,14px)!important;line-height:1.2!important}
-.igt-header-inner{padding:5px 6px 0!important}
-.igt-main-nav{gap:7px 12px!important}
-.igt-main-nav a{font-size:11px!important}
-}
-
-/* En-tête institutionnel inspiré du portail de la Fonction publique */
-.igt-site-header{background:#fff!important;color:#152b4b!important;box-shadow:0 3px 16px rgba(15,35,65,.10)!important;padding:8px 0 0!important;border-bottom:1px solid #e7ebf0}
-.igt-site-header:before,.igt-site-header:after{content:none!important;display:none!important}
-.igt-identity{width:min(1320px,calc(100% - 48px));min-height:92px;margin:0 auto 6px;display:flex;align-items:center;justify-content:flex-start;gap:20px}
-.igt-official-logo{width:76px!important;height:76px!important;max-width:76px!important;object-fit:contain;border-radius:50%;background:#fff;box-shadow:none!important;flex:0 0 76px}
-.igt-identity-copy{border-left:3px solid transparent;border-image:linear-gradient(to bottom,#1762cf 0 33%,#f4d027 33% 66%,#d52b35 66%) 1;padding-left:16px;display:flex;flex-direction:column;justify-content:center;gap:3px}
-.igt-country-title{margin:0!important;color:#34445c!important;font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;line-height:1.2!important;text-shadow:none!important}
-.igt-identity-copy h1{font-size:clamp(18px,2.1vw,27px)!important;line-height:1.12!important;margin:0!important;color:#132d55!important;font-weight:850!important;letter-spacing:.01em!important;text-shadow:none!important}
-.igt-header-inner{position:relative!important;inset:auto!important;z-index:3!important;width:min(1320px,100%)!important;min-height:0!important;padding:0 24px 10px!important;margin:0 auto!important}
-.igt-main-nav{justify-content:flex-start!important;gap:clamp(16px,2.6vw,34px)!important;flex-wrap:wrap}
-.igt-main-nav a{font-size:13px!important;color:#17345f!important;font-weight:700!important;text-shadow:none!important}
-.igt-main-nav a:hover{color:#1762cf!important}
-.igt-province-bars-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.igt-province-bar{gap:5px!important}
-.igt-province-bar span{display:flex;justify-content:space-between;gap:8px}
-.igt-province-bar span b{color:#1d56a5}
-.igt-pin-label{font-weight:800!important;text-shadow:0 1px 3px #17345f,0 0 5px #17345f!important}
-@media(max-width:700px){
-.igt-identity{width:calc(100% - 24px);min-height:76px;gap:12px;margin:0 auto 5px}
-.igt-official-logo{width:62px!important;height:62px!important;max-width:62px!important;flex-basis:62px}
-.igt-identity-copy{padding-left:10px}
-.igt-country-title{font-size:9px!important;letter-spacing:.05em!important}
-/* République démocratique du Congo sur sa propre ligne, alignée avec le titre IGT */
-.igt-identity-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important}
-.igt-country-title{display:block!important;position:static!important;text-align:left!important;margin:0!important;line-height:1.2!important}
-
-.igt-identity-copy h1{font-size:clamp(15px,4.2vw,20px)!important;line-height:1.12!important}
-.igt-header-inner{padding:0 12px 9px!important}
-.igt-main-nav{justify-content:center!important;gap:7px 14px!important}
-.igt-main-nav a{font-size:11px!important}
-.igt-province-bars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-
-/* En-tête : intitulé national aligné à côté du nom de l’institution sur tous les écrans */
-.igt-identity{display:flex!important;align-items:center!important;gap:clamp(10px,1.6vw,22px)!important;flex-wrap:nowrap!important}
-.igt-identity-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;min-width:0}
-.igt-country-title{white-space:nowrap!important;font-size:clamp(8px,1vw,12px)!important;letter-spacing:.045em!important;line-height:1.15!important}
-.igt-identity-copy h1{white-space:nowrap!important;font-size:clamp(15px,2.1vw,27px)!important;line-height:1.12!important}
-@media(max-width:520px){.igt-identity{gap:8px!important}.igt-official-logo{width:52px!important;height:52px!important;max-width:52px!important;flex-basis:52px!important}.igt-country-title{font-size:7.5px!important;letter-spacing:0!important}.igt-identity-copy h1{font-size:clamp(12px,3.25vw,16px)!important}}
-/* Menu en panneaux intégrés : aucun saut ni défilement vers le bas */
-.igt-menu-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,20,42,.72);backdrop-filter:blur(7px)}
-.igt-menu-overlay[hidden]{display:none}
-.igt-menu-panel{position:relative;width:min(1040px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:16px;padding:clamp(22px,4vw,38px);box-shadow:0 24px 80px rgba(0,0,0,.28)}
-.igt-menu-panel h2{color:#153866;margin:0 48px 18px 0;font-size:clamp(22px,3vw,32px)}
-.igt-menu-close{position:sticky;float:right;top:0;margin:-8px -8px 10px 10px;width:40px;height:40px;border:0;border-radius:50%;background:#edf2f8;color:#17345f;font-size:26px;cursor:pointer}
-.igt-menu-content .section{padding:0!important;display:block!important}
-.igt-menu-content .wrap{width:100%!important;max-width:none!important;padding:0!important}
-.igt-menu-content .heading{margin-top:0}
-.igt-hero-slide:nth-child(1){background-image:url('assets/images/hero-1-digitalisation.jpg')}
-.igt-hero-slide:nth-child(2){background-image:url('assets/images/hero-2-ministre.jpg')}
-.igt-hero-slide:nth-child(3){background-image:url('assets/images/hero-3-inspecteur.jpg')}
-.igt-hero-slide:nth-child(4){background-image:url('assets/images/hero-4-inspection-travail.jpg')}
-.igt-hero-slide:nth-child(5){background-image:url('assets/images/hero-5-inspecteurs-controleurs.jpg')}
-.igt-hero-slide{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
-.igt-hero-slide:before{background:linear-gradient(105deg,rgba(4,20,43,.76),rgba(4,32,65,.38) 60%,rgba(4,20,43,.55))!important}
-.igt-identity{gap:clamp(16px,2vw,30px)!important;min-height:106px!important}.igt-official-logo{width:clamp(82px,8vw,104px)!important;height:clamp(82px,8vw,104px)!important;max-width:104px!important;flex-basis:clamp(82px,8vw,104px)!important}.igt-country-title{font-size:clamp(10px,1.05vw,13px)!important;white-space:nowrap!important}.igt-identity-copy h1{font-size:clamp(20px,2.35vw,30px)!important;white-space:nowrap!important}@media(max-width:520px){.igt-official-logo{width:62px!important;height:62px!important;max-width:62px!important;flex-basis:62px!important}.igt-country-title{font-size:8px!important}.igt-identity-copy h1{font-size:clamp(13px,3.5vw,18px)!important}}.igt-menu-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:10px 15px;border:1px solid #d8e1ee;border-radius:9px;background:#f4f7fb;color:#17345f;font-weight:700;cursor:pointer}.igt-menu-content #requestPanel{margin-top:0!important}
-/* En-tête compact : typographie et logo agrandis, hauteur blanche réduite */
-.igt-site-header{height:auto!important;min-height:0!important;padding:12px 0 0!important;background:#fff!important}
-.igt-identity{min-height:86px!important;width:min(1180px,calc(100% - 32px))!important;gap:22px!important;margin:0 auto 6px!important}
-.igt-official-logo{width:88px!important;height:88px!important;max-width:88px!important;flex:0 0 88px!important}
-.igt-country-title{position:static!important;display:block!important;text-align:left!important;font-size:clamp(13px,1.25vw,16px)!important;line-height:1.2!important;white-space:nowrap!important;color:#34445c!important;text-shadow:none!important}
-.igt-identity-copy h1{font-size:clamp(23px,2.5vw,32px)!important;line-height:1.12!important;white-space:nowrap!important;color:#132d55!important;text-shadow:none!important}
-.igt-header-inner{position:static!important;width:min(1180px,100%)!important;min-height:0!important;padding:5px 16px 9px!important;margin:0 auto!important}
-.igt-menu-overlay{z-index:99999!important}
-.igt-menu-panel{position:relative!important}
-.igt-menu-close{position:sticky!important;top:0!important;z-index:10!important;float:right!important}
-@media(max-width:700px){.igt-site-header{padding-top:9px!important}.igt-identity{min-height:70px!important;width:calc(100% - 20px)!important;gap:12px!important}.igt-official-logo{width:70px!important;height:70px!important;max-width:70px!important;flex-basis:70px!important}.igt-country-title{font-size:10px!important}.igt-identity-copy h1{font-size:clamp(16px,4vw,21px)!important}.igt-header-inner{padding:5px 8px 8px!important}}
-</style><header class="igt-site-header"><div class="igt-identity"><img class="igt-official-logo" src="https://raw.githubusercontent.com/limengosocrate-del/inspecteurbot-rdc-igt/main/logo-igt.jpg" alt="Logo officiel de l’Inspection Générale du Travail"/ loading="lazy" decoding="async"><div class="igt-identity-copy"><div class="igt-country-title">République démocratique du Congo</div><p class="igt-ministry-line">Ministère de l’emploi et du travail</p><h1>Inspection générale du Travail</h1></div></div><div class="igt-header-inner"><div class="igt-header-actions"><details class="igt-header-menu" id="igt-header-menu"><summary aria-label="Ouvrir le menu de navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary><div class="igt-header-menu-panel"><div class="igt-header-menu-panel-top"><span class="igt-header-menu-panel-heading">Menu de navigation</span><button type="button" class="igt-header-menu-close" aria-label="Fermer le menu">✕ <span>Fermer</span></button></div><p class="igt-header-menu-title">Navigation du portail</p><a href="#organigramme-fonctionnement" data-igt-history="true">📜 Historique</a><a href="#organigramme-fonctionnement">🏛️ Organisation (fonctionnement)</a><a href="#services">🧾 Services offerts</a><a href="#actualites">📰 Actualités</a><div class="igt-header-menu-divider"></div><p class="igt-header-menu-title">Découvrir l’Inspection Générale du Travail</p><button type="button" data-igt-menu-action="organigramme-fonctionnement" data-igt-menu-title="Organisation interne">🏢 Organisation interne</button><button type="button" data-igt-menu-action="missions" data-igt-menu-title="Nos missions">⚖️ Nos missions</button><button type="button" data-igt-menu-action="organisation-territoriale" data-igt-menu-title="Rôles et attributions">🧭 Rôles et attributions</button><button type="button" data-igt-menu-action="institution" data-igt-menu-title="Présentation de l’Inspection et textes mères">📚 Présentation de l’Inspection et textes mères</button></div></details><button type="button" class="igt-header-denunciation" data-igt-request="denonciation"><span class="igt-denunciation-emoji" aria-hidden="true">📢</span><span>Dénonciation</span></button></div></div></header><div class="igt-decree-ticker" role="marquee" aria-label="Décret portant création et organisation de l’Inspection Générale du Travail"><div class="igt-decree-ticker-track"><span>Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span><span aria-hidden="true">Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span></div></div><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide active"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-1-digitalisation.jpg" data-fallback="./assets/images/hero-1-digitalisation.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de la digitalisation de l’Inspection Générale du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>La réforme et la digitalisation de l’Inspection Générale du Travail</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-2-ministre.jpg" data-fallback="./assets/images/hero-2-ministre.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie du ministre de l’Emploi et du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-3-inspecteur.jpg" data-fallback="./assets/images/hero-3-inspecteur.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’Inspecteur Général du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-4-inspection-travail.jpg?v=20261223-2" data-fallback="./assets/images/hero-4-inspection-travail.jpg?v=20261223-2" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’inspection du travail en RDC" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button></div></section>
+</div>><div class="igt-header-inner"><div class="igt-header-actions"><details class="igt-header-menu" id="igt-header-menu"><summary aria-label="Ouvrir le menu de navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary><div class="igt-header-menu-panel"><div class="igt-header-menu-panel-top"><span class="igt-header-menu-panel-heading">Menu de navigation</span><button type="button" class="igt-header-menu-close" aria-label="Fermer le menu">✕ <span>Fermer</span></button></div><p class="igt-header-menu-title">Navigation du portail</p><a href="#organigramme-fonctionnement" data-igt-history="true">📜 Historique</a><a href="#organigramme-fonctionnement">🏛️ Organisation (fonctionnement)</a><a href="#services">🧾 Services offerts</a><a href="#actualites">📰 Actualités</a><div class="igt-header-menu-divider"></div><p class="igt-header-menu-title">Découvrir l’Inspection Générale du Travail</p><button type="button" data-igt-menu-action="organigramme-fonctionnement" data-igt-menu-title="Organisation interne">🏢 Organisation interne</button><button type="button" data-igt-menu-action="missions" data-igt-menu-title="Nos missions">⚖️ Nos missions</button><button type="button" data-igt-menu-action="organisation-territoriale" data-igt-menu-title="Rôles et attributions">🧭 Rôles et attributions</button><button type="button" data-igt-menu-action="institution" data-igt-menu-title="Présentation de l’Inspection et textes mères">📚 Présentation de l’Inspection et textes mères</button></div></details><button type="button" class="igt-header-denunciation" data-igt-request="denonciation"><span class="igt-denunciation-emoji" aria-hidden="true">📢</span><span>Dénonciation</span></button></div></div></header><div class="igt-decree-ticker" role="marquee" aria-label="Décret portant création et organisation de l’Inspection Générale du Travail"><div class="igt-decree-ticker-track"><span>Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span><span aria-hidden="true">Décret n°12/002 du 19 janvier 2012. Portant création et organisation de l' Inspection Générale du Travail "IGT"</span></div></div><section class="igt-hero" id="hero" aria-label="Présentation de l’Inspection Générale du Travail"><div class="igt-hero-track"><article class="igt-hero-slide active"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-1-digitalisation.jpg" data-fallback="./assets/images/hero-1-digitalisation.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de la digitalisation de l’Inspection Générale du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>La réforme et la digitalisation de l’Inspection Générale du Travail</h1><button class="igt-more" type="button" onclick="openPortalArticle(1)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-2-ministre.jpg" data-fallback="./assets/images/hero-2-ministre.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie du ministre de l’Emploi et du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Ferdinand MASAMBA WA MASAMBA</h1><h2>Ministre de l’Emploi et du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(3)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-3-inspecteur.jpg" data-fallback="./assets/images/hero-3-inspecteur.jpg" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’Inspecteur Général du Travail" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>MUGALU MUTEBA Marie</h1><h2>Inspecteur Général du Travail</h2><button class="igt-more" type="button" onclick="openPortalArticle(4)">EN SAVOIR PLUS</button></div></article><article class="igt-hero-slide"><img class="igt-hero-image" src="https://raw.githubusercontent.com/limengosocrate-del/igt-portail/main/assets/images/hero-4-inspection-travail.jpg?v=20261223-2" data-fallback="./assets/images/hero-4-inspection-travail.jpg?v=20261223-2" onerror="if(!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallback}else{this.hidden=true}" loading="lazy" decoding="async" alt="Photographie de l’inspection du travail en RDC" loading="lazy" decoding="async"><div class="igt-hero-copy"><h1>Inspection du travail en RDC</h1><h2>Missions, organisation et attributions</h2><button class="igt-more" type="button" onclick="openPortalArticle(5)">EN SAVOIR PLUS</button></div></article></div><button class="igt-hero-arrow igt-hero-prev" type="button" aria-label="Titre précédent">‹</button><button class="igt-hero-arrow igt-hero-next" type="button" aria-label="Titre suivant">›</button><div class="igt-hero-indicators"><button type="button" aria-label="Diapositive 1" class="active"></button><button type="button" aria-label="Diapositive 2"></button><button type="button" aria-label="Diapositive 3"></button><button type="button" aria-label="Diapositive 4"></button></div></section>
 <script id="igt-hero-carousel-runtime-v2">
 (()=> {
  const hero=document.getElementById('hero');
