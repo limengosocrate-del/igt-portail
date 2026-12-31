@@ -452,19 +452,92 @@ footer.igt-footer{background:#152442!important;color:#aebbd0!important;padding:4
  .igt-site-header .igt-main-nav a{font-size:11px!important}
 }
 </style>
-<style id="igt-startup-clean-render-v7">
-/* Splash IGT : anneau unique décentré sur le sceau RDC, selon les coordonnées W/H demandées. */
+<style id="igt-startup-clean-render-v8">
+/* Splash IGT : anneau unique superposé exactement sur le cercle bleu-gris de logo-new.png */
 html.igt-booting,body.igt-booting{background:#08143a!important}
 body.igt-booting>*:not(#igt-startup-screen){visibility:hidden!important}
-#igt-startup-screen{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px;background:#08143a;color:#fff;overflow:hidden}
+
+#igt-startup-screen{
+  position:fixed;
+  inset:0;
+  z-index:2147483000;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:#08143a;
+  color:#fff;
+  overflow:hidden;
+}
 #igt-startup-screen[hidden]{display:none!important}
-.igt-startup-inner{position:relative;display:block;width:min(88vw,460px);max-width:460px;height:auto;line-height:0}
-.igt-startup-emblem{position:relative;z-index:1;display:block;width:100%;height:auto;object-fit:contain;padding:0;margin:0;border:0;border-radius:0;background:transparent;clip-path:none}
-.igt-startup-ring{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1/1;display:block;overflow:visible;pointer-events:none;transform:translateY(-50%);z-index:0}
-.igt-startup-ring .igt-ring-rotor{transform-box:view-box;transform-origin:280px 500px;animation:igt-splash-spin 3s linear infinite;will-change:transform}
-.igt-startup-spinner,.igt-startup-label,#igt-startup-screen .igt-startup-label,#igt-startup-screen .igt-startup-spinner{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;margin:0!important;padding:0!important}
-@keyframes igt-splash-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media(max-width:480px){#igt-startup-screen{padding:16px}.igt-startup-inner{width:min(88vw,460px)}}
+
+.igt-startup-inner{
+  position:relative;
+  display:block;
+  width:min(88vw,460px);
+  max-width:460px;
+  aspect-ratio:1 / 1; /* Force un carré pour aligner le SVG sur l'image carrée */
+  line-height:0;
+}
+
+/* L'image carrée remplit exactement le conteneur */
+.igt-startup-emblem{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  clip-path:none;
+}
+
+/* Le SVG recouvre exactement l'image (même viewBox 0 0 1000 1000) */
+.igt-startup-ring{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  overflow:visible;
+  pointer-events:none;
+  z-index:2;
+}
+
+/* Rotation autour du centre exact du cercle bleu-gris de l'image : cx=500, cy=485 */
+.igt-startup-ring .igt-ring-rotor{
+  transform-box:view-box;
+  transform-origin:500px 485px;
+  animation:igt-splash-spin 2.8s linear infinite;
+  will-change:transform;
+}
+
+/* Masquer les anciens éléments parasites */
+.igt-startup-spinner,
+.igt-startup-label,
+#igt-startup-screen .igt-startup-label,
+#igt-startup-screen .igt-startup-spinner{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  width:0!important;
+  height:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+
+@keyframes igt-splash-spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+@media(max-width:480px){
+  #igt-startup-screen{padding:16px}
+  .igt-startup-inner{width:min(88vw,460px)}
+}
 </style>
 <script id="igt-startup-clean-render-script">
 document.documentElement.classList.add('igt-booting');
@@ -2003,7 +2076,63 @@ body #couverture-territoriale{
 
 
 
-</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT"><div class="igt-startup-inner"><img class="igt-startup-emblem" src="./images/logo-new.png?v=20261231-9" alt="Logo de l’Inspection Générale du Travail" fetchpriority="high" decoding="async"><svg class="igt-startup-ring" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><linearGradient id="igt-splash-ring-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="1000" y2="500"><stop offset="0%" stop-color="#ff4500"/><stop offset="49.9%" stop-color="#ff4500"/><stop offset="50.1%" stop-color="#4a5a7a"/><stop offset="100%" stop-color="#4a5a7a"/></linearGradient></defs><g class="igt-ring-rotor"><circle cx="280" cy="500" r="420" fill="none" stroke="url(#igt-splash-ring-gradient)" stroke-width="25" stroke-linecap="butt"/></g></svg></div></div>
+</head><body class="igt-booting"><div id="igt-startup-screen" role="status" aria-label="Chargement du portail IGT">
+  <div class="igt-startup-inner">
+
+    <img
+      class="igt-startup-emblem"
+      src="./images/logo-new.png?v=20261231-10"
+      alt="Logo de l’Inspection Générale du Travail"
+      fetchpriority="high"
+      decoding="async"
+    >
+
+    <svg class="igt-startup-ring"
+         viewBox="0 0 1000 1000"
+         aria-hidden="true"
+         focusable="false">
+
+      <!-- 1) Masque le cercle bleu-gris existant de l'image avec la couleur de fond -->
+      <circle
+        cx="500"
+        cy="485"
+        r="364"
+        fill="none"
+        stroke="#08143a"
+        stroke-width="34"
+      />
+
+      <!-- 2) Dessine l'anneau définitif : base bleu-gris + moitié orange qui tourne -->
+      <g class="igt-ring-rotor">
+        <!-- Base bleu-gris (50% du cercle) -->
+        <circle
+          cx="500"
+          cy="485"
+          r="364"
+          fill="none"
+          stroke="#4a5a7a"
+          stroke-width="28"
+          stroke-linecap="butt"
+          stroke-dasharray="1143.54 1143.54"
+          stroke-dashoffset="0"
+        />
+        <!-- Moitié orange (50% opposé) -->
+        <circle
+          cx="500"
+          cy="485"
+          r="364"
+          fill="none"
+          stroke="#ff4500"
+          stroke-width="28"
+          stroke-linecap="butt"
+          stroke-dasharray="1143.54 1143.54"
+          stroke-dashoffset="-1143.54"
+        />
+      </g>
+
+    </svg>
+  </div>
+</div>>
 <div class="flag"></div>
 
 
