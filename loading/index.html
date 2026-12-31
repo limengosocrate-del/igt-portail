@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08143a">
+<title>Chargement — Portail IGT</title>
+</head>
+<body style="margin:0">
+<style id="igt-startup-final-v24">
+/* ============================================================
+   SPLASH IGT V24 - DÉFINITIF (CONFORME À L'IMAGE DE RÉFÉRENCE)
+   - Fond exact #08143a (identique au fond du logo)
+   - UN SEUL anneau orange (#ff5a1f) / gris-bleu (#4d5d73)
+   - Logo entier centré, sans cercle blanc, sans coupure
+   - Durée 3000 ms, page d'accueil masquée puis révélée
+   ============================================================ */
+
+:root {
+  --igt-bg: #08143a;
+  --igt-orange: #ff5a1f;
+  --igt-slate: #4d5d73;
+}
+
+html.igt-booting,
+body.igt-booting {
+  background: var(--igt-bg) !important;
+  overflow: hidden !important;
+}
+
+body.igt-booting > *:not(#igt-startup-screen) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#igt-startup-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--igt-bg);
+  overflow: hidden;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#igt-startup-screen[hidden] {
+  display: none !important;
+}
+
+.igt-startup-inner {
+  position: relative;
+  width: min(72vw, 320px);
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  isolation: isolate;
+  transform: scale(0.9);
+  opacity: 0;
+  animation: igt-zoom-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.igt-startup-emblem {
+  position: relative;
+  z-index: 1;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+  transform: none;
+  background: transparent;
+}
+
+.igt-startup-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.igt-startup-ring .igt-ring-rotor {
+  transform-box: view-box;
+  transform-origin: 500px 500px;
+  animation: igt-splash-spin 2.6s linear infinite;
+  will-change: transform;
+}
+
+.igt-startup-spinner,
+.igt-startup-label {
+  display: none !important;
+}
+
+@keyframes igt-zoom-in {
+  0%   { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes igt-splash-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+#igt-startup-screen.igt-fade-out {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+@media (max-width: 480px) {
+  #igt-startup-screen { padding: 16px; }
+  .igt-startup-inner { width: min(76vw, 300px); }
+}
+</style>
+
+<div id="igt-startup-screen"
+     role="status"
+     aria-label="Chargement du portail IGT">
+
+  <div class="igt-startup-inner">
+
+    <img
+      class="igt-startup-emblem"
+      src="../images/logo-new.png?v=20261231-24
+      alt="Logo de l'Inspection Générale du Travail"
+      fetchpriority="high"
+      decoding="async"
+    >
+
+    <!-- UN SEUL ANNEAU : moitié gris-bleu + moitié orange -->
+    <svg class="igt-startup-ring"
+         viewBox="0 0 1000 1000"
+         aria-hidden="true">
+
+      <g class="igt-ring-rotor">
+
+        <circle cx="500" cy="500" r="440"
+          fill="none"
+          stroke="#4d5d73"
+          stroke-width="24" />
+
+        <circle cx="500" cy="500" r="440"
+          fill="none"
+          stroke="#ff5a1f"
+          stroke-width="24"
+          stroke-dasharray="1382.30 1382.30"
+          stroke-linecap="butt" />
+
+      </g>
+    </svg>
+
+  </div>
+</div>
+
+<script id="igt-startup-script-v24">
+(function () {
+
+  var DURATION = 3000;
+  var FADE_OUT = 250;
+
+  var root = document.documentElement;
+  var body = document.body;
+  var screen = document.getElementById('igt-startup-screen');
+
+  root.classList.add('igt-booting');
+  body.classList.add('igt-booting');
+
+  var finished = false;
+
+  function finishSplash() {
+
+    if (finished) return;
+    finished = true;
+
+    if (screen) {
+      screen.classList.add('igt-fade-out');
+    }
+
+    setTimeout(function () {
+
+      root.classList.remove('igt-booting');
+      body.classList.remove('igt-booting');
+
+      Array.prototype.forEach.call(
+        body.children,
+        function (el) {
+
+          if (el.id !== 'igt-startup-screen') {
+            el.style.visibility = 'visible';
+            el.style.opacity = '1';
+            el.style.pointerEvents = 'auto';
+          }
+
+        }
+      );
+
+      if (screen && screen.parentNode) {
+        screen.remove();
+      }
+
+    }, FADE_OUT);
+  }
+
+  setTimeout(finishSplash, DURATION);
+
+})();
+</script>
+</body>
+</html>
